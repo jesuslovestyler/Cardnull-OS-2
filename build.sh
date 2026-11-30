@@ -60,7 +60,7 @@ mkdir -p build
 #   verses     the kept set of verses the verse window
 #              shows, and the day's reckoning (Stone 29)
 #   helpwords  the plain words the help window shows,
-#              in five short pages (Stone 31)
+#              in eight short pages (Stones 31 and 53)
 #   bibletext  the book of Jonah, whole, in the World
 #              English Bible's wording, as the Bible
 #              reading window shows it (Stone 41)

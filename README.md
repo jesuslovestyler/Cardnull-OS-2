@@ -5453,6 +5453,142 @@ carried this page yet, and Tyler's witness —
 two screens on his own desk — is the companion's
 true test, still to come.
 
+### Stone 53 — The First Day
+
+The help window (Stone 31) grows from five
+pages to eight, and becomes what its first page
+now names it: **your first day** — a walk
+through the whole desktop in plain words, for
+the person who has just sat down at this
+computer and knows nothing of it yet. Page one
+welcomes and teaches the page-turning itself;
+pages two to four walk every window standing
+on the desktop — Welcome, Feather, Files,
+Settings with its second-screen choice,
+Editor, Paint, Verse, Calculator, Help,
+Terminal, the Bible (the whole book of Jonah,
+in the World English Bible), Shield (the
+feathers are checked; there is no switch),
+Picture, and Tunes with its three hymns;
+pages five to seven teach the words a person
+can type, first the words that answer (hello,
+time, memory, usb, clear, note, notes), then
+the words that open windows, then the rest
+(shield, picture, tunes, feather, chime,
+eastern, utc, and setup — the disk remembering
+your notes, picture, and choices); page eight
+teaches moving and resting — dragging by the
+title bar, the small x, Tab, Escape, and rest,
+shutdown, and restart, with the second screen
+showing its verse or its kept picture. Every
+claim in the eight pages was checked against
+the system's own tables before it was written:
+the command table's twenty-seven word-kinds,
+the start menu's fifteen choices in their
+order, the shield window's own words, and the
+Bible's kept text. The words live in
+`src/helpwords.nifla` as before — eight pages
+of eleven lines, every line at most
+thirty-six letters, the window's inner width —
+and the painter needed no change, for it had
+always painted whatever pages the words hold.
+
+The stone carries a second gift it did not
+plan: **a mend to Tab itself**, found by this
+stone's proving. The Tab round's search, on
+finding an open window, set its count to
+twelve of thirteen — so the round stepped once
+*past* the window it had found, and whenever
+the next window in the round also stood open,
+that second window came forward and the first
+was skipped. The fault is as old as the round;
+it hid because it bites only when two open
+windows stand side by side in the round, and
+for long no two did at the moments the proofs
+tabbed. Stone 38 set the feather window
+standing open at the rising, beside the
+welcome window, and the bite had teeth from
+then on — unseen, because the wider proof
+sweep had not run since. It showed itself
+when Stone 31's proof, mended for the grown
+help words, watched the second Tab bring the
+feather window forward instead of the welcome
+window, again and again, the round alternating
+feather and terminal forever. The search now
+leaves the round at the first open window it
+finds, as its own comment always promised, and
+the code's comment carries the story. (The
+round still runs through thirteen windows;
+the tunes window, Stone 51, never joined it —
+a known gap, recorded here, for a future
+stone if Tyler calls for it.)
+
+Proof, recorded honestly (prove-stone53.sh,
+two boots, 148 checks, passing whole): the
+first boot decodes all eight pages letter by
+letter against the words parsed out of
+`src/helpwords.nifla` itself — the down arrow
+and the foot's More turning them, First page
+returning from the last, the up arrow on the
+first page turning nothing, Escape closing.
+The second boot is the completeness walk: the
+menu's fifteen choices decoded in their
+order, then every window opened by its typed
+word and found standing, and the tunes
+window's three hymns named. That walk's first
+run failed three checks — welcome, feather,
+picture — and all three were faults in the
+checks, not the system: a diagnostic scan
+found each window standing, its title at a
+place shifted by the laying cascade, which
+lays each window by what has stood before it;
+the checks were re-aimed to find each title
+where it truly stands, none weakened.
+prove-stone31.sh, mended for the grown words
+(its pages now read out of the help words
+themselves, its settings places Stone 52's),
+passes whole at 166 checks — and its mending
+is part of this stone's record: the mend first
+rewrote the second-Tab check to expect the
+Bible window forward, which the round cannot
+give, the Bible standing closed and the round
+passing closed windows by; a diagnostic boot
+and the proof's own original text showed the
+truth, the original check stands restored word
+for word, and the Tab mend above is what makes
+it pass. Boot 2's two Escape readings were
+mended too: the old sample — one pixel turning
+black — no longer holds, that ground reading
+gray in the grown desktop; the closings are
+now read by the window's title leaving its
+place, which a diagnostic boot watched happen.
+
+Around it: prove-stone52, prove-iso, and
+prove-featherpaint pass on the fixed tree.
+Control comparison against the unmodified
+Stone 52 tree says the Tab mend healed more
+than it was aimed at: prove-stone20 passes
+four checks on the Tab road and what hangs on
+it that fail on the older tree, prove-stone14
+one, prove-stone29 one — those checks had
+stood failing, unseen, since the feather
+window joined the rising. What still fails
+fails identically on the Stone 52 tree and is
+not this stone's: prove-stone14 (two checks),
+prove-stone20 (the word 'eastern'),
+prove-stone21, prove-stone29 (four checks),
+and prove-stone51, whose desktop never stands
+on its USB-keyboard boot on either tree —
+three runs each, the last on a quiet bench;
+Stone 52's record named the same failure the
+SeaBIOS wedge, but three-for-three says it
+wants its own looking, another day. Each
+stands recorded, not chased. All of it is
+bench-proved only: Tyler's witness in UTM —
+the first-day walk read on his own screen,
+and Tab walking his windows in their order —
+is this stone's true test, still to come.
+
 ## The EFI door verified (November 24, 2026)
 
 The disc has carried two doors since it was first

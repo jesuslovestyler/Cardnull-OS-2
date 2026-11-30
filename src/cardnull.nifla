@@ -491,7 +491,7 @@
 //          what each window is, what each typed word does,
 //          how to move windows, open the menu, and rest
 //          the machine. The words stand in their own
-//          library (helpwords.nifla) as five short pages
+//          library (helpwords.nifla) as eight short pages
 //          of eleven lines, each line at most thirty-six
 //          letters — the window's inner width at the
 //          large print size — so no line is cut at either
@@ -3305,7 +3305,7 @@ make onecalc(desk) {
 // in plain words — what each window is, what each typed
 // word does, how to move windows, open the menu, and
 // rest the machine — in the kept words of
-// helpwords.nifla: five short pages of eleven lines,
+// helpwords.nifla: eight short pages of eleven lines,
 // each line at most thirty-six letters, the window's
 // inner width at the large print size, so every word
 // stands whole at both print sizes (Stone 28's measure,
@@ -8341,7 +8341,22 @@ while true {
                     // editor, paint, verse, calculator,
                     // help, terminal, bible, shield,
                     // picture, and
-                    // round again). The key types nothing,
+                    // round again). Stone 53 mended the
+                    // search itself: on a find it formerly
+                    // set its count to twelve of thirteen,
+                    // so the round stepped once PAST the
+                    // window it had found, and when the
+                    // next window in the round also stood
+                    // open, that second window came
+                    // forward instead — Tab skipped a
+                    // window whenever two open windows
+                    // stood side by side in the round (the
+                    // feather window's rising beside the
+                    // welcome window is what first showed
+                    // it, at Stone 53's proving of the
+                    // help window). The search now leaves
+                    // the round at the first open window
+                    // it finds. The key types nothing,
                     // as it never has; on the text face,
                     // which has no windows, it simply passes.
                     if pix == 1 {
@@ -8396,7 +8411,7 @@ while true {
                             }
                             if open == 1 {
                                 nxt = cand
-                                tries = 12
+                                tries = 13
                             } else {
                                 tries = tries + 1
                             }

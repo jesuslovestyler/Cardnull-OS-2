@@ -4,7 +4,7 @@
 # twice, with no disk fitted:
 #
 #   Boot 1 (the usual size): the word 'help' opens
-#     the window; every one of its five pages is
+#     the window; every one of its eight pages is
 #     DECODED letter by letter against the system's
 #     own letter shapes (proofs/stone31-boot1.py,
 #     through tools/pixels.py) and compared against
@@ -13,12 +13,12 @@
 #     presses on the window's foot (its More word,
 #     and First page on the last page), its foot's
 #     standing decoded as it changes. Tab brings the
-#     welcome window forward, the word brings the
-#     help window forward again, Escape closes it;
-#     the bar's menu — its nine choices decoded, Help
-#     among them, Rest last — opens it by a press on
-#     the Help choice, and a press on its close mark
-#     closes it.
+#     terminal and then the welcome window forward, the
+#     word brings the help window forward again,
+#     Escape closes it; the bar's menu — its fifteen
+#     choices decoded, Help the eighth, Rest last —
+#     opens it by a press on the Help choice, and a
+#     press on its close mark closes it.
 #   Boot 2 (the large size): the settings window's
 #     Large row is pressed, Escape closes it, and the
 #     word opens the help window on the narrow large
