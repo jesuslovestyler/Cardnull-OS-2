@@ -8,13 +8,19 @@
 # dump2) — must stand at the granted screen's own
 # shape, 1024 by 768, wearing the companion page:
 # the desktop's deep glass ground, the system's name
-# large, "The second screen", the day and the date in
-# plain words, the clock's face, and the Psalm 127
-# lines — every line DECODED against the system's own
-# letter shapes. And when the minute turns, the page
-# must be painted again: the clock's face on the
-# second screen shows a new minute while nothing on
-# the first screen was asked to move.
+# large, the day and the date in plain words, the
+# clock's face, and the Psalm 127 lines — every line
+# DECODED against the system's own letter shapes.
+# (Stone 52 grew the page: its head and foot stand
+# at new rows now — the name at 100, the date at
+# 170, the clock at 215, the Psalm at 620, 660, and
+# 700 — and the day's verse stands between them,
+# proved by Stone 52's own proof; this proof reads
+# the head and foot at their true rows, as it read
+# them at Stone 44's.) And when the minute turns,
+# the page must be painted again: the clock's face
+# on the second screen shows a new minute while
+# nothing on the first screen was asked to move.
 
 import re
 import time
@@ -109,16 +115,15 @@ expect(d2 is not None and d2[0] == 1024 and d2[1] == 768,
 if d2 and d2[0] == 1024:
     expect(count(d2, GLASS) > 700000,
            f"the second screen's ground is the desktop's glass ({count(d2, GLASS)} px)")
-    for (y, sc, text) in [(150, 3, "Cardnull"),
-                          (260, 2, "The second screen"),
-                          (350, 2, "Tuesday, November 24, 2026"),
-                          (520, 2, "Unless Yahweh builds the house,"),
-                          (570, 2, "they labor in vain who build it."),
-                          (620, 2, "Psalm 127:1")]:
+    for (y, sc, text) in [(100, 3, "Cardnull"),
+                          (170, 2, "Tuesday, November 24, 2026"),
+                          (620, 2, "Unless Yahweh builds the house,"),
+                          (660, 2, "they labor in vain who build it."),
+                          (700, 2, "Psalm 127:1")]:
         said = dec2(d2, y, sc, text)
         expect(said == text,
                f"the page's line at {y} reads {text!r} (read: {said!r})")
-    clk = dec2(d2, 400, 2, "00:00:00")
+    clk = dec2(d2, 215, 2, "00:00:00")
     shape = (len(clk) == 8 and clk[2] == ":" and clk[5] == ":"
              and clk[0:2].isdigit() and clk[3:5].isdigit()
              and clk[6:8].isdigit())
@@ -131,7 +136,7 @@ if d2 and d2[0] == 1024:
             d2 = dump2("vga2")
             if d2 is None or d2[0] != 1024:
                 continue
-            clk2 = dec2(d2, 400, 2, "00:00:00")
+            clk2 = dec2(d2, 215, 2, "00:00:00")
             if (len(clk2) == 8 and clk2[2] == ":" and clk2[5] == ":"
                     and clk2[3:5].isdigit() and clk2[3:5] != firstminute):
                 turned = clk2

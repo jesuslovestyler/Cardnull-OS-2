@@ -949,12 +949,29 @@ make usavedsize(desk: bytes) -> number {
     give 0
 }
 
+// The card's companion byte, from the stick
+// (Stone 52): 1 the day's verse, 2 the kept picture,
+// 0 no card to read.
+make usavedcomp(desk: bytes) -> number {
+    if usectors(desk) > 0 {
+        let block = makebytes(512)
+        if uread(desk, 8, block) == 1 {
+            if block[0] == 67 {
+                if block[1] == 78 {
+                    give block[5]
+                }
+            }
+        }
+    }
+    give 0
+}
+
 // Writes the card whole to the stick: the given
-// offset, chime byte, and size byte. Gives back 1
-// when the choices were truly written, 0 when there
-// is no stick to remember them on, or the writing
-// did not stand.
-make urememberall(desk: bytes, offset: number, chime: number, size: number) -> number {
+// offset, chime byte, size byte, and companion byte
+// (Stone 52). Gives back 1 when the choices were
+// truly written, 0 when there is no stick to remember
+// them on, or the writing did not stand.
+make urememberall(desk: bytes, offset: number, chime: number, size: number, comp: number) -> number {
     if usectors(desk) > 0 {
         let block = makebytes(512)
         block[0] = 67
@@ -962,16 +979,17 @@ make urememberall(desk: bytes, offset: number, chime: number, size: number) -> n
         block[2] = offset + 64
         block[3] = chime
         block[4] = size
+        block[5] = comp
         give uwrite(desk, 8, block)
     }
     give 0
 }
 
 // Writes the card for the given offset to the stick,
-// keeping whatever chime and size choices the card
-// already carries.
+// keeping whatever chime, size, and companion
+// choices the card already carries.
 make uremember(desk: bytes, offset: number) -> number {
-    give urememberall(desk, offset, usavedchime(desk), usavedsize(desk))
+    give urememberall(desk, offset, usavedchime(desk), usavedsize(desk), usavedcomp(desk))
 }
 
 // Reads the kept notes from the stick into the main
@@ -1197,7 +1215,7 @@ make upicbody(desk: bytes, block: bytes) -> number {
 // sixty-four sectors wiped to zeros, the card written
 // last of all, and the card read back — only a card
 // that truly stands earns a 1.
-make udisksetup(desk: bytes, offset: number, chime: number, size: number) -> number {
+make udisksetup(desk: bytes, offset: number, chime: number, size: number, comp: number) -> number {
     if usectors(desk) > 0 {
         let block = makebytes(512)
         let sector = 0
@@ -1214,6 +1232,7 @@ make udisksetup(desk: bytes, offset: number, chime: number, size: number) -> num
             block[2] = offset + 64
             block[3] = chime
             block[4] = size
+            block[5] = comp
             if uwrite(desk, 8, block) == 1 {
                 let back = makebytes(512)
                 if uread(desk, 8, back) == 1 {

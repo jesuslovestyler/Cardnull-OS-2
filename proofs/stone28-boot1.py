@@ -86,13 +86,17 @@ def click(x, y):
 
 
 # The settings window's places: at the usual size,
-# left cell 5, top row 30 (fifty-four wide; top row
-# 32 until Stone 33, whose bar at the screen's foot
+# left cell 5, top row 27 (fifty-four wide; top row
+# 30 until Stone 52 grew the window by the second
+# screen's choice and the laying's clamp raised its
+# first place by the same three rows; top row 32
+# until Stone 33, whose bar at the screen's foot
 # rose the taller windows' first places); at the
-# large size, left cell 1, top row 14 (forty large
-# cells wide on the forty-two-cell grid).
-UX, UY = 5, 30
-LX, LY = 1, 14
+# large size, left cell 1, top row 11 (forty large
+# cells wide on the forty-two-cell grid; top row 14
+# until Stone 52, by the same growth).
+UX, UY = 5, 27
+LX, LY = 1, 11
 
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count(d, BLUE) > 5000, 40)
@@ -120,14 +124,14 @@ if d:
     expect(said == "Words:", f"the words' size is labelled in plain words (read: {said!r})")
     said = decode(d, UY + 12, UX + 4, "Large", GRAY, 2)
     expect(said == "Large", f"'Large' stands unpicked at the usual size (read: {said!r})")
-    said = decode(d, UY + 14, UX + 2, "Your choices are kept on the disk.", GRAY, 2)
+    said = decode(d, UY + 17, UX + 2, "Your choices are kept on the disk.", GRAY, 2)
     expect(said == "Your choices are kept on the disk.",
            f"the window says the choices are kept on the disk (read: {said!r})")
 
-# A press on the Large row (row 42 at the usual size;
-# its point at (168, 680)): the whole desktop must
+# A press on the Large row (row 39 at the usual size;
+# its point at (168, 632)): the whole desktop must
 # stand at the large size at once.
-click(168, 680)
+click(168, 632)
 d = waitdump(lambda d: d is not None
              and decode(d, LY + 12, LX + 4, "Large", WHITE, 3)
              == "Large", 25)
@@ -149,7 +153,7 @@ if d:
     expect(said == "Words:", f"the words' label stands large (read: {said!r})")
     said = decode(d, LY + 11, LX + 4, "Usual size", GRAY, 3)
     expect(said == "Usual size", f"'Usual size' stands unpicked now (read: {said!r})")
-    said = decode(d, LY + 14, LX + 2, "Your choices are kept on the disk.", GRAY, 3)
+    said = decode(d, LY + 17, LX + 2, "Your choices are kept on the disk.", GRAY, 3)
     expect(said == "Your choices are kept on the disk.",
            f"the keeping word stands large (read: {said!r})")
     expect(pixel(d, 25, 492) == DARK and pixel(d, 985, 492) == (10, 18, 22)
@@ -171,7 +175,7 @@ sendkey("esc")
 # closes, so no plain ground of its own remains to
 # read.)
 d = waitdump(lambda d: d is not None
-             and decode(d, 14, 2, "Settings", WHITE, 3) != "Settings", 15)
+             and decode(d, 11, 2, "Settings", WHITE, 3) != "Settings", 15)
 expect(d is not None, "Escape closed the settings window at the large size")
 mousemove(492 - PX, 84 - PY)
 PX, PY = 492, 84
@@ -191,15 +195,15 @@ if d:
            "the ground the welcome window stood on is plain desktop again")
 
 # The settings window again, at the large size: a
-# press on the chime-off row (row 22 at this size; its
-# point at (252, 540)) must land where the words stand.
+# press on the chime-off row (row 19 at this size; its
+# point at (252, 468)) must land where the words stand.
 typewrite("settings")
 enter()
 d = waitdump(lambda d: d is not None
              and decode(d, LY + 7, LX + 4, "Chime on", WHITE, 3)
              == "Chime on", 25)
 expect(d is not None, "the settings window reopened at the large size, the chime standing on")
-click(252, 540)
+click(252, 468)
 d = waitdump(lambda d: d is not None
              and decode(d, LY + 8, LX + 4, "Chime off", WHITE, 3)
              == "Chime off", 25)

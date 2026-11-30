@@ -66,17 +66,23 @@ def decode(d, prow, pcol, text, ink):
 
 # The settings window's place on this face (1024x768,
 # sixty-four cells across): fifty-four wide, centered —
-# left at cell 5, top at cell row 30 (cell row 32 until
+# left at cell 5, top at cell row 27 (cell row 30 until
+# Stone 52 grew the window by the second screen's
+# choice, and the laying's clamp raised its first
+# place by the same three rows; cell row 32 until
 # Stone 33, whose bar at the screen's foot rose the
-# taller windows' first places). Title at row 30,
-# "Time zone:" at 32, the Eastern choice at 33 and the
-# world's standard at 34 (their words at column 9),
-# "Welcome chime:" at 36, the chime choices at 37 and
-# 38, and the keeping word at 44 (column 7) — it stood at 42
+# taller windows' first places). Title at row 27,
+# "Time zone:" at 29, the Eastern choice at 30 and the
+# world's standard at 31 (their words at column 9),
+# "Welcome chime:" at 33, the chime choices at 34 and
+# 35, and the keeping word at 44 (column 7) — it stood at 42
 # until Stone 28 grew the window by the words' size
-# choice, and the word moved down with the window. The bar
+# choice, and the word moved down with the window;
+# Stone 52's growth moved the window up by as much as
+# it moved the word down, so the word stands at 44
+# still, at GY + 17 now. The bar
 # clock stands at row 47, column 56.
-GX, GY = 5, 30
+GX, GY = 5, 27
 
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count(d, BLUE) > 5000, 40)
@@ -103,7 +109,7 @@ if d:
     expect(said == "Welcome chime:", f"the chime is labelled in plain words (read: {said!r})")
     said = decode(d, GY + 7, GX + 4, "Chime on", WHITE)
     expect(said == "Chime on", f"the chime stands on, as the old card left it (read: {said!r})")
-    said = decode(d, GY + 14, GX + 2, "Your choices are kept on the disk.", GRAY)
+    said = decode(d, GY + 17, GX + 2, "Your choices are kept on the disk.", GRAY)
     expect(said == "Your choices are kept on the disk.",
            f"the window says the choices are kept on the disk (read: {said!r})")
 
@@ -126,9 +132,9 @@ d = waitdump(lambda d: d is not None
 expect(d is not None, "the typed word 'eastern' is answered in plain words, as before")
 
 # A press of the pointer on the world's-standard row
-# (its point at (200, 552), cell row 34): the arrow
+# (its point at (200, 504), cell row 31): the arrow
 # starts with its point at (506, 378).
-mousemove(-306, 174)
+mousemove(-306, 126)
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None
@@ -146,9 +152,11 @@ if d:
     expect(said == "Eastern time",
            f"Eastern stands unpicked now (read: {said!r})")
 
-# A press on the chime-off row (its point at (200, 616),
-# cell row 38): the arrow's point stands at (700, 52)
-# after the parking above.
+# A press on the chime-off row (its point at (200, 568),
+# cell row 35): the arrow's point stands at (700, 4)
+# after the parking above (the first press stood
+# three rows higher than Stone 20's, and the parking
+# move is the same).
 mousemove(-500, 564)
 mousebutton(1)
 mousebutton(0)

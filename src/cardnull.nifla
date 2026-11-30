@@ -1311,25 +1311,209 @@ make drawclock(offset, utcnow, pix, pixdesk) {
 // of the two windows (Stone 14), painted by paintwindows
 // below, which the main body calls after this drawing.
 
-// The second screen's painting (Stone 44): the
-// companion page's standing lines from twoscreen's
-// painter, and the two lines composed from the same
-// words the bar speaks — the date in plain words at
-// the page's 350 row, the clock's face at its 400.
-// Without a true clock reading the date line stands
-// empty and the clock shows the session's own count,
-// as the bar's face does.
-make paintsecond(twodesk: bytes, fontblock: bytes, utcnow: number, offset: number) {
-    twopaint(twodesk, fontblock)
-    if get32(twodesk, 0) == 1 {
-        if utcnow >= 0 {
-            put32(twodesk, 16, 350)
-            twoline(twodesk, fontblock, datetext(utcnow / 86400))
-            put32(twodesk, 16, 400)
-            twoline(twodesk, fontblock, clocktext(utcnow, offset))
+// The second screen's painting (Stone 44, grown at
+// Stone 52): the companion page's head and foot stand
+// on both of its pages — the ground in the desktop's
+// deep glass, the name large, the date and the
+// clock's face in the same words the bar speaks, and
+// the Psalm 127 lines at the foot. Between the head
+// and the foot stands the person's choice (the
+// desk's 532, laid at the rising from the keeping
+// card and moved by the settings window's rows): the
+// day's verse, wrapped in centered lines with its
+// reference named under it, or the kept picture at
+// the companion's own measure. When the picture is
+// chosen but none stands kept, the verse page stands
+// and says so plainly at its foot, so the page never
+// promises a picture that is not there. Without a
+// true clock reading the date line stands empty and
+// the clock shows the session's own count, as the
+// bar's face does.
+make paintsecondhead(twodesk: bytes, fontblock: bytes, pixdesk: bytes) {
+    let utcnow = get32(twodesk, 60)
+    let offset = pget(pixdesk, 216)
+    if offset >= 2147483648 {
+        offset = offset - 4294967296
+    }
+    twofill(twodesk, glassbase())
+    put32(twodesk, 24, glasspale())
+    put32(twodesk, 20, 3)
+    put32(twodesk, 16, 100)
+    twoline(twodesk, fontblock, "Cardnull")
+    put32(twodesk, 20, 2)
+    if utcnow != 4294967295 {
+        put32(twodesk, 16, 170)
+        twoline(twodesk, fontblock, datetext(utcnow / 86400))
+        put32(twodesk, 16, 215)
+        twoline(twodesk, fontblock, clocktext(utcnow, offset))
+    } else {
+        put32(twodesk, 16, 215)
+        twoline(twodesk, fontblock, clocktext(ticks() / 100, offset))
+    }
+}
+
+make paintsecondfoot(twodesk: bytes, fontblock: bytes) {
+    put32(twodesk, 20, 2)
+    put32(twodesk, 16, 620)
+    twoline(twodesk, fontblock, "Unless Yahweh builds the house,")
+    put32(twodesk, 16, 660)
+    twoline(twodesk, fontblock, "they labor in vain who build it.")
+    put32(twodesk, 16, 700)
+    twoline(twodesk, fontblock, "Psalm 127:1")
+}
+
+// The verse page: the day's verse from the kept set
+// (verses.nifla), reckoned from the day exactly as
+// the verse window reckons it, wrapped word by word
+// at fifty-six letters to a line — the verse
+// window's own word-hunting reckoning — and stamped
+// line by line, centered, from the page's 290 row;
+// its reference stands under it, named plainly. No
+// kept verse runs past five lines at this measure.
+make paintsecondverse(twodesk: bytes, fontblock: bytes, pixdesk: bytes) {
+    paintsecondhead(twodesk, fontblock, pixdesk)
+    let moment = get32(twodesk, 60)
+    if moment == 4294967295 {
+        moment = ticks() / 100
+    }
+    let off = pget(pixdesk, 216)
+    if off >= 2147483648 {
+        off = off - 4294967296
+    }
+    let idx = verseday(moment, off)
+    let text = versetext(idx)
+    let n = length(text)
+    let start = 0
+    let lines = 0
+    let going = 1
+    if n == 0 {
+        going = 0
+    }
+    while going == 1 {
+        if lines >= 5 {
+            going = 0
         } else {
-            put32(twodesk, 16, 400)
-            twoline(twodesk, fontblock, clocktext(ticks() / 100, offset))
+            let end = start + 56
+            if end >= n {
+                end = n
+            } else {
+                let j = end
+                let hunting = 1
+                while hunting == 1 {
+                    if j <= start {
+                        hunting = 0
+                    } else {
+                        if textbyte(text, j) == 32 {
+                            hunting = 0
+                        } else {
+                            j = j - 1
+                        }
+                    }
+                }
+                if j > start {
+                    end = j
+                }
+            }
+            put32(twodesk, 16, 290 + lines * 46)
+            put32(twodesk, 52, start)
+            put32(twodesk, 56, end - start)
+            twolinepart(twodesk, fontblock, text)
+            lines = lines + 1
+            start = end
+            if start < n {
+                if textbyte(text, start) == 32 {
+                    start = start + 1
+                }
+            }
+            if start >= n {
+                going = 0
+            }
+        }
+    }
+    put32(twodesk, 16, 290 + lines * 46 + 8)
+    twoline(twodesk, fontblock, verseref(idx))
+    if pget(pixdesk, 532) == 1 {
+        // The picture was chosen, but none stands
+        // kept: the page says so plainly, at its
+        // foot, above the Psalm.
+        put32(twodesk, 16, 725)
+        twoline(twodesk, fontblock, "No picture stands kept yet, so the verse stands here.")
+    }
+    paintsecondfoot(twodesk, fontblock)
+}
+
+// The picture page: the kept picture itself — the
+// same cells the picture window shows (its rows 4
+// to 10 and columns 2 to 49 of the kept block, read
+// through the block's address in the desk, as the
+// picture window reads them) — laid at the
+// companion's own measure: each cell twenty-one
+// pixels wide and forty-two tall, the whole canvas
+// a thousand and eight by two hundred ninety-four,
+// centered across the page from its 280 row, each
+// cell a filled rectangle of its color with its
+// letter stamped over it when it carries one, in
+// the picture window's own reckoning of the cells'
+// color bytes.
+make paintsecondpic(twodesk: bytes, fontblock: bytes, pixdesk: bytes) {
+    paintsecondhead(twodesk, fontblock, pixdesk)
+    let rr = 0
+    while rr < 7 {
+        let cc = 0
+        while cc < 48 {
+            let off = ((rr + 4) * 52 + (cc + 2)) * 2
+            let ch = piccellbyte(pixdesk, off)
+            let at = piccellbyte(pixdesk, off + 1)
+            let fg = at - (at / 16) * 16
+            let bgv = (at / 16) - (at / 128) * 8
+            let lx = 8 + cc * 21
+            let ly = 280 + rr * 42
+            put32(twodesk, 28, lx)
+            put32(twodesk, 32, ly)
+            put32(twodesk, 36, 21)
+            put32(twodesk, 40, 42)
+            put32(twodesk, 44, pget(pixdesk, 64 + bgv * 4))
+            twofillrect(twodesk)
+            if ch != 32 {
+                put32(twodesk, 16, lx + 2)
+                put32(twodesk, 20, ly + 13)
+                put32(twodesk, 24, pget(pixdesk, 64 + fg * 4))
+                put32(twodesk, 48, 2)
+                twoglyph(twodesk, fontblock, ch)
+            }
+            cc = cc + 1
+        }
+        rr = rr + 1
+    }
+    paintsecondfoot(twodesk, fontblock)
+}
+
+// The companion page's painting, called at the
+// rising, when the minute turns, and when the
+// choice is made in the settings window: the
+// picture page when the picture stands chosen and
+// a picture stands kept, the verse page otherwise.
+// The moment being painted travels in the second
+// screen's desk at its 60, laid by the caller —
+// the call's words are full with the three blocks.
+// The desk's readers give every kept number back
+// unsigned, and the painters reckon with that: the
+// no-reading mark laid for the moment (one below
+// nothing) comes back as 4294967295, and a clock
+// offset kept below nothing comes back grown by
+// 4294967296 and is set right by hand.
+make paintsecond(twodesk: bytes, fontblock: bytes, pixdesk: bytes) {
+    if get32(twodesk, 0) == 1 {
+        let pic = 0
+        if pget(pixdesk, 532) == 1 {
+            if pget(pixdesk, 296) == 1 {
+                pic = 1
+            }
+        }
+        if pic == 1 {
+            paintsecondpic(twodesk, fontblock, pixdesk)
+        } else {
+            paintsecondverse(twodesk, fontblock, pixdesk)
         }
     }
 }
@@ -2449,11 +2633,15 @@ make sehigh(desk) {
     // Stone 28 — the words' size choice (its label and
     // its two rows) stands below the chime's rows, and
     // the keeping word moved down by the same rows, so
-    // nothing above it moved: the keeping word stands
-    // at gy + 14 and its second line at gy + 15, the
-    // window's last row, exactly filling the taller
-    // window at its standing place.
-    give 16
+    // nothing above it moved; nineteen since Stone
+    // 52 — the second screen's choice (its label and
+    // its two rows) stands below the size's rows, and
+    // the keeping word moved down by the same rows
+    // again: the keeping word stands at gy + 17 and
+    // its second line at gy + 18, the window's last
+    // row, exactly filling the taller window at its
+    // standing place.
+    give 19
 }
 
 // Draws one of the settings window's choice rows: the
@@ -2478,12 +2666,14 @@ make sechoice(desk, place, text, picked) {
 
 // Paints the settings window from the desk's standing:
 // closed, the plain desktop; open, its frame and title
-// bar, the three choices with the standing one picked —
+// bar, the four choices with the standing one picked —
 // the time zone from the offset the bar's clock truly
 // reckons by, the chime from whether it truly sounds,
-// and the words' size from the desk's cell measure —
-// and at its foot the plain word of where the choices
-// live: kept on the disk, or only for this sitting.
+// the words' size from the desk's cell measure, and
+// (Stone 52) what the second screen shows, from the
+// desk's 532 — and at its foot the plain word of where
+// the choices live: kept on the disk, or only for this
+// sitting.
 make onesettings(desk) {
     let cs = pget(desk, 320)
     let gx = seleft(desk)
@@ -2520,14 +2710,18 @@ make onesettings(desk) {
         }
         sechoice(desk, (gy + 11) * 256 + (gx + 4), "Usual size", 1 - large)
         sechoice(desk, (gy + 12) * 256 + (gx + 4), "Large", large)
+        pixline(desk, (gy + 14) * 256 + (gx + 2), "Second screen shows:", 7)
+        let comppic2 = pget(desk, 532)
+        sechoice(desk, (gy + 15) * 256 + (gx + 4), "The day's verse", 1 - comppic2)
+        sechoice(desk, (gy + 16) * 256 + (gx + 4), "The kept picture", comppic2)
         if pget(desk, 200) == 1 {
-            pixline(desk, (gy + 14) * 256 + (gx + 2), "Your choices are kept on the disk.", 7)
+            pixline(desk, (gy + 17) * 256 + (gx + 2), "Your choices are kept on the disk.", 7)
         } else {
-            pixline(desk, (gy + 14) * 256 + (gx + 2), "Your choices last only for this sitting.", 7)
+            pixline(desk, (gy + 17) * 256 + (gx + 2), "Your choices last only for this sitting.", 7)
             if pget(desk, 204) == 0 {
-                pixline(desk, (gy + 15) * 256 + (gx + 2), "There is no disk fitted.", 7)
+                pixline(desk, (gy + 18) * 256 + (gx + 2), "There is no disk fitted.", 7)
             } else {
-                pixline(desk, (gy + 15) * 256 + (gx + 2), "This disk is not keeping them yet.", 7)
+                pixline(desk, (gy + 18) * 256 + (gx + 2), "This disk is not keeping them yet.", 7)
             }
         }
     }
@@ -5896,12 +6090,22 @@ make ksavedsize(xdesk: bytes, keepusb: number) -> number {
     give savedsize()
 }
 
-make krememberall(xdesk: bytes, keepusb: number, offset: number, chime: number, size: number) -> number {
+make ksavedcomp(xdesk: bytes, keepusb: number) -> number {
     if keepusb == 1 {
-        give urememberall(xdesk, offset, chime, size)
+        give usavedcomp(xdesk)
     }
-    give rememberall(offset, chime, size)
+    give savedcomp()
 }
+
+// (No krememberall or kdisksetup wrapper stands
+// here: Stone 52's companion byte is a sixth word
+// of the card, and a wrapper carrying it beside
+// the desk, the choice, and the four words already
+// carried would overflow a call's six words — so
+// their call sites branch by hand between
+// urememberall and rememberall, and between
+// udisksetup and disksetup, saying the same choice,
+// as picsave's call sites have always branched.)
 
 make kremember(xdesk: bytes, keepusb: number, offset: number) -> number {
     if keepusb == 1 {
@@ -5936,13 +6140,6 @@ make kpicnameload(xdesk: bytes, keepusb: number, block: bytes, off: number) -> n
         give upicnameload(xdesk, block, off)
     }
     give picnameload(block, off)
-}
-
-make kdisksetup(xdesk: bytes, keepusb: number, offset: number, chime: number, size: number) -> number {
-    if keepusb == 1 {
-        give udisksetup(xdesk, offset, chime, size)
-    }
-    give disksetup(offset, chime, size)
 }
 
 make kflush(xdesk: bytes, keepusb: number) -> number {
@@ -6040,6 +6237,25 @@ let wordsize = 0
 if diskset == 1 {
     if ksavedsize(xdesk, keepusb) == 2 {
         wordsize = 1
+    }
+}
+// The second screen's choice (Stone 52): the day's
+// verse stands on the companion page, unless a
+// keeping disk's card says the kept picture stands
+// there — the card's companion byte (diskkeep.nifla)
+// is read with the offset, the chime, and the size
+// above, from the same card, in the same preference
+// order. A card laid before the choice had a byte
+// of its own carries 0 there, and the verse stands,
+// as the page always stood. 'comppic' is 0 for the
+// verse and 1 for the picture; the face's desk is
+// laid from it when the face rises below (its 532),
+// and the settings window's choice rows move it
+// from there.
+let comppic = 0
+if diskset == 1 {
+    if ksavedcomp(xdesk, keepusb) == 2 {
+        comppic = 1
     }
 }
 if diskset == 1 {
@@ -6147,7 +6363,7 @@ if fbflags - (fbflags / 8192) * 8192 >= 4096 {
     }
 }
 if pix == 1 {
-    // The desk stands 532 bytes since Stone 51 (the
+    // The desk stands 536 bytes since Stone 52 (the
     // region repaint's road and window at 384 to 403,
     // the terminal window's standing, place, and
     // answers-keeping address at 404 to 423, the
@@ -6164,8 +6380,9 @@ if pix == 1 {
     // painted place at 508 to 515, since the Drag
     // Mend, and the tunes window's standing, its
     // pick, and its place at 516 to 531, since
-    // Stone 51).
-    pixdesk = makebytes(532)
+    // Stone 51, and the second screen's choice at
+    // 532 to 535, since Stone 52).
+    pixdesk = makebytes(536)
     fontblock = makebytes(1024)
     fontload(fontblock)
     // The pointer's shapes and its save block (Stone 13):
@@ -6392,6 +6609,13 @@ if pix == 1 {
     // layplaces above.
     pset(pixdesk, 516, 0)
     pset(pixdesk, 520, 0)
+    // The second screen's choice (Stone 52), at 532:
+    // what the companion page shows — the day's
+    // verse, or the kept picture when the keeping
+    // card's companion byte chose it at the rising
+    // ('comppic' above). The settings window's new
+    // choice rows write it from here.
+    pset(pixdesk, 532, comppic)
     // The terminal window's standing (Stone 38), at 404
     // to 416: it stands OPEN as the face rises — the
     // desktop arrives with its terminal on it, the
@@ -6583,7 +6807,8 @@ if pix == 1 {
         if rtcok == 1 {
             utcfirst = rtcbase + (ticks() / 100 - bootsec)
         }
-        paintsecond(twodesk, fontblock, utcfirst, offset)
+        put32(twodesk, 60, utcfirst)
+        paintsecond(twodesk, fontblock, pixdesk)
     }
 }
 if twoup == 1 {
@@ -6677,7 +6902,8 @@ while true {
             if utcnow >= 0 {
                 if utcnow / 60 != twolastmin {
                     twolastmin = utcnow / 60
-                    paintsecond(twodesk, fontblock, utcnow, offset)
+                    put32(twodesk, 60, utcnow)
+                    paintsecond(twodesk, fontblock, pixdesk)
                 }
             }
         }
@@ -7227,7 +7453,7 @@ while true {
                                                                                 if chimeon == 1 {
                                                                                     cechime = 1
                                                                                 }
-                                                                                let cecard = rememberall(offset, cechime, wordsize + 1)
+                                                                                let cecard = rememberall(offset, cechime, wordsize + 1, comppic + 1)
                                                                                 let cenotes = notesave(notesblock, notecount)
                                                                                 let cepic = picsave(picblock, pichas, picsel, notesblock)
                                                                                 diskset = 1
@@ -7590,7 +7816,13 @@ while true {
                         if diskcardinal(2048) == 1 {
                             ansrow = printline(ansrow, "This disk carries your Cardnull system, so it was left as it was.", pix, pixdesk)
                         } else {
-                        if kdisksetup(xdesk, keepusb, offset, chbyte, wordsize + 1) == 1 {
+                        let setupok = 0
+                        if keepusb == 1 {
+                            setupok = udisksetup(xdesk, offset, chbyte, wordsize + 1, comppic + 1)
+                        } else {
+                            setupok = disksetup(offset, chbyte, wordsize + 1, comppic + 1)
+                        }
+                        if setupok == 1 {
                             diskset = 1
                             if pix == 1 {
                                 // The files window's copy of
@@ -10836,7 +11068,7 @@ while true {
                                                                                                 if chimeon == 1 {
                                                                                                     cnchime = 1
                                                                                                 }
-                                                                                                let cncard = rememberall(offset, cnchime, wordsize + 1)
+                                                                                                let cncard = rememberall(offset, cnchime, wordsize + 1, comppic + 1)
                                                                                                 let cnnotes = notesave(notesblock, notecount)
                                                                                                 let cnpic = picsave(picblock, pichas, picsel, notesblock)
                                                                                                 diskset = 1
@@ -11576,19 +11808,33 @@ while true {
                                     // the new size at once, the
                                     // way the time rows move
                                     // the bar clock at once.
+                                    // The second screen's rows
+                                    // (Stone 52) set what the
+                                    // companion page shows,
+                                    // and the page is painted
+                                    // again at once when a
+                                    // second screen stands.
                                     // When a disk is keeping
                                     // the choices, all are
                                     // written through to its
                                     // card at once, so they
-                                    // stay; the window is
-                                    // painted again and comes
-                                    // forward either way.
+                                    // stay — the writing
+                                    // branches by hand between
+                                    // the stick's road and the
+                                    // disk's, the card's six
+                                    // words overflowing a
+                                    // wrapper's call, as
+                                    // picsave's sites branch;
+                                    // the window is painted
+                                    // again and comes forward
+                                    // either way.
                                     if pget(pixdesk, 208) == 1 {
                                         if cxp >= sx * cellpx {
                                             if cxp < (sx + sw) * cellpx {
                                                 let row = cyp / cellpx
                                                 let chose = 0
                                                 let sizechose = 0
+                                                let compchose = 0
                                                 if row == sy + 3 {
                                                     offset = 0 - 5
                                                     chose = 1
@@ -11615,16 +11861,32 @@ while true {
                                                     chose = 1
                                                     sizechose = 1
                                                 }
+                                                if row == sy + 15 {
+                                                    comppic = 0
+                                                    chose = 1
+                                                    compchose = 1
+                                                }
+                                                if row == sy + 16 {
+                                                    comppic = 1
+                                                    chose = 1
+                                                    compchose = 1
+                                                }
                                                 if chose == 1 {
                                                     pset(pixdesk, 216, offset)
                                                     pset(pixdesk, 212, chimeon)
+                                                    pset(pixdesk, 532, comppic)
                                                     lastsec = 0 - 1
                                                     if diskset == 1 {
                                                         let chbyte = 2
                                                         if chimeon == 1 {
                                                             chbyte = 1
                                                         }
-                                                        let kept = krememberall(xdesk, keepusb, offset, chbyte, wordsize + 1)
+                                                        let kept = 0
+                                                        if keepusb == 1 {
+                                                            kept = urememberall(xdesk, offset, chbyte, wordsize + 1, comppic + 1)
+                                                        } else {
+                                                            kept = rememberall(offset, chbyte, wordsize + 1, comppic + 1)
+                                                        }
                                                     }
                                                     pset(pixdesk, 180, 4)
                                                     if sizechose == 1 {
@@ -11637,6 +11899,15 @@ while true {
                                                         paintwindows(pixdesk, cellblock, notesblock)
                                                     } else {
                                                         paintwindows(pixdesk, cellblock, notesblock)
+                                                    }
+                                                    if compchose == 1 {
+                                                        if twoup == 1 {
+                                                            put32(twodesk, 60, utcnow)
+                                                            paintsecond(twodesk, fontblock, pixdesk)
+                                                            if utcnow >= 0 {
+                                                                twolastmin = utcnow / 60
+                                                            }
+                                                        }
                                                     }
                                                     acted = 1
                                                 }
@@ -12739,7 +13010,12 @@ while true {
             if chimeon == 1 {
                 chbyte = 1
             }
-            let keptcard = krememberall(xdesk, keepusb, offset, chbyte, wordsize + 1)
+            let keptcard = 0
+            if keepusb == 1 {
+                keptcard = urememberall(xdesk, offset, chbyte, wordsize + 1, comppic + 1)
+            } else {
+                keptcard = rememberall(offset, chbyte, wordsize + 1, comppic + 1)
+            }
             let keptnotes = knotesave(xdesk, keepusb, notesblock, notecount)
         }
         if diskup == 1 {

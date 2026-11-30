@@ -49,7 +49,7 @@ def decode(d, prow, pcol, text, ink):
     return "".join(out)
 
 
-GX, GY = 5, 30
+GX, GY = 5, 27
 
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count(d, BLUE) > 5000, 40)
@@ -58,11 +58,11 @@ expect(d is not None, "the desktop is drawn")
 typewrite("settings")
 enter()
 d = waitdump(lambda d: d is not None
-             and decode(d, GY + 14, GX + 2, "Your choices last only for this sitting.", GRAY)
+             and decode(d, GY + 17, GX + 2, "Your choices last only for this sitting.", GRAY)
              == "Your choices last only for this sitting.", 25)
 expect(d is not None, "with no disk fitted, the window says the choices last only for this sitting")
 if d:
-    said = decode(d, GY + 15, GX + 2, "There is no disk fitted.", GRAY)
+    said = decode(d, GY + 18, GX + 2, "There is no disk fitted.", GRAY)
     expect(said == "There is no disk fitted.",
            f"and it says there is no disk fitted (read: {said!r})")
     said = decode(d, GY + 3, GX + 4, "Eastern time", WHITE)
@@ -70,9 +70,10 @@ if d:
            f"the disc's own Eastern choice stands picked (read: {said!r})")
 
 # The choice still works for the sitting: a press on
-# the world's-standard row (point (200, 552)) moves the
+# the world's-standard row (point (200, 504), the row
+# standing three higher since Stone 52) moves the
 # bar clock, and the window shows the new standing.
-mousemove(-306, 174)
+mousemove(-306, 126)
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None

@@ -5326,6 +5326,133 @@ stone, it proves; the drag on real hardware
 stands where Tyler's witness left it — with the
 Drag Mend, awaiting the delivered disc.
 
+### Stone 52 — The Companion Grows
+
+The second screen (Stone 44) learns a second
+page. From its first day the companion showed one
+still page — the system's name, the day and date,
+the clock's face, and Psalm 127:1 at the foot.
+Now the person chooses what stands between that
+head and that foot: **the day's verse**, the same
+verse the verse window keeps (wrapped at
+fifty-six letters to a line, centered, its
+reference named under it), or **the kept
+picture**, drawn at the companion's own measure —
+the picture window's eight-and-forty by seven
+cells, each cell twenty-one by forty-two pixels
+on a canvas of 1008 by 294, its letters standing
+in their cells as they stand in the picture
+window. The choice is made in the settings
+window, under the plain words "Second screen
+shows:", on two rows — "The day's verse" and
+"The kept picture" — the picked one white, as
+picks are marked everywhere on this desktop; a
+press on a row turns the companion at once, when
+one stands. The choice is kept as the other
+choices are kept: the desk grew four bytes for
+it (532 to 536), and the keeping card grew a
+companion byte of its own, written by the same
+remembering that writes the chime and the print
+size, on the disk and on the stick alike. A card
+laid before this stone carries no companion byte
+and reads as the verse, as the page always stood.
+When the picture stands chosen but no picture
+stands kept, the verse page stands and says so
+plainly at its foot — "No picture stands kept
+yet, so the verse stands here." — so the page
+never promises a picture that is not there. With
+no second screen fitted, nothing anywhere
+changes: the choice stands in the settings
+window, the desktop is whole, and no companion
+is pretended. The clock's minute still turns on
+the companion, on either page, as it has since
+Stone 44.
+
+Underneath: `paintsecond` now dispatches between
+two painters, `paintsecondverse` and
+`paintsecondpic`, over a shared head and foot;
+Stone 44's `twopaint` is gone, its work taken up
+by the head. The second screen's library grew
+three hands the picture page needs — `twofillrect`
+(a filled rectangle, for the picture's cells),
+`twoglyph` (one letter at a chosen scale, for the
+letters in the cells), and `twolinepart` (a
+stretch of a text, for the verse's wrapped lines,
+whose first letter and length travel on the desk
+because a text takes two of a call's words). The
+moment being painted travels on the second
+screen's desk at its 60, laid by every caller —
+the call's words are full with the painting's
+three blocks — and the painters reckon honestly
+with the desk's readers giving every kept number
+back unsigned: the no-reading mark laid for the
+moment comes back as 4294967295 and is known by
+that count, and a clock offset kept below
+nothing is set right by hand before the clock's
+face and the day's verse are reckoned from it.
+The settings window grew three rows for the new
+choice (its standing height 16 to 19), and its
+laid top moved with the growth — the usual
+size's top row 30 to 27, the large print's 14 to
+11 — so the proofs of Stones 20 and 28, which
+read the window at its old place, were mended to
+the new place and the keeping words' new rows,
+no check weakened.
+
+Proof, recorded honestly (prove-stone52.sh, four
+boots, all passing whole): with a second adapter
+and no disk, the companion rises on the verse —
+the day's verse for the pinned day read off the
+page and checked against the verse table itself,
+the clock's face standing at Eastern for the
+pinned noon at Greenwich — the settings window
+shows the new choice with the verse picked, a
+press on the picture's row turns the pick and
+the companion answers with the plain word that
+no picture stands kept, the verse itself still
+standing, and a press back restores the page.
+With a keeping disk, a picture painted in Paint
+— a Red cell and a Blue — stands listed in the
+files window, and a press on "The kept picture"
+raises the picture page: both cells at their
+companion places, the Red cell's block whole to
+its corner, an untouched cell on the canvas
+ground, the clock and the Psalm standing in the
+page's head and foot. Booting that same disk
+again, the companion rises on the picture — the
+choice kept on the card across the reboot, the
+settings window showing it picked — and the
+page is painted again when the minute turns, the
+picture whole under the new minute. With no
+second adapter fitted, the desktop stands
+exactly as before, the choice stands in the
+settings window, a press turns the pick, and
+there is still no second head. Around it:
+prove-iso, the mended prove-stone44 (its page
+readings moved to the grown page's own rows),
+prove-stone48's first boot, prove-efi, and
+prove-featherstart pass; prove-nowitness failed
+two checks on a wedged run and passed whole on
+its re-run. Four older proofs fail, and control
+comparison says they are not this stone's: run
+against the unmodified Stone 51 tree, prove-
+stone20 fails the same five checks (the word
+'eastern' and the Tab road after it), prove-
+stone28 the same five (the drag at the large
+size and what hangs on it), prove-stone48's
+second boot the same three (the start menu's
+Picture choice), and prove-stone51 the same
+first expect (the desktop never standing — the
+bench's SeaBIOS wedge, which that scenario
+itself names). Each failure stands exactly
+where the older tree left it, recorded here and
+not chased; the wider sweep beyond these runs
+stands as Stone 51 left it. All of it is
+bench-proved only: no real second monitor has
+carried this page yet, and Tyler's witness —
+two screens on his own desk — is the companion's
+true test, still to come.
+
 ## The EFI door verified (November 24, 2026)
 
 The disc has carried two doors since it was first

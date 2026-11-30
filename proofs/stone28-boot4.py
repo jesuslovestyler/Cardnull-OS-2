@@ -66,8 +66,8 @@ def click(x, y):
     mousebutton(0)
 
 
-UX, UY = 5, 30
-LX, LY = 1, 14
+UX, UY = 5, 27
+LX, LY = 1, 11
 
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count(d, BLUE) > 5000, 40)
@@ -76,27 +76,27 @@ expect(d is not None, "the desktop is drawn")
 typewrite("settings")
 enter()
 d = waitdump(lambda d: d is not None
-             and decode(d, UY + 14, UX + 2, "Your choices last only for this sitting.", GRAY, 2)
+             and decode(d, UY + 17, UX + 2, "Your choices last only for this sitting.", GRAY, 2)
              == "Your choices last only for this sitting.", 25)
 expect(d is not None, "with no disk fitted, the window says the choices last only for this sitting")
 if d:
-    said = decode(d, UY + 15, UX + 2, "There is no disk fitted.", GRAY, 2)
+    said = decode(d, UY + 18, UX + 2, "There is no disk fitted.", GRAY, 2)
     expect(said == "There is no disk fitted.",
            f"the window says there is no disk fitted (read: {said!r})")
 
-# A press on the Large row (its point at (168, 712),
+# A press on the Large row (its point at (168, 632),
 # as in boot 1): the choice works for the sitting, and
 # the sitting-only words stand at the large size.
-click(168, 680)
+click(168, 632)
 d = waitdump(lambda d: d is not None
              and decode(d, LY + 12, LX + 4, "Large", WHITE, 3)
              == "Large", 25)
 expect(d is not None, "with no disk, clicking 'Large' still stands the words large for the sitting")
 if d:
-    said = decode(d, LY + 14, LX + 2, "Your choices last only for this sittin", GRAY, 3)
+    said = decode(d, LY + 17, LX + 2, "Your choices last only for this sittin", GRAY, 3)
     expect(said == "Your choices last only for this sittin",
            f"the sitting-only words stand large (read: {said!r})")
-    said = decode(d, LY + 15, LX + 2, "There is no disk fitted.", GRAY, 3)
+    said = decode(d, LY + 18, LX + 2, "There is no disk fitted.", GRAY, 3)
     expect(said == "There is no disk fitted.",
            f"the no-disk words stand large (read: {said!r})")
 

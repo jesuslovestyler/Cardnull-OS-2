@@ -13,6 +13,23 @@
 // first screen's work is untouched by its standing or
 // its absence.
 //
+// Stone 52 grows the companion: what stands between
+// the page's name and its Psalm is the person's to
+// choose on the desktop — the day's verse, or the
+// kept picture at the companion's own measure. The
+// choosing and the pages' composing live in the main
+// body (paintsecond and its two painters there); this
+// library gains the two hands those painters need —
+// a filled rectangle (twofillrect) and a single
+// letter stamped at a pixel place (twoglyph) — and a
+// way to stamp one stretch of a longer text as a
+// line of its own (twolinepart), so a verse too long
+// for one line can be laid in wrapped lines. The
+// standing-lines painter this file carried at
+// Stone 44 (twopaint) is gone: the main body's two
+// page painters stamp the name and the Psalm lines
+// themselves now, each page in its own measure.
+//
 // The raising speaks the Bochs video extension the
 // bench's adapters carry (the QEMU standard VGA's own
 // specification): the second adapter is the legacy-free
@@ -39,8 +56,26 @@
 //  12  the adapter's place on the bus, packed as
 //      bus * 65536 + device * 256 + function
 //  16  the line being stamped: its y in pixels
-//  20  the line being stamped: its scale
+//      (a glyph's x, for twoglyph)
+//  20  the line being stamped: its scale (a glyph's y)
 //  24  the line being stamped: its ink
+//  28  a rectangle's left in pixels (twofillrect)
+//  32  a rectangle's top in pixels
+//  36  a rectangle's width in pixels
+//  40  a rectangle's height in pixels
+//  44  a rectangle's ink
+//  48  a glyph's scale (twoglyph)
+//  52  a text stretch's first letter (twolinepart)
+//  56  a text stretch's length
+//  60  the moment being painted: the true clock's
+//      count of seconds for the painting (Stone 52),
+//      laid by the main body before it calls the
+//      page's painters — the call's words being full
+//      with the painting's three blocks. It is read
+//      back unsigned, as every number on this desk
+//      is: the main body's no-reading mark (one below
+//      nothing) comes back as 4294967295, and the
+//      painters know it by that count.
 //
 // Every word this library sets in the adapter is read
 // back before the standing is claimed: a screen that
@@ -320,34 +355,140 @@ make twoline(desk: bytes, fontblock: bytes, text: text) {
     }
 }
 
-// Paints the companion page's standing lines: the
-// ground filled with the desktop's own deep glass
-// color, and the lines stamped in its pale ink — the
-// name large, the rest at the words' usual doubled
-// size. The date and clock lines are the caller's to
-// stamp with twoline at fields 16 = 350 and 400, in
-// the same words the bar speaks; this painting leaves
-// the scale and ink standing in the desk for them.
-// The inks are laid as the color words themselves,
-// which is the framebuffer's own keeping for the
-// 32-bit shape this library sets (red at the third
-// byte, green at the second, blue at the first, as
-// the granted screen's mode lays them too).
-make twopaint(desk: bytes, fontblock: bytes) {
-    if get32(desk, 0) == 1 {
-        twofill(desk, glassbase())
-        put32(desk, 24, glasspale())
-        put32(desk, 16, 150)
-        put32(desk, 20, 3)
-        twoline(desk, fontblock, "Cardnull")
-        put32(desk, 20, 2)
-        put32(desk, 16, 260)
-        twoline(desk, fontblock, "The second screen")
-        put32(desk, 16, 520)
-        twoline(desk, fontblock, "Unless Yahweh builds the house,")
-        put32(desk, 16, 570)
-        twoline(desk, fontblock, "they labor in vain who build it.")
-        put32(desk, 16, 620)
-        twoline(desk, fontblock, "Psalm 127:1")
+// Stamps one stretch of a longer text on the second
+// screen as a line of its own, centered as if the
+// stretch stood alone: the stretch's reckoning
+// travels in the desk — field 52 the first letter's
+// place in the text, field 56 the stretch's length —
+// the call's words being full with the desk, the
+// font block, and the text itself. The line's place
+// and measure travel as twoline's do (field 16 the
+// y, field 20 the scale, field 24 the ink). Stone
+// 52's verse page lays the day's verse in wrapped
+// lines this way, the main body reckoning where
+// each line breaks.
+make twolinepart(desk: bytes, fontblock: bytes, text: text) {
+    let fb = get32(desk, 4)
+    let y = get32(desk, 16)
+    let sc = get32(desk, 20)
+    let ink = get32(desk, 24)
+    let start = get32(desk, 52)
+    let len = get32(desk, 56)
+    let wide = len * 8 * sc
+    let x0 = (1024 - wide) / 2
+    let i = 0
+    while i < len {
+        let code = textbyte(text, start + i)
+        if code < 32 {
+            code = 32
+        }
+        if code > 126 {
+            code = 32
+        }
+        let g = (code - 32) * 8
+        let row = 0
+        while row < 8 {
+            let bits = fontblock[g + row]
+            let col = 0
+            while col < 8 {
+                if andmask(bits, 128) == 128 {
+                    let px = x0 + (i * 8 + col) * sc
+                    let py = y + row * sc
+                    let sy = 0
+                    while sy < sc {
+                        let sx = 0
+                        while sx < sc {
+                            twoput(desk, fb + ((py + sy) * 1024 + px + sx) * 4, ink)
+                            sx = sx + 1
+                        }
+                        sy = sy + 1
+                    }
+                }
+                bits = bits * 2
+                col = col + 1
+            }
+            row = row + 1
+        }
+        i = i + 1
+    }
+}
+
+// Fills one rectangle of the second screen with one
+// ink (Stone 52): the rectangle's reckoning travels
+// in the desk — field 28 its left in pixels, field
+// 32 its top, field 36 its width, field 40 its
+// height, field 44 the ink — the call's words being
+// full with the desk alone. The filling runs row by
+// row through the framebuffer's own storing, the
+// way twofill fills the whole screen. The kept
+// picture's cells are laid on the companion with
+// this hand, each cell a rectangle of its color.
+make twofillrect(desk: bytes) {
+    floor(desk) {
+        mov edi, dword ptr [rbx + 4]
+        mov eax, dword ptr [rbx + 44]
+        mov edx, dword ptr [rbx + 32]
+        imul edx, edx, 1024
+        add edx, dword ptr [rbx + 28]
+        lea edi, [rdi + rdx * 4]
+        mov edx, dword ptr [rbx + 40]
+    tfr_row:
+        test edx, edx
+        jz tfr_done
+        mov ecx, dword ptr [rbx + 36]
+        push rdi
+        rep stosd
+        pop rdi
+        add edi, 4096
+        dec edx
+        jmp tfr_row
+    tfr_done:
+    }
+}
+
+// Stamps one letter of the font block on the second
+// screen at a pixel place (Stone 52): the place
+// travels in the desk — field 16 the x in pixels,
+// field 20 the y, field 48 the scale, field 24 the
+// ink — and the letter's code is the call's own
+// word. The kept picture's cells that carry a letter
+// are stamped with this hand, over their color's
+// rectangle, as the picture window stamps them over
+// its fills.
+make twoglyph(desk: bytes, fontblock: bytes, code: number) {
+    let fb = get32(desk, 4)
+    let x0 = get32(desk, 16)
+    let y = get32(desk, 20)
+    let ink = get32(desk, 24)
+    let sc = get32(desk, 48)
+    if code < 32 {
+        code = 32
+    }
+    if code > 126 {
+        code = 32
+    }
+    let g = (code - 32) * 8
+    let row = 0
+    while row < 8 {
+        let bits = fontblock[g + row]
+        let col = 0
+        while col < 8 {
+            if andmask(bits, 128) == 128 {
+                let px = x0 + col * sc
+                let py = y + row * sc
+                let sy = 0
+                while sy < sc {
+                    let sx = 0
+                    while sx < sc {
+                        twoput(desk, fb + ((py + sy) * 1024 + px + sx) * 4, ink)
+                        sx = sx + 1
+                    }
+                    sy = sy + 1
+                }
+            }
+            bits = bits * 2
+            col = col + 1
+        }
+        row = row + 1
     }
 }

@@ -327,7 +327,19 @@
 //       picked at 520, and its place at 524 and
 //       528 (its left column and its top row, in
 //       letter cells), reckoned like every
-//       window's. The desk stands 532 bytes now.
+//       window's. The desk stood 532 bytes then.
+//  532  the second screen's choice (Stone 52): what
+//       the companion page shows between its name
+//       and its Psalm — 0 the day's verse, 1 the
+//       kept picture. It is laid at the rising from
+//       the keeping card's companion byte, and the
+//       settings window's new choice rows write it
+//       (and write it through to the card, in the
+//       byte's own shape: the desk's 0 stands as 1
+//       there and its 1 as 2, and a card byte of 0
+//       — every card laid before this stone — reads
+//       as the verse, as the page always stood).
+//       The desk stands 536 bytes now.
 //  320  the letter cell's size in pixels (Stone 28):
 //       sixteen at the words' usual size — the font's
 //       eight by eight drawn at twice size — and

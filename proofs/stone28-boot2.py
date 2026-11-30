@@ -65,8 +65,8 @@ def click(x, y):
     mousebutton(0)
 
 
-UX, UY = 5, 30
-LX, LY = 1, 14
+UX, UY = 5, 27
+LX, LY = 1, 11
 
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count(d, BLUE) > 5000, 40)
@@ -96,14 +96,14 @@ if d:
     expect(said == "Chime off", f"the chime stands off, as boot 1 left it (read: {said!r})")
     said = decode(d, LY + 11, LX + 4, "Usual size", GRAY, 3)
     expect(said == "Usual size", f"'Usual size' stands unpicked (read: {said!r})")
-    said = decode(d, LY + 14, LX + 2, "Your choices are kept on the disk.", GRAY, 3)
+    said = decode(d, LY + 17, LX + 2, "Your choices are kept on the disk.", GRAY, 3)
     expect(said == "Your choices are kept on the disk.",
            f"the window says the choices are kept on the disk (read: {said!r})")
 
 # A press on the 'Usual size' row at the large size
-# (row 27; its point at (252, 660)): the desktop must
+# (row 22; its point at (252, 540)): the desktop must
 # stand at the usual size at once.
-click(252, 612)
+click(252, 540)
 d = waitdump(lambda d: d is not None
              and decode(d, UY + 11, UX + 4, "Usual size", WHITE, 2)
              == "Usual size", 25)

@@ -52,7 +52,7 @@ def decode(d, prow, pcol, text, ink):
     return "".join(out)
 
 
-GX, GY = 5, 30
+GX, GY = 5, 27
 
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count(d, BLUE) > 5000, 40)
@@ -78,7 +78,7 @@ if d:
     said = decode(d, GY + 7, GX + 4, "Chime on", GRAY)
     expect(said == "Chime on",
            f"the chime-on row stands unpicked (read: {said!r})")
-    said = decode(d, GY + 14, GX + 2, "Your choices are kept on the disk.", GRAY)
+    said = decode(d, GY + 17, GX + 2, "Your choices are kept on the disk.", GRAY)
     expect(said == "Your choices are kept on the disk.",
            f"the window still says the choices are kept (read: {said!r})")
 

@@ -52,7 +52,7 @@ def decode(d, prow, pcol, text, ink, sc):
     return "".join(out)
 
 
-UX, UY = 5, 30
+UX, UY = 5, 27
 
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count(d, BLUE) > 5000, 40)
