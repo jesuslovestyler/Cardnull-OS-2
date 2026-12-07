@@ -12218,7 +12218,7 @@ while true {
                                             }
                                         }
                                         if acted == 1 {
-                                            tries = 14
+                                            tries = 15
                                         } else {
                                             if tries == 0 {
                                                 cand = 1

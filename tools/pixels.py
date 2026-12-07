@@ -23,6 +23,14 @@
 #   enter()           the Enter key
 #   mousemove(dx, dy) moves the emulated mouse, relatively
 #   mousebutton(n)    sets its buttons (1 = first down)
+#   mousemove_fast(dx, dy) / mousebutton_fast(n)
+#                     the same words with no settling
+#                     sleep, so a scenario can pour a
+#                     burst of packets at the machine
+#                     the way a fast, faithful pointer
+#                     (UTM's) does — the packets stand
+#                     waiting while the machine paints
+#                     (Stone 54)
 #   waitdump(fn, secs) polls dump() until fn(dump) holds
 #   expect(cond, why) records one check, prints ok / NOT OK
 #   done()            quits QEMU, prints PASS or FAIL, exits
@@ -176,6 +184,23 @@ def mousebutton(state):
     time.sleep(0.25)
 
 
+def mousemove_fast(dx, dy):
+    """Moves the emulated mouse by (dx, dy) with no
+    settling sleep: the packet is poured and the next
+    word follows at once, so a burst of these stands
+    waiting at the controller while the machine is
+    still painting — the flood a real hand on a fast
+    pointer makes, which the settled helpers above
+    can never make (Stone 54)."""
+    _command(f"mouse_move {dx} {dy}")
+
+
+def mousebutton_fast(state):
+    """Sets the emulated mouse's buttons with no
+    settling sleep, the companion to mousemove_fast."""
+    _command(f"mouse_button {state}")
+
+
 def typewrite(text):
     for ch in text:
         if "a" <= ch <= "z":
@@ -244,6 +269,8 @@ exec(compile(scenario, scenario_path, "exec"), {
     "enter": enter,
     "mousemove": mousemove,
     "mousebutton": mousebutton,
+    "mousemove_fast": mousemove_fast,
+    "mousebutton_fast": mousebutton_fast,
     "waitdump": waitdump,
     "expect": expect,
     "done": done,

@@ -5589,6 +5589,101 @@ the first-day walk read on his own screen,
 and Tab walking his windows in their order —
 is this stone's true test, still to come.
 
+### Stone 54 — The Drag Healed
+
+The drag is healed, and its killer is named at
+last. Tyler had witnessed it three times in UTM
+across Stones 50 to 53: take hold of any
+window's title bar and the desktop flickered,
+the painting corrupted, the mouse was lost —
+"the operating system is unusable," his words.
+The bench's drags had always been clicks, never
+a true press upon a title bar, so the bench
+never saw it; and the one witness that did
+stand in the record — Stone 51's proof failing
+its drag and its close — was read as a stale
+proof, not a symptom. Both readings were wrong.
+
+This stone first taught the bench the true
+drag: the harness (`tools/pixels.py`) gained
+unsettled pointer words, `mousemove_fast` and
+`mousebutton_fast`, that pour the pointer's
+road at full speed with no settling sleep, and
+the proof drove a settled hand as well. Then
+the bench watched what Tyler's screen had
+shown all along: a plain SLOW press upon the
+files window's title bar wedged the machine
+inside the press itself — the window washed
+mid-repaint and never painted again, the clock
+frozen, the keyboard and pointer dead, two
+frames seconds apart byte-identical. The moves
+alone were innocent; the press was the grave.
+
+The fault stands in the take-hold reckoning
+(`src/cardnull.nifla`): the search over the
+windows, on a window taking hold, set its
+count to fourteen of fifteen — one short of
+its bound — so the search went around once
+more, took hold of the same window again,
+repainted everything, and repeated forever.
+The machine never left the press. The idiom
+entered at Stone 41, when the search's success
+exit changed from the bound itself to the
+bound minus one (the Tab round's search, its
+twin, kept the true exit, and Stone 53's own
+Tab mend is the same lesson learned the other
+way); every window added since — the count
+growing thirteen to fourteen at Stone 51 —
+carried the fault faithfully, and Stone 51's
+commit message even records its own proof
+catching the drag failing and the close
+hanging, the two symptoms of this one root:
+a press on a close mark runs the same press
+road, and a window already forward that takes
+hold of itself hangs the same way. The mend
+is one word: the success exit is the bound,
+`tries = 15`, as the house pattern always
+intended.
+
+Proof, recorded honestly (prove-stone54.sh,
+one boot, thirteen checks, passing whole):
+the files window is opened by its word and
+dragged by settled moves — the title standing
+after the pointer arrives, standing after the
+press takes hold (the wedge's own moment),
+decoded mid-drag at the reckoned place, and
+resting after the release at the exact place
+the press point's offsets foretell; the help
+window is dragged by the fast burst, three
+unsettled pours of (200, -288), and found
+standing moved up and right, the machine
+answering after — Escape closes it; the files
+window reopens at the place the drag left it,
+is brought forward at that place, and is
+closed by its close mark there — the close
+that hung since Stone 51 — and opens again at
+the same place, the desktop alive throughout.
+The proof's own faults on the way are part of
+the record: its first runs pressed a stale
+title place (the title stands at the window's
+left + 1, not + 2) and a close place one cell
+right of the mark (the mark stands at the
+window's left + wide - 2), and typed its word
+while the dragged window still held the keys;
+each was found by watching the frames, and no
+check was weakened. Around it:
+prove-stone53.sh passes whole on the mended
+tree (148 checks), so the First Day stands
+unharmed by the mend. Control witness: the
+same press scenario run against a Stone 49
+tree wedges identically — the fault is at
+least that old, and Stone 41's diff is where
+its idiom changed. All of it is bench-proved
+only: Tyler's witness in UTM — a window taken
+by its bar, carried, and set down whole, on
+his own screen — is this stone's true test,
+still to come.
+
 ## The EFI door verified (November 24, 2026)
 
 The disc has carried two doors since it was first
