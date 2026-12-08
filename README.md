@@ -7811,3 +7811,52 @@ Bench-proved only, as every stone:
 Tyler's witness in UTM — the guard told
 to his own typing of 'net' — is still
 to come.
+
+### Stone 71 — The Thirtieth Proof Reckoned True
+
+Stone 30's proof of the calculator
+feather had stood failing its last two
+checks since the menu grew: the proof
+is mended, and no check was weakened
+and no line of the system changed.
+
+The fault was the proof's reckoning of
+the bar's menu, kept as it stood at
+Stone 30: nine choices from row 37,
+Calculator the seventh at row 43. The
+menu grew as windows joined it —
+Stones 38 to 55 — to fifteen choices
+from row 31, with Calculator the sixth
+at row 36 and row 43 standing as
+Picture's. So the scenario waited for
+Calculator on Picture's row, and then
+pressed Picture's row and called it
+Calculator's. Control-proved on the
+unmodified Stone 70 tree first: fifty
+checks passing — every reckoning of
+the feather's sums true — and exactly
+the two menu checks failing.
+
+The mend re-aims the menu at its true
+rows: the fifteen choices decoded in
+their standing order (Welcome, Feather,
+Files, Editor, Paint, Calculator,
+Verse, Help, Settings, Terminal,
+Bible, Shield, Picture, Tunes, Rest),
+Calculator pressed at its own cell
+(40, 584). The same behaviour — the
+menu's Calculator choice opens the
+calculator window — is asserted at its
+true place, and the later choices gain
+their own decodes, as Stone 67's mend
+of Stone 48's proof did for Picture.
+
+The proof (`prove-stone30.sh`, one boot
+off the shipped disc at the BIOS door)
+passes whole: sixty-eight checks, the
+feather reckoning its sums through the
+door exactly as before.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM is still to
+come.

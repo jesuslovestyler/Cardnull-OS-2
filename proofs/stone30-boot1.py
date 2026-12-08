@@ -19,9 +19,26 @@
 #     share out 0 answered "Cannot share out by 0." —
 #     plainly, and the machine still standing;
 #   - Escape closes the window, the bar's menu — its
-#     nine choices decoded, Calculator the seventh —
+#     fifteen choices decoded, Calculator the sixth —
 #     opens it again by a press on the Calculator
 #     choice, and a press on its close mark closes it.
+#
+# Stone 71's mend of the menu reckoning: the standing
+# scenario read the menu as it stood at Stone 30 —
+# nine choices from row 37, Calculator seventh at
+# row 43 — but the menu grew as windows joined it
+# (Stones 38–55) to fifteen choices from row 31, so
+# Calculator stands sixth at row 36 and row 43 is
+# Picture: the scenario waited for Calculator on
+# Picture's row, then pressed Picture's row and
+# called it Calculator's. The menu is re-aimed at
+# its true rows, every choice decoded, Tunes and
+# the other later choices gaining their own decodes
+# — the same behaviour (the menu's Calculator
+# choice opens the calculator window) asserted at
+# its true place. Control-proved on the Stone 70
+# tree first: 50 checks passing, exactly these two
+# menu checks failing.
 #
 # Every press is a fresh visit through the door: the
 # host carries the press across the desk (gift 1000
@@ -291,27 +308,32 @@ if d:
            f"the door's plain-words line says the calculator feather visited (read: {said!r})")
 
 # The menu: a press on the start button opens it,
-# risen from the bar at the screen's foot, its nine
-# choices decoded — the eight windows' names and Rest
-# last. The point stands parked at (60, 60).
+# risen from the bar at the screen's foot, its
+# fifteen choices decoded — the fourteen windows'
+# names in their standing order, Calculator sixth,
+# and Rest last. The menu rises fifteen rows from
+# row 31, so Calculator stands at row 36. The point
+# stands parked at (60, 60).
 move_to(16, 752)
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None
-             and decode(d, 43, 1, "Calculator", WHITE) == "Calculator", 25)
+             and decode(d, 36, 1, "Calculator", WHITE) == "Calculator", 25)
 expect(d is not None, "a press on the start button opened the menu, with Calculator standing in it")
 if d:
-    for i, word in enumerate(("Welcome", "Feather", "Files", "Settings",
-                              "Editor", "Verse", "Calculator", "Help", "Rest")):
-        said = decode(d, 37 + i, 1, word, WHITE)
+    for i, word in enumerate(("Welcome", "Feather", "Files", "Editor",
+                              "Paint", "Calculator", "Verse", "Help",
+                              "Settings", "Terminal", "Bible", "Shield",
+                              "Picture", "Tunes", "Rest")):
+        said = decode(d, 31 + i, 1, word, WHITE)
         expect(said == word,
                f"the menu's choice {i + 1} reads {word!r} (read: {said!r})")
 
 # A press on the Calculator choice opens the window
 # again, exactly as the typed word does. The point
-# stands at (16, 752); the choice's row is the seventh
-# — its cell center (40, 696).
-click(40, 696)
+# stands at (16, 752); the choice's row is the sixth
+# — its cell center (40, 584).
+click(40, 584)
 park()
 d = waitdump(lambda d: d is not None
              and cell_pixel(d, 13, 35) == PURPLE, 25)
