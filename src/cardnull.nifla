@@ -12980,6 +12980,9 @@ while true {
         if how == 2 {
             shieldout = shieldout + 1
         }
+        if how == 4 {
+            shieldout = shieldout + 1
+        }
         if pix == 1 {
             pset(pixdesk, 456, shieldin)
             pset(pixdesk, 460, shieldout)
@@ -13025,6 +13028,10 @@ while true {
         if how == 2 {
             refusenote()
             ansrow = printline(ansrow, "The feather on this disc is not whole, so it was not let in.", pix, pixdesk)
+        }
+        if how == 4 {
+            refusenote()
+            ansrow = printline(ansrow, "The feather's maker's seal does not match, so it was not let in.", pix, pixdesk)
         }
         if how == 3 {
             if pix == 1 {
@@ -13096,6 +13103,10 @@ while true {
                 pset(pixdesk, 456, shieldin)
             }
             if phow == 2 {
+                shieldout = shieldout + 1
+                pset(pixdesk, 460, shieldout)
+            }
+            if phow == 4 {
                 shieldout = shieldout + 1
                 pset(pixdesk, 460, shieldout)
             }
@@ -13278,6 +13289,10 @@ while true {
                 refusenote()
                 ansrow = printline(ansrow, "The paint feather on this disc is not whole, so it was not let in.", pix, pixdesk)
             }
+            if phow == 4 {
+                refusenote()
+                ansrow = printline(ansrow, "The paint feather's maker's seal does not match, so it was not let in.", pix, pixdesk)
+            }
             if phow == 3 {
                 if pgift == 1 {
                     ansrow = printline(ansrow, "The paint feather visited. Pick a color, then draw.", pix, pixdesk)
@@ -13321,6 +13336,10 @@ while true {
                 shieldout = shieldout + 1
                 pset(pixdesk, 460, shieldout)
             }
+            if chow == 4 {
+                shieldout = shieldout + 1
+                pset(pixdesk, 460, shieldout)
+            }
             if chow == 3 {
                 pset(pixdesk, 344, 1)
                 if cgift == 1 {
@@ -13357,6 +13376,10 @@ while true {
             if chow == 2 {
                 refusenote()
                 ansrow = printline(ansrow, "The calculator feather on this disc is not whole, so it was not let in.", pix, pixdesk)
+            }
+            if chow == 4 {
+                refusenote()
+                ansrow = printline(ansrow, "The calculator feather's maker's seal does not match, so it was not let in.", pix, pixdesk)
             }
             if chow == 3 {
                 if cgift == 1 {
@@ -13414,6 +13437,9 @@ while true {
             shieldin = shieldin + 1
         }
         if fhow == 2 {
+            shieldout = shieldout + 1
+        }
+        if fhow == 4 {
             shieldout = shieldout + 1
         }
         if pix == 1 {
@@ -13474,6 +13500,10 @@ while true {
         if fhow == 2 {
             refusenote()
             ansrow = printline(ansrow, "The face feather on this disc is not whole, so it was not let in.", pix, pixdesk)
+        }
+        if fhow == 4 {
+            refusenote()
+            ansrow = printline(ansrow, "The face feather's maker's seal does not match, so it was not let in.", pix, pixdesk)
         }
         if fhow == 3 {
             if fgift == 1 {

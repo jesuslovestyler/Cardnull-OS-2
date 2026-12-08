@@ -57,6 +57,32 @@
 // level and one memory, the checksum proves the bytes
 // match the card and nothing more (it is not a signature),
 // and a faulting feather stops the whole machine.
+//
+// Since Stone 66 the card carries two more lines, after
+// 'checksum:' and before the blank line: 'maker:' naming
+// the feather's maker, and 'seal:' carrying the maker's
+// seal — a keyed SHA-256 seal (secret-prefix: SHA-256 of
+// the keyphrase bytes, then the maker line's value, then
+// the program bytes), computed at build time by
+// tools/seal-feather.py and reckoned again by this door
+// on every visit, after the checksum reckoning and
+// before the feather is laid at the doorstep. A feather
+// whose card lacks the two lines, or whose seal does not
+// reckon true, is refused like a feather that is not
+// whole, but with its own return word (4, below) so the
+// house can say plainly that the seal did not match. The
+// seal's limits stand undisguised, here as in the
+// README: the keyphrase stands in this public source
+// (in the seal floor below) and in the shipped system,
+// so anyone who reads the source can seal a feather —
+// the seal proves these bytes are exactly what
+// Cardnull's build sealed, against anyone who does not
+// deliberately re-seal with Cardnull's own published
+// phrase. It stops byte-flips, disc corruption, program
+// swaps, and a forged checksum line; it does NOT stop a
+// determined re-sealer. It is NOT public-key signing —
+// no bignum or curve code exists here — and true maker
+// verification is a later road, not this stone.
 
 // Whether the first bytes of a lifted module spell the
 // card's first line — "CARDNULL FEATHER 1" and a newline,
@@ -216,17 +242,21 @@ make cardlineend(img, p, got) {
 
 // Which of the card's known lines starts at 'p': 1 for
 // 'name:', 2 for 'needs:', 3 for 'bytes:', 4 for
-// 'checksum:', 0 for any other. Told by the line's first
-// two letters folded into one number ('n' is 110 and 'a'
-// is 97, so 'na' folds to 28257): two letters tell the
-// four apart, and the readers check the rest of the word
-// before trusting the line.
+// 'checksum:', 5 for 'maker:' and 6 for 'seal:' (Stone
+// 66), 0 for any other. Told by the line's first two
+// letters folded into one number ('n' is 110 and 'a' is
+// 97, so 'na' folds to 28257; 'ma' folds to 28001 and
+// 'se' to 29541): two letters tell the six apart, and
+// the readers check the rest of the word before
+// trusting the line.
 make cardkey(img, p) {
     let k = img[p] * 256 + img[p + 1]
     if k == 28257 { give 1 }
     if k == 28261 { give 2 }
     if k == 25209 { give 3 }
     if k == 25448 { give 4 }
+    if k == 28001 { give 5 }
+    if k == 29541 { give 6 }
     give 0
 }
 
@@ -248,10 +278,11 @@ make carddec(img, p, e) {
 }
 
 // Whether a line's tail, from 'p' up to (not including)
-// 'e', is exactly sixteen letters of hex (0-9, a-f, A-F) —
-// the shape a checksum is written in.
-make cardhexok(img, p, e) {
-    if e - p != 16 { give false }
+// 'e', is exactly 'n' letters of hex (0-9, a-f, A-F) —
+// sixteen is the shape a checksum is written in, and
+// sixty-four the shape a seal is written in (Stone 66).
+make cardhexok(img, p, e, n) {
+    if e - p != n { give false }
     let i = p
     while i < e {
         let b = img[i]
@@ -286,23 +317,34 @@ make cardhex(img, p, e) {
 }
 
 // Walks the card at the head of 'img' (the 'got' bytes
-// lifted) and gives back one of its three numbers, by
-// 'which': 1 — where the program begins (the first byte
-// after the card's blank line); 2 — how many bytes the
-// card says the program is; 3 — the checksum the card
-// promises. Any of them comes back -1 when the card is
-// damaged: a line that never ends, a 'bytes:' or
-// 'checksum:' line whose tail isn't the number it should
-// be, or the blank line — or a needed line — never coming.
-// The 'name:' and 'needs:' lines are for people; the walk
-// steps over them, and over any line it doesn't know, as
-// the format allows.
+// lifted) and gives back one of its numbers, by 'which':
+// 1 — where the program begins (the first byte after
+// the card's blank line); 2 — how many bytes the card
+// says the program is; 3 — the checksum the card
+// promises; 4 — where the seal line's value begins
+// (Stone 66); 5 — where the maker line's value begins;
+// 6 — how long the maker line's value is. Any of them
+// comes back -1 when the card is damaged: a line that
+// never ends, a 'bytes:' or 'checksum:' line whose tail
+// isn't the number it should be, or the blank line —
+// or a needed line — never coming. Since Stone 66 the
+// 'maker:' and 'seal:' lines are needed lines too: a
+// card without them, or with a seal that is not exactly
+// sixty-four hex letters, is a damaged card. The seal
+// is kept as hex TEXT at its recorded offset — a
+// 256-bit value is never parsed into a number. The
+// 'name:' and 'needs:' lines are for people; the walk
+// steps over them, and over any line it doesn't know,
+// as the format allows.
 make cardparse(img, got, which) {
     let p = 19
     let start = -1
     let bytes = -1
     let sum = -1
     let sumok = false
+    let makerpos = -1
+    let makerlen = -1
+    let sealpos = -1
     while p < got {
         if img[p] == 10 {
             start = p + 1
@@ -326,9 +368,27 @@ make cardparse(img, got, which) {
                 if e - 1 - p < 26 { give -1 }
                 if img[p + 8] != 58 { give -1 }
                 if img[p + 9] != 32 { give -1 }
-                if cardhexok(img, p + 10, e - 1) == false { give -1 }
+                if cardhexok(img, p + 10, e - 1, 16) == false { give -1 }
                 sum = cardhex(img, p + 10, e - 1)
                 sumok = true
+            }
+            if key == 5 {
+                // 'maker:' — the whole word, its space,
+                // and a value of at least one letter.
+                if e - 1 - p < 8 { give -1 }
+                if img[p + 5] != 58 { give -1 }
+                if img[p + 6] != 32 { give -1 }
+                makerpos = p + 7
+                makerlen = e - 1 - (p + 7)
+            }
+            if key == 6 {
+                // 'seal:' — the whole word, its space, and
+                // sixty-four hex letters, no more.
+                if e - 1 - p < 70 { give -1 }
+                if img[p + 4] != 58 { give -1 }
+                if img[p + 5] != 32 { give -1 }
+                if cardhexok(img, p + 6, e - 1, 64) == false { give -1 }
+                sealpos = p + 6
             }
             p = e
         }
@@ -336,8 +396,13 @@ make cardparse(img, got, which) {
     if start < 0 { give -1 }
     if bytes < 0 { give -1 }
     if sumok == false { give -1 }
+    if makerpos < 0 { give -1 }
+    if sealpos < 0 { give -1 }
     if which == 1 { give start }
     if which == 2 { give bytes }
+    if which == 4 { give sealpos }
+    if which == 5 { give makerpos }
+    if which == 6 { give makerlen }
     give sum
 }
 
@@ -345,7 +410,7 @@ make cardparse(img, got, which) {
 // of a block, starting at byte 'start': begin at the
 // offset basis, then for each byte — xor the byte in,
 // multiply by the FNV prime.
-make fnv1afrom(block, start, count) {
+make fnv1afrom(block: bytes, start: number, count: number) -> number {
     give floor(block, start, count) {
         mov rax, 0xcbf29ce484222325
         mov r8, [r10]
@@ -365,6 +430,605 @@ make fnv1afrom(block, start, count) {
     }
 }
 
+// The SHA-256 reckoning (FIPS 180-4), in one floor: the
+// hash of 'count' bytes of a block starting at 'start',
+// written as sixty-four lowercase hex letters into the
+// same block at 'outoff' (a floor call carries only one
+// block of bytes, so the answer stands in the block it
+// was handed, at the offset it was handed). The sixty-four round constants stand as
+// an embedded .long table (the pixface embedded-table
+// precedent), the eight-word state and the sixty-four-
+// word schedule live in stack scratch, and the padding
+// is fed as a virtual stream — the message bytes, then
+// the 0x80 byte, then zeros, then the eight length
+// bytes — so no padded copy is ever laid down. The
+// messages reckoned here are at most some fourteen
+// thousand bytes, far inside what is implemented: the
+// general case of a message under 2^32 bits, its bit
+// length a single low word with a zero high word in the
+// length field. Stone 66's proof gates this floor
+// against the FIPS 180-4 vectors before any disc is
+// booted; the vectors are the ground truth.
+make sha256hex(block: bytes, start: number, count: number, outoff: number) -> number {
+    give floor(block, start, count, outoff) {
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 448
+    mov r14, [r10]
+    mov r15, [r10 + 8]
+    mov r13, [r10 + 16]
+    add r13, rbx
+    mov rax, offset shx_h0
+    xor ecx, ecx
+shx_init:
+    mov edx, dword ptr [rax + rcx * 4]
+    mov dword ptr [rsp + rcx * 4], edx
+    inc rcx
+    cmp rcx, 8
+    jb shx_init
+    mov rax, r15
+    add rax, 72
+    shr rax, 6
+    shl rax, 6
+    mov r12, rax
+    mov qword ptr [rsp + 320], 0
+shx_block:
+    mov rax, qword ptr [rsp + 320]
+    cmp rax, r12
+    jae shx_hex
+    xor ecx, ecx
+shx_w16:
+    cmp rcx, 16
+    jae shx_wext0
+    xor edx, edx
+    xor edi, edi
+shx_wb:
+    cmp rdi, 4
+    jae shx_wstore
+    mov rax, qword ptr [rsp + 320]
+    mov rsi, rcx
+    shl rsi, 2
+    add rsi, rax
+    add rsi, rdi
+    call shx_fetch
+    shl edx, 8
+    or edx, eax
+    inc rdi
+    jmp shx_wb
+shx_wstore:
+    mov dword ptr [rsp + 32 + rcx * 4], edx
+    inc rcx
+    jmp shx_w16
+shx_wext0:
+    mov rcx, 16
+shx_wloop:
+    cmp rcx, 64
+    jae shx_rinit0
+    mov eax, dword ptr [rsp + 32 + rcx * 4 - 60]
+    mov edx, eax
+    ror edx, 7
+    mov esi, eax
+    ror esi, 18
+    xor edx, esi
+    mov esi, eax
+    shr esi, 3
+    xor edx, esi
+    mov esi, dword ptr [rsp + 32 + rcx * 4 - 64]
+    add esi, edx
+    add esi, dword ptr [rsp + 32 + rcx * 4 - 28]
+    mov eax, dword ptr [rsp + 32 + rcx * 4 - 8]
+    mov edx, eax
+    ror edx, 17
+    mov edi, eax
+    ror edi, 19
+    xor edx, edi
+    mov edi, eax
+    shr edi, 10
+    xor edx, edi
+    add esi, edx
+    mov dword ptr [rsp + 32 + rcx * 4], esi
+    inc rcx
+    jmp shx_wloop
+shx_rinit0:
+    xor ecx, ecx
+shx_rinit:
+    cmp rcx, 8
+    jae shx_round0
+    mov eax, dword ptr [rsp + rcx * 4]
+    mov dword ptr [rsp + 288 + rcx * 4], eax
+    inc rcx
+    jmp shx_rinit
+shx_round0:
+    xor ecx, ecx
+shx_round:
+    cmp rcx, 64
+    jae shx_add0
+    mov eax, dword ptr [rsp + 304]
+    mov edx, eax
+    ror edx, 6
+    mov esi, eax
+    ror esi, 11
+    xor edx, esi
+    mov esi, eax
+    ror esi, 25
+    xor edx, esi
+    mov esi, eax
+    and esi, dword ptr [rsp + 308]
+    mov edi, eax
+    not edi
+    and edi, dword ptr [rsp + 312]
+    xor esi, edi
+    mov edi, dword ptr [rsp + 316]
+    add edi, edx
+    add edi, esi
+    mov rax, offset shx_k
+    mov edx, dword ptr [rax + rcx * 4]
+    add edi, edx
+    add edi, dword ptr [rsp + 32 + rcx * 4]
+    mov eax, dword ptr [rsp + 288]
+    mov edx, eax
+    ror edx, 2
+    mov esi, eax
+    ror esi, 13
+    xor edx, esi
+    mov esi, eax
+    ror esi, 22
+    xor edx, esi
+    mov esi, eax
+    and esi, dword ptr [rsp + 292]
+    mov r8d, eax
+    and r8d, dword ptr [rsp + 296]
+    mov r9d, dword ptr [rsp + 292]
+    and r9d, dword ptr [rsp + 296]
+    xor esi, r8d
+    xor esi, r9d
+    add edx, esi
+    mov eax, dword ptr [rsp + 312]
+    mov dword ptr [rsp + 316], eax
+    mov eax, dword ptr [rsp + 308]
+    mov dword ptr [rsp + 312], eax
+    mov eax, dword ptr [rsp + 304]
+    mov dword ptr [rsp + 308], eax
+    mov eax, dword ptr [rsp + 300]
+    add eax, edi
+    mov dword ptr [rsp + 304], eax
+    mov eax, dword ptr [rsp + 296]
+    mov dword ptr [rsp + 300], eax
+    mov eax, dword ptr [rsp + 292]
+    mov dword ptr [rsp + 296], eax
+    mov eax, dword ptr [rsp + 288]
+    mov dword ptr [rsp + 292], eax
+    add edi, edx
+    mov dword ptr [rsp + 288], edi
+    inc rcx
+    jmp shx_round
+shx_add0:
+    xor ecx, ecx
+shx_add:
+    cmp rcx, 8
+    jae shx_nextblock
+    mov eax, dword ptr [rsp + 288 + rcx * 4]
+    add dword ptr [rsp + rcx * 4], eax
+    inc rcx
+    jmp shx_add
+shx_nextblock:
+    add qword ptr [rsp + 320], 64
+    jmp shx_block
+shx_hex:
+    xor r8d, r8d
+shx_hexloop:
+    cmp r8, 64
+    jae shx_hexdone
+    mov rax, r8
+    shr rax, 3
+    mov edx, dword ptr [rsp + rax * 4]
+    mov rax, r8
+    and rax, 7
+    mov rcx, 7
+    sub rcx, rax
+    shl rcx, 2
+    shr edx, cl
+    and edx, 15
+    cmp edx, 10
+    jb shx_hexnum
+    add edx, 87
+    jmp shx_hexstore
+shx_hexnum:
+    add edx, 48
+shx_hexstore:
+    mov byte ptr [r13 + r8], dl
+    inc r8
+    jmp shx_hexloop
+shx_hexdone:
+    add rsp, 448
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    mov rax, 1
+    jmp shx_end
+shx_k:
+    .long 0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5
+    .long 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5
+    .long 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3
+    .long 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174
+    .long 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc
+    .long 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da
+    .long 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7
+    .long 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967
+    .long 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13
+    .long 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85
+    .long 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3
+    .long 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070
+    .long 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5
+    .long 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3
+    .long 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208
+    .long 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+shx_h0:
+    .long 0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+shx_fetch:
+    push rcx
+    cmp rsi, r15
+    jb shx_fraw
+    je shx_f80
+    mov rax, r12
+    sub rax, 8
+    cmp rsi, rax
+    jb shx_fzero
+    sub rsi, rax
+    mov rcx, 7
+    sub rcx, rsi
+    shl rcx, 3
+    mov rax, r15
+    shl rax, 3
+    shr rax, cl
+    and rax, 255
+    pop rcx
+    ret
+shx_fraw:
+    lea rax, [rbx + r14]
+    movzx rax, byte ptr [rax + rsi]
+    pop rcx
+    ret
+shx_f80:
+    mov eax, 128
+    pop rcx
+    ret
+shx_fzero:
+    xor eax, eax
+    pop rcx
+    ret
+shx_end:
+    }
+}
+
+// Whether a feather's maker's seal reckons true: the
+// keyed SHA-256 seal (secret-prefix) over the stream
+// keyphrase ‖ maker value ‖ program bytes, reckoned by
+// the same SHA-256 core as sha256hex above (its own
+// copy of the floor, fed by a three-part virtual
+// stream), its hex compared letter by letter against
+// the seal text standing in the card at 'sealpos' —
+// the seal is compared as hex text, never parsed into
+// a number: 1 when the seal reckons true, 0 when it
+// does not. (The maker value's place and length travel
+// packed in one word — 'makerpacked', the place times
+// 4096 plus the length — because a floor call carries
+// at most six words; the floor unpacks them first.)
+// The keyphrase bytes stand in the .byte
+// table inside the floor: they are the same bytes
+// tools/seal-feather.py seals with, and the comment
+// there points back here. If the two ever drift apart,
+// every feather is refused — Stone 66's proof hears
+// that failure loudly in its first boot, which is the
+// guard. The phrase stands in this public source, as
+// the header's honesty says: it is Cardnull's own
+// published phrase, not a kept secret.
+make sealok(img: bytes, start: number, count: number, makerpacked: number, sealpos: number) -> number {
+    give floor(img, start, count, makerpacked, sealpos) {
+    push r12
+    push r13
+    push r14
+    push r15
+    sub rsp, 448
+    mov r14, [r10]
+    mov rax, [r10 + 8]
+    mov qword ptr [rsp + 352], rax
+    mov rax, [r10 + 16]
+    mov rdx, rax
+    shr rdx, 12
+    mov qword ptr [rsp + 336], rdx
+    and rax, 4095
+    mov qword ptr [rsp + 344], rax
+    mov rax, [r10 + 24]
+    mov qword ptr [rsp + 360], rax
+    mov r15, qword ptr [rsp + 344]
+    add r15, qword ptr [rsp + 352]
+    add r15, 47
+    lea r13, [rsp + 384]
+    mov rax, offset slo_h0
+    xor ecx, ecx
+slo_init:
+    mov edx, dword ptr [rax + rcx * 4]
+    mov dword ptr [rsp + rcx * 4], edx
+    inc rcx
+    cmp rcx, 8
+    jb slo_init
+    mov rax, r15
+    add rax, 72
+    shr rax, 6
+    shl rax, 6
+    mov r12, rax
+    mov qword ptr [rsp + 320], 0
+slo_block:
+    mov rax, qword ptr [rsp + 320]
+    cmp rax, r12
+    jae slo_hex
+    xor ecx, ecx
+slo_w16:
+    cmp rcx, 16
+    jae slo_wext0
+    xor edx, edx
+    xor edi, edi
+slo_wb:
+    cmp rdi, 4
+    jae slo_wstore
+    mov rax, qword ptr [rsp + 320]
+    mov rsi, rcx
+    shl rsi, 2
+    add rsi, rax
+    add rsi, rdi
+    call slo_fetch
+    shl edx, 8
+    or edx, eax
+    inc rdi
+    jmp slo_wb
+slo_wstore:
+    mov dword ptr [rsp + 32 + rcx * 4], edx
+    inc rcx
+    jmp slo_w16
+slo_wext0:
+    mov rcx, 16
+slo_wloop:
+    cmp rcx, 64
+    jae slo_rinit0
+    mov eax, dword ptr [rsp + 32 + rcx * 4 - 60]
+    mov edx, eax
+    ror edx, 7
+    mov esi, eax
+    ror esi, 18
+    xor edx, esi
+    mov esi, eax
+    shr esi, 3
+    xor edx, esi
+    mov esi, dword ptr [rsp + 32 + rcx * 4 - 64]
+    add esi, edx
+    add esi, dword ptr [rsp + 32 + rcx * 4 - 28]
+    mov eax, dword ptr [rsp + 32 + rcx * 4 - 8]
+    mov edx, eax
+    ror edx, 17
+    mov edi, eax
+    ror edi, 19
+    xor edx, edi
+    mov edi, eax
+    shr edi, 10
+    xor edx, edi
+    add esi, edx
+    mov dword ptr [rsp + 32 + rcx * 4], esi
+    inc rcx
+    jmp slo_wloop
+slo_rinit0:
+    xor ecx, ecx
+slo_rinit:
+    cmp rcx, 8
+    jae slo_round0
+    mov eax, dword ptr [rsp + rcx * 4]
+    mov dword ptr [rsp + 288 + rcx * 4], eax
+    inc rcx
+    jmp slo_rinit
+slo_round0:
+    xor ecx, ecx
+slo_round:
+    cmp rcx, 64
+    jae slo_add0
+    mov eax, dword ptr [rsp + 304]
+    mov edx, eax
+    ror edx, 6
+    mov esi, eax
+    ror esi, 11
+    xor edx, esi
+    mov esi, eax
+    ror esi, 25
+    xor edx, esi
+    mov esi, eax
+    and esi, dword ptr [rsp + 308]
+    mov edi, eax
+    not edi
+    and edi, dword ptr [rsp + 312]
+    xor esi, edi
+    mov edi, dword ptr [rsp + 316]
+    add edi, edx
+    add edi, esi
+    mov rax, offset slo_k
+    mov edx, dword ptr [rax + rcx * 4]
+    add edi, edx
+    add edi, dword ptr [rsp + 32 + rcx * 4]
+    mov eax, dword ptr [rsp + 288]
+    mov edx, eax
+    ror edx, 2
+    mov esi, eax
+    ror esi, 13
+    xor edx, esi
+    mov esi, eax
+    ror esi, 22
+    xor edx, esi
+    mov esi, eax
+    and esi, dword ptr [rsp + 292]
+    mov r8d, eax
+    and r8d, dword ptr [rsp + 296]
+    mov r9d, dword ptr [rsp + 292]
+    and r9d, dword ptr [rsp + 296]
+    xor esi, r8d
+    xor esi, r9d
+    add edx, esi
+    mov eax, dword ptr [rsp + 312]
+    mov dword ptr [rsp + 316], eax
+    mov eax, dword ptr [rsp + 308]
+    mov dword ptr [rsp + 312], eax
+    mov eax, dword ptr [rsp + 304]
+    mov dword ptr [rsp + 308], eax
+    mov eax, dword ptr [rsp + 300]
+    add eax, edi
+    mov dword ptr [rsp + 304], eax
+    mov eax, dword ptr [rsp + 296]
+    mov dword ptr [rsp + 300], eax
+    mov eax, dword ptr [rsp + 292]
+    mov dword ptr [rsp + 296], eax
+    mov eax, dword ptr [rsp + 288]
+    mov dword ptr [rsp + 292], eax
+    add edi, edx
+    mov dword ptr [rsp + 288], edi
+    inc rcx
+    jmp slo_round
+slo_add0:
+    xor ecx, ecx
+slo_add:
+    cmp rcx, 8
+    jae slo_nextblock
+    mov eax, dword ptr [rsp + 288 + rcx * 4]
+    add dword ptr [rsp + rcx * 4], eax
+    inc rcx
+    jmp slo_add
+slo_nextblock:
+    add qword ptr [rsp + 320], 64
+    jmp slo_block
+slo_hex:
+    xor r8d, r8d
+slo_hexloop:
+    cmp r8, 64
+    jae slo_hexdone
+    mov rax, r8
+    shr rax, 3
+    mov edx, dword ptr [rsp + rax * 4]
+    mov rax, r8
+    and rax, 7
+    mov rcx, 7
+    sub rcx, rax
+    shl rcx, 2
+    shr edx, cl
+    and edx, 15
+    cmp edx, 10
+    jb slo_hexnum
+    add edx, 87
+    jmp slo_hexstore
+slo_hexnum:
+    add edx, 48
+slo_hexstore:
+    mov byte ptr [r13 + r8], dl
+    inc r8
+    jmp slo_hexloop
+slo_hexdone:
+    xor ecx, ecx
+slo_cmp:
+    cmp rcx, 64
+    jae slo_match
+    movzx rax, byte ptr [rsp + 384 + rcx]
+    mov rdx, qword ptr [rsp + 360]
+    lea rdx, [rbx + rdx]
+    movzx rdx, byte ptr [rdx + rcx]
+    cmp rax, rdx
+    jne slo_fail
+    inc rcx
+    jmp slo_cmp
+slo_match:
+    mov rax, 1
+    jmp slo_out
+slo_fail:
+    xor eax, eax
+slo_out:
+    add rsp, 448
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    jmp slo_end
+slo_k:
+    .long 0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5
+    .long 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5
+    .long 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3
+    .long 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174
+    .long 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc
+    .long 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da
+    .long 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7
+    .long 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967
+    .long 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13
+    .long 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85
+    .long 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3
+    .long 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070
+    .long 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5
+    .long 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3
+    .long 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208
+    .long 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+slo_h0:
+    .long 0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+slo_key:
+    .byte 67, 97, 114, 100, 110, 117, 108, 108, 32, 115, 101, 97, 108, 115, 32, 105, 116, 115, 32, 102, 101, 97, 116, 104, 101, 114, 115, 32, 98, 121, 32, 116, 104, 101, 32, 109, 97, 107, 101, 114, 39, 115, 32, 104, 97, 110, 100
+slo_fetch:
+    push rcx
+    cmp rsi, r15
+    jb slo_fraw
+    je slo_f80
+    mov rax, r12
+    sub rax, 8
+    cmp rsi, rax
+    jb slo_fzero
+    sub rsi, rax
+    mov rcx, 7
+    sub rcx, rsi
+    shl rcx, 3
+    mov rax, r15
+    shl rax, 3
+    shr rax, cl
+    and rax, 255
+    pop rcx
+    ret
+slo_fraw:
+    cmp rsi, 47
+    jb slo_fkey
+    mov rax, rsi
+    sub rax, 47
+    cmp rax, qword ptr [rsp + 360]
+    jb slo_fmaker
+    sub rax, qword ptr [rsp + 360]
+    lea rcx, [rbx + r14]
+    movzx rax, byte ptr [rcx + rax]
+    pop rcx
+    ret
+slo_fkey:
+    mov rax, offset slo_key
+    movzx rax, byte ptr [rax + rsi]
+    pop rcx
+    ret
+slo_fmaker:
+    mov rcx, qword ptr [rsp + 352]
+    lea rcx, [rbx + rcx]
+    movzx rax, byte ptr [rcx + rax]
+    pop rcx
+    ret
+slo_f80:
+    mov eax, 128
+    pop rcx
+    ret
+slo_fzero:
+    xor eax, eax
+    pop rcx
+    ret
+slo_end:
+    }
+}
+
 // Lays the feather's program at the doorstep: the region
 // is wiped clean first (a feather's scratch memory must
 // start at zero, as a booted program's does), then the
@@ -376,7 +1040,7 @@ make fnv1afrom(block, start, count) {
 // the face of light, where the text screen's memory is not
 // a screen at all — the address of a block of cells the
 // host will show as light (Stone 9).
-make placefeather(img, start, count, paintbase) {
+make placefeather(img: bytes, start: number, count: number, paintbase: number) {
     floor(img, start, count, paintbase) {
         mov rdi, 0x200000
         mov rcx, 0x80000
@@ -401,12 +1065,18 @@ make placefeather(img, start, count, paintbase) {
 // welcome feather has always been handed 7; the paint
 // feather's visits carry their errand in it — Stone 24).
 // The check is the same for every visit of every feather:
-// the card is read, the program bytes are reckoned, and
-// only a reckoning that matches the card's promise is
-// laid at the doorstep and called. Gives back a number
-// saying how it went: 1 — there is no feather on this
-// disc; 2 — the feather on this disc is not whole, and
-// was refused; 3 — the feather visited and went home again.
+// the card is read (since Stone 66 the card must carry
+// its maker and seal lines, well-formed, or the feather
+// is refused as not whole), the program bytes are
+// reckoned against the card's checksum FIRST, and only
+// then is the maker's seal reckoned; only a feather
+// whole in both reckonings is laid at the doorstep and
+// called. Gives back a number saying how it went: 1 —
+// there is no feather on this disc; 2 — the feather on
+// this disc is not whole, and was refused; 3 — the
+// feather visited and went home again; 4 — the
+// feather's maker's seal does not match, and it was
+// refused (Stone 66).
 make runfeather(img, got, paintbase, gift) {
     if feathermark(img, got) == false {
         give 1
@@ -427,6 +1097,9 @@ make runfeather(img, got, paintbase, gift) {
     }
     if fnv1afrom(img, start, want) != cardparse(img, got, 3) {
         give 2
+    }
+    if sealok(img, start, want, cardparse(img, got, 5) * 4096 + cardparse(img, got, 6), cardparse(img, got, 4)) == 0 {
+        give 4
     }
     placefeather(img, start, want, paintbase)
     let back = callguest(2097152, gift)

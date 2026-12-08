@@ -6829,6 +6829,175 @@ change, and this stone does not fix it.
 Bench-proved only; Tyler's witness still
 to come.
 
+### Stone 66 — Signed Feathers at the Door
+
+Tyler named this stone "Signed Feathers at
+the Door", and it serves his direction of
+November 7, 2026: every feather carries its
+maker's identity and seal in its properties,
+and a tampered copy breaks the seal. From
+this stone, every feather Cardnull ships
+carries two new lines in its card, after
+`checksum:` and before the blank line (the
+fixed-offset name checks at the card's head
+do not shift):
+
+    maker: Cardnull
+    seal: <64 lowercase hex digits>
+
+The seal is a keyed SHA-256 seal
+(secret-prefix), defined exactly:
+
+    seal = SHA-256( keyphrase bytes
+                  || maker value bytes
+                  || program bytes )
+
+It is computed at build time by a new tool,
+`tools/seal-feather.py`, which `build.sh`
+runs immediately after each feather is
+compiled — all four shipped feathers
+(welcome, paint, calculator, and face).
+The card's `bytes:` and `checksum:` lines
+stay valid untouched, for they cover the
+program bytes only, and the door still
+derives the program's start from the card's
+blank line. Each sealed feather grows 87
+bytes and still fits its stage span: the
+welcome feather 4,263 of 6,144 bytes, the
+paint feather 7,340 of 8,192 (the tightest
+stage, 852 bytes to spare), the calculator
+feather 14,372 of 16,384, and the face
+feather 6,192 of 8,192. The compiler was
+not changed, and nothing in the Nifla
+repository was changed: a compiler-written
+seal, and feathercheck learning the seal,
+are recorded as a later road, not taken.
+
+The door (`src/featherdoor.nifla`) now
+requires both lines, well-formed — the
+seal exactly sixty-four hex letters — or
+the card is damaged and the feather is
+refused as before. `cardparse` gives back
+three new numbers: where the seal's value
+stands, where the maker's value stands,
+and how long the maker's value is. The
+seal is compared as hex TEXT at its
+recorded offset; a 256-bit value is never
+parsed into a number. Verification is one
+floor beside the FNV reckoning
+implementing SHA-256 itself: the
+sixty-four round constants as an embedded
+`.long` table (the pixface precedent), the
+state and the message schedule in stack
+scratch, the padding fed as a virtual
+stream, the keyphrase bytes as a `.byte`
+table inside the floor — the identical
+bytes `tools/seal-feather.py` seals with;
+if the two ever drift apart, every feather
+is refused, and the proof's first boot
+fails loudly, which is the guard. The
+messages reckoned are at most some
+fourteen thousand bytes; the floor
+implements the general case of a message
+under 2^32 bits, its bit length a single
+low word with a zero high word. The order
+of a visit stands: the card is read, the
+size reckonings made, the FNV checksum
+reckoned FIRST (its refusal word and its
+plain sentence untouched), then the seal
+reckoned — and only then is the feather
+laid at the doorstep and called. A seal
+that does not match gives back the door's
+new return word, 4, and at every one of
+the four receiving places in the main body
+it is handled exactly as the "not whole"
+word is handled — the refusal note sounded
+and the Shield's turned-away reckoning
+moved — with its own plain sentence per
+feather, of the shape: "The feather's
+maker's seal does not match, so it was not
+let in." No hex, no "SHA-256", and no key
+talk stands on the desktop; the mechanism
+lives in this record and the proofs only.
+
+The limits, undisguised. The keyphrase
+stands in this public source and in the
+shipped system, so anyone who reads the
+source can seal a feather — the seal
+proves these bytes are exactly what
+Cardnull's build sealed, against anyone
+who does not deliberately re-seal with
+Cardnull's own published phrase. It stops
+byte-flips, disc corruption, program
+swaps, and checksum-forgery — the second
+boot's attack, below, which every earlier
+door let in. It does NOT stop a determined
+re-sealer. It is NOT public-key signing:
+no bignum or curve code exists in either
+repository, and true maker verification is
+a later road. feathercheck does not check
+seals yet. A door older than this stone
+would still run a sealed feather on its
+checksum alone. And a sealed feather that
+faults still stops the whole machine, as
+every feather's fault always has. The
+card word chosen is `seal:` — recorded as
+this stone's choice; the definition stands
+whatever the line is one day named.
+
+The proof (`prove-stone66.sh`) gates first
+and boots three times. The gate, before
+any disc is booted: a scratch bare program
+built in the proof's work dir, carrying
+the feather door as its prelude, runs the
+SHA-256 floor over the FIPS 180-4 vectors
+— the empty message to e3b0c442…, "abc" to
+ba7816bf…, and the 56-byte abcdbcde…nopq
+to 248d6a61… (the two-block padding edge)
+— painting each hex to the text screen to
+be read back: three checks, all passing,
+and any mismatch would have failed the
+stone before a disc was booted. Boot 1,
+the shipped disc: all four feathers are
+visited by their words and every visit
+stands, and the Shield's reckoning shows
+four let in and none turned away (ten
+checks). Boot 2, the decisive forgery: a
+variant of the shipped welcome feather
+with one program byte flipped AND its
+`checksum:` line rewritten with the
+correctly recomputed FNV-1a over the
+tampered bytes, its `seal:` line left
+stale — the card reckons true, and every
+door before this stone would have let it
+in. This door refuses it with the seal's
+own plain words, no feather panel stands
+in the pixels, and the Shield shows one
+turned away and none let in (six checks).
+Boot 3, the classic tamper of Stones 5, 9
+and 42 — one program byte flipped, the
+card untouched — is refused with the
+existing "not whole" words, the checksum
+still speaking first (six checks). No
+boot wedged in the final run.
+
+The companions were run whole after the
+change. prove-stone5 passes whole (14
+checks across its two boots) and
+prove-stone64 passes whole (12 checks).
+prove-stone42 is reported as it stands:
+twenty-three of its checks pass, and four
+fail at its start-button press and the
+three checks that hang on it, so its
+second boot is never reached — the same
+four failures the unmodified tree gives
+(control-verified at Stone 65,
+pre-existing), not this stone's doing and
+not this stone's to fix.
+
+Bench-proved only; Tyler's witness still
+to come.
+
 ## The EFI door verified (November 24, 2026)
 
 The disc has carried two doors since it was first
