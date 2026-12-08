@@ -63,12 +63,14 @@
 //                        the World English Bible's
 //                        wording, as the Bible reading
 //                        window shows it (Stone 41)
-//   src/netcard.nifla    the network card found and
-//                        named: an Intel 82540 card
-//                        found on the PCI bus, woken,
-//                        its link and its own address
-//                        read, and nothing sent or
-//                        received (Stone 65)
+//   src/netcard.nifla    the network card: an Intel
+//                        82540 card found on the PCI
+//                        bus, woken, its link and its
+//                        own address read (Stone 65),
+//                        and its rings laid and the
+//                        first packet asked and
+//                        answered when a keeper asks
+//                        (Stone 68)
 //   src/cardnull.nifla   this main body: the boot
 //                        sequence, the first-breath lift,
 //                        the state, the face, the typing
@@ -800,10 +802,11 @@
 //          window's facts have always kept. And it
 //          tells the Shield's two standing truths:
 //          it has no switch — nothing in the window,
-//          and nothing anywhere, turns it off — and it
-//          sends nothing and receives nothing: a
-//          network card standing in the machine (Stone
-//          65) is only named, never used to send, and
+//          and nothing anywhere, turns it off — and
+//          the wire stays silent until the keeper
+//          asks: the one asking the system makes
+//          (Stone 68) carries only the card's own
+//          address and the number asked for, and
 //          nothing about the keeper leaves the
 //          machine. The window is
 //          a window like the others in every road:
@@ -1096,11 +1099,17 @@
 //          the card's name, its address as six
 //          two-figure groups, and whether its link
 //          stands — or that no network card stands
-//          in this machine. The system sends nothing
-//          and receives nothing still: no ring stands
-//          yet, and the Shield window's standing words
-//          were reworded at this stone to say exactly
-//          that (see the Shield window's own heading).
+//          in this machine. At this stone the system
+//          sent nothing and received nothing still:
+//          no ring stood yet, and the Shield window's
+//          standing words were reworded at this stone
+//          to say exactly that (see the Shield
+//          window's own heading). Stone 68 has since
+//          laid the rings and made the first asking,
+//          and the Shield's words were reworded again
+//          there to stay true; the 'net' word's own
+//          telling now carries the asking's answer
+//          too (see the word's receiving below).
 //
 // The arrangement of the screen (the text face's rows;
 // on the face of light the same words stand on its grid,
@@ -3855,11 +3864,18 @@ make iconat(desk, ii) {
 // truths, which are the design's own: the Shield
 // has no switch — nothing in this window, and
 // nothing anywhere in the system, turns it off —
-// and it sends nothing and receives nothing: a
-// network card standing in the machine (Stone 65)
-// is only found and named, never used to send or
-// receive, and nothing about the keeper leaves
-// the machine.
+// and the wire stays silent until the keeper asks:
+// a network card standing in the machine is found
+// and named at the rising (Stone 65), and the one
+// asking the system makes on the wire is made only
+// when the keeper asks it with the word 'net'
+// (Stone 68), and it carries only the card's own
+// address and the number asked for — nothing about
+// the keeper leaves the machine. (These words
+// stood otherwise at Stones 42 and 65 and were
+// reworded at each stone that changed what the
+// system does on the wire, so that every word the
+// window shows stays true.)
 // The window has no page to turn and no key of its
 // own: it stands to be read. Its standing lives in
 // the desk at 444 to 463 (pixface.nifla's ledger):
@@ -3921,8 +3937,8 @@ make oneshield(desk) {
         pixline(desk, (gy + 11) * 256 + (gx + 2), "Feathers let in since this rising: " + pget(desk, 456), 112)
         pixline(desk, (gy + 12) * 256 + (gx + 2), "Feathers turned away: " + pget(desk, 460), 112)
         pixline(desk, (gy + 14) * 256 + (gx + 2), "The Shield has no switch. It cannot be turned", 112)
-        pixline(desk, (gy + 15) * 256 + (gx + 2), "off. It sends nothing, receives nothing: a", 112)
-        pixline(desk, (gy + 16) * 256 + (gx + 2), "card is only named; nothing of yours leaves.", 112)
+        pixline(desk, (gy + 15) * 256 + (gx + 2), "off. On the wire it sends only when you ask,", 112)
+        pixline(desk, (gy + 16) * 256 + (gx + 2), "and what it sends is only the asking itself.", 112)
     }
 }
 
@@ -6234,13 +6250,18 @@ let xup = xhinit(xdesk)
 // hundred heartbeats for the reset's clearing, two
 // hundred for the link), so a machine with no card
 // rises unbothered and unhurried beyond those small
-// bounds, its 'netup' simply 0. The desk is taken at
-// 16384 bytes so the mapping's page scratch stands
-// clear of the ledger at every alignment, as the
-// xHCI desk's taking does. Nothing is sent or
-// received by this raising, or ever by this stone:
-// the card is found and named, and that is all.
-let netdesk = makebytes(16384)
+// bounds, its 'netup' simply 0. Nothing is sent or
+// received by this raising: the card is found and
+// named, and that is all. The desk is taken at
+// 65536 bytes since Stone 68: the mapping's page
+// scratch stands clear of the ledger at every
+// alignment, as the xHCI desk's taking does, and
+// the packet estate — the card's two rings and
+// their buffers, laid in the desk only when a
+// keeper first asks with the word 'net' — stands
+// clear of the scratch (see netcard.nifla's own
+// ledger).
+let netdesk = makebytes(65536)
 let netup = netinit(netdesk)
 let twodesk = makebytes(64)
 let fontblock = makebytes(0)
@@ -8017,8 +8038,18 @@ while true {
                     // two-figure groups, and whether
                     // its link stands; or, when no card
                     // stands in this machine, that none
-                    // does. The telling sends nothing:
-                    // the card is only named.
+                    // does. Since Stone 68 the word
+                    // also makes the one asking: the
+                    // rings are laid if they do not
+                    // stand, the asking is handed to
+                    // the card, and the wire is watched
+                    // within its bound — and the answer
+                    // is told in plain words too: that
+                    // an answer came back, and the
+                    // address it came from; or that
+                    // nothing answered. The asking is
+                    // the keeper's own act, asked for
+                    // by this word and no other.
                     if netup == 1 {
                         ansrow = printline(ansrow, "An Intel 82540 network card is here.", pix, pixdesk)
                         ansrow = printline(ansrow, "Its address is " + netaddrtext(netdesk) + ".", pix, pixdesk)
@@ -8026,6 +8057,12 @@ while true {
                             ansrow = printline(ansrow, "Its link stands up.", pix, pixdesk)
                         } else {
                             ansrow = printline(ansrow, "Its link does not stand.", pix, pixdesk)
+                        }
+                        if netask(netdesk) == 1 {
+                            ansrow = printline(ansrow, "It called out on the wire, and was answered.", pix, pixdesk)
+                            ansrow = printline(ansrow, "The answer came from " + netfromtext(netdesk) + ".", pix, pixdesk)
+                        } else {
+                            ansrow = printline(ansrow, "It called out on the wire; nothing answered.", pix, pixdesk)
                         }
                     } else {
                         ansrow = printline(ansrow, "No network card stands in this machine.", pix, pixdesk)

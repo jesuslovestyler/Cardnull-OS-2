@@ -7411,3 +7411,155 @@ December 8, 2026 stands complete: Stones
 of the morning's 55–60, and the ferry of
 55–60 to GitHub stands verified; 61–67
 await Tyler's word for their own ferry.
+
+### Stone 68 — The First Packet
+
+Tyler's word for the third sitting of
+December 8, 2026 was "push all this and
+do 7 more stones", and the ferry of
+61–67 went up first, stone by stone from
+pristine worktrees, and stands verified:
+remote main reads Stone 67 (ae61929)
+over 66 (cb084b4), 65 (3443089), 64
+(2ffc149), 63 (f2c3b8e), 62 (3d46a0b),
+61 (1e1c112), over Stone 60 (d975672).
+The seven of this sitting are Tyler's
+road as the record had named it: 68, The
+First Packet; 69, The First Carriage;
+70, The Quiet Network Stands Guard; 71,
+The Thirtieth Proof Reckoned True; 72,
+The Forty-Second Proof Reckoned True;
+73, The Forty-Ninth Proof Reckoned True;
+74, The Maker's True Signature. Each
+stone's own section carries its record
+as it lands; these seven stand local
+only, awaiting Tyler's word for their
+ferry, as 61–67 did before them.
+
+This stone is the packet itself, the
+second stone of the road Stone 65
+measured: the card's rings laid, and one
+packet sent and one received — an
+address-asking round trip (the wire's
+ARP kind) against the bench peer.
+
+The build stands in `src/netcard.nifla`,
+below the raising, and the desk grows
+for it: the main body now takes the
+network desk at 65536 bytes, and the
+packet estate stands in it from a base
+place reckoned at the rings' laying —
+beyond the mapping's page scratch, on a
+256-byte boundary — laid out as a
+receiving ring of sixteen rows, a
+sending ring of eight, sixteen receiving
+buffers of 2048 bytes, and one sending
+buffer. The laying (netrings) wipes the
+estate, names each receiving row's
+buffer, wipes the card's receiving
+address book, makes the card's own
+address a true receiving address (the
+standing bit of its high address
+register), tells the card the rings'
+places and lengths, and lays the control
+words: receiving open to our own address
+and the broadcast call, sending open
+with its spacing in the card's usual
+reckoning. The rings are laid only when
+the asking is first made — never at the
+rising — so a machine that is never
+asked on the wire stands exactly as
+Stone 65 left it, its wire silent.
+
+The asking (netask, made by the word
+'net' when a card stands) builds one
+packet in the sending buffer: a
+broadcast call in the address-asking
+kind — who holds the number 10.0.2.2,
+the near end of the road out, the number
+the bench's user network answers for —
+sixty bytes, the wire's least whole
+packet, carrying only our card address,
+our number (10.0.2.15), and the number
+asked for. The sending row is laid at
+the ring's tail and the tail moved, and
+the card sends. The wire is then watched
+for the answer within three hundred
+heartbeats: the receiving rows are read
+for a whole packet not yet reckoned, and
+the answer is known by its marks — the
+asking kind's number, the answering
+word, and the answerer's number the very
+one asked for. Its sender's card address
+is kept, and the word 'net' tells the
+whole standing in plain words, after
+Stone 65's three lines: "It called out
+on the wire, and was answered." and "The
+answer came from " the answerer's
+address in the same six two-figure
+groups — or, when the bound runs out,
+"It called out on the wire; nothing
+answered." The desk keeps the reckonings
+too: packets handed to the card, and
+whole packets received, since the
+rising.
+
+The Shield's words were reworded again,
+as they were at Stone 65, because the
+truth changed: the window's second
+standing truth now reads "On the wire it
+sends only when you ask, / and what it
+sends is only the asking itself." —
+every word true: nothing is sent until
+the keeper asks with the word 'net', and
+the asking carries nothing of the
+keeper's. One consequence is recorded
+plainly: prove-stone42's first boot
+decodes the Shield page, and its
+expectations — re-aimed at Stone 65 to
+the words of that day — are stale again
+against these; re-aiming them belongs
+to Stone 72's mend of that proof, and
+this stone does not touch it.
+
+The proof (`prove-stone68.sh`, two boots
+off the shipped disc at the BIOS door,
+the letter-decoding harness) passes
+whole, eight checks. Boot 1 fits the
+card on the bench's user network and the
+word 'net' is answered, decoded letter
+by letter: Stone 65's three lines as
+before, then the asking told as
+answered, and the answerer's address
+reading 52 55 0A 00 02 02 — the bench
+peer's own address, which the emulator
+forms from the number itself (52 55,
+then the number's four bytes). Boot 2,
+with `-nic none` as usual, rises whole
+and unbothered, and 'net' answers that
+no network card stands in this machine.
+The proving taught two lessons, both
+the builder's and not the system's: the
+first expectation named the peer's
+address 52 54 00 12 35 02 from memory of
+another wire, and the bench corrected
+it — the emulator's peer answers from
+the address above, read off the screen
+by a probe that decoded every terminal
+row whole; and the first telling line
+ran past the terminal's row and wrapped,
+so the lines were shortened to stand on
+one row each, as every told line in the
+house does. The system itself sent and
+answered on its first asking.
+
+The companions were run whole after the
+change: prove-stone65 passes whole (its
+three lines stand as they did, the new
+lines after them), and prove-stone53
+passes whole (148 checks).
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM — the word 'net'
+typed by his own hand, the answer told
+back to him — is still to come.

@@ -118,7 +118,9 @@
 //  28 — the network card's standing is reported
 //       ('net'; the road itself is netcard.nifla, and
 //       the report is the main body's to give, from
-//       the road's ledger — Stone 65)
+//       the road's ledger — Stone 65; since Stone 68
+//       the word also makes the first asking on the
+//       wire and tells its answer)
 make wordkind(word) {
     if word == "" {
         give 0

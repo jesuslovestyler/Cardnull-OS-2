@@ -9,6 +9,25 @@
 // no packet has ever been laid. The packet itself is
 // the next stone on the road.
 //
+// Stone 68 — The First Packet — is that next stone,
+// and its half of this library stands below the
+// raising: the card's two rings are laid (a
+// receiving ring of sixteen rows and a sending ring
+// of eight, each row naming a buffer in the desk),
+// and one asking is made and answered — the wire's
+// address-asking kind (the ARP kind): the system
+// calls out, asking who holds the number of the
+// road's near end (the bench peer's number,
+// 10.0.2.2, the number the emulator's user network
+// answers for), and the answer, when it comes, is
+// read whole and its sender's card address kept.
+// The rings are laid only when the asking is first
+// made, never at the rising: until a keeper asks,
+// the wire stands silent, exactly as Stone 65 left
+// it. What the numbers are is told plainly in the
+// telling functions at the section's end; no number
+// and no wire word stands on the desktop.
+//
 // The card spoken is the Intel 82540 (the e1000 kind):
 // the PCI numbers vendor 0x8086, device 0x100E — the
 // card the bench's emulator offers under those
@@ -41,10 +60,34 @@
 //      (the card's RAH0 register's low half)
 //  20  the page scratch's place in the desk, for the
 //      memory door's mapping (xmmap's reckoning)
-//  24  the page scratch itself stands from here on:
-//      the desk wants 16384 bytes, so the scratch's
-//      page and the mapping's page directory both
-//      stand clear of the ledger above.
+//  24  the packet estate's base place in the desk
+//      (Stone 68: reckoned at the rings' laying,
+//      clear of the page scratch above it)
+//  28  the asking's standing (Stone 68): 0 never
+//      asked, 1 asked and answered, 2 asked and
+//      nothing answered
+//  32  the answerer's card address, its low four
+//      bytes (Stone 68)
+//  36  the answerer's card address, its high two
+//      bytes (Stone 68)
+//  40  packets handed to the card since the rising
+//      (Stone 68)
+//  44  whole packets received since the rising
+//      (Stone 68)
+//  56  the rings' standing (Stone 68): 1 when the
+//      rings stand laid, 0 before
+//  60  the receiving rows already reckoned, as a
+//      row of bits, one per row (Stone 68)
+//  64  the sending ring's tail: the next row to
+//      lay a packet in (Stone 68)
+//
+// The page scratch itself stands from 512 on (the
+// place field 20 names): the desk wants 65536
+// bytes, so the scratch's page and the mapping's
+// page directory both stand clear of the ledger
+// above, and the packet estate (base at 12288 or a
+// little beyond, 35328 bytes of rings and buffers)
+// stands clear of the scratch.
 //
 // The card's registers this stone speaks, at their
 // byte places from the memory door: the control
@@ -306,4 +349,327 @@ make netinit(desk: bytes) -> number {
     put32(desk, 16, xmread(desk, 21508))
     put32(desk, 4, 1)
     give 1
+}
+
+// ---- the rings and the first packet (Stone 68) ----
+//
+// The card's own machinery, in the order it is used.
+// The estate stands in the desk from the base place
+// field 24 names, laid out so:
+//
+//   base + 0      the receiving ring: sixteen rows
+//                 of sixteen bytes (256 bytes)
+//   base + 256    the sending ring: eight rows of
+//                 sixteen bytes (128 bytes)
+//   base + 512    the receiving buffers: sixteen
+//                 of 2048 bytes (32768 bytes)
+//   base + 33280  the sending buffer (2048 bytes)
+//
+// The estate ends at base + 35328. A row of either
+// ring is the card's own sixteen-byte reckoning: the
+// buffer's place in the machine told in two words
+// (its low word, then its high), then a word holding
+// the packet's length and the row's command letters,
+// then a word whose first byte is the row's standing
+// — its lowest bit stands when the card has done
+// with the row (the done bit).
+//
+// The card's registers this section speaks, at their
+// byte places from the memory door: the receiving
+// control at 256, the sending control at 1024, the
+// sending's spacing at 1040, the receiving ring's
+// base at 10240 and 10244, its length at 10248, its
+// head at 10256 and its tail at 10264; the sending
+// ring's base at 14336 and 14340, its length at
+// 14344, its head at 14352 and its tail at 14360;
+// the receiving address book at 20992 (128 words,
+// wiped so no stray address is received by name);
+// and the card's own address's high register at
+// 21508, whose highest bit makes the address a true
+// receiving address.
+
+// A place in the desk told as the machine's own
+// address of it, as the card must be told it: the
+// desk's address plus the place, as xphys reckons
+// for the xHCI road.
+make netphys(desk: bytes, place: number) -> number {
+    give blockaddr(desk) + place
+}
+
+// Reckons the packet estate's base place and keeps
+// it at field 24: beyond the page scratch (which
+// stands from 512 and wants at most two pages and
+// the rounding between), and set forward so the
+// base itself stands on a 256-byte boundary in the
+// machine, as the card's rings ask.
+make netlaybase(desk: bytes) {
+    let m = lobyte(blockaddr(desk))
+    let pad = 0
+    if m != 0 {
+        pad = 256 - m
+    }
+    put32(desk, 24, 12288 + pad)
+}
+
+// Lays the card's two rings and wakes its sending
+// and receiving: the receiving rows each naming
+// their buffer, the address book wiped, the card's
+// own address made a true receiving address, the
+// rings' places and lengths told to the card, and
+// the two control words laid — receiving open to
+// our own address and to the broadcast call (32770:
+// the receiving bit and the broadcast bit), sending
+// open with its spacing and thresholds in the
+// card's usual reckoning (262394), and the spacing
+// word itself (10496010). Done once: the standing
+// at field 56 says the rings stand, and a second
+// calling leaves them exactly as they lie.
+make netrings(desk: bytes) {
+    if get32(desk, 56) == 0 {
+        netlaybase(desk)
+        let b = get32(desk, 24)
+        xzero(desk, b, 35328)
+        let i = 0
+        while i < 16 {
+            let row = b + i * 16
+            let bp = netphys(desk, b + 512 + i * 2048)
+            put32(desk, row, bp)
+            put32(desk, row + 4, bp / 4294967296)
+            put32(desk, row + 8, 0)
+            put32(desk, row + 12, 0)
+            i = i + 1
+        }
+        let j = 0
+        while j < 128 {
+            xmwrite(desk, 20992 + j * 4, 0)
+            j = j + 1
+        }
+        let rah = xmread(desk, 21508)
+        if andmask(rah, 2147483648) == 0 {
+            rah = rah + 2147483648
+        }
+        xmwrite(desk, 21508, rah)
+        let rp = netphys(desk, b)
+        xmwrite(desk, 10240, rp)
+        xmwrite(desk, 10244, rp / 4294967296)
+        xmwrite(desk, 10248, 256)
+        xmwrite(desk, 10256, 0)
+        xmwrite(desk, 10264, 15)
+        let tp = netphys(desk, b + 256)
+        xmwrite(desk, 14336, tp)
+        xmwrite(desk, 14340, tp / 4294967296)
+        xmwrite(desk, 14344, 128)
+        xmwrite(desk, 14352, 0)
+        xmwrite(desk, 14360, 0)
+        xmwrite(desk, 1040, 10496010)
+        xmwrite(desk, 1024, 262394)
+        xmwrite(desk, 256, 32770)
+        put32(desk, 64, 0)
+        put32(desk, 56, 1)
+    }
+}
+
+// Builds the one asking this stone makes and hands
+// it to the card: a broadcast call in the wire's
+// address-asking kind — who holds the number
+// 10.0.2.2, the near end of the road out (the
+// bench peer's number). The packet is the wire's
+// least whole size, sixty bytes: the call's
+// heading (the broadcast address, our own address,
+// the asking kind's number 8 then 6), then the
+// asking's body in the wire's own order — the kind
+// of the addresses, their lengths, the asking word
+// (0 then 1), our card address and our number
+// (10.0.2.15), the asked-for's card address left
+// empty (that emptiness is the asking), and the
+// asked-for number. The sending row is laid at the
+// ring's tail: the buffer's place, and the length
+// word — sixty, with the command letter 9 standing
+// at the row's eleventh byte (the packet ends here;
+// tell me when it is sent) — its standing word
+// wiped first; then the card's tail is moved past
+// it, and the card sends. The sent reckoning at
+// field 40 is moved: the packet was handed to the
+// card, and the card's sending is not doubted —
+// the proof of the sending is the answer.
+make netsendarp(desk: bytes) {
+    let b = get32(desk, 24)
+    let buf = b + 33280
+    xzero(desk, buf, 60)
+    let i = 0
+    while i < 6 {
+        desk[buf + i] = 255
+        desk[buf + 6 + i] = netmacbyte(desk, i)
+        i = i + 1
+    }
+    desk[buf + 12] = 8
+    desk[buf + 13] = 6
+    desk[buf + 14] = 0
+    desk[buf + 15] = 1
+    desk[buf + 16] = 8
+    desk[buf + 17] = 0
+    desk[buf + 18] = 6
+    desk[buf + 19] = 4
+    desk[buf + 20] = 0
+    desk[buf + 21] = 1
+    i = 0
+    while i < 6 {
+        desk[buf + 22 + i] = netmacbyte(desk, i)
+        i = i + 1
+    }
+    desk[buf + 28] = 10
+    desk[buf + 29] = 0
+    desk[buf + 30] = 2
+    desk[buf + 31] = 15
+    desk[buf + 38] = 10
+    desk[buf + 39] = 0
+    desk[buf + 40] = 2
+    desk[buf + 41] = 2
+    let tail = get32(desk, 64)
+    let row = b + 256 + tail * 16
+    let bp = netphys(desk, buf)
+    put32(desk, row, bp)
+    put32(desk, row + 4, bp / 4294967296)
+    put32(desk, row + 8, 150995004)
+    put32(desk, row + 12, 0)
+    let nt = tail + 1
+    if nt == 8 {
+        nt = 0
+    }
+    put32(desk, 64, nt)
+    xmwrite(desk, 14360, nt)
+    put32(desk, 40, get32(desk, 40) + 1)
+}
+
+// Looks over the receiving rows for a whole packet
+// the card has laid and this road has not yet
+// reckoned (field 60 keeps the reckoned rows as
+// bits): each new whole packet moves the heard
+// reckoning at field 44, and is read for what it
+// is. The answer to our asking is known by its
+// marks: the asking kind's number in the heading
+// (bytes 12 and 13: 8 then 6), the answering word
+// in the body (bytes 20 and 21: 0 then 2), and the
+// answerer's number the very one we asked for
+// (bytes 28 to 31: 10, 0, 2, 2). When it is found,
+// the answerer's card address — the body's sender
+// place, bytes 22 to 27 — is kept at fields 32 and
+// 36, the asking's standing is set to answered,
+// and 1 is given back. Anything else is reckoned
+// and passed by, and 0 is given back.
+make netpoll(desk: bytes) -> number {
+    let b = get32(desk, 24)
+    let seen = get32(desk, 60)
+    let i = 0
+    while i < 16 {
+        let bit = 1
+        let k = 0
+        while k < i {
+            bit = bit * 2
+            k = k + 1
+        }
+        if andmask(seen, bit) == 0 {
+            if andmask(desk[b + i * 16 + 12], 1) == 1 {
+                seen = seen + bit
+                put32(desk, 60, seen)
+                put32(desk, 44, get32(desk, 44) + 1)
+                let buf = b + 512 + i * 2048
+                if desk[buf + 12] == 8 {
+                    if desk[buf + 13] == 6 {
+                        if desk[buf + 20] == 0 {
+                            if desk[buf + 21] == 2 {
+                                if desk[buf + 28] == 10 {
+                                    if desk[buf + 29] == 0 {
+                                        if desk[buf + 30] == 2 {
+                                            if desk[buf + 31] == 2 {
+                                                put32(desk, 32, desk[buf + 22] + desk[buf + 23] * 256 + desk[buf + 24] * 65536 + desk[buf + 25] * 16777216)
+                                                put32(desk, 36, desk[buf + 26] + desk[buf + 27] * 256)
+                                                put32(desk, 28, 1)
+                                                give 1
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        i = i + 1
+    }
+    give 0
+}
+
+// The whole asking, as the word 'net' makes it:
+// the rings laid if they do not stand, the asking
+// handed to the card, and the wire watched for the
+// answer within a bound of three hundred
+// heartbeats — the bench peer answers in a breath,
+// and a wire with nothing on it is not waited on
+// past the bound. The asking's standing is set
+// before the watching: answered (1) if the answer
+// came, nothing answered (2) if the bound ran out.
+// Gives back 1 when an answer came, 0 when not —
+// and 0 at once when no card stands.
+make netask(desk: bytes) -> number {
+    if netfound(desk) == 0 {
+        give 0
+    }
+    netrings(desk)
+    put32(desk, 28, 2)
+    netsendarp(desk)
+    let w = 0
+    while w < 300 {
+        if netpoll(desk) == 1 {
+            give 1
+        }
+        usbwait(1)
+        w = w + 1
+    }
+    give 0
+}
+
+// ---- the tellings the word 'net' asks after ----
+
+// The asking's standing: 0 when it has never been
+// made, 1 when it was answered, 2 when it was made
+// and nothing answered.
+make netaskstanding(desk: bytes) -> number {
+    give get32(desk, 28)
+}
+
+// One byte of the answerer's card address, counting
+// from 0: the low four stand in the desk at 32, the
+// high two in the desk at 36 — netmacbyte's shape,
+// over the answerer's keeping.
+make netfrombyte(desk: bytes, idx: number) -> number {
+    let v = get32(desk, 32)
+    let i = idx
+    if idx >= 4 {
+        v = get32(desk, 36)
+        i = idx - 4
+    }
+    while i > 0 {
+        v = v / 256
+        i = i - 1
+    }
+    give lobyte(v)
+}
+
+// The answerer's card address told whole, in the
+// same six two-figure groups the card's own
+// address is told in.
+make netfromtext(desk: bytes) {
+    give netpair(netfrombyte(desk, 0)) + " " + netpair(netfrombyte(desk, 1)) + " " + netpair(netfrombyte(desk, 2)) + " " + netpair(netfrombyte(desk, 3)) + " " + netpair(netfrombyte(desk, 4)) + " " + netpair(netfrombyte(desk, 5))
+}
+
+// Packets handed to the card since the rising.
+make netsentcount(desk: bytes) -> number {
+    give get32(desk, 40)
+}
+
+// Whole packets received since the rising.
+make netheardcount(desk: bytes) -> number {
+    give get32(desk, 44)
 }
