@@ -14,6 +14,9 @@
 #   build/calculator.feather — the calculator feather
 #                        (Stone 30), built the same way again,
 #                        riding as its own module beside them.
+#   build/face.feather — the face feather (Stone 64),
+#                        built the same way again, riding
+#                        as its own module beside them.
 #
 # The compiler is Nifla's own `niflac`; it stays in the Nifla
 # repository and is never copied into this one. NIFLA_REPO names
@@ -112,6 +115,12 @@ if [ -f src/welcome-feather.nifla ]; then
     # received through the same door.
     "$NIFLA_REPO/niflac" --bare --guest --feather src/calculator-feather.nifla -o build/calculator.feather
     echo "Built build/calculator.feather (the calculator feather, with its card)"
+    # The face feather (Stone 64): a fourth feather, built
+    # the same way — its own source, its own card, laid on
+    # the disc as its own module (face.fea) and received
+    # through the same door.
+    "$NIFLA_REPO/niflac" --bare --guest --feather src/face-feather.nifla -o build/face.feather
+    echo "Built build/face.feather (the face feather, with its card)"
     # The one small module that still rides beside it on the
     # disc: the settings (Stone 4). The feather's card is no
     # longer a module of its own — it stands at the feather's

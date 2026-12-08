@@ -6537,6 +6537,157 @@ own hand, and the picture's row standing
 in the files list at his stroke's end —
 is still to come.
 
+### Stone 64 — Feathers With Faces
+
+Tyler named this stone "Feathers With
+Faces": a feather that shows its OWN face —
+it paints its own window content — and
+answers keys, proved on the bench. A fourth
+feather rides the disc now, the face feather
+(`src/face-feather.nifla`, its own module,
+face.fea, its own card at its own head),
+received through the same feather door as
+its sisters, told apart by the name on its
+card (facemark in `src/featherdoor.nifla`).
+
+The name is Tyler's; the door is the one
+that stands. The record, stated plainly,
+because the stone's first sketch imagined
+another: there is NO int 0x80 service door
+in this system — no guest tool emits the
+instruction, and vector 128 of the host's
+interrupt table is the runtime's do-nothing
+stub. This stone did NOT build one. The
+feather works through the feather door as
+it has stood since Stone 5: a card-checked
+call at the doorstep (0x200000), the host
+carrying each key across the desk as a
+number. A real interrupt door is language
+work in the Nifla repository, and — host
+and feather sharing one privilege level
+and one memory — would add no isolation
+over the call it replaced.
+
+The build. The feather paints into the
+EXISTING feather window's cellblock — no
+new window: the region the welcome feather
+shows (rows 15–19, cols 14–65 of the
+block), in the same white on green. The
+two feathers share the window and the
+block; each one's opening visit repaints
+its own rows whole. Its gifts: gift 1, the
+opening visit, paints its whole face —
+its name ("I am the face feather."), its
+invitation ("Press a letter and I will
+answer."), its answer line standing at
+"No letter yet.", its count line at none
+answered — and lays its keeping fresh.
+Gift 2000 plus a letter's byte is a key
+visit: the answer line names the letter
+("You pressed: X") and the count line
+grows by one. The keeping lives in the
+painted cells, as the Paint and Calculator
+feathers keep theirs, because
+placefeather wipes the doorstep and the
+heap is fresh each visit: row 0 of the
+block, a row no window shows, holds the
+count at column 0 and the last letter at
+column 1. (One small deviation from the
+sketch, recorded here: the count is kept
+as the count itself in its byte — the
+Calculator feather's way of keeping a
+number in a cell — not as a figure, so
+the count stands true past nine letters;
+the last letter stands as its byte, as
+sketched.)
+
+The door's routing grew one mark and one
+branch: facemark in the door library, and
+in the main body's module-lifting loop a
+facemark branch standing BEFORE the
+welcome else — an unrecognized carded
+feather otherwise falls through and is
+treated as the welcome feather, and a face
+module routed there would have been
+received as its sister. faceimg and
+facegot keep the lifted module beside
+their sisters, and the lift itself grew a
+fifth module's addresses (s4, l4): both
+doormen now lay a five-entry module table
+— the BIOS doorman stages face.fea at
+0x18000, in the free ground above the
+calculator feather's claim and below the
+stack's top, its 8 KiB claim inside no
+other stage's claim, and build-iso.sh's
+stage check guards the new stage with the
+rest; the EFI doorman reads, lays, and
+tables the fifth module the same way.
+
+The host's carrying: the word `face`
+(commands.nifla's kind 27) sets faceask =
+1, and a receiving at the loop's end,
+cloned from the welcome feather's, runs
+the visit through the door with the
+feather window's own block named as its
+screen, sets the window's visited
+standing, and repaints window 2 the way
+the welcome road does. A host standing,
+faceactive, is set when the face feather's
+opening visit stands, and cleared when
+the welcome feather visits or the feather
+window closes (by Escape or by its close
+mark). The key diversion stands in the
+typing's letter branch beside the
+editor's and the naming's: gated on the
+face of light, the feather window forward
+(the desk's 180 standing at 2), and
+faceactive, it resolves the letter by the
+existing charFor under the shifts and Caps
+Lock as they stand, sets faceask = 2000 +
+the letter's byte (textbyte(ch, 0)), and
+lets the letter go no further — never to
+the typing line. Every other key and road
+is untouched, and on the text face the
+word `face` answers as its window-bound
+sisters' words do: this face has no
+windows to open.
+
+The proof (`prove-stone64.sh`, one boot
+off the shipped disc at the BIOS door,
+the featherpaint harness's letter-decoding)
+passes whole, twelve checks: the desktop
+drawn; the face shown, and decoded letter
+by letter as the FEATHER's own painting —
+its name and invitation read true, its
+answer line at "No letter yet.", its
+count at 0; a sent `a` answered in the
+painting ("You pressed: a", the count at
+1); a sent `b` answered in its turn
+("You pressed: b", the count at 2) — which
+can only happen if the keeping survived
+in the cells across two separately
+card-checked visits; Escape closing the
+window, its green panel gone; and `hello`
+typed after, answered in the terminal
+exactly as always — the diversion fully
+gated, leaving no trace when the face is
+not forward. The companions were run
+whole after the change: prove-stone5
+passes (fourteen checks across its boots)
+and the featherpaint proof passes whole
+(nine checks). prove-stone30 is reported
+as it stands: fifty checks pass and its
+last two fail — the start menu's
+Calculator choice, whose reckoning went
+stale as the menu grew — the same result
+the unmodified tree gives, control-verified
+and recorded at Stone 63; it is not this
+stone's regression, and this stone does
+not fix it.
+
+Bench-proved only; Tyler's witness still
+to come.
+
 ## The EFI door verified (November 24, 2026)
 
 The disc has carried two doors since it was first

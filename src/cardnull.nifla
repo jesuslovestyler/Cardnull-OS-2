@@ -5887,7 +5887,7 @@ make layplaces(desk) {
 // (the discipline bootmods.nifla's note tells in full).
 // First the module
 // table's addresses, into plain numbers — the disc carries
-// four modules; up to four are read.
+// five modules since Stone 64; up to five are read.
 let nmods = modcount()
 let s0 = 0
 let l0 = 0
@@ -5897,6 +5897,8 @@ let s2 = 0
 let l2 = 0
 let s3 = 0
 let l3 = 0
+let s4 = 0
+let l4 = 0
 if nmods > 0 {
     s0 = modstart(0)
     l0 = modend(0) - s0
@@ -5912,6 +5914,10 @@ if nmods > 2 {
 if nmods > 3 {
     s3 = modstart(3)
     l3 = modend(3) - s3
+}
+if nmods > 4 {
+    s4 = modstart(4)
+    l4 = modend(4) - s4
 }
 
 // In the same first breath, the loader's answer to the
@@ -5948,6 +5954,7 @@ while mi < nmods {
     if mi == 1 { s = s1  l = l1 }
     if mi == 2 { s = s2  l = l2 }
     if mi == 3 { s = s3  l = l3 }
+    if mi == 4 { s = s4  l = l4 }
     if l == 512 {
         let blk = makebytes(512)
         let c = modcopyfrom(s, l, blk)
@@ -5975,6 +5982,8 @@ let paintimg = makebytes(0)
 let paintgot = 0
 let calcimg = makebytes(0)
 let calcgot = 0
+let faceimg = makebytes(0)
+let facegot = 0
 let mi2 = 0
 while mi2 < nmods {
     let s = 0
@@ -5983,23 +5992,31 @@ while mi2 < nmods {
     if mi2 == 1 { s = s1  l = l1 }
     if mi2 == 2 { s = s2  l = l2 }
     if mi2 == 3 { s = s3  l = l3 }
+    if mi2 == 4 { s = s4  l = l4 }
     if l > 19 {
         if l <= 525312 {
             let blk = makebytes(l)
             let c = modcopyfrom(s, l, blk)
             if feathermark(blk, c) {
-                // Three feathers ride the disc since
-                // Stone 30, told apart by the name on
+                // Four feathers ride the disc since
+                // Stone 64, told apart by the name on
                 // the card: the paint feather (its card
-                // names it — paintmark) and the
-                // calculator feather (calcmark) are kept
-                // apart, and every other carded feather
-                // is the welcome feather the word
-                // 'feather' receives, as it always has
-                // been. The name only routes the module;
-                // each feather is still let in by its
-                // own card's reckoning at the door, or
-                // not at all.
+                // names it — paintmark), the calculator
+                // feather (calcmark), and the face
+                // feather (facemark) are kept apart, and
+                // every other carded feather is the
+                // welcome feather the word 'feather'
+                // receives, as it always has been. The
+                // face feather's branch MUST stand here,
+                // before the welcome else: an
+                // unrecognized carded feather falls
+                // through to the welcome feather, and a
+                // face module routed there would be
+                // received as its sister and paint the
+                // wrong face. The name only routes the
+                // module; each feather is still let in
+                // by its own card's reckoning at the
+                // door, or not at all.
                 if paintmark(blk, c) {
                     paintimg = blk
                     paintgot = c
@@ -6008,8 +6025,13 @@ while mi2 < nmods {
                         calcimg = blk
                         calcgot = c
                     } else {
-                        featherimg = blk
-                        feathergot = c
+                        if facemark(blk, c) {
+                            faceimg = blk
+                            facegot = c
+                        } else {
+                            featherimg = blk
+                            feathergot = c
+                        }
                     }
                 }
             }
@@ -6689,6 +6711,22 @@ let paintask = 0
 // asking below carries in. The one receiving below
 // serves every asking, as the paint feather's does.
 let calcask = 0
+// The face feather's asking (Stone 64): 0 when no visit
+// is owed; otherwise the gift the next visit carries
+// across the desk — 1 for the opening visit the word
+// 'face' asks for, or 2000 plus a typed letter's byte
+// for a letter the typing's diversion below carries in
+// while the feather's face stands forward. The one
+// receiving below serves every asking, as its sisters'
+// receivings do. 'faceactive' is the face's standing:
+// 1 while the face feather's face is the one standing
+// in the feather window — set when its opening visit
+// stands, cleared when the welcome feather visits or
+// the feather window closes, for the two feathers share
+// the window and its block, and the typing's letters
+// are the face's only while its own face stands there.
+let faceask = 0
+let faceactive = 0
 // The files window's owing (Stone 47): 1 when a paint
 // stroke's press visits have changed the kept
 // picture's standing — the files window's list's own
@@ -8296,6 +8334,29 @@ while true {
                         ansrow = printline(ansrow, "This face has no windows to open.", pix, pixdesk)
                     }
                 }
+                if kind == 27 {
+                    // 'face': the face feather is asked
+                    // for — its opening visit, gift 1 —
+                    // through the door below, where the
+                    // letters typed while its face stands
+                    // forward meet the same receiving
+                    // (Stone 64). The feather paints in
+                    // the feather window it shares with
+                    // the welcome feather; the receiving
+                    // opens that window and brings it
+                    // forward, as the welcome feather's
+                    // receiving does. The asking stands
+                    // whether the visit then stands or is
+                    // refused, as its sisters' askings
+                    // have always stood. The text face has
+                    // no windows, and says so in plain
+                    // words, as for 'welcome'.
+                    if pix == 1 {
+                        faceask = 1
+                    } else {
+                        ansrow = printline(ansrow, "This face has no windows to open.", pix, pixdesk)
+                    }
+                }
                 if kind == 22 {
                     // 'terminal': the terminal window is
                     // opened and brought forward (Stone
@@ -8546,6 +8607,12 @@ while true {
                             }
                             if fr == 2 {
                                 pset(pixdesk, 176, 0)
+                                // The feather window closes
+                                // (Stone 64): the face
+                                // feather's standing is
+                                // cleared with it, as at the
+                                // close mark below.
+                                faceactive = 0
                                 if pget(pixdesk, 172) == 1 {
                                     pset(pixdesk, 180, 1)
                                 } else {
@@ -9359,6 +9426,39 @@ while true {
                                 }
                             }
                         }
+                        // While the face feather's face
+                        // stands forward in the feather
+                        // window (Stone 64), the letter is
+                        // carried to the feather instead —
+                        // as a visit owed, gift 2000 plus
+                        // the letter's byte, resolved
+                        // under the same shifts and Caps
+                        // Lock as every road here — and it
+                        // goes no further: never into the
+                        // draft, the name, or the typing
+                        // line. The gate is the whole
+                        // gate: the face of light, the
+                        // feather window forward (the
+                        // forward reckoning, 180, is 2),
+                        // and the face feather's own
+                        // standing — so when the welcome
+                        // feather's face stands in the
+                        // window, or the window stands
+                        // closed or not forward, the
+                        // letter is the typing's, exactly
+                        // as it always has been, and the
+                        // diversion leaves no trace.
+                        let facewrite = 0
+                        if pix == 1 {
+                            if pget(pixdesk, 180) == 2 {
+                                if faceactive == 1 {
+                                    facewrite = 1
+                                }
+                            }
+                        }
+                        if facewrite == 1 {
+                            faceask = 2000 + textbyte(ch, 0)
+                        } else {
                         if nmwrite == 1 {
                             let nmcap = 19
                             if pget(pixdesk, 376) == 3 {
@@ -9397,6 +9497,7 @@ while true {
                                 klen = klen + 1
                             }
                             drawtyping(buildline(keys, keymod, 0, klen), pix, pixdesk)
+                        }
                         }
                         }
                     }
@@ -10209,6 +10310,7 @@ while true {
                                                 if cyp >= gy * cellpx {
                                                     if cyp < (gy + 1) * cellpx {
                                                         pset(pixdesk, 176, 0)
+                                                        faceactive = 0
                                                         if pget(pixdesk, 180) == 2 {
                                                             if pget(pixdesk, 172) == 1 {
                                                                 pset(pixdesk, 180, 1)
@@ -12812,6 +12914,13 @@ while true {
             pset(pixdesk, 460, shieldout)
         }
         if how == 3 {
+            // The welcome feather's face stands in the
+            // window now (Stone 64): the face feather's
+            // standing is cleared, for the two feathers
+            // share the window and its block, and the
+            // typing's letters are the face's only while
+            // its own face stands there.
+            faceactive = 0
             if pix == 1 {
                 // The visit stands in the feather's window
                 // now (Stone 14): the window's painting
@@ -13181,6 +13290,126 @@ while true {
             if chow == 3 {
                 if cgift == 1 {
                     ansrow = printline(ansrow, "The calculator feather visited. Press its keys to reckon.", pix, pixdesk)
+                }
+            }
+        }
+    }
+
+    // A face feather visit owed — the opening visit the
+    // word 'face' asked for, or a letter the typing's
+    // diversion carried in (Stone 64) — is received here,
+    // through the same door and the same reckoning as its
+    // sisters' visits: the face feather's own card is
+    // read and its bytes reckoned on EVERY visit, and
+    // only a whole feather is laid at the doorstep and
+    // called, with the gift the asking carries and the
+    // feather window's own cells named as its screen —
+    // the SAME block the welcome feather paints, for the
+    // two feathers share the window, and each opening
+    // visit repaints its own rows whole. A visit that
+    // stands leaves the feather's painting in those
+    // cells: the opening visit its whole face, a key
+    // visit its answer and count lines, the count itself
+    // kept in the cells between visits by the feather.
+    // The opening visit opens the feather's window and
+    // brings it forward, as the welcome feather's
+    // receiving does, and sets the face's standing, which
+    // the welcome feather's visit and the window's
+    // closing clear. A refusal is sounded and said in
+    // plain words, exactly as its sisters' refusals are.
+    // (Letters are carried only once an opening visit has
+    // stood — the diversion's gate keeps that — so a disc
+    // whose face feather is refused hears the refusal
+    // once, at its asking, and not once a letter.)
+    if faceask != 0 {
+        let fgift = faceask
+        faceask = 0
+        let foldfwd = 0
+        if pix == 1 {
+            foldfwd = pget(pixdesk, 180)
+            if fgift == 1 {
+                pset(pixdesk, 176, 1)
+                pset(pixdesk, 180, 2)
+            }
+        }
+        let fpaintbase = 753664
+        if pix == 1 {
+            fpaintbase = blockaddr(cellblock)
+        }
+        let fhow = runfeather(faceimg, facegot, fpaintbase, fgift)
+        // The door's reckoning (Stone 42), as at the
+        // welcome feather's receiving.
+        if fhow == 3 {
+            shieldin = shieldin + 1
+        }
+        if fhow == 2 {
+            shieldout = shieldout + 1
+        }
+        if pix == 1 {
+            pset(pixdesk, 456, shieldin)
+            pset(pixdesk, 460, shieldout)
+        }
+        if fhow == 3 {
+            if pix == 1 {
+                // The visit stands in the feather's
+                // window now: the window's painting shows
+                // the cells the feather painted, and keeps
+                // showing them.
+                pset(pixdesk, 184, 1)
+                if fgift == 1 {
+                    // The face feather's face is the one
+                    // standing in the window: the typing's
+                    // letters are its own from here, until
+                    // the welcome feather visits or the
+                    // window closes.
+                    faceactive = 1
+                    // The opening visit (Stone 35's road,
+                    // as the welcome feather's): the visit
+                    // changed only the feather window's
+                    // cells, and its coming forward changed
+                    // the window it took the forward place
+                    // from — the region road over the two
+                    // of them repaints exactly that, and
+                    // the bar's chips are painted again
+                    // (Stone 39), as at the welcome
+                    // feather's receiving.
+                    layroadwins(pixdesk, 2, foldfwd)
+                    paintregion(pixdesk, cellblock, notesblock)
+                    paintchips(pixdesk)
+                } else {
+                    // A key visit (Stone 47's road, as the
+                    // calculator's presses): the window is
+                    // painted again directly, by its own
+                    // painter, when it stands forward — a
+                    // key visit is received only in its
+                    // window, and the window's painting is
+                    // opaque and complete. A visit received
+                    // while the window does not stand
+                    // forward keeps the road.
+                    if pget(pixdesk, 180) == 2 {
+                        pset(pixdesk, 400, 2)
+                        callpainter(pixdesk, cellblock, notesblock)
+                    } else {
+                        layroadwins(pixdesk, 2, 0)
+                        paintregion(pixdesk, cellblock, notesblock)
+                    }
+                }
+            }
+        }
+        if fhow == 1 {
+            refusenote()
+            ansrow = printline(ansrow, "There is no face feather on this disc to visit.", pix, pixdesk)
+        }
+        if fhow == 2 {
+            refusenote()
+            ansrow = printline(ansrow, "The face feather on this disc is not whole, so it was not let in.", pix, pixdesk)
+        }
+        if fhow == 3 {
+            if fgift == 1 {
+                if pix == 1 {
+                    ansrow = printline(ansrow, "The face feather visited. Press a letter and it will answer.", pix, pixdesk)
+                } else {
+                    writeat(21, 2, "The face feather visited. Press a letter and it will answer.", 7)
                 }
             }
         }

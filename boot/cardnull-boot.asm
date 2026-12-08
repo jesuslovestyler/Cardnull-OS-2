@@ -11,13 +11,13 @@
 #      disc services (int 13h, the extended read), walking
 #      the ISO9660 filesystem from the primary volume
 #      descriptor: root directory, then BOOT, then the
-#      five files — CARDNULL.ELF, SETTINGS.BIN,
-#      FEATHER.FEA, PAINT.FEA, CALC.FEA — each staged in
-#      low memory.
+#      six files — CARDNULL.ELF, SETTINGS.BIN,
+#      FEATHER.FEA, PAINT.FEA, CALC.FEA, FACE.FEA — each
+#      staged in low memory.
 #   2. It asks the machine its memory map (int 15h, E820)
 #      and lays the multiboot information down: the map,
 #      the memory figures, and a module table for the
-#      four modules that ride with the system.
+#      five modules that ride with the system.
 #   3. When the system's own header asks for a picture
 #      screen (the multiboot video request, Stone 9), it
 #      sets the matching VESA mode with its linear
@@ -71,7 +71,7 @@
 #   0x1000  one disc sector, read and re-read
 #   0x2000  the VESA information blocks
 #   0x4000  the multiboot information
-#   0x4400  the module table (four entries)
+#   0x4400  the module table (five entries)
 #   0x4800  the memory map, as the BIOS gave it
 #   0x7C00  this loader (its stack grows down from here)
 #   0x10000 the settings module, staged (up to 2 KiB)
@@ -86,6 +86,12 @@
 #           the third feather, its own card at its own
 #           head, received through the same door), its
 #           16 KiB claim ending at 0x18000
+#   0x18000 the face feather, staged (Stone 64: the
+#           fourth feather, its own card at its own head,
+#           received through the same door), its 8 KiB
+#           claim ending at 0x1A000 — in the free ground
+#           above the calculator's claim, below the
+#           stack's top, inside no other stage's claim
 #   0x1F000 the protected-mode stack's top (Stone 43:
 #           tucked into the free ground between the
 #           module stages and the system stage — see the
@@ -243,7 +249,7 @@
 # proved its own road: by the running kernel standing
 # byte-identical to its file.
 # and on the far side of the step into protected mode:
-#   0x300000 the four modules, laid in a row
+#   0x300000 the five modules, laid in a row
 #
 # Assembled flat and linked at 0x7C00 by build-iso.sh.
 
@@ -369,7 +375,7 @@ base_known:
     mov eax, [found_len]
     mov [dir_len], eax
 
-    # The five files, each staged.
+    # The six files, each staged.
     mov si, offset name_kernel
     call find_in_dir
     jc fail_files
@@ -414,6 +420,15 @@ base_known:
     jc fail_disc
     mov eax, [found_len]
     mov [calc_len], eax
+
+    mov si, offset name_face
+    call find_in_dir
+    jc fail_files
+    mov edi, 0x18000
+    call stage_file
+    jc fail_disc
+    mov eax, [found_len]
+    mov [face_len], eax
 
     # ---- the memory map (int 15h, E820) ----
     # Each entry is laid in the multiboot shape: a size
@@ -504,13 +519,13 @@ info_flags_done:
     mov eax, 0
     mov ax, [mem_upper_kb]
     mov dword ptr [0x4008], eax
-    mov dword ptr [0x4014], 4          # mods_count (+20)
+    mov dword ptr [0x4014], 5          # mods_count (+20)
     mov dword ptr [0x4018], 0x4400     # mods_addr (+24)
     mov eax, [mmap_count]
     imul eax, 24
     mov dword ptr [0x402C], eax        # mmap_length (+44)
     mov dword ptr [0x4030], 0x4800     # mmap_addr (+48)
-    # The module table: four entries of start, end, and
+    # The module table: five entries of start, end, and
     # two quiet words. The modules are laid at 0x300000
     # on the far side; their lengths are known now.
     mov eax, 0x300000
@@ -534,6 +549,11 @@ info_flags_done:
     mov dword ptr [0x4434], eax
     mov dword ptr [0x4438], 0
     mov dword ptr [0x443C], 0
+    mov dword ptr [0x4440], eax
+    add eax, [face_len]
+    mov dword ptr [0x4444], eax
+    mov dword ptr [0x4448], 0
+    mov dword ptr [0x444C], 0
     # The picture grant's fields, when there is one.
     cmp dword ptr [video_ok], 0
     je info_done
@@ -988,6 +1008,9 @@ ph_done:
     mov esi, 0x14000
     mov ecx, [calc_len]
     rep movsb
+    mov esi, 0x18000
+    mov ecx, [face_len]
+    rep movsb
 
     # Hand over.
     mov eax, dword ptr [0x20000 + 24]   # the entry
@@ -1072,6 +1095,8 @@ paint_len:
     .long 0
 calc_len:
     .long 0
+face_len:
+    .long 0
 mmap_count:
     .long 0
 mem_upper_kb:
@@ -1131,6 +1156,8 @@ name_paint:
     .asciz "PAINT.FEA"
 name_calc:
     .asciz "CALC.FEA"
+name_face:
+    .asciz "FACE.FEA"
 
 msg_services:
     .asciz "Cardnull could not start: this machine's disc services are not the extended kind it needs."

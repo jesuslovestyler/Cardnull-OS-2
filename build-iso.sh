@@ -14,6 +14,9 @@
 #   /boot/calc.fea        the calculator feather (Stone 30),
 #                         its own module with its own card,
 #                         received through the same door
+#   /boot/face.fea        the face feather (Stone 64),
+#                         its own module with its own card,
+#                         received through the same door
 #   /boot/boot.img        the BIOS boot image: Cardnull's
 #                         own bootloader (Stone 11 —
 #                         boot/cardnull-boot.asm)
@@ -63,7 +66,7 @@
 #
 # Overrides (used by prove-iso.sh to lay variant discs):
 #   ISO_OUT, KERNEL_FILE, SETTINGS_FILE, FEATHER_FILE,
-#   PAINT_FILE, CALC_FILE
+#   PAINT_FILE, CALC_FILE, FACE_FILE
 
 set -e
 cd "$(dirname "$0")"
@@ -76,10 +79,11 @@ SETTINGS_FILE="${SETTINGS_FILE:-build/settings.bin}"
 FEATHER_FILE="${FEATHER_FILE:-build/welcome.feather}"
 PAINT_FILE="${PAINT_FILE:-build/paint.feather}"
 CALC_FILE="${CALC_FILE:-build/calculator.feather}"
+FACE_FILE="${FACE_FILE:-build/face.feather}"
 
 # The stage check (Stone 41): the BIOS doorman stages the
 # system file entire at 0x20000 (Stone 43's laying), the
-# four modules on the low ground below it, and works in
+# five modules on the low ground below it, and works in
 # protected mode on a stack whose top stands at 0x1F000
 # (boot/cardnull-boot.asm's own map tells the laying).
 # Stone 41's growth
@@ -109,6 +113,9 @@ SET_BASE=65536;  SET_SPAN=2048    # 0x10000, 2 KiB
 FEA_BASE=67584;  FEA_SPAN=6144    # 0x10800, 6 KiB
 PNT_BASE=73728;  PNT_SPAN=8192    # 0x12000, 8 KiB
 CAL_BASE=81920;  CAL_SPAN=16384   # 0x14000, 16 KiB
+FAC_BASE=98304;  FAC_SPAN=8192    # 0x18000, 8 KiB (Stone 64: the free
+                                  # ground above the calculator's
+                                  # stage, below the stack's top)
 SYS_SIZE=$(wc -c < "$KERNEL_FILE")
 SYS_END=$(( SYS_BASE + SYS_SIZE ))
 stage_fail() {
@@ -165,6 +172,7 @@ check_stage "settings"        "$SET_BASE" "$SET_SPAN" "$SETTINGS_FILE"
 check_stage "feather"         "$FEA_BASE" "$FEA_SPAN" "$FEATHER_FILE"
 check_stage "paint feather"   "$PNT_BASE" "$PNT_SPAN" "$PAINT_FILE"
 check_stage "calculator feather" "$CAL_BASE" "$CAL_SPAN" "$CALC_FILE"
+check_stage "face feather"    "$FAC_BASE" "$FAC_SPAN" "$FACE_FILE"
 # The stages among themselves.
 stages_meet() {
     _ab="$1"; _ae=$(( $1 + $2 )); _bb="$3"; _be=$(( $3 + $4 ))
@@ -175,7 +183,11 @@ if stages_meet "$SET_BASE" "$SET_SPAN" "$FEA_BASE" "$FEA_SPAN" ||
    stages_meet "$SET_BASE" "$SET_SPAN" "$CAL_BASE" "$CAL_SPAN" ||
    stages_meet "$FEA_BASE" "$FEA_SPAN" "$PNT_BASE" "$PNT_SPAN" ||
    stages_meet "$FEA_BASE" "$FEA_SPAN" "$CAL_BASE" "$CAL_SPAN" ||
-   stages_meet "$PNT_BASE" "$PNT_SPAN" "$CAL_BASE" "$CAL_SPAN"; then
+   stages_meet "$PNT_BASE" "$PNT_SPAN" "$CAL_BASE" "$CAL_SPAN" ||
+   stages_meet "$SET_BASE" "$SET_SPAN" "$FAC_BASE" "$FAC_SPAN" ||
+   stages_meet "$FEA_BASE" "$FEA_SPAN" "$FAC_BASE" "$FAC_SPAN" ||
+   stages_meet "$PNT_BASE" "$PNT_SPAN" "$FAC_BASE" "$FAC_SPAN" ||
+   stages_meet "$CAL_BASE" "$CAL_SPAN" "$FAC_BASE" "$FAC_SPAN"; then
     stage_fail "two module stages stand inside one another's ground"
 fi
 
@@ -203,6 +215,7 @@ cp "$SETTINGS_FILE" "$WORK/root/boot/settings.bin"
 cp "$FEATHER_FILE" "$WORK/root/boot/feather.fea"
 cp "$PAINT_FILE" "$WORK/root/boot/paint.fea"
 cp "$CALC_FILE" "$WORK/root/boot/calc.fea"
+cp "$FACE_FILE" "$WORK/root/boot/face.fea"
 
 # The BIOS door: Cardnull's own bootloader (Stone 11),
 # assembled from boot/cardnull-boot.asm and linked flat at
@@ -244,6 +257,7 @@ cp "$SETTINGS_FILE" "$WORK/esp/boot/settings.bin"
 cp "$FEATHER_FILE" "$WORK/esp/boot/feather.fea"
 cp "$PAINT_FILE" "$WORK/esp/boot/paint.fea"
 cp "$CALC_FILE" "$WORK/esp/boot/calc.fea"
+cp "$FACE_FILE" "$WORK/esp/boot/face.fea"
 dd if=/dev/zero of="$WORK/root/boot/efi.img" bs=1M count=8 2>/dev/null
 mformat -i "$WORK/root/boot/efi.img" ::
 mcopy -i "$WORK/root/boot/efi.img" -s "$WORK/esp/EFI" ::

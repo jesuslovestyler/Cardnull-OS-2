@@ -107,6 +107,14 @@
 //       forward ('tunes'; the window is the face of
 //       light's, Stone 51, and the doing is the main
 //       body's)
+//  27 — the face feather is asked for ('face'; the
+//       receiving through the door is the main body's,
+//       Stone 64 — the word asks for the feather's
+//       opening visit in the feather window it shares
+//       with the welcome feather, and while its face
+//       stands forward the typing's letters are carried
+//       to it as further visits, as the paint feather's
+//       presses are)
 make wordkind(word) {
     if word == "" {
         give 0
@@ -188,6 +196,9 @@ make wordkind(word) {
     }
     if word == "tunes" {
         give 26
+    }
+    if word == "face" {
+        give 27
     }
     give 1
 }
