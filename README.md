@@ -8005,3 +8005,115 @@ not taken here.
 Bench state only, as every stone:
 Tyler's witness in UTM is still to
 come.
+
+### Stone 74 — The Maker's True Signature
+
+The first slice of the public-key road
+Stone 66 named: every feather's card
+now carries a true maker's signature,
+and the door knows the line. The
+signature is Ed25519 (RFC 8032), made
+at build time over the maker line's
+value and then the program bytes —
+the same stream the seal covers after
+its keyphrase — so seal and signature
+stand over exactly the same feather.
+
+The keypair stands as a public-key
+pair must. The private seed keeps
+OUTSIDE this repository, at
+~/workspace/os2-scratch/maker-key/
+maker-private-key.txt (mode 0600,
+made once by tools/make-maker-key.py,
+which refuses to make a second while
+one stands): a private key written
+into a public source is private no
+longer, and a signature any reader
+can make proves nothing. The public
+key stands in the open —
+tools/maker-public-key.txt, and in
+the feather door's own source beside
+the seal's reckoning — where any
+reader may hold it: it lets anyone
+verify a feather's signature, and no
+one forge one. If the maker's key is
+ever lost, a new keypair is a stone
+of its own, the public key in the
+door changed the same day; feathers
+signed by a lost key would fail the
+new key's reckoning, as they should.
+
+The build signs as it seals:
+build.sh runs tools/sign-feather.py
+after tools/seal-feather.py for every
+feather, and the signing verifies its
+own signature against the public key
+before laying it in the card. If no
+maker's key stands in its keeping
+place, the build fails loudly — since
+this stone the door counts the
+'signature:' line a needed line of
+the card, of exactly one hundred
+twenty-eight hex letters, and a card
+without it, or with one not of that
+shape, is a damaged card, refused as
+not whole. The door's reading keeps
+the signature as hex text at its
+recorded place, like the seal.
+
+The proof (`prove-stone74.sh`) passes
+whole. Its gates stand on the ground,
+before any boot: the Ed25519
+reckoning agrees with RFC 8032's
+first test vector, and every built
+feather's signature reckons TRUE
+against the public key over its own
+bytes — while the paint feather's
+signature reckons FALSE over the
+welcome feather's bytes. Boot 1: all
+four feathers visit, the Shield at
+four let in, none turned away. Boot
+2: a welcome feather whose signature
+line carries one letter no hex can
+hold — checksum, seal and program
+untouched — is turned away as not
+whole, the damaged card it now is.
+The companions were run whole after
+the change: prove-stone66 passes
+(its seal unforged and unbroken),
+prove-stone42 passes, and
+prove-stone53 passes.
+
+The limit, undisguised, as this house
+keeps its limits — and boot 3 of the
+proof asserts it in pixels, so it
+stands proved and named rather than
+hidden: THE DOOR DOES NOT RECKON THE
+SIGNATURE YET. A welcome feather
+carrying the paint feather's
+signature — a true signature, of the
+true shape, over the wrong bytes —
+is let in on its seal, which reckons
+true, and its visit stands. The
+signature in a shipped card today is
+the maker's true signature for any
+READER to reckon (and the proof's
+gate reckons all four), while the
+seal remains the door's own guard on
+every visit, exactly as Stone 66 left
+it — this stone broke nothing of the
+seal's. The remaining road is one
+named stone: the reckoning at the
+door — SHA-512 and the curve's
+arithmetic in a floor of the feather
+door, spending the public key that
+now stands in its source — after
+which a signature that does not
+reckon true is refused at the door
+in its own plain words, and the
+maker's hand is proved by the door
+itself, not only by its readers.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM is still to
+come.

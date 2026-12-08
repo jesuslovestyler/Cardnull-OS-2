@@ -23,6 +23,16 @@
 # maker: and seal: lines, so a shipped feather carries
 # its maker's seal and the door can reckon it.
 #
+# And signed the moment after it is sealed (Stone 74):
+# tools/sign-feather.py writes the card's signature:
+# line — the maker's true Ed25519 signature, made with
+# a private key that never stands in this repository
+# (see tools/make-maker-key.py). If no maker's key
+# stands in its keeping place, the signing fails and
+# this build fails with it: since Stone 74 the door
+# counts a card without its signature line as damaged,
+# so a build that cannot sign must not ship feathers.
+#
 # The compiler is Nifla's own `niflac`; it stays in the Nifla
 # repository and is never copied into this one. NIFLA_REPO names
 # the Nifla checkout (default ~/workspace/nifla-repo); if its
@@ -115,6 +125,7 @@ if [ -f src/welcome-feather.nifla ]; then
     # own drawing code. (See src/welcome-feather.nifla.)
     "$NIFLA_REPO/niflac" --bare --guest --feather src/welcome-feather.nifla -o build/welcome.feather
     python3 tools/seal-feather.py build/welcome.feather
+    python3 tools/sign-feather.py build/welcome.feather
     echo "Built build/welcome.feather (the welcome feather, with its card)"
     # The paint feather (Stone 24): a second feather, built
     # the same way — its own source, its own card, laid on
@@ -122,6 +133,7 @@ if [ -f src/welcome-feather.nifla ]; then
     # through the same door.
     "$NIFLA_REPO/niflac" --bare --guest --feather src/paint-feather.nifla -o build/paint.feather
     python3 tools/seal-feather.py build/paint.feather
+    python3 tools/sign-feather.py build/paint.feather
     echo "Built build/paint.feather (the paint feather, with its card)"
     # The calculator feather (Stone 30): a third feather,
     # built the same way — its own source, its own card,
@@ -129,6 +141,7 @@ if [ -f src/welcome-feather.nifla ]; then
     # received through the same door.
     "$NIFLA_REPO/niflac" --bare --guest --feather src/calculator-feather.nifla -o build/calculator.feather
     python3 tools/seal-feather.py build/calculator.feather
+    python3 tools/sign-feather.py build/calculator.feather
     echo "Built build/calculator.feather (the calculator feather, with its card)"
     # The face feather (Stone 64): a fourth feather, built
     # the same way — its own source, its own card, laid on
@@ -136,6 +149,7 @@ if [ -f src/welcome-feather.nifla ]; then
     # through the same door.
     "$NIFLA_REPO/niflac" --bare --guest --feather src/face-feather.nifla -o build/face.feather
     python3 tools/seal-feather.py build/face.feather
+    python3 tools/sign-feather.py build/face.feather
     echo "Built build/face.feather (the face feather, with its card)"
     # The one small module that still rides beside it on the
     # disc: the settings (Stone 4). The feather's card is no

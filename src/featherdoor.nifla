@@ -83,6 +83,37 @@
 // determined re-sealer. It is NOT public-key signing —
 // no bignum or curve code exists here — and true maker
 // verification is a later road, not this stone.
+//
+// Since Stone 74 the card carries a third added line,
+// after 'seal:': 'signature:', carrying the maker's
+// TRUE signature — Ed25519 (RFC 8032), made at build
+// time by tools/sign-feather.py over the maker line's
+// value and then the program bytes (the same stream
+// the seal covers after its keyphrase), with a
+// private key that never stands in this source or
+// anywhere in the repository: it keeps outside, at
+// the place tools/make-maker-key.py records, and a
+// signature made by it can be forged by no reader of
+// this source. The maker's PUBLIC key — which is
+// meant to be public, and lets any holder verify a
+// signature while letting no one make one — stands
+// here and in tools/maker-public-key.txt:
+//
+//     3cc73487e883364e66d45f6a9d014a3cb49c1f2aafee5b8b1e2c4587113e6675
+//
+// This door counts the 'signature:' line a needed
+// line, as it counts 'maker:' and 'seal:': a card
+// without it, or with a signature that is not
+// exactly one hundred twenty-eight hex letters, is
+// a damaged card. But the door does not yet RECKON
+// the signature — the reckoning (SHA-512 and the
+// curve's arithmetic, in a floor of this door) is
+// the next stone on this road. Until it lands, the
+// seal above remains the door's guard on every
+// visit, and the signature stands in the card as
+// the maker's true signature: verifiable today by
+// any reader holding the public key, through
+// tools/makerkey.py, and awaiting its door.
 
 // Whether the first bytes of a lifted module spell the
 // card's first line — "CARDNULL FEATHER 1" and a newline,
@@ -243,12 +274,13 @@ make cardlineend(img, p, got) {
 // Which of the card's known lines starts at 'p': 1 for
 // 'name:', 2 for 'needs:', 3 for 'bytes:', 4 for
 // 'checksum:', 5 for 'maker:' and 6 for 'seal:' (Stone
-// 66), 0 for any other. Told by the line's first two
-// letters folded into one number ('n' is 110 and 'a' is
-// 97, so 'na' folds to 28257; 'ma' folds to 28001 and
-// 'se' to 29541): two letters tell the six apart, and
-// the readers check the rest of the word before
-// trusting the line.
+// 66), and 7 for 'signature:' (Stone 74), 0 for any
+// other. Told by the line's first two letters folded
+// into one number ('n' is 110 and 'a' is 97, so 'na'
+// folds to 28257; 'ma' folds to 28001, 'se' to 29541
+// and 'si' to 29545): two letters tell the seven
+// apart, and the readers check the rest of the word
+// before trusting the line.
 make cardkey(img, p) {
     let k = img[p] * 256 + img[p + 1]
     if k == 28257 { give 1 }
@@ -257,6 +289,7 @@ make cardkey(img, p) {
     if k == 25448 { give 4 }
     if k == 28001 { give 5 }
     if k == 29541 { give 6 }
+    if k == 29545 { give 7 }
     give 0
 }
 
@@ -279,8 +312,10 @@ make carddec(img, p, e) {
 
 // Whether a line's tail, from 'p' up to (not including)
 // 'e', is exactly 'n' letters of hex (0-9, a-f, A-F) —
-// sixteen is the shape a checksum is written in, and
-// sixty-four the shape a seal is written in (Stone 66).
+// sixteen is the shape a checksum is written in,
+// sixty-four the shape a seal is written in (Stone
+// 66), and one hundred twenty-eight the shape a
+// signature is written in (Stone 74).
 make cardhexok(img, p, e, n) {
     if e - p != n { give false }
     let i = p
@@ -323,19 +358,25 @@ make cardhex(img, p, e) {
 // says the program is; 3 — the checksum the card
 // promises; 4 — where the seal line's value begins
 // (Stone 66); 5 — where the maker line's value begins;
-// 6 — how long the maker line's value is. Any of them
-// comes back -1 when the card is damaged: a line that
-// never ends, a 'bytes:' or 'checksum:' line whose tail
-// isn't the number it should be, or the blank line —
-// or a needed line — never coming. Since Stone 66 the
-// 'maker:' and 'seal:' lines are needed lines too: a
-// card without them, or with a seal that is not exactly
-// sixty-four hex letters, is a damaged card. The seal
-// is kept as hex TEXT at its recorded offset — a
-// 256-bit value is never parsed into a number. The
-// 'name:' and 'needs:' lines are for people; the walk
-// steps over them, and over any line it doesn't know,
-// as the format allows.
+// 6 — how long the maker line's value is; 7 — where
+// the signature line's value begins (Stone 74). Any
+// of them comes back -1 when the card is damaged: a
+// line that never ends, a 'bytes:' or 'checksum:' line
+// whose tail isn't the number it should be, or the
+// blank line — or a needed line — never coming. Since
+// Stone 66 the 'maker:' and 'seal:' lines are needed
+// lines too: a card without them, or with a seal that
+// is not exactly sixty-four hex letters, is a damaged
+// card. Since Stone 74 the 'signature:' line is a
+// needed line as well, of exactly one hundred
+// twenty-eight hex letters; the signature is kept as
+// hex TEXT at its recorded offset, as the seal is —
+// it is not yet reckoned by this door (see the
+// header). The seal is kept as hex TEXT at its
+// recorded offset — a 256-bit value is never parsed
+// into a number. The 'name:' and 'needs:' lines are
+// for people; the walk steps over them, and over any
+// line it doesn't know, as the format allows.
 make cardparse(img, got, which) {
     let p = 19
     let start = -1
@@ -345,6 +386,7 @@ make cardparse(img, got, which) {
     let makerpos = -1
     let makerlen = -1
     let sealpos = -1
+    let sigpos = -1
     while p < got {
         if img[p] == 10 {
             start = p + 1
@@ -390,6 +432,16 @@ make cardparse(img, got, which) {
                 if cardhexok(img, p + 6, e - 1, 64) == false { give -1 }
                 sealpos = p + 6
             }
+            if key == 7 {
+                // 'signature:' — the whole word, its
+                // space, and one hundred twenty-eight
+                // hex letters, no more.
+                if e - 1 - p < 139 { give -1 }
+                if img[p + 9] != 58 { give -1 }
+                if img[p + 10] != 32 { give -1 }
+                if cardhexok(img, p + 11, e - 1, 128) == false { give -1 }
+                sigpos = p + 11
+            }
             p = e
         }
     }
@@ -398,11 +450,13 @@ make cardparse(img, got, which) {
     if sumok == false { give -1 }
     if makerpos < 0 { give -1 }
     if sealpos < 0 { give -1 }
+    if sigpos < 0 { give -1 }
     if which == 1 { give start }
     if which == 2 { give bytes }
     if which == 4 { give sealpos }
     if which == 5 { give makerpos }
     if which == 6 { give makerlen }
+    if which == 7 { give sigpos }
     give sum
 }
 
