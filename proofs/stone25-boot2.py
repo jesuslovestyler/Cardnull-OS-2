@@ -66,9 +66,12 @@ def desktop_up(d):
 
 
 # Places on this face, as in boot 1: the files window
-# at left cell 5, top row 32; the rest panel centered —
-# left cell 24, top row 22, its words at its left + 1.
-FX, FY = 5, 30
+# at left cell 5, top row 29 (Stone 60's re-aim — the
+# comment above once said 32 and the code 30; the
+# window stands at 29, as boot 1 reads it); the rest
+# panel centered — left cell 24, top row 22, its
+# words at its left + 1.
+FX, FY = 5, 29
 RL, RT = 24, 22
 NOTE = "still here after rest"
 
@@ -131,11 +134,21 @@ expect(d is not None,
 # note kept before the restart — it survived, read
 # back from the disk by the second rising.
 if d:
-    typewrite("files")
-    enter()
-    d = waitdump(lambda d: d is not None
-                 and decode(d, FY + 2, FX + 2, "Notes kept on the disk:", GRAY)
-                 == "Notes kept on the disk:", 25)
+    # (Stone 60: the word is typed, waited for, and
+    # typed once more if the window has not stood —
+    # the rising after a restart needs the same
+    # breath Stone 51's lesson taught the first
+    # rising, the chime at the rising now sounding
+    # at its true length since Stone 55.)
+    d = None
+    for _try in range(2):
+        typewrite("files")
+        enter()
+        d = waitdump(lambda d: d is not None
+                     and decode(d, FY + 2, FX + 2, "Notes kept on the disk:", GRAY)
+                     == "Notes kept on the disk:", 25)
+        if d is not None:
+            break
     expect(d is not None, "the files window opened after the second rise")
     if d:
         said = decode(d, FY + 3, FX + 4, NOTE, WHITE)

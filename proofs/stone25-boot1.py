@@ -91,14 +91,16 @@ def find_answer(d, text):
 # row 31 until Stone 49 grew the window by a row,
 # row 30 until Stone 50 grew it by the Cardinal
 # door's row);
-# the menu at left 0, top row 37 — it rose from the
-# start button at the bar's foot since Stone 33 — its
-# choices one to a row (Stone 23, grown at Stone 25,
-# again at Stone 29, and again at Stone 30); the rest
+# the menu at left 0, top row 31 — it rose from the
+# start button at the bar's foot since Stone 33, and
+# its top rose as it grew: fifteen choices now
+# (Stone 60's re-aim) — its choices one to a row in
+# the painter's order (Stone 23, grown at Stones 25,
+# 29, 30, 31, 38, 41, 42, 48, and 51); the rest
 # panel centered — sixteen wide, four high, so left
 # cell 24, top row 22, its words at its left + 1.
 FX, FY = 5, 29
-ML, MT = 0, 37
+ML, MT = 0, 31
 RL, RT = 24, 22
 NOTE = "a note before rest"
 
@@ -120,22 +122,21 @@ d = waitdump(lambda d: d is not None
 expect(d is not None, "Escape closed the files window")
 
 # The start button opens the menu, risen from the
-# bar at the screen's foot; its nine choices stand
-# decoded, Rest the ninth (Stone 29's Verse choice
-# stands sixth, Stone 30's Calculator choice seventh,
-# Stone 31's Help choice eighth). The pointer's point
-# starts at (506, 378); a move of (-490, +374) lays it
-# at (16, 752), the button's own center.
+# bar at the screen's foot; its fifteen choices stand
+# decoded, Rest the fifteenth and last. The pointer's
+# point starts at (506, 378); a move of (-490, +374)
+# lays it at (16, 752), the button's own center.
 mousemove(-490, 374)
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None
-             and decode(d, MT + 8, ML + 1, "Rest", WHITE) == "Rest", 25)
+             and decode(d, MT + 14, ML + 1, "Rest", WHITE) == "Rest", 25)
 expect(d is not None, "a press on the start button opened the menu, with Rest standing in it")
 if d:
-    for i, word in enumerate(("Welcome", "Feather", "Files",
-                              "Settings", "Editor", "Verse",
-                              "Calculator", "Help", "Rest")):
+    for i, word in enumerate(("Welcome", "Feather", "Files", "Editor",
+                              "Paint", "Calculator", "Verse", "Help",
+                              "Settings", "Terminal", "Bible", "Shield",
+                              "Picture", "Tunes", "Rest")):
         said = decode(d, MT + i, ML + 1, word, WHITE)
         expect(said == word,
                f"the menu's choice {i + 1} reads {word!r} (read: {said!r})")
@@ -143,8 +144,10 @@ if d:
 # A press on the Rest choice opens the rest panel; its
 # plain words decode at its reckoned place. The point
 # stands at (16, 752); a move of (+24, -24) lays it at
-# (40, 728), on the menu's ninth row — the typing
-# line's own row, where Rest's words stand.
+# (40, 728), on the menu's fifteenth row — the typing
+# line's own row, where Rest's words stand. (The row
+# is the menu's last as it always was; the menu grew
+# above it, and Rest's place never moved.)
 mousemove(24, -24)
 mousebutton(1)
 mousebutton(0)
@@ -158,7 +161,7 @@ if d:
                f"the rest panel's row {i + 1} reads {word!r} (read: {said!r})")
 
 # A press on Shut down's row: the point stands at
-# (40, 728) (the Rest choice's row, the menu's ninth);
+# (40, 728) (the Rest choice's row, the menu's last);
 # a move of (+410, -352) lays it at
 # (450, 376), on the panel's second row. The release
 # is wrapped: on a bench whose power door answers, the

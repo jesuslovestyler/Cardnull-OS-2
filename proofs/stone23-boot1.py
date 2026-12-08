@@ -7,7 +7,7 @@
 # left end (the bar stood at the top when this proof
 # was written; since Stone 33 it stands at the foot,
 # and only the button opens the menu) — opens the menu
-# rising from it, and the menu's nine choices are
+# rising from it, and the menu's choices are
 # DECODED letter by letter against the system's own
 # letter shapes (parsed from src/font.nifla, the way
 # prove-featherpaint.sh reads): Welcome, Feather,
@@ -78,18 +78,29 @@ def decode(d, prow, pcol, text, ink):
     return "".join(out)
 
 
+REF_STRIP = None
+
+
 def menu_ground_clean(d):
-    """Every pixel of the menu's own ground that no
-    window covers — rows 37 to 44, cells 0 to 4 — is
-    plain black desktop again. (Stone 38: the read
-    stops at cell 4 now — the terminal window's frame
-    stands at cell 5 on this ground, a window's own
-    standing, not the menu's leavings.)"""
+    """The menu's own ground — rows 31 to 45, cells
+    0 to 4 — stands pixel for pixel as it stood
+    before the menu ever rose: the dismissal left
+    nothing behind. (The ground was once read as
+    plain black, in the days when no icon stood on
+    it; the desktop's icons stand in this strip
+    now, so the honest witness is the ground's own
+    first face, kept in REF_STRIP. Stone 38: the
+    read stops at cell 4 — the terminal window's
+    frame stands at cell 5 on this ground, a
+    window's own standing, not the menu's
+    leavings.)"""
+    if REF_STRIP is None or d is None:
+        return False
     w, h, px = d
-    for y in range(37 * 16, 45 * 16):
+    for y in range(31 * 16, 46 * 16):
         for x in range(0, 5 * 16):
             o = (y * w + x) * 3
-            if px[o] != 0 or px[o + 1] != 0 or px[o + 2] != 0:
+            if px[o:o + 3] != REF_STRIP[o:o + 3]:
                 return False
     return True
 
@@ -106,21 +117,28 @@ def bar_clock_standing(d):
 
 
 # The menu's place on this face (1024x768, sixty-four
-# cells across): left cell 0, top row 37, its choices
-# at its left + 1, one to a row. The files window
+# cells across): left cell 0, top row 31 — Stone 60's
+# re-aim: the menu grew to fifteen choices (the
+# fourteen windows and Rest), its top rising as it
+# grew — its choices at its left + 1, one to a row,
+# in the painter's own order. The files window
 # opens at left cell 5, top row 29 (row 30 until Stone
 # 50 grew the list by the Cardinal door's row; row 32
 # until Stone 33), its title at its left + 1, its heading at its
 # top + 2, its left + 2. The welcome window's title
 # stands at row 5, cell 7.
-ML, MT = 0, 37
+ML, MT = 0, 31
 FX, FY = 5, 29
-CHOICES = ("Welcome", "Feather", "Files", "Settings", "Editor",
-           "Verse", "Calculator", "Help", "Rest")
+CHOICES = ("Welcome", "Feather", "Files", "Editor",
+           "Paint", "Calculator", "Verse", "Help",
+           "Settings", "Terminal", "Bible", "Shield",
+           "Picture", "Tunes", "Rest")
 
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count(d, BLUE) > 5000, 40)
 expect(d is not None, "the desktop is drawn")
+if d:
+    REF_STRIP = d[2]
 
 # The pointer's point starts at (506, 378). A move of
 # (-490, +374) lays it at (16, 752): the start button's
@@ -139,10 +157,10 @@ if d:
                f"the menu's choice {i + 1} reads {word!r} (read: {said!r})")
 
 # A press on the Files choice: the pointer's point
-# stands at (16, 752); a move of (+24, -120) lays it at
-# (40, 632), on the menu's third row. The files window
+# stands at (16, 752); a move of (+24, -216) lays it at
+# (40, 536), on the menu's third row. The files window
 # opens, as the typed word opens it.
-mousemove(24, -120)
+mousemove(24, -216)
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None
@@ -164,14 +182,14 @@ expect(d is not None, "Escape closed the files window")
 
 # The menu opens again, and a press on the plain
 # desktop elsewhere puts it away without opening
-# anything. The pointer's point stands at (40, 632); a
-# move of (-24, +120) lays it back on the button at
+# anything. The pointer's point stands at (40, 536); a
+# move of (-24, +216) lays it back on the button at
 # (16, 752), and the press opens the menu again.
-mousemove(-24, 120)
+mousemove(-24, 216)
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None
-             and decode(d, MT + 4, ML + 1, "Editor", WHITE) == "Editor", 25)
+             and decode(d, MT + 3, ML + 1, "Editor", WHITE) == "Editor", 25)
 expect(d is not None, "the menu opened again from the button")
 # Moves of (+221, -38) four times lay the point at
 # (900, 600) — in steps, the way this bench's pointer
@@ -209,7 +227,7 @@ for _ in range(4):
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None
-             and decode(d, MT + 3, ML + 1, "Settings", WHITE) == "Settings", 25)
+             and decode(d, MT + 8, ML + 1, "Settings", WHITE) == "Settings", 25)
 expect(d is not None, "the menu opened a third time from the button")
 sendkey("esc")
 d = waitdump(lambda d: d is not None

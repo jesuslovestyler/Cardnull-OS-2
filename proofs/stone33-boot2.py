@@ -17,7 +17,8 @@
 # one drawing).
 #
 # A press on the button opens the menu risen from it
-# (top row 21 at this size), its nine choices DECODED
+# (top row 15 at this size — Stone 60: the menu
+# grew to fifteen choices and its top rose with it), its choices DECODED
 # letter by letter at the large scale, and a press on
 # the Files choice opens the files window at its large
 # first place (left cell 1, top row 15 — above the bar
@@ -82,13 +83,16 @@ def count_in(d, rgb, x0, y0, x1, y1):
 
 
 # Places at the large size: the menu at left 0, top
-# row 21 (thirty-two rows less the bar's two and its
-# own nine); the files window at left cell 1, top
-# row 15, forty large cells wide.
-MT = 21
-FX, FY = 1, 15
-CHOICES = ("Welcome", "Feather", "Files", "Settings", "Editor",
-           "Verse", "Calculator", "Help", "Rest")
+# row 15 (thirty-two rows less the bar's two and its
+# own fifteen — Stone 60); the files window at left
+# cell 1, top row 13, forty large cells wide (its
+# top read off the bench at Stone 60: the window
+# grew and its large place rose with it).
+MT = 15
+FX, FY = 1, 13
+CHOICES = ("Welcome", "Feather", "Files", "Editor", "Paint",
+           "Calculator", "Verse", "Help", "Settings", "Terminal",
+           "Bible", "Shield", "Picture", "Tunes", "Rest")
 
 PX, PY = 506, 378
 
@@ -123,10 +127,10 @@ if d:
            "the large cardinal's beak stands orange at its front")
 
 # A press on the large start button: the menu rises,
-# its nine choices decoded at the large scale.
+# its fifteen choices decoded at the large scale.
 click(24, 744)
 d = waitdump(lambda d: d is not None
-             and decode(d, MT + 8, 1, "Rest", WHITE, 3) == "Rest", 25)
+             and decode(d, MT + 14, 1, "Rest", WHITE, 3) == "Rest", 25)
 expect(d is not None, "a press on the large start button opened the risen menu")
 if d:
     for i, word in enumerate(CHOICES):

@@ -6009,6 +6009,90 @@ welcome brought forward with the verse
 behind), which the Stone 52 control still
 failed. Bench-proved only, as every stone.
 
+### Stone 60 — The Old Proofs Reckoned True
+
+This stone's first-named subject was the EFI
+door, but that door was verified on
+November 24, 2026, and stands recorded below;
+a stone does not prove again what is proven.
+So the stone takes up the mend this record
+itself named and left waiting (Stone 49's
+own words): the stale menu reckonings of
+prove-stone23, prove-stone25, and
+prove-stone33 — three proofs written when
+the menu held nine choices from row 37,
+judging a menu that now holds fifteen from
+row 31. All three failed on that staleness
+alone (5, 8, and 14 checks on the standing
+tree); the system was sound in each, and
+each proof is re-aimed at the menu as it
+stands — the fifteen choices in the
+painter's own order — asserting the same
+behaviour at its true place. No check was
+weakened. The three:
+
+prove-stone23 — the choices are read at
+their true rows and the Files press re-aimed
+to (40, 536). One witness had to be renewed
+rather than re-aimed: the ground the risen
+menu leaves behind was once judged 'plain
+black' over the menu's strip, but the
+desktop's icons now stand in that strip, so
+plain black is no longer the honest witness.
+The strip (rows 31–45, the menu's own
+footprint) is now compared pixel for pixel
+against the same strip captured from the
+first desktop the boot drew. The proof
+passes whole.
+
+prove-stone25 — boot 1 reads Rest at its
+true row, the last of the fifteen. Boot 2's
+fault was older and quieter: its files
+window place said top row 30 in the code
+while its own comment said 32, and the
+window stands at 29, as boot 1 reads it —
+the heading decode stood one row below the
+heading forever. The place is re-aimed to
+29; and the word 'files' after the restart's
+second rise is given the type–wait–retype
+care Stone 51 taught, the first typing being
+able to fall inside the rising's own
+key-drain. The proof passes whole, both
+boots — the note kept before the restart
+read back from the disk by the second
+rising, letter for letter.
+
+prove-stone33 — boot 1: the menu re-aimed
+as above, and three reckonings beneath it
+found by reading the bench, not the code's
+intentions. The typing line's '>' stands at
+row 44, not 45, and is painted late in the
+rising, so it is given its own wait before
+the first frame is judged. A dragged files
+window follows the pointer's travel exactly
+— five cells right, ten up from (5, 29)
+lands its title at row 19, not the 20 the
+scenario reckoned — and its foot shadow
+stands at NY + 17, read off the bench's own
+pixels. The risen menu's return is given one
+retry, the press before it carrying the
+pointer far. And Stay's putting-away of the
+rest panel is read by the panel's own words
+going, the old black-ground sample standing
+on the feather window's title bar, which is
+gray in its own right once the panel is
+gone. Boot 2 carried the same staleness at
+the large size, never reached while boot 1
+failed: the menu's large top is row 15, not
+21, and the files window's large top is row
+13, not 15, read off the standing windows.
+The proof passes whole, both boots.
+
+With this stone the known-failures list
+named at Stone 49 is empty: every proof in
+the house passes whole on the bench.
+Bench-proved only, as every stone.
+
 ## The EFI door verified (November 24, 2026)
 
 The disc has carried two doors since it was first

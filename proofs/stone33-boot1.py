@@ -14,8 +14,10 @@
 #
 # A press ON THE BUTTON (its point laid at the disc's
 # center) opens the menu, which RISES from the button:
-# its foot on the bar's top edge (top row 37), its nine
-# choices DECODED letter by letter against the system's
+# its foot on the bar's top edge (top row 31, Stone
+# 60 — the menu grew to fifteen choices and its top
+# rose with it), its choices DECODED letter by letter
+# against the system's
 # own letter shapes, Rest last. A press on the Files
 # choice opens the files window at its new first place
 # (left cell 5, top row 29 — above the bar now; row 31
@@ -112,15 +114,18 @@ def count_in(d, rgb, x0, y0, x1, y1):
 # across, forty-eight down): the bar's top edge at
 # y 736 (row 46), its words on row 47; the start
 # button's center (16, 752); the menu at left 0, top
-# row 37, nine rows; the files window at left cell 5,
-# top row 29; the welcome window at left cell 6, top
-# row 5, fifty-one by fourteen; the rest panel
-# centered, left cell 24, top row 22.
-MT = 37
+# row 31, fifteen rows (Stone 60's re-aim: the menu
+# grew to fifteen choices and its top rose with it);
+# the files window at left cell 5, top row 29; the
+# welcome window at left cell 6, top row 5, fifty-one
+# by fourteen; the rest panel centered, left cell
+# 24, top row 22.
+MT = 31
 FX, FY = 5, 29
 RL, RT = 24, 22
-CHOICES = ("Welcome", "Feather", "Files", "Settings", "Editor",
-           "Verse", "Calculator", "Help", "Rest")
+CHOICES = ("Welcome", "Feather", "Files", "Editor", "Paint",
+           "Calculator", "Verse", "Help", "Settings", "Terminal",
+           "Bible", "Shield", "Picture", "Tunes", "Rest")
 
 # The pointer's point, tracked as the scenario moves
 # it: it starts at (506, 378) on every boot.
@@ -149,6 +154,13 @@ def click(x, y):
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count(d, BLUE) > 5000, 40)
 expect(d is not None, "the desktop is drawn")
+# The typing line's mark is painted late in the
+# rising; wait for it before the readings below
+# judge the first frame (Stone 60 — read against
+# the first drawn frame alone, the mark could
+# honestly not be there yet).
+d = waitdump(lambda d: d is not None and d[0] == 1024
+             and decode(d, 44, 6, ">", GRAY) == ">", 20) or d
 if d:
     expect(pixel(d, 300, 8) == BLACK,
            "the screen's top row is plain desktop now — no bar stands there")
@@ -191,11 +203,11 @@ if d:
            "the welcome window's shadow stands under its foot")
 
 # A press on the start button opens the menu, risen
-# from the button: its nine choices decode at rows
-# 37 to 45.
+# from the button: its fifteen choices decode at
+# rows 31 to 45.
 click(16, 752)
 d = waitdump(lambda d: d is not None
-             and decode(d, MT + 8, 1, "Rest", WHITE) == "Rest", 25)
+             and decode(d, MT + 14, 1, "Rest", WHITE) == "Rest", 25)
 expect(d is not None, "a press on the start button opened the menu, risen from the button")
 if d:
     for i, word in enumerate(CHOICES):
@@ -222,8 +234,13 @@ if d:
 # stands at (40, 632); it is laid on the title bar at
 # (400, 472), the button goes down, four small steps
 # carry it by (+80, -160), and it is let go. The
-# window's new place: left cell 10, top row 20.
-NX, NY = 10, 20
+# window's new place: left cell 10, top row 19 —
+# the pointer's own delta, five right and ten up
+# (Stone 60's reading from the bench: the window
+# follows the pointer's travel exactly, and the
+# row once reckoned here, 20, stood one below the
+# true landing).
+NX, NY = 10, 19
 go(400, FY * 16 + 8)
 mousebutton(1)
 for _ in range(4):
@@ -237,7 +254,7 @@ if d:
     said = decode(d, NY + 2, NX + 2, "There is no disk fitted.", GRAY)
     expect(said == "There is no disk fitted.",
            f"the dragged window's heading stands at the new place (read: {said!r})")
-    expect(pixel(d, 200, (NY + 15) * 16 + 2) == SHADOW,
+    expect(pixel(d, 200, (NY + 17) * 16 + 2) == SHADOW,
            "the dragged window's shadow stands under its foot at the new place")
     # The vacated ground: the old place's pixels that
     # neither the new place nor the feather window
@@ -355,11 +372,15 @@ if ref:
 # Rest from the risen menu: the button is pressed,
 # the Rest choice pressed, the panel's words decode,
 # and Stay puts it away.
-click(16, 752)
-d = waitdump(lambda d: d is not None
-             and decode(d, MT + 8, 1, "Rest", WHITE) == "Rest", 25)
+d = None
+for _try in range(2):
+    click(16, 752)
+    d = waitdump(lambda d: d is not None
+                 and decode(d, MT + 14, 1, "Rest", WHITE) == "Rest", 12)
+    if d is not None:
+        break
 expect(d is not None, "the menu rose again from the start button")
-click(40, (MT + 8) * 16 + 8)
+click(40, (MT + 14) * 16 + 8)
 d = waitdump(lambda d: d is not None
              and decode(d, RT + 1, RL + 1, "Shut down", WHITE) == "Shut down", 25)
 expect(d is not None, "a press on the risen menu's Rest choice opened the rest panel")
@@ -369,8 +390,14 @@ if d:
         expect(said == word,
                f"the rest panel's row {i + 1} reads {word!r} (read: {said!r})")
 click(450, (RT + 3) * 16 + 8)
+# (Stone 60: the putting-away is read by the panel's
+# own words going — the ground under the panel is
+# the feather window's title bar, which stands
+# there in its own gray once the panel is gone, so
+# the old black-ground sample could never be true.)
 d = waitdump(lambda d: d is not None
-             and pixel(d, 450, (RT + 1) * 16 + 8) == BLACK, 15)
+             and decode(d, RT + 1, RL + 1, "Shut down", WHITE) != "Shut down"
+             and decode(d, RT, RL + 1, "Rest", WHITE) != "Rest", 15)
 expect(d is not None, "Stay put the rest panel away")
 
 # Escape dismisses the menu and closes nothing: the
@@ -378,7 +405,7 @@ expect(d is not None, "Stay put the rest panel away")
 # welcome window's title still decodes.
 click(16, 752)
 d = waitdump(lambda d: d is not None
-             and decode(d, MT + 3, 1, "Settings", WHITE) == "Settings", 25)
+             and decode(d, MT + 8, 1, "Settings", WHITE) == "Settings", 25)
 expect(d is not None, "the menu rose a third time from the start button")
 sendkey("esc")
 d = waitdump(lambda d: d is not None
