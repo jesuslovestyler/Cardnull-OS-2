@@ -6213,6 +6213,147 @@ Tyler's witness in UTM — the tunes window
 closing at his own Escape key — is still
 to come.
 
+### Stone 62 — The Succession Made Whole
+
+This stone stands in a set of seven that
+this sitting named and surveyed whole, and
+the set is recorded here as it now stands:
+61, Escape Closes the Tunes (landed); 62,
+this stone, substituted as recorded below;
+63, Tyler's "The Timer Takes Turns" — found
+blocked in the language's bare runtime (no
+handler a program may install; callguest a
+plain call with nowhere for a forced return
+to land) and awaiting its road in the Nifla
+repository, its place here taken by the next
+documented gap; 64, Feathers With Faces
+(Tyler's name; the feather door as it
+stands, the int 0x80 door honestly recorded
+as not standing in this system); 65, Tyler's
+"The First Packet" — measured as a
+two-stone road, its first stone (the card
+found and named) taken here; 66, Signed
+Feathers at the Door; 67, Tyler's "The Quiet
+Network Stands Guard" — waiting behind the
+packet road, its place taken by the next
+documented gap. Each stone's own section
+will carry its record when it lands.
+
+Tyler named this stone "The Nineteenth
+Proof Made Whole" — the reconciling of
+prove-stone19's Tab checks. Before the
+stone was cut, that proof was run fresh on
+the Stone 60 tree, and it passed whole:
+twenty-three checks, PASS on both boots,
+its Tab readings sound among the four
+windows its scenario opens, which Stone
+56's widening of the round never touched.
+The named subject was therefore already
+done, and this stone takes the next
+documented gap instead: the sibling gap
+Stone 61's own section recorded.
+
+The gap, in the Escape chain of
+`src/cardnull.nifla`: succession INTO the
+tunes window was incomplete. The closings
+of the eighth through the thirteenth
+windows never brought the tunes forward
+when it alone stood open besides the
+window being closed, so that Escape left
+no window forward at all. The shared
+reckoning after the first chains does
+promote the tunes (desk 516 to the forward
+place, 14), and the close-mark road's
+reckoning does too; only those six
+closings passed it by — both claims
+checked against the source at this stone's
+cutting, and the closings of the first
+seven windows checked with them: they
+carry no fallback lists of their own
+beyond that shared reckoning.
+
+The six closings shape the gap two ways,
+and the mend follows each shape. The
+Bible, Shield and picture closings carry
+fallback reckonings — single settlings
+under one guard, testing the other windows
+in descending order — and the tunes test
+now stands at the head of each list, in
+the lists' own words: `if pget(pixdesk,
+516) == 1 { pset(pixdesk, 180, 14) }`,
+settled first and overwritten by any lower
+open window, exactly as the descending
+reckoning intends (the progression the
+chain already kept: the Shield's list
+prepended the Bible to the Bible's own,
+the picture's prepended the Shield, and
+the tunes' own fallback, added at Stone
+61, begins with the picture). The
+calculator, help and terminal closings
+carry no fallback at all — a single nested
+chain naming only their own windows and
+ending at nothing — and each now carries,
+after its chain and before its one
+painting, the same tunes settling under
+the same guard, in the shared reckoning's
+own shape, with a comment naming the
+stone. Nothing else in the chain was
+touched: not the tunes window's own
+closing (Stone 61, correct as landed), not
+the shared reckoning, and no primary
+succession chain.
+
+The proof (`prove-stone62.sh`, two boots
+off the shipped disc) covers one closing
+of each shape. The first boot brings the
+help window forward with the tunes its
+only companion — the rising's welcome and
+feather closed by Escape in turn, the help
+and the tunes opened by their words, Tab
+walking to the terminal, Escape on the
+terminal leaving the help forward by its
+own chain — and Escape on the help then
+brings the tunes forward in its place:
+eleven checks. The second boot does the
+same for the Shield, a fallback closing:
+the Shield and the tunes opened by their
+words, the terminal closed away, Tab
+bringing the Shield forward with the tunes
+its only companion, and Escape on the
+Shield bringing the tunes forward, the
+fallback's new head settling standing
+because every later settling names a
+closed window: ten checks.
+
+The control was run before the mend, and
+it taught its own lesson on the way. The
+scenario's first draft witnessed the tunes
+title's white letters — and passed whole
+on the unmodified tree, for a behind
+window's title reads in the same white as
+a forward one's; only its bar changes
+dress, blue forward and quiet gray behind
+(winframe's own rule, Stone 56's lesson
+learned again). The witness was changed
+to the bar itself, at a plain stretch
+clear of the title's letters, and the
+control re-run: on the unmodified tree
+both boots then failed at exactly the
+mended closing, two checks each, every
+earlier check passing — no window forward
+after the Escape, the tunes standing
+behind in gray. After the mend, the proof
+passes whole. The companions were run
+whole after the change: prove-stone61
+(sixteen checks) and prove-stone56 (seven)
+both pass.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM — a window of the
+eighth through thirteenth closed at his
+own Escape key, the tunes coming forward
+in its place — is still to come.
+
 ## The EFI door verified (November 24, 2026)
 
 The disc has carried two doors since it was first

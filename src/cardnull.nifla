@@ -8854,6 +8854,18 @@ while true {
                                         }
                                     }
                                 }
+                                // The tunes window joins this
+                                // closing's reckoning (Stone
+                                // 62): when none of the chain's
+                                // windows stands open and the
+                                // tunes window does, it comes
+                                // forward in the closed
+                                // window's place.
+                                if pget(pixdesk, 180) == 0 {
+                                    if pget(pixdesk, 516) == 1 {
+                                        pset(pixdesk, 180, 14)
+                                    }
+                                }
                                 paintwindows(pixdesk, cellblock, notesblock)
                             }
                             if fr == 9 {
@@ -8899,6 +8911,18 @@ while true {
                                                 }
                                             }
                                         }
+                                    }
+                                }
+                                // The tunes window joins this
+                                // closing's reckoning (Stone
+                                // 62): when none of the chain's
+                                // windows stands open and the
+                                // tunes window does, it comes
+                                // forward in the closed
+                                // window's place.
+                                if pget(pixdesk, 180) == 0 {
+                                    if pget(pixdesk, 516) == 1 {
+                                        pset(pixdesk, 180, 14)
                                     }
                                 }
                                 paintwindows(pixdesk, cellblock, notesblock)
@@ -8953,6 +8977,18 @@ while true {
                                         }
                                     }
                                 }
+                                // The tunes window joins this
+                                // closing's reckoning (Stone
+                                // 62): when none of the chain's
+                                // windows stands open and the
+                                // tunes window does, it comes
+                                // forward in the closed
+                                // window's place.
+                                if pget(pixdesk, 180) == 0 {
+                                    if pget(pixdesk, 516) == 1 {
+                                        pset(pixdesk, 180, 14)
+                                    }
+                                }
                                 paintwindows(pixdesk, cellblock, notesblock)
                             }
                             if fr == 11 {
@@ -8990,6 +9026,9 @@ while true {
                                     }
                                 }
                                 if pget(pixdesk, 180) == 0 {
+                                    if pget(pixdesk, 516) == 1 {
+                                        pset(pixdesk, 180, 14)
+                                    }
                                     if pget(pixdesk, 404) == 1 {
                                         pset(pixdesk, 180, 10)
                                     }
@@ -9046,6 +9085,9 @@ while true {
                                     }
                                 }
                                 if pget(pixdesk, 180) == 0 {
+                                    if pget(pixdesk, 516) == 1 {
+                                        pset(pixdesk, 180, 14)
+                                    }
                                     if pget(pixdesk, 424) == 1 {
                                         pset(pixdesk, 180, 11)
                                     }
@@ -9106,6 +9148,9 @@ while true {
                                     }
                                 }
                                 if pget(pixdesk, 180) == 0 {
+                                    if pget(pixdesk, 516) == 1 {
+                                        pset(pixdesk, 180, 14)
+                                    }
                                     if pget(pixdesk, 444) == 1 {
                                         pset(pixdesk, 180, 12)
                                     }
