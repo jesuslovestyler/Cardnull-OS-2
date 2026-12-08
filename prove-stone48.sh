@@ -24,10 +24,12 @@
 #   Boot 2 (no disk fitted): the word 'picture' opens
 #     the window with no picture kept — its body's
 #     plain lines decoded, saying so and how one
-#     comes to stand there. The bar's menu — risen
-#     one row higher for its fourteen choices, all
-#     decoded, Picture the thirteenth choice and Rest
-#     last — is read; and with the files window
+#     comes to stand there. The bar's menu — fifteen
+#     choices from row 31, all decoded, Picture the
+#     thirteenth choice, Tunes the fourteenth, and
+#     Rest last (re-aimed at Stone 67 from the
+#     fourteen-choice menu this proof was written
+#     against) — is read; and with the files window
 #     forward the picture window stands behind —
 #     its chip on the bar standing gray (its bar
 #     itself stands under the taller files window
@@ -42,13 +44,13 @@
 #     three cells right and two rows up: the picture
 #     follows whole to the new place, and a press on
 #     the close mark at the new place closes it
-#     (proofs/stone48-boot3.py). The bench's emulated
-#     PS/2 mouse has refused held drags before, on
-#     unmodified trees as readily as on new ones
-#     (Stones 45 and 47 record it); if it refuses
-#     here, this boot's drag checks fail on the bench
-#     and the stone's record says so plainly — the
-#     drag is Tyler's to witness in UTM, as every
+#     (proofs/stone48-boot3.py). At Stone 48 the
+#     bench's emulated PS/2 mouse would not carry
+#     this held drag (Stones 45 and 47 record the
+#     same refusal); Stone 54 healed the drag's
+#     carriage in the system, and at Stone 67 this
+#     boot passes whole on the bench — the drag
+#     remains Tyler's to witness in UTM, as every
 #     drag has been.
 #
 # Prints PASS or FAIL.

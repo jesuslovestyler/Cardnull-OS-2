@@ -7311,3 +7311,103 @@ open now.
   own blocks immediately after — the table is never read again.
   (Bench discipline for building on this language's bare target,
   recorded so the next builder does not rediscover it the hard way.)
+
+### Stone 67 — The Picture Drag Reckoned True
+
+Tyler named this stone "The Quiet Network
+Stands Guard" — no port listening unless
+the system truly needs it, connections
+visible in plain words. It waits, and the
+record says why: it stands on his "The
+First Packet", which a feasibility
+measurement made a two-stone road — Stone
+65 walked the road's first stone (the card
+found and named), and the packet itself
+is the next stone on that road. And even
+with a packet exchanged, the Quiet
+Network's clauses want more beneath them:
+an ARP-only exchange holds no ports and
+keeps no connections, so the listening
+half of the stone waits for a transport
+stone (a UDP or TCP exchange) under it.
+Its place here is taken by the next
+documented gap, as Stones 62, 63, and 65
+took theirs: Stone 48's picture-window
+drag, which that stone's third boot left
+at five of its six checks, the bench's
+emulated mouse refusing to carry the held
+drag — "whether the drag carries it is
+not the bench's to say."
+
+The control was run first, whole, on the
+standing tree, and the bench spoke
+differently than the old record expected
+— in two places at once. Boot 1 passed
+whole (seventeen checks). Boot 2 failed
+three checks and the proof stopped
+there: its menu reckoning had gone stale.
+The scenario read the menu as it stood at
+Stone 48 — fourteen choices from row 32,
+Picture at row 44 — but Stone 55's Tunes
+choice grew the menu to fifteen from row
+31, so the scenario waited for "Picture"
+on Tunes' row, pressed Tunes' row and
+called it Picture's, and the chip check
+downstream of that press fell with it.
+Boot 3, run singly on boot 1's disk
+afterward, passed whole — ten checks,
+twice run: the drag carries now. Stone
+54 healed the carriage in the system
+itself, and this scenario already held
+the lessons the later stones recorded —
+its hold is taken on a plain stretch of
+the title bar, clear of the title's
+letters; its travel is three cells right
+and two rows up, and the window landed at
+exactly the travel's reckoning (left 10,
+top 28); the arrow is parked before the
+picture is read at the new place. No OS
+fault stood anywhere in this stone's
+work, and no system source was touched.
+
+The mend is boot 2's alone, in its proof
+only: the menu re-aimed at its true rows
+— fifteen choices from row 31, each
+decoded as before, Picture thirteenth at
+row 43, Tunes fourteenth gaining its own
+decode, Rest last — and the Picture
+choice pressed at its true place
+(40, 696). The same behaviour is asserted
+throughout: the menu's Picture choice
+opens the picture window, and its chip
+raises it after. Boot 3's scenario is
+unchanged; only its header's record was
+brought up to date, the old refusal
+disclaimer retired in the proof and in
+this stone's telling of it. No check was
+weakened anywhere.
+
+The proof (`prove-stone48.sh`, three
+boots off the shipped disc) now passes
+whole, honestly: boot 1, seventeen
+checks; boot 2, twenty-seven; boot 3,
+ten — fifty-four in all, the picture
+following its drag whole to the new
+place and nothing of it left at the old.
+The companions were run whole after the
+change: prove-stone54 passes whole
+(thirteen checks), and prove-stone47 —
+Stone 63's own proof, there being no
+prove-stone63.sh in the house — passes
+whole at fifty-seven checks as run
+(eleven, seven, eight, twenty-one, ten).
+
+Bench-proved only; Tyler's witness still
+to come.
+
+With this stone, the second sitting of
+December 8, 2026 stands complete: Stones
+61–67 landed locally in one day, on top
+of the morning's 55–60, and the ferry of
+55–60 to GitHub stands verified; 61–67
+await Tyler's word for their own ferry.

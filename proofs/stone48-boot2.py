@@ -5,16 +5,30 @@
 # same, and its body says in plain words — DECODED
 # against the system's own letter shapes — that no
 # picture stands kept yet, and how one comes to stand
-# there. Escape closes it. The bar's menu — risen one
-# row higher for its fourteen choices, all DECODED:
-# the thirteen windows' names with Picture the
-# thirteenth choice, standing after Shield in the
-# append-before-Rest place the newest window's choice
-# has always taken, and Rest last — opens it again by
-# a press on the Picture choice. With the files
-# window forward the picture window's title bar
-# stands in its behind gray, and a press on its chip
-# on the bar raises it, its bar blue again.
+# there. Escape closes it. The bar's menu — fifteen
+# choices, all DECODED: the fourteen windows' names
+# with Picture the thirteenth choice, standing after
+# Shield in the append-before-Rest place the newest
+# window's choice has always taken, Tunes fourteenth
+# (Stone 55's choice, appended after Picture's in its
+# day), and Rest last — opens it again by a press on
+# the Picture choice. With the files window forward
+# the picture window's title bar stands in its behind
+# gray, and a press on its chip on the bar raises it,
+# its bar blue again.
+#
+# Stone 67's mend of the menu reckoning: the standing
+# scenario read the menu as it stood at Stone 48 —
+# fourteen choices from row 32, Picture at row 44 —
+# but Stone 55's Tunes choice grew the menu to
+# fifteen from row 31, so Picture stands at row 43
+# and row 44 is Tunes: the scenario waited for
+# Picture on Tunes' row, then pressed Tunes' row and
+# called it Picture's. The menu is re-aimed at its
+# true rows, every choice decoded as before, Tunes
+# gaining its own decode — the same behaviour (the
+# menu's Picture choice opens the picture window)
+# asserted at its true place.
 
 import re
 
@@ -121,27 +135,28 @@ d = waitdump(lambda d: d is not None
 expect(d is not None, "Escape closed the picture window")
 
 # The menu: a press on the start button opens it, its
-# fourteen choices decoded — the thirteen windows'
-# names in their standing order, Picture thirteenth
-# and Rest last. The menu rises from the bar at the
-# screen's foot: fourteen rows from row 32.
+# fifteen choices decoded — the fourteen windows'
+# names in their standing order, Picture thirteenth,
+# Tunes fourteenth, and Rest last. The menu rises
+# from the bar at the screen's foot: fifteen rows
+# from row 31, so Picture stands at row 43.
 click(16, 752)
 d = waitdump(lambda d: d is not None
-             and decode(d, 44, 1, "Picture", WHITE) == "Picture", 25)
+             and decode(d, 43, 1, "Picture", WHITE) == "Picture", 25)
 expect(d is not None, "a press on the start button opened the menu, with Picture standing in it")
 if d:
     for i, word in enumerate(("Welcome", "Feather", "Files", "Editor",
                               "Paint", "Calculator", "Verse", "Help",
                               "Settings", "Terminal", "Bible", "Shield",
-                              "Picture", "Rest")):
-        said = decode(d, 32 + i, 1, word, WHITE)
+                              "Picture", "Tunes", "Rest")):
+        said = decode(d, 31 + i, 1, word, WHITE)
         expect(said == word,
                f"the menu's choice {i + 1} reads {word!r} (read: {said!r})")
 
 # A press on the Picture choice opens the window
 # again, exactly as the typed word does. The choice's
-# row stands at (40, 712).
-click(40, 712)
+# row stands at (40, 696).
+click(40, 696)
 d = waitdump(lambda d: d is not None
              and decode(d, PY, PX + 1, "Picture", WHITE) == "Picture", 25)
 expect(d is not None, "a press on the menu's Picture choice opened the window")

@@ -15,14 +15,20 @@
 # close mark at the new place closes it.
 #
 # The drag is attempted the way Stone 47's proof
-# attempts it — the hold taken on the bar, the moves
-# stepped a cell at a time, up to three tries. The
-# bench's emulated PS/2 mouse has refused held drags
-# before, on unmodified trees as readily as on new
-# ones; if it refuses here, the drag checks below
-# fail on this bench and the stone's record says so
-# plainly. The drag is Tyler's to witness in UTM, as
-# every drag has been.
+# attempts it — the hold taken on the bar, on a plain
+# stretch of it clear of the title's letters, the
+# moves stepped a cell at a time, up to three tries,
+# and the arrow parked before the picture is read at
+# the new place. At Stone 48 the bench's emulated
+# PS/2 mouse would not carry the held drag, and this
+# boot stood at five of its six checks. Stone 54 has
+# since healed the drag's carriage in the system
+# itself, and at Stone 67's control this scenario —
+# unchanged — carried the window the pointer's whole
+# travel (three cells right, two rows up, landing at
+# left 10, top 28 exactly) and passed whole, twice
+# run. The drag remains Tyler's to witness in UTM,
+# as every drag has been.
 
 import re
 
