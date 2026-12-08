@@ -7,11 +7,14 @@
 // way with a divisor, it hums at the divisor's pitch —
 // and the speaker gate at port 0x61 lets the hum out:
 // its first two bits open the gate, and clearing them
-// stills it. The waits are read off the timer's first
-// channel (data door 0x40), whose count the BIOS leaves
-// falling at the timer's own rate (1,193,182 counts to
-// a second): latch it, read it twice, reckon how far it
-// fell. Nothing here trusts the machine blindly: every
+// stills it. The waits ride the language's own tick
+// counter — the hundred-to-a-second count the bare
+// runtime keeps by the timer's knock — for reasons
+// Stone 55's reckoning under waitclocks tells in
+// full: the first channel's falling count, this
+// library's first road, cannot be trusted to wrap
+// where the BIOS left it. Nothing here trusts the
+// machine blindly: every
 // wait is bounded by a guard as well as by the count,
 // so a machine whose timer stands still, or whose
 // speaker path is absent or strange, is never held —
@@ -46,16 +49,6 @@ make pit2data(v: number) {
     }
 }
 
-// One byte from the timer's first channel (0x40). Only
-// ever read just after the channel is latched (see
-// pit0count), low byte then high.
-make pit0byte() -> number {
-    give floor() {
-        xor eax, eax
-        in al, 0x40
-    }
-}
-
 // The speaker gate's standing word (port 0x61).
 make gatebyte() -> number {
     give floor() {
@@ -74,36 +67,59 @@ make gatewrite(v: number) {
 
 //// The reckoning.
 
-// The first channel's count, latched and read whole:
-// a number that falls from 65535 toward 0 and wraps,
-// at the timer's own rate.
-make pit0count() -> number {
-    pitcmd(0)
-    let lo = pit0byte()
-    let hi = pit0byte()
-    give lo + hi * 256
-}
-
-// Waits about n timer counts (1,193,182 to a second),
-// watching the first channel fall. The wrap is reckoned
-// in; a guard ends the wait if the count does not move,
-// so no machine can be held here.
+// Waits about n timer counts (1,193,182 to a second).
+//
+// The wait rides the language's own tick counter —
+// the hundred-to-a-second count the bare runtime
+// keeps by the timer's knock, read by the bare word
+// ticks() — and no longer watches the first
+// channel's falling count, the road this library
+// walked from Stone 18 to Stone 54. That road was
+// built on a wrong stone, and Stone 55 names it:
+// the old reckoning latched the first channel and
+// reckoned its wrap at 65536, as the BIOS leaves
+// the channel — but the language's runtime sets
+// the channel's divisor to 11932 for its own
+// hundred-a-second tick before the program's first
+// word runs, so the count in truth wraps at 11932,
+// and every wrap fed the reckoning a phantom
+// 53,604 counts that never fell. Every wait ran
+// some five times too fast. A quarter note's
+// 350,000 counts were spent in a twentieth of a
+// second; a whole hymn sang in under two seconds
+// of blips; and through a virtual machine's
+// speaker road — Tyler's UTM — blips that short
+// are swallowed whole, so the tunes stood silent
+// there, while the bench's proofs, which watched
+// the desktop stand whole after a sleep of their
+// own and never measured a note's length, all
+// passed. The tick counter cannot lie this way:
+// it is the runtime's own count of its own knock,
+// the same count the whole system reckons by.
+// The reckoning rounds the counts to the nearest
+// tick and never waits less than one tick for a
+// wait asked at all — the shortest breath between
+// notes, 24,000 counts, is two ticks, a fiftieth
+// of a second, near enough its reckoned length.
+// Between knocks the wait sleeps by the bare word
+// waittick(), as the keyboard and stick libraries
+// sleep: a bare spinning watch on the counter was
+// this stone's first attempt, and the language's
+// own guard — a loop turned a million times is
+// halted as runaway — stopped the whole machine
+// at the rising chime for it. The knock is the
+// runtime's own heartbeat, set up before the
+// program's first word; a machine whose knock
+// never comes is a machine already stilled, and
+// the sound remains an offering, never a gate.
 make waitclocks(n: number) {
-    let prev = pit0count()
-    let acc = 0
-    let guard = 0
-    while acc < n {
-        let now = pit0count()
-        let d = prev - now
-        if d < 0 {
-            d = d + 65536
-        }
-        acc = acc + d
-        prev = now
-        guard = guard + 1
-        if guard > 3000000 {
-            acc = n
-        }
+    let want = (n * 100 + 596591) / 1193182
+    if want < 1 {
+        want = 1
+    }
+    let start = ticks()
+    while ticks() - start < want {
+        waittick()
     }
 }
 

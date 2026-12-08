@@ -5684,6 +5684,86 @@ by its bar, carried, and set down whole, on
 his own screen — is this stone's true test,
 still to come.
 
+### Stone 55 — The Tunes Sound Again
+
+The tunes are timed again, and the silence is
+named. Tyler's witness of November 30 stood in
+the record: in UTM the Tunes window's hymns
+played silent, though the bench showed speaker
+activity and Stone 51's proof passed whole.
+The audit walked the whole road — the tune
+tables (their packed pitch and length words
+read true), the gate bits at port 0x61 (they
+stand set while a note is on and clear after,
+in BIOS and EFI boots alike), the singing
+channel's divisor writes, the press road that
+paints the pick before it sings — and found
+every stone sound but one: the length of the
+waits themselves, which no proof had ever
+measured. Measured at last — a word typed
+during the singing is only answered when the
+singing ends, so the span from the pick's
+standing to the answer is the tune's true
+sounded length — both hymns stood at 1.4
+seconds, identical to a tenth, against reckoned
+lengths of ten and a half and six and a half.
+The waits were running some five times too
+fast, and at that speed a hymn is a scatter of
+blips a fiftieth of a second long — and through
+a virtual machine's speaker road, blips that
+short are swallowed whole.
+
+The root stands in the speaker library's
+reckoning (`src/speaker.nifla`), on a stone
+laid at Stone 18: the waits latched the timer's
+first channel and reckoned its falling count's
+wrap at 65536, as the BIOS leaves the channel.
+But the language's own bare runtime sets that
+channel's divisor to 11932 for its
+hundred-a-second tick — the count behind
+`ticks()` — before the program's first word
+runs, so the count in truth wraps at 11932,
+and every wrap fed the reckoning a phantom
+53,604 counts that never fell. The mend: the
+waits now ride the tick counter itself, the
+runtime's own count of its own knock, counts
+reckoned to the nearest tick. The stone's own
+road here is part of the record: the first
+mend watched the counter in a bare spin, and
+the language's runaway guard — a loop turned a
+million times is halted — stilled the whole
+machine at the rising chime, the bench's
+registers showing the halt trap itself; the
+waits now sleep between knocks by the bare
+word `waittick()`, as the keyboard and stick
+libraries already sleep. The latching helpers
+that served the old road (`pit0count`,
+`pit0byte`) are gone; the rest road's two waits
+ride the same mend and keep their length.
+
+Proof (prove-stone55.sh, one boot, six checks,
+passing whole): the tunes window stands by its
+word; a press picks Jesus Loves Me and the
+desktop is held 9.2 seconds against its
+reckoned ten and a half (the span is read from
+the pick's standing to the typed word's answer,
+and the check's bounds stand generous at seven
+and a half to fifteen); Amazing Grace is held
+5.5 seconds against its reckoned six and a
+half (bounds four to eleven). The bench still
+cannot hear, and this stone claims no hearing:
+the singing's length is bench-proved, in the
+BIOS boot, and the silence's mechanism is
+named and removed. Tyler's ears in UTM — the
+hymns at their true lengths, the chime at the
+rising — are the true witness, still to come.
+One sibling gap was found on this stone's road
+and is recorded here for the stones ahead: the
+Escape road's chain ends at the picture
+window; the tunes window has no Escape close,
+though its close mark serves. It joins the
+known gaps beside the Tab gap Stone 56 closes.
+
 ## The EFI door verified (November 24, 2026)
 
 The disc has carried two doors since it was first
