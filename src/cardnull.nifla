@@ -804,11 +804,12 @@
 //          it has no switch — nothing in the window,
 //          and nothing anywhere, turns it off — and
 //          the wire stays silent until the keeper
-//          asks: the one asking the system makes
-//          (Stone 68) carries only the card's own
-//          address and the number asked for, and
-//          nothing about the keeper leaves the
-//          machine. The window is
+//          asks, and nothing listens on it: the
+//          asking (Stone 68) carries only the
+//          card's own address and the number asked
+//          for, the carriage (Stone 69) only its
+//          own named words, and nothing about the
+//          keeper leaves the machine unasked. The window is
 //          a window like the others in every road:
 //          its chip stands on the bar (a tenth), Tab
 //          reaches it, Escape and its close mark close
@@ -3864,15 +3865,25 @@ make iconat(desk, ii) {
 // truths, which are the design's own: the Shield
 // has no switch — nothing in this window, and
 // nothing anywhere in the system, turns it off —
-// and the wire stays silent until the keeper asks:
-// a network card standing in the machine is found
-// and named at the rising (Stone 65), and the one
-// asking the system makes on the wire is made only
-// when the keeper asks it with the word 'net'
-// (Stone 68), and it carries only the card's own
-// address and the number asked for — nothing about
-// the keeper leaves the machine. (These words
-// stood otherwise at Stones 42 and 65 and were
+// and the wire stays silent until the keeper asks,
+// and nothing listens on it: a network card
+// standing in the machine is found and named at
+// the rising (Stone 65); the system speaks on the
+// wire only when the keeper asks it — the asking
+// with the word 'net' (Stone 68), which carries
+// only the card's own address and the number asked
+// for, and the carriage with the word 'carry'
+// (Stone 69), which carries only the words the
+// word itself names; and no door is ever held open
+// for what may come unsought — the wire is read
+// only in the bounded watch after the system's own
+// speaking, and that is the Quiet Network's guard,
+// Tyler's law of November 7, 2026, standing since
+// Stone 70 in this window and in the word 'net',
+// which tells the guard and the wire's reckonings
+// in plain words. Nothing about the keeper leaves
+// the machine unasked. (These words stood
+// otherwise at Stones 42, 65 and 68 and were
 // reworded at each stone that changed what the
 // system does on the wire, so that every word the
 // window shows stays true.)
@@ -3938,7 +3949,7 @@ make oneshield(desk) {
         pixline(desk, (gy + 12) * 256 + (gx + 2), "Feathers turned away: " + pget(desk, 460), 112)
         pixline(desk, (gy + 14) * 256 + (gx + 2), "The Shield has no switch. It cannot be turned", 112)
         pixline(desk, (gy + 15) * 256 + (gx + 2), "off. On the wire it sends only when you ask,", 112)
-        pixline(desk, (gy + 16) * 256 + (gx + 2), "and what it sends is only the asking itself.", 112)
+        pixline(desk, (gy + 16) * 256 + (gx + 2), "and nothing listens for what may come.", 112)
     }
 }
 
@@ -8064,6 +8075,20 @@ while true {
                         } else {
                             ansrow = printline(ansrow, "It called out on the wire; nothing answered.", pix, pixdesk)
                         }
+                        // The Quiet Network's guard,
+                        // told at this word since Stone
+                        // 70, with the wire's reckonings
+                        // since the rising — Tyler's law
+                        // of November 7, 2026, in plain
+                        // words: nothing listens, the
+                        // system speaks only when asked,
+                        // and every packet it has sent
+                        // or heard stands counted where
+                        // the keeper can read it.
+                        ansrow = printline(ansrow, "Nothing listens on this wire.", pix, pixdesk)
+                        ansrow = printline(ansrow, "It speaks only when you ask it to.", pix, pixdesk)
+                        ansrow = printline(ansrow, "Packets sent since the rising: " + netsentcount(netdesk) + ".", pix, pixdesk)
+                        ansrow = printline(ansrow, "Packets heard since the rising: " + netheardcount(netdesk) + ".", pix, pixdesk)
                     } else {
                         ansrow = printline(ansrow, "No network card stands in this machine.", pix, pixdesk)
                     }

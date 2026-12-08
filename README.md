@@ -7683,3 +7683,131 @@ with something on it — is still to
 come; this bench's peer is the proof's
 own, and no wider wire has carried a
 carriage yet.
+
+### Stone 70 — The Quiet Network Stands Guard
+
+Tyler's law of November 7, 2026, laid on
+the network road now that a transport
+stands beneath it: no port listens
+unless the system truly needs it, and
+connections are visible in plain words.
+This stone's first finding is that the
+law was already kept by construction,
+and its work is to make the guard stand
+where it can be seen and read.
+
+The construction, stated plainly. The
+system holds no door open on the wire,
+ever: no receiving is set up for
+anything unsought, and the wire is read
+only in the bounded watches (three
+hundred heartbeats) that follow the
+system's own speaking, and only for the
+answer to that speaking. The rings
+themselves are laid only when a keeper
+first asks. The carriage's sending door
+(4000) is a return address written on
+what the system sends, not a door held
+open: nothing binds it, nothing waits
+on it, and an unsought packet arriving
+outside a watch is never even read —
+and inside a watch it is reckoned and
+passed by unless it bears the answer's
+own marks (for the carriage, the very
+words sent, matched byte for byte). No
+stone of the road needed a listener,
+and none was built.
+
+The guard made visible, in two places.
+The word 'net', when a card stands, now
+tells it after the asking's answer, in
+plain words: "Nothing listens on this
+wire." and "It speaks only when you ask
+it to." — and then the wire's
+reckonings since the rising, which the
+card road's desk has kept since Stone
+68: "Packets sent since the rising: "
+and "Packets heard since the rising: ",
+each with its number. The Shield
+window's second standing truth is
+completed to say the whole of it: "On
+the wire it sends only when you ask, /
+and nothing listens for what may come."
+The completion was owed: Stone 68's
+wording ("what it sends is only the
+asking itself") ceased to cover the
+system when Stone 69's carriage began
+to send its named words at the keeper's
+asking, and this stone sets the line
+right rather than leaving it narrow.
+As at Stones 68 and 65, prove-stone42's
+Shield expectations are stale against
+the new words; their re-aiming belongs
+to Stone 72, and the Shield's new lines
+stand proved by that proof when it is
+mended there — at this stone they are
+asserted in the source and the window's
+painting is unchanged in shape.
+
+The proof (`prove-stone70.sh`, two
+boots off the shipped disc at the BIOS
+door, on Stone 69's socket-road bench
+with the scenario as the peer) passes
+whole, seventeen checks. Boot 1 types
+'carry' first — told as come back
+whole — then 'net', whose whole answer
+is decoded letter by letter: the card
+named, its address and link told, the
+asking answered, the guard's two lines,
+and the reckonings reading 3 sent and 3
+heard — the carriage's asking, the
+carriage, and this asking, each sent
+and each answered — proving the
+reckonings count the whole rising and
+stand where the keeper can read them.
+Boot 2, with `-nic none` as usual,
+rises whole, and 'net' answers that no
+network card stands in this machine.
+
+A fault found on this stone's road,
+recorded whole. The proof's first
+shape asked 'net' a second time after
+'carry', expecting the reckonings at 4
+and 4 — and no second answer ever came.
+The hunt, by probes that decoded every
+terminal row, found the terminal's own
+pre-existing fault: the kept answers
+region holds eleven lines; printline
+scrolls it when a line passes the
+bottom (termshift), and the scrolling
+itself works — but the word typed AFTER
+the region's first scroll is never
+answered at all, though the desktop
+stands and the clock's face is the only
+thing that would tell the time passing.
+Control-proved: on the unmodified Stone
+67 tree, the word 'time' alone, typed
+five times, answers four — the fifth,
+after the first scroll, never comes;
+the identical five typings on this
+stone's tree behave identically. It is
+not this sitting's doing (no stone of
+68–70 touches the terminal's machinery;
+the network words merely write longer
+answers, reaching the scroll sooner),
+and it is not mended here: it is named
+as a gap for a future stone — the
+terminal's answering after its first
+scroll — and this stone's proof was
+shaped to assert nothing past the
+scroll, the two answers filling the
+region exactly. The companions were
+run whole after the change:
+prove-stone69 passes whole (fifteen
+checks) and prove-stone68 passes whole
+(eight).
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM — the guard told
+to his own typing of 'net' — is still
+to come.
