@@ -5860,6 +5860,74 @@ only, as every stone: Tyler's witness — the
 drag, the close, the singing — stands where
 it stood, his to give in UTM.
 
+### Stone 58 — The USB Keyboard Stands
+
+The USB keyboard stands, and the boot that
+would not come is laid at the right door: not
+Cardnull's. Stone 51's proof booted the disc
+from CD with a USB keyboard on the xHCI
+controller, and the machine never rose — the
+frame frozen at the firmware's text measure —
+read for a long while as a failure of the
+system or its USB road, and carried in this
+record's debts as the USB-keyboard boot
+failure. This stone isolated it step by step
+on the bench, and every step is part of the
+record. The wedged frame's own memory holds
+only the firmware's two lines — 'SeaBIOS' and
+'Booting from DVD/CD...' — and the processor
+stands in the firmware's own timer handler,
+in a polling loop the firmware never leaves.
+The controller alone, with no device, boots.
+The keyboard on the old UHCI controller boots.
+A USB mouse on the xHCI controller wedges the
+same; the competing xHCI driver wedges the
+same; a six-minute watch never unwedges it.
+With no disc to boot, the same firmware and
+devices finish their standing and halt in
+peace. And the decisive witness: a hand-built
+disc whose whole program prints one line and
+halts — no Cardnull code anywhere in it —
+wedges identically. The trigger is exactly
+three things together: this SeaBIOS, booting
+from CD, with any USB device on an xHCI
+controller. Cardnull's doorman never runs;
+nothing in the system could mend it, and
+nothing in the system is changed by this
+stone.
+
+The mend is a road: the stick image — the
+same disc's bytes behind a master boot
+record, Stone 17's road — presented as a USB
+hard disc, the keyboard still on the xHCI
+controller. SeaBIOS survives that road, the
+doorman runs, and the desktop rises with the
+USB keyboard standing attached. Stone 51's
+proof travels it now (Stone 57), every check
+unchanged; the keyboard is still a USB
+keyboard on the xHCI road, and the system
+still has to take the machine up with it
+attached. The system's own taking of USB
+keyboard input was proven at Stone 32 by the
+direct road and was never what failed here.
+
+Proof (prove-stone58.sh, two boots, five
+checks, passing whole): boot 1 witnesses the
+disease — on the CD road the desktop never
+rises in a long watch, and the frame stands
+frozen at 720 wide, the firmware's text
+measure; boot 2, on the stick road with the
+same devices, the desktop rises, the machine
+answers the word 'tunes', and the bar's clock
+advances. One word for Tyler's own machine:
+UTM's firmware is this same SeaBIOS family,
+so a CD boot in UTM with a USB device on its
+xHCI controller may wedge the same way before
+Cardnull's door — his stick boots are
+unaffected, and the witness of it, if it ever
+stands in his way, is the frozen text frame
+itself. Bench-proved only, as every stone.
+
 ## The EFI door verified (November 24, 2026)
 
 The disc has carried two doors since it was first
