@@ -6093,6 +6093,126 @@ named at Stone 49 is empty: every proof in
 the house passes whole on the bench.
 Bench-proved only, as every stone.
 
+### Stone 61 — Escape Closes the Tunes
+
+The gap Stone 55 recorded on its road is
+closed. The Escape road's chain of closings
+in the key road (`src/cardnull.nifla`) ended
+at the picture window: one closing for each
+forward window from the welcome to the
+picture, and none for the tunes window,
+fourteenth on the face since Stone 51. Its
+close mark served, but Escape — the key
+that closes every other window — passed it
+by forever.
+
+The mend is one block in the picture
+block's own shape, standing in the chain
+immediately after it, and the chain's
+header comment now names the tunes window
+among Escape's closings. The block clears
+the tunes window's open flag (desk 516)
+and nothing else of the window's estate:
+the pick (desk 520) and the place (desks
+524 and 528) are left exactly as they
+stand, as the close-mark road leaves them,
+so a reopened window finds its pick and
+its place as they were left. The first
+reckoning is the first windows' own: the
+welcome comes forward if it stands open,
+else the feather, else the files, else
+the settings, else nothing. When none of
+those stands open, the fallback reckoning
+settles the forward place in its turn —
+the picture window first (the new name in
+the list, standing where the picture's own
+closing could not name it), then the
+Shield, the Bible, the terminal, the help
+window, the calculator, the verse window,
+the paint window, and the editor — each
+settling in sequence, so the last-named
+open window of the list is the one that
+stands forward. One painting of the
+windows ends the block, as in every
+closing of the chain.
+
+No speaker code stands in this closing,
+and the record says why plainly. A hymn
+sings synchronously: `playtune` never
+polls the keys while it sings, so an
+Escape pressed during a hymn cannot
+interrupt it — the key waits in the
+keyboard's keeping and is read on the
+first loop pass after the hymn ends, when
+the last note has already been stilled by
+`playnote` itself. No other window's
+Escape block touches the speaker either.
+The stone's honest claim is therefore
+this: Escape closes the tunes window
+whenever the tunes stand forward and the
+desktop is listening — and during a hymn,
+the close lands just after the hymn
+finishes. Stone 55's own measurement is
+the precedent: a word typed during the
+singing was only answered when the
+singing ended.
+
+The proof (`prove-stone61.sh`, two boots
+off the shipped disc) checks the closing
+eight ways in its first boot: the desktop
+drawn; the word 'tunes' opening the window
+forward, its chip on the bar; Escape
+putting it away, chip and all; the welcome
+— open since the rising, and forward
+before the tunes came — standing forward
+again in its place, witnessed positively
+by its repainted blue title bar (Stone
+56's lesson); and the word opening the
+tunes a second time, Escape putting it
+away a second time. The second boot
+exercises the fallback reckoning the
+first cannot reach: the welcome and the
+feather closed by Escape in turn (the
+terminal coming forward in the feather's
+place by the shared reckoning of the
+first chains), the help window and the
+tunes window opened by their words, and
+Escape on the tunes leaving the help
+window forward — the fallback settles the
+terminal first and the help window after
+it, and the later settling stands, which
+the bench confirms. Eight checks there
+too, and the proof passes whole. The
+companions were run whole after the
+change: prove-stone51 (eighteen checks),
+prove-stone55 (six), and prove-stone56
+(seven) all pass.
+
+One sibling gap was found on this stone's
+road and is recorded here for the stones
+ahead, in the same spirit: succession
+INTO the tunes window is incomplete in
+the Escape chain. The closings of the
+eighth through the thirteenth windows
+carry fallbacks of their own that never
+test the tunes window's flag (desk 516),
+so closing one of those windows with only
+the tunes also open leaves no window
+forward, instead of bringing the tunes
+forward in its place. The shared
+reckoning after the first chains (windows
+one through seven) does promote the
+tunes, and the close-mark road's
+reckoning does too; only those six
+closings' own fallbacks pass it by. It
+is named here as a known gap, and not
+mended in this stone.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM — the tunes window
+closing at his own Escape key — is still
+to come.
+
 ## The EFI door verified (November 24, 2026)
 
 The disc has carried two doors since it was first

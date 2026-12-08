@@ -8432,8 +8432,9 @@ while true {
                         // Escape: the forward window closes
                         // back to the desktop (Stone 14, the
                         // files window joining at Stone 19,
-                        // the settings at Stone 20, and the
-                        // editor at Stone 21),
+                        // the settings at Stone 20, the
+                        // editor at Stone 21, and the tunes
+                        // window at Stone 61),
                         // and another, if one stands open,
                         // comes forward in its place.
                         if pix == 1 {
@@ -9105,6 +9106,72 @@ while true {
                                     }
                                 }
                                 if pget(pixdesk, 180) == 0 {
+                                    if pget(pixdesk, 444) == 1 {
+                                        pset(pixdesk, 180, 12)
+                                    }
+                                    if pget(pixdesk, 424) == 1 {
+                                        pset(pixdesk, 180, 11)
+                                    }
+                                    if pget(pixdesk, 404) == 1 {
+                                        pset(pixdesk, 180, 10)
+                                    }
+                                    if pget(pixdesk, 360) == 1 {
+                                        pset(pixdesk, 180, 9)
+                                    }
+                                    if pget(pixdesk, 340) == 1 {
+                                        pset(pixdesk, 180, 8)
+                                    }
+                                    if pget(pixdesk, 324) == 1 {
+                                        pset(pixdesk, 180, 7)
+                                    }
+                                    if pget(pixdesk, 272) == 1 {
+                                        pset(pixdesk, 180, 6)
+                                    }
+                                    if pget(pixdesk, 220) == 1 {
+                                        pset(pixdesk, 180, 5)
+                                    }
+                                }
+                                paintwindows(pixdesk, cellblock, notesblock)
+                            }
+                            if fr == 14 {
+                                // The tunes window closes
+                                // (Stone 61): another window,
+                                // if one stands open, comes
+                                // forward in its place — the
+                                // welcome first, then the
+                                // feather, the files, and the
+                                // settings, as the first
+                                // windows' closings reckon;
+                                // when none of those stands
+                                // open the reckoning below
+                                // finds the picture, the
+                                // Shield, the Bible, the
+                                // terminal, the help window,
+                                // the calculator, the verse
+                                // window, the paint window,
+                                // or the editor in its turn.
+                                pset(pixdesk, 516, 0)
+                                if pget(pixdesk, 172) == 1 {
+                                    pset(pixdesk, 180, 1)
+                                } else {
+                                    if pget(pixdesk, 176) == 1 {
+                                        pset(pixdesk, 180, 2)
+                                    } else {
+                                        if pget(pixdesk, 188) == 1 {
+                                            pset(pixdesk, 180, 3)
+                                        } else {
+                                            if pget(pixdesk, 208) == 1 {
+                                                pset(pixdesk, 180, 4)
+                                            } else {
+                                                pset(pixdesk, 180, 0)
+                                            }
+                                        }
+                                    }
+                                }
+                                if pget(pixdesk, 180) == 0 {
+                                    if pget(pixdesk, 476) == 1 {
+                                        pset(pixdesk, 180, 13)
+                                    }
                                     if pget(pixdesk, 444) == 1 {
                                         pset(pixdesk, 180, 12)
                                     }
