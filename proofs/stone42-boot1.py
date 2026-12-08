@@ -12,7 +12,10 @@
 # at the feather door, the door's reckoning since
 # this rising (none let in, none turned away), and
 # its two standing truths, that it has no switch and
-# sends nothing anywhere. Escape closes it. A press
+# sends nothing and receives nothing (Stone 65's
+# rewording: a network card standing in the machine
+# is only named, never used to send or receive).
+# Escape closes it. A press
 # on its icon opens it again, and a press on its
 # close mark — at (920, 456), the mark's own cell:
 # the window stands at left cell 5, fifty-four wide,
@@ -128,8 +131,8 @@ LINES = (
     (SY + 8, "true is turned away in plain words, and"),
     (SY + 9, "never runs."),
     (SY + 14, "The Shield has no switch. It cannot be turned"),
-    (SY + 15, "off, and it sends nothing anywhere: nothing"),
-    (SY + 16, "about you leaves this machine."),
+    (SY + 15, "off. It sends nothing, receives nothing: a"),
+    (SY + 16, "card is only named; nothing of yours leaves."),
 )
 
 d = waitdump(lambda d: d is not None and d[0] == 1024

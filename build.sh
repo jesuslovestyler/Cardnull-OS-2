@@ -77,7 +77,11 @@ mkdir -p build
 #              through the Bochs video extension in its
 #              MMIO ground, carrying a still companion
 #              page (Stone 44)
-LIBRARIES="src/screenlib.nifla src/clock.nifla src/bootmods.nifla src/featherdoor.nifla src/commands.nifla src/usbkey.nifla src/xhcikey.nifla src/rtclock.nifla src/diskkeep.nifla src/font.nifla src/pixface.nifla src/mouse.nifla src/speaker.nifla src/rest.nifla src/verses.nifla src/helpwords.nifla src/bibletext.nifla src/usbstick.nifla src/twoscreen.nifla"
+#   netcard    the network card found and named: an
+#              Intel 82540 found on the PCI bus, woken,
+#              its link and its own address read, and
+#              nothing sent or received (Stone 65)
+LIBRARIES="src/screenlib.nifla src/clock.nifla src/bootmods.nifla src/featherdoor.nifla src/commands.nifla src/usbkey.nifla src/xhcikey.nifla src/rtclock.nifla src/diskkeep.nifla src/font.nifla src/pixface.nifla src/mouse.nifla src/speaker.nifla src/rest.nifla src/verses.nifla src/helpwords.nifla src/bibletext.nifla src/usbstick.nifla src/twoscreen.nifla src/netcard.nifla"
 PRELUDE=""
 for lib in $LIBRARIES; do
     # Word splitting is intended: one --prelude pair per file.

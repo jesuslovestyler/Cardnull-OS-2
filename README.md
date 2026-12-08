@@ -6688,6 +6688,147 @@ not fix it.
 Bench-proved only; Tyler's witness still
 to come.
 
+### Stone 65 — The Card Found and Named
+
+Tyler named this stone "The First Packet":
+wake the e1000 network card, send and
+receive one packet, proved. The measurement
+that was made of it honestly before the
+building began is recorded here, because it
+made the road two stones. The PCI walking,
+the memory door, and the page-table reach a
+network driver needs already stand proven
+three times over in this codebase — the UHCI
+road's scan (usbkey.nifla's pcifinduhci), the
+xHCI road's scan and its memory hands and
+mapping (xhcikey.nifla's xpcifind, xmread,
+xmwrite, and xmmap), and the second screen's
+configuration pair (twoscreen.nifla). What
+does not stand anywhere yet is the card's
+own driver and a bench peer to answer it:
+every proof in the house boots with no
+network fitted, so a stone promising the
+driver and the packet at once would be
+promising two firsts in one breath, against
+this chain's measure of one first at a time.
+So this stone is the road's first: find the
+card, wake it, read its link and its own
+address, and tell it in plain words —
+retiring every hardware unknown on the
+proven patterns. The packet itself — the
+rings, and one ARP round-trip to the bench
+gateway — is the next stone on the road,
+and the Quiet Network waits behind both.
+
+The build. A new library,
+`src/netcard.nifla`, in the house pattern:
+it owns no globals, and its whole estate
+lives in one desk of bytes (16384 taken) the
+main body hands it. Its scan walks the PCI
+bus for vendor 0x8086, device 0x100E — the
+Intel 82540 the emulator offers — adapting
+xpcifind's shape: the first base register
+read at +0x10, an I/O door rejected, a
+64-bit door whose high word is not zero
+rejected, and the command word's memory
+and bus-master bits switched on. The door's
+gigabyte quarter is mapped by xmmap's own
+reckoning, copied whole — a quarter already
+standing mapped by the xHCI or face road is
+left exactly as it stands, as xmmap does —
+and the card's registers are spoken through
+xmread and xmwrite. The raising then lays
+the control register's reset bit and waits
+for the card to clear it (bound: one
+hundred heartbeats of the machine's tick),
+lays the link and autonegotiation bits, and
+reads the standing register until its link
+bit stands (bound: two hundred heartbeats —
+the emulator's link stands without any real
+autonegotiation delay, well inside it). The
+card's own address is read from its address
+registers at 0x5400 and 0x5404, which the
+emulator populates itself; the EEPROM road
+is not walked. The desk keeps the findings:
+found or not, the link standing or not, and
+the address's six bytes. The main body
+raises the card at the rising, ahead of
+nothing that can be held by it — a machine
+with no card answers at the scan and rises
+unbothered and unhurried beyond those small
+bounds. The new word `net` (commands.nifla's
+kind 28) tells the standing in the terminal,
+in plain words: with a card, its name — an
+Intel 82540 network card, told honestly as
+the card the bench's emulator offers — its
+address as six two-figure groups, and
+whether its link stands; without one, that
+no network card stands in this machine.
+
+The Shield rewording, and its reason. The
+Shield window's standing text said the
+Shield "sends nothing anywhere: nothing
+about you leaves this machine," and its
+heading in the main body said the system
+"holds no network and no wire for sending."
+From this stone the system CAN name a card,
+so the old words would no longer be the
+whole truth. The window's lines now read:
+"The Shield has no switch. It cannot be
+turned / off. It sends nothing, receives
+nothing: a / card is only named; nothing of
+yours leaves." — every word still true, and
+the honesty not weakened: the system sends
+nothing and receives nothing still, for no
+ring stands yet; a card standing in the
+machine is only named. The proof that
+decodes the Shield page (prove-stone42's
+first boot) was re-aimed at the new words,
+asserting the same honesty.
+
+The proof (`prove-stone65.sh`, two boots
+off the shipped disc at the BIOS door, the
+letter-decoding harness) passes whole, six
+checks. Boot 1 fits the card — QEMU's
+e1000 on its user network, at the address
+52:54:00:12:34:57 the bench set in place of
+the house's usual `-nic none`, every other
+flag as the house proofs use — and the word
+`net` is answered, decoded letter by
+letter: the card named, the address groups
+reading 52 54 00 12 34 57 exactly as the
+bench set them, and the link told as
+standing up (four checks). Boot 2, with
+`-nic none` as usual, rises whole and
+unbothered, and `net` answers that no
+network card stands in this machine (two
+checks). No boot wedged and none stopped:
+both boots came up at the first launch. (A
+wedged boot, when the bench's SeaBIOS
+leaves one in its 720×400 text mode, is
+named by the scenarios and relaunched by
+the proof, up to five tries; none was
+needed.)
+
+The companions were run whole after the
+change. prove-stone53 passes whole (148
+checks across its two boots).
+prove-stone42 is reported as it stands: its
+first boot's Shield lines — the re-aimed
+words among them — all read exactly, and
+twenty-three of its checks pass, but four
+fail at the start button's press and the
+three checks that hang on it, so its second
+boot is never reached. The same four
+failures, in the same place, are given by
+the unmodified Stone 64 tree, control-run
+for this stone: the fault stands in the
+bench or that proof, not in this stone's
+change, and this stone does not fix it.
+
+Bench-proved only; Tyler's witness still
+to come.
+
 ## The EFI door verified (November 24, 2026)
 
 The disc has carried two doors since it was first

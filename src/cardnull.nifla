@@ -63,6 +63,12 @@
 //                        the World English Bible's
 //                        wording, as the Bible reading
 //                        window shows it (Stone 41)
+//   src/netcard.nifla    the network card found and
+//                        named: an Intel 82540 card
+//                        found on the PCI bus, woken,
+//                        its link and its own address
+//                        read, and nothing sent or
+//                        received (Stone 65)
 //   src/cardnull.nifla   this main body: the boot
 //                        sequence, the first-breath lift,
 //                        the state, the face, the typing
@@ -795,9 +801,11 @@
 //          tells the Shield's two standing truths:
 //          it has no switch — nothing in the window,
 //          and nothing anywhere, turns it off — and it
-//          sends nothing anywhere, for the system has
-//          no wire for sending and nothing about the
-//          keeper leaves the machine. The window is
+//          sends nothing and receives nothing: a
+//          network card standing in the machine (Stone
+//          65) is only named, never used to send, and
+//          nothing about the keeper leaves the
+//          machine. The window is
 //          a window like the others in every road:
 //          its chip stands on the bar (a tenth), Tab
 //          reaches it, Escape and its close mark close
@@ -1071,6 +1079,28 @@
 //          parts, not the carried-press mend's gate, not
 //          Stone 48's window, not the Shield, and not
 //          the exchange.
+//
+// Stone 65: the card found and named — the first
+//          stone of the First Packet road. At the
+//          rising the system looks for a network card
+//          on the PCI bus (netcard.nifla): the Intel
+//          82540 the emulator offers, found by its
+//          numbers, its memory door mapped on the
+//          USB roads' proven reckoning, the card
+//          reset and its link asked to stand, and its
+//          own address read out of its address
+//          registers — every wait bounded, so a
+//          machine with no card rises unbothered and
+//          unhurried. The word 'net' tells the
+//          standing in plain words in the terminal:
+//          the card's name, its address as six
+//          two-figure groups, and whether its link
+//          stands — or that no network card stands
+//          in this machine. The system sends nothing
+//          and receives nothing still: no ring stands
+//          yet, and the Shield window's standing words
+//          were reworded at this stone to say exactly
+//          that (see the Shield window's own heading).
 //
 // The arrangement of the screen (the text face's rows;
 // on the face of light the same words stand on its grid,
@@ -3825,9 +3855,11 @@ make iconat(desk, ii) {
 // truths, which are the design's own: the Shield
 // has no switch — nothing in this window, and
 // nothing anywhere in the system, turns it off —
-// and it sends nothing anywhere, for the system
-// holds no network and no wire for sending, and
-// nothing about the keeper leaves the machine.
+// and it sends nothing and receives nothing: a
+// network card standing in the machine (Stone 65)
+// is only found and named, never used to send or
+// receive, and nothing about the keeper leaves
+// the machine.
 // The window has no page to turn and no key of its
 // own: it stands to be read. Its standing lives in
 // the desk at 444 to 463 (pixface.nifla's ledger):
@@ -3889,8 +3921,8 @@ make oneshield(desk) {
         pixline(desk, (gy + 11) * 256 + (gx + 2), "Feathers let in since this rising: " + pget(desk, 456), 112)
         pixline(desk, (gy + 12) * 256 + (gx + 2), "Feathers turned away: " + pget(desk, 460), 112)
         pixline(desk, (gy + 14) * 256 + (gx + 2), "The Shield has no switch. It cannot be turned", 112)
-        pixline(desk, (gy + 15) * 256 + (gx + 2), "off, and it sends nothing anywhere: nothing", 112)
-        pixline(desk, (gy + 16) * 256 + (gx + 2), "about you leaves this machine.", 112)
+        pixline(desk, (gy + 15) * 256 + (gx + 2), "off. It sends nothing, receives nothing: a", 112)
+        pixline(desk, (gy + 16) * 256 + (gx + 2), "card is only named; nothing of yours leaves.", 112)
     }
 }
 
@@ -6193,6 +6225,23 @@ let notecount = 0
 // alignment, as usbstick.nifla's heading tells.)
 let xdesk = makebytes(98304)
 let xup = xhinit(xdesk)
+
+// The network card found and named (Stone 65): a
+// third desk, handed to netcard.nifla at the rising.
+// The raising finds an Intel 82540 on the PCI bus,
+// resets it, asks its link to stand, and reads its
+// own address — every wait inside it bounded (one
+// hundred heartbeats for the reset's clearing, two
+// hundred for the link), so a machine with no card
+// rises unbothered and unhurried beyond those small
+// bounds, its 'netup' simply 0. The desk is taken at
+// 16384 bytes so the mapping's page scratch stands
+// clear of the ledger at every alignment, as the
+// xHCI desk's taking does. Nothing is sent or
+// received by this raising, or ever by this stone:
+// the card is found and named, and that is all.
+let netdesk = makebytes(16384)
+let netup = netinit(netdesk)
 let twodesk = makebytes(64)
 let fontblock = makebytes(0)
 
@@ -7958,6 +8007,28 @@ while true {
                     // keeping.
                     if ustick > 0 {
                         ansrow = printline(ansrow, "A USB stick is here. It holds " + ustick + " sectors.", pix, pixdesk)
+                    }
+                }
+                if kind == 28 {
+                    // 'net': the network card's standing
+                    // is told in plain words, from the
+                    // card road's ledger (Stone 65) —
+                    // its name, its own address as six
+                    // two-figure groups, and whether
+                    // its link stands; or, when no card
+                    // stands in this machine, that none
+                    // does. The telling sends nothing:
+                    // the card is only named.
+                    if netup == 1 {
+                        ansrow = printline(ansrow, "An Intel 82540 network card is here.", pix, pixdesk)
+                        ansrow = printline(ansrow, "Its address is " + netaddrtext(netdesk) + ".", pix, pixdesk)
+                        if netlinkup(netdesk) == 1 {
+                            ansrow = printline(ansrow, "Its link stands up.", pix, pixdesk)
+                        } else {
+                            ansrow = printline(ansrow, "Its link does not stand.", pix, pixdesk)
+                        }
+                    } else {
+                        ansrow = printline(ansrow, "No network card stands in this machine.", pix, pixdesk)
                     }
                 }
                 if kind == 5 {

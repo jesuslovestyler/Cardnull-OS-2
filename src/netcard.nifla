@@ -1,0 +1,309 @@
+// Cardnull OS 2's network card library — the card
+// found and named (Stone 65).
+//
+// The first stone of the First Packet road: this
+// library finds a network card on the PCI bus, wakes
+// it, reads whether its link stands, and reads the
+// card's own address — and that is all. It sends
+// nothing and receives nothing: no ring stands here,
+// no packet has ever been laid. The packet itself is
+// the next stone on the road.
+//
+// The card spoken is the Intel 82540 (the e1000 kind):
+// the PCI numbers vendor 0x8086, device 0x100E — the
+// card the bench's emulator offers under those
+// numbers. The walking is not new: the PCI scan, the
+// base register's reading, the bus mastery switched
+// on, and the memory door's reach into the mapped
+// gigabyte quarters all stand proven in the USB roads
+// (usbkey.nifla's pcifinduhci, xhcikey.nifla's
+// xpcifind and xmmap), and this library follows their
+// shapes exactly, as twoscreen.nifla's road did. Its
+// registers are read and written through the xHCI
+// library's own memory hands (xmread and xmwrite),
+// which speak to the door the desk's first field
+// names, and its quarter is mapped by xmmap, which
+// leaves a quarter already mapped exactly as it
+// stands.
+//
+// Like its sister drivers, this library owns no
+// globals: its whole estate lives in one block of
+// bytes the main body takes at the rising and hands
+// to every function here — the desk. Its fields stand
+// at these places, all of them dwords unless named:
+//
+//   0  the card's memory door (the BAR, 0 until found)
+//   4  the standing: 0 no card stands, 1 a card stands
+//   8  the link: 1 when the link stands, 0 when not
+//  12  the card's own address, its low four bytes
+//      (the card's RAL0 register, read whole)
+//  16  the card's own address, its high two bytes
+//      (the card's RAH0 register's low half)
+//  20  the page scratch's place in the desk, for the
+//      memory door's mapping (xmmap's reckoning)
+//  24  the page scratch itself stands from here on:
+//      the desk wants 16384 bytes, so the scratch's
+//      page and the mapping's page directory both
+//      stand clear of the ledger above.
+//
+// The card's registers this stone speaks, at their
+// byte places from the memory door: the control
+// register at 0, the standing register at 8, and the
+// card's own address at 21504 and 21508 (0x5400 and
+// 0x5404). The emulator lays the card's address in
+// those two registers itself, from the address it was
+// given; the EEPROM road is not walked.
+
+// ---- finding the card ----
+
+// Walks the PCI bus (bus 0, every device, every
+// function) asking for the 82540: vendor 0x8086 and
+// device 0x100E in the first configuration word, and
+// a first base register naming a memory door standing
+// under the four-billion line (an I/O door is not this
+// card's door, and a 64-bit door whose high word is
+// not zero is beyond this system's reach — both are
+// passed by honestly, as xpcifind passes them). The
+// first that answers is taken — its memory door and
+// its bus mastery switched on in its command word.
+// Gives back the door's address, or 0 when none
+// answers.
+make npcifind() -> number {
+    give floor() {
+        mov r8, 0
+    nf_dev:
+        cmp r8, 32
+        jae nf_none
+        mov r9, 0
+    nf_fn:
+        cmp r9, 8
+        jae nf_nextdev
+        mov eax, 0x80000000
+        mov rcx, r8
+        shl rcx, 11
+        or rax, rcx
+        mov rcx, r9
+        shl rcx, 8
+        or rax, rcx
+        mov r11, rax
+        mov dx, 0xCF8
+        out dx, eax
+        mov dx, 0xCFC
+        in eax, dx
+        mov ecx, eax
+        and ecx, 0xFFFF
+        cmp ecx, 0x8086
+        jne nf_nextfn
+        mov ecx, eax
+        shr ecx, 16
+        cmp ecx, 0x100E
+        jne nf_nextfn
+        mov rax, r11
+        or rax, 0x10
+        mov dx, 0xCF8
+        out dx, eax
+        mov dx, 0xCFC
+        in eax, dx
+        test eax, 1
+        jnz nf_nextfn
+        mov ecx, eax
+        shr ecx, 1
+        and ecx, 3
+        cmp ecx, 0
+        je nf_bar32
+        cmp ecx, 2
+        jne nf_nextfn
+        mov rax, r11
+        or rax, 0x14
+        mov dx, 0xCF8
+        out dx, eax
+        mov dx, 0xCFC
+        in eax, dx
+        test eax, eax
+        jnz nf_nextfn
+    nf_bar32:
+        mov rax, r11
+        or rax, 0x10
+        mov dx, 0xCF8
+        out dx, eax
+        mov dx, 0xCFC
+        in eax, dx
+        and eax, 0xFFFFFFF0
+        test eax, eax
+        jz nf_nextfn
+        mov r15, rax
+        mov rax, r11
+        or rax, 4
+        mov dx, 0xCF8
+        out dx, eax
+        mov dx, 0xCFC
+        in eax, dx
+        or eax, 6
+        mov rcx, rax
+        mov rax, r11
+        or rax, 4
+        mov dx, 0xCF8
+        out dx, eax
+        mov eax, ecx
+        mov dx, 0xCFC
+        out dx, eax
+        mov rax, r15
+        jmp nf_done
+    nf_nextfn:
+        inc r9
+        jmp nf_fn
+    nf_nextdev:
+        inc r8
+        jmp nf_dev
+    nf_none:
+        xor eax, eax
+    nf_done:
+    }
+}
+
+// ---- the card's own address ----
+
+// One byte of the card's own address, counting from
+// 0: the low four stand in the desk at 12, the high
+// two in the desk at 16.
+make netmacbyte(desk: bytes, idx: number) -> number {
+    let v = get32(desk, 12)
+    let i = idx
+    if idx >= 4 {
+        v = get32(desk, 16)
+        i = idx - 4
+    }
+    while i > 0 {
+        v = v / 256
+        i = i - 1
+    }
+    give lobyte(v)
+}
+
+// One figure of a byte told in sixteens (0 to 15),
+// as a letter of text: the figures stand 0 to 9 and
+// then A to F, the way addresses are told.
+make netdigit(n: number) {
+    if n == 0 { give "0" }
+    if n == 1 { give "1" }
+    if n == 2 { give "2" }
+    if n == 3 { give "3" }
+    if n == 4 { give "4" }
+    if n == 5 { give "5" }
+    if n == 6 { give "6" }
+    if n == 7 { give "7" }
+    if n == 8 { give "8" }
+    if n == 9 { give "9" }
+    if n == 10 { give "A" }
+    if n == 11 { give "B" }
+    if n == 12 { give "C" }
+    if n == 13 { give "D" }
+    if n == 14 { give "E" }
+    give "F"
+}
+
+// One byte told as its two figures in sixteens.
+make netpair(v: number) {
+    give netdigit(v / 16) + netdigit(v - (v / 16) * 16)
+}
+
+// The card's own address told whole: its six bytes,
+// each as two figures, with a space between each
+// pair of figures and the next — the way the word
+// 'net' tells it in the terminal.
+make netaddrtext(desk: bytes) {
+    give netpair(netmacbyte(desk, 0)) + " " + netpair(netmacbyte(desk, 1)) + " " + netpair(netmacbyte(desk, 2)) + " " + netpair(netmacbyte(desk, 3)) + " " + netpair(netmacbyte(desk, 4)) + " " + netpair(netmacbyte(desk, 5))
+}
+
+// ---- the standings the telling asks after ----
+
+// 1 when a card stands in this machine, 0 when not.
+make netfound(desk: bytes) -> number {
+    give get32(desk, 4)
+}
+
+// 1 when the standing card's link stands, 0 when not.
+make netlinkup(desk: bytes) -> number {
+    give get32(desk, 8)
+}
+
+// ---- the raising ----
+
+// Finds the card, wakes it, and reads its standing:
+// the reset laid and waited out, the link asked for
+// and set to stand, the standing register read until
+// the link's bit stands, and the card's own address
+// read out of its two address registers. Every wait
+// here is bounded, and the bounds are these: the
+// reset's clearing is waited on for at most one
+// hundred heartbeats of the machine's tick, and the
+// link's standing for at most two hundred — the
+// emulator's link stands without any real
+// autonegotiation delay, well inside the second
+// bound, and a machine whose card never answers is
+// not held past either bound. A machine with no card
+// answers 0 at the scan and is not held at all.
+// Gives back 1 when a card stands found and woken,
+// 0 when none stands.
+make netinit(desk: bytes) -> number {
+    put32(desk, 0, 0)
+    put32(desk, 4, 0)
+    put32(desk, 8, 0)
+    put32(desk, 12, 0)
+    put32(desk, 16, 0)
+    put32(desk, 20, 512)
+    let bar = npcifind()
+    if bar == 0 {
+        give 0
+    }
+    put32(desk, 0, bar)
+    xmmap(desk, get32(desk, 20), bar)
+    // The reset: the control register's reset bit
+    // (67108864) laid, then waited out until the
+    // card clears it itself.
+    let ctrl = xmread(desk, 0)
+    if andmask(ctrl, 67108864) == 0 {
+        ctrl = ctrl + 67108864
+    }
+    xmwrite(desk, 0, ctrl)
+    let w = 0
+    while andmask(xmread(desk, 0), 67108864) != 0 {
+        if w >= 100 {
+            give 0
+        }
+        usbwait(1)
+        w = w + 1
+    }
+    // The link asked to stand: the control register's
+    // link bit (64) and its autonegotiation bit (32)
+    // both laid.
+    ctrl = xmread(desk, 0)
+    if andmask(ctrl, 64) == 0 {
+        ctrl = ctrl + 64
+    }
+    if andmask(ctrl, 32) == 0 {
+        ctrl = ctrl + 32
+    }
+    xmwrite(desk, 0, ctrl)
+    // The link's standing, read out of the standing
+    // register's link bit (2), waited on within its
+    // bound; a link that never stands is told as it
+    // is — the card stands, its link does not.
+    let lw = 0
+    while andmask(xmread(desk, 8), 2) == 0 {
+        if lw >= 200 {
+            put32(desk, 8, 0)
+            put32(desk, 12, xmread(desk, 21504))
+            put32(desk, 16, xmread(desk, 21508))
+            put32(desk, 4, 1)
+            give 1
+        }
+        usbwait(1)
+        lw = lw + 1
+    }
+    put32(desk, 8, 1)
+    put32(desk, 12, xmread(desk, 21504))
+    put32(desk, 16, xmread(desk, 21508))
+    put32(desk, 4, 1)
+    give 1
+}

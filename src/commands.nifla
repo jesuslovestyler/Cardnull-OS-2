@@ -115,6 +115,10 @@
 //       stands forward the typing's letters are carried
 //       to it as further visits, as the paint feather's
 //       presses are)
+//  28 — the network card's standing is reported
+//       ('net'; the road itself is netcard.nifla, and
+//       the report is the main body's to give, from
+//       the road's ledger — Stone 65)
 make wordkind(word) {
     if word == "" {
         give 0
@@ -199,6 +203,9 @@ make wordkind(word) {
     }
     if word == "face" {
         give 27
+    }
+    if word == "net" {
+        give 28
     }
     give 1
 }
