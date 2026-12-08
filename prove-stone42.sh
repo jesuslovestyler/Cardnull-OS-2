@@ -15,13 +15,16 @@
 #     reckoning at none and none, and its two standing
 #     truths. Escape closes it; a press on its icon
 #     opens it again; a press on its close mark closes
-#     it; the bar's menu — risen one row higher for
-#     its eleven choices, decoded, Shield the tenth
-#     window choice and Rest last — opens it by a
+#     it; the bar's menu — its fifteen choices
+#     decoded, Shield the twelfth window choice and
+#     Rest last — opens it by a
 #     press on the Shield choice; a press on its chip
 #     on the bar raises it from behind the files
 #     window; and after a feather's visit stands, the
 #     window's reckoning has moved to one let in.
+#     (Stone 72 re-aimed this boot's stale reckonings:
+#     the Shield's last lines at Stone 70's words, and
+#     the menu at its fifteen choices from row 31.)
 #   Boot 2: a disc whose welcome feather has been
 #     tampered with (one byte of its program turned
 #     after its card was written, the disc proof's own

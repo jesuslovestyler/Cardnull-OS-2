@@ -12,9 +12,10 @@
 # at the feather door, the door's reckoning since
 # this rising (none let in, none turned away), and
 # its two standing truths, that it has no switch and
-# sends nothing and receives nothing (Stone 65's
-# rewording: a network card standing in the machine
-# is only named, never used to send or receive).
+# that on the wire it sends only when the keeper
+# asks, and nothing listens for what may come
+# (Stone 70's rewording, when the Quiet Network
+# stood guard over a card that truly carries).
 # Escape closes it. A press
 # on its icon opens it again, and a press on its
 # close mark — at (920, 456), the mark's own cell:
@@ -22,13 +23,34 @@
 # so the mark's cell is 5 + 54 - 2 = 57, pixels 912
 # to 928, center 920; its top row is 28, the window
 # clamped whole above the bar — closes it. The bar's
-# menu — its fourteen choices decoded (Stone 46: the
+# menu — its fifteen choices decoded (Stone 46: the
 # menu grew by the Paint and Terminal choices, rose
 # two rows higher, and its choices stand in the
 # icons' order; Stone 48: the Picture choice joined
-# it and it rose one row higher again; Shield stands
-# twelfth, Picture thirteenth, and Rest last) —
+# it and it rose one row higher again; Stone 55:
+# the Tunes choice joined it and it rose one row
+# higher still; Shield stands twelfth, Picture
+# thirteenth, Tunes fourteenth, and Rest last) —
 # opens it by a press on the Shield choice. Its chip stands on the bar:
+#
+# Stone 72's mend of this proof: the standing
+# scenario carried two stale reckonings. Its Shield
+# lines were Stone 65's words, where Stone 70 had
+# set the window's last two lines right for a
+# network that carries; and its menu was Stone 48's
+# — fourteen choices from row 32, Shield at row 43
+# — where Stone 55's Tunes choice had grown the
+# menu to fifteen from row 31, Shield at row 42 and
+# row 43 standing as Picture's: the scenario waited
+# for Shield on Picture's row, pressed Picture's
+# row and called it Shield's, and the chip checks
+# behind the menu fell with it. Control-proved on
+# the Stone 71 tree first: twenty-one checks
+# passing and exactly six failing — the two stale
+# lines and the four menu-and-chip checks. The
+# mend re-aims both reckonings at their true words
+# and rows; no check is weakened, and the same
+# behaviour is asserted at its true place.
 # with the files window forward the Shield's title
 # bar stands in its behind gray, and a press on the
 # Shield's chip raises it, its bar blue again. And
@@ -131,8 +153,8 @@ LINES = (
     (SY + 8, "true is turned away in plain words, and"),
     (SY + 9, "never runs."),
     (SY + 14, "The Shield has no switch. It cannot be turned"),
-    (SY + 15, "off. It sends nothing, receives nothing: a"),
-    (SY + 16, "card is only named; nothing of yours leaves."),
+    (SY + 15, "off. On the wire it sends only when you ask,"),
+    (SY + 16, "and nothing listens for what may come."),
 )
 
 d = waitdump(lambda d: d is not None and d[0] == 1024
@@ -182,29 +204,31 @@ d = waitdump(lambda d: d is not None
 expect(d is not None, "a press on the Shield window's close mark closed it")
 
 # The menu: a press on the start button opens it, its
-# fourteen choices decoded — the thirteen windows'
+# fifteen choices decoded — the fourteen windows'
 # names in the icons' order (Stone 46; Stone 48 added
-# the Picture window's choice), with Shield the
-# twelfth choice, Picture the thirteenth, and Rest
+# the Picture window's choice, Stone 55 the Tunes
+# window's), with Shield the twelfth choice, Picture
+# the thirteenth, Tunes the fourteenth, and Rest
 # last. The menu rises from the bar at the screen's
-# foot: fourteen rows from row 32.
+# foot: fifteen rows from row 31, so Shield stands
+# at row 42.
 click(16, 752)
 d = waitdump(lambda d: d is not None
-             and decode(d, 43, 1, "Shield", WHITE) == "Shield", 25)
+             and decode(d, 42, 1, "Shield", WHITE) == "Shield", 25)
 expect(d is not None, "a press on the start button opened the menu, with Shield standing in it")
 if d:
     for i, word in enumerate(("Welcome", "Feather", "Files", "Editor",
                               "Paint", "Calculator", "Verse", "Help",
                               "Settings", "Terminal", "Bible", "Shield",
-                              "Picture", "Rest")):
-        said = decode(d, 32 + i, 1, word, WHITE)
+                              "Picture", "Tunes", "Rest")):
+        said = decode(d, 31 + i, 1, word, WHITE)
         expect(said == word,
                f"the menu's choice {i + 1} reads {word!r} (read: {said!r})")
 
 # A press on the Shield choice opens the window
 # again, exactly as the typed word does. The choice's
-# row stands at (40, 696).
-click(40, 696)
+# row stands at (40, 680).
+click(40, 680)
 d = waitdump(lambda d: d is not None
              and decode(d, SY, SX + 1, "Shield", WHITE) == "Shield", 25)
 expect(d is not None, "a press on the menu's Shield choice opened the window")

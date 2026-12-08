@@ -7860,3 +7860,63 @@ door exactly as before.
 Bench-proved only, as every stone:
 Tyler's witness in UTM is still to
 come.
+
+### Stone 72 — The Forty-Second Proof Reckoned True
+
+Stone 42's proof of the Shield showing
+itself had stood failing since the
+menu grew and Stone 70 set the
+Shield's lines right: the proof is
+mended, its second boot — never
+reached while the first boot failed —
+is reconciled and passes, and no check
+was weakened and no line of the system
+changed.
+
+The proof carried two stale
+reckonings. Its Shield lines were
+Stone 65's words, where Stone 70 had
+rewritten the window's last two lines
+for a network that truly carries
+("On the wire it sends only when you
+ask, / and nothing listens for what
+may come."); Stone 70's own record
+gave their re-aiming to this stone.
+And its menu was Stone 48's: fourteen
+choices from row 32, Shield the
+twelfth at row 43 — where Stone 55's
+Tunes choice had grown the menu to
+fifteen from row 31, Shield at row 42
+and row 43 standing as Picture's. The
+scenario waited for Shield on
+Picture's row, pressed Picture's row
+and called it Shield's, and the two
+chip checks behind the menu fell with
+it. Control-proved on the Stone 71
+tree first: twenty-one checks passing
+and exactly six failing — the two
+stale lines and the four menu-and-chip
+checks.
+
+The mend re-aims both reckonings at
+their true words and rows: the
+Shield's lines decoded as Stone 70
+wrote them, and the fifteen choices
+decoded in their standing order,
+Shield pressed at its own cell
+(40, 680). The same behaviour is
+asserted at its true place.
+
+The proof (`prove-stone42.sh`, two
+boots off the shipped disc at the BIOS
+door) passes whole: forty-seven
+checks. Boot 2, reached for the first
+time since the failures began, holds
+as written: the tampered welcome
+feather is turned away at the door,
+and the Shield's reckoning tells it —
+none let in, one turned away.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM is still to
+come.
