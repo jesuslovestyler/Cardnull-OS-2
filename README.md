@@ -7920,3 +7920,88 @@ none let in, one turned away.
 Bench-proved only, as every stone:
 Tyler's witness in UTM is still to
 come.
+
+### Stone 73 — The Forty-Ninth Proof Reckoned True
+
+Stone 49's proof had stood failing its
+first boot — the desktop check unmet
+after its full wait, and the scenario
+then crashing as it tried to read the
+frame it was handed. The fault was
+never the system's, and this stone's
+work is the diagnosis proved, the
+proof given the house's wedge
+discipline, and the record set true.
+No check was weakened and no line of
+the system was touched.
+
+The diagnosis, control-proved in a
+clone of the Stone 67 tree: the
+boot's shape — the CD road with USB
+devices standing on the xHCI
+controller (the keyboard, and the
+stick) — is Stone 58's disease. This
+bench's SeaBIOS stills itself on that
+road after its "Booting from DVD/CD…"
+line, the frame frozen at its 720x400
+text measure, before any boot sector
+runs, Cardnull's or a stranger's.
+The same disc, booted with no xHCI
+devices, drew its desktop in under
+eight seconds: the rising is healthy,
+and no Cardnull code had run in any
+of the failures. The unmended proof,
+run three times, failed identically
+all three — and, having been written
+before the house learned the wedge
+discipline, it had no name for what
+had happened: it burned its whole
+150-second wait and then crashed
+reading the 720-wide frame.
+
+The mend gives the four scenarios
+the house pattern (as Stones 65 and
+66 carry it): after the unchanged
+150-second desktop wait, a frame
+still at the 720 measure is named
+WEDGED and the scenario leaves by
+exit 2, and prove-stone49.sh
+relaunches the boot, up to five tries
+in all. A wedged attempt ran no
+Cardnull code, so the laid disk and
+stick stand exactly as laid for the
+relaunch.
+
+And the honest state of the passing,
+recorded whole: on this bench, on
+the night of this stone, the wedge
+fired on every attempt — seventeen
+of seventeen in the diagnosis, and
+in this stone's own run boot 1
+wedged in all five tries, each one
+detected cleanly, named, and
+relaunched, until the proof spoke
+its honest FAIL: boot 1 wedged at
+its rising in every try. The mend
+itself stands verified — the
+detection and the relaunch did
+exactly their work, in this run and
+in the diagnosis clone's — and the
+proof's boots passed whole in
+healthier bench windows in Stone
+49's own day; but prove-stone49.sh
+has NOT passed on this bench
+tonight, and this record does not
+say it has. Its passing run awaits
+a healthier bench window. The
+remaining road, if the wedge has
+settled on this bench for good, is
+Stone 51 and 57's — to travel the
+stick image rather than the CD —
+but that changes what the proof
+travels, and it is Tyler's call,
+not taken here.
+
+Bench state only, as every stone:
+Tyler's witness in UTM is still to
+come.

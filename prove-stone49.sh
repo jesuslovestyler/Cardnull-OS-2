@@ -56,6 +56,22 @@
 #     is this computer's keeping."
 #     (proofs/stone49-boot4.py).
 #
+# A note on the road (Stone 58, named by Stone 73's
+# diagnosis): these boots travel the CD road with USB
+# devices on the xHCI controller (the keyboard, and
+# the stick where one stands), and this bench's
+# SeaBIOS stills itself on that road — after its
+# "Booting from DVD/CD..." line, the frame frozen at
+# its 720x400 text measure, before any boot sector
+# runs, Cardnull's or a stranger's. A wedged boot is
+# no verdict on the stone: the scenarios name it and
+# leave by exit 2, and the boot road below relaunches
+# it (up to five tries, as Stones 65 and 66 do). A
+# wedged attempt ran no Cardnull code at all, so the
+# laid disk and stick stand exactly as laid for the
+# relaunch. Every check stands exactly as written;
+# no check is weakened.
+#
 # Prints PASS or FAIL.
 
 set -u
@@ -136,6 +152,16 @@ boot() {
     if [ "$4" != "stickless" ]; then
         STICKARGS="$STICKARGS -device usb-storage,drive=stickd -drive if=none,id=stickd,file=$WORK/stick.img,format=raw"
     fi
+    # A wedged boot (the scenario leaves by exit 2,
+    # Stone 58's disease) is relaunched, up to five
+    # tries in all, as Stones 65 and 66 do: the wedge
+    # stills SeaBIOS before any boot sector runs, so
+    # a wedged attempt ran no Cardnull code and the
+    # laid disk and stick stand exactly as laid.
+    try=0
+    RC=1
+    while [ "$try" -lt 5 ]; do
+        try=$((try + 1))
     if [ -n "${QEMU:-}" ]; then
         # shellcheck disable=SC2086
         $QEMU -drive "file=dist/cardnull-os-2.iso,format=raw,if=ide,index=2,media=cdrom,readonly=on" \
@@ -162,12 +188,18 @@ boot() {
         echo "FAIL: no QEMU found (looked for ~/qemu10-root; set QEMU to a qemu-system-x86_64 command)" >&2
         exit 1
     fi
-    python3 tools/pixels.py "$1" "$SOCK" "$DUMP"
-    RC=$?
-    [ -n "$QEMU_PID" ] && kill "$QEMU_PID" 2>/dev/null
-    QEMU_PID=""
-    sleep 1
-    return $RC
+        python3 tools/pixels.py "$1" "$SOCK" "$DUMP"
+        RC=$?
+        [ -n "$QEMU_PID" ] && kill "$QEMU_PID" 2>/dev/null
+        QEMU_PID=""
+        sleep 1
+        if [ "$RC" -ne 2 ]; then
+            return $RC
+        fi
+        echo "note: boot $2 wedged at its rising (the bench's SeaBIOS wedge); relaunching (try $try of 5)"
+    done
+    echo "FAIL: boot $2 wedged at its rising in every try"
+    return 1
 }
 
 echo "--- boot 1 (two notes and a painted picture copied to a blank stick; the refusals) ---"

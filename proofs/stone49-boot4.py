@@ -12,6 +12,7 @@
 # pretends to be.
 
 import re
+import sys
 
 BLUE = (0, 0, 170)
 GRAY = (170, 170, 170)
@@ -97,6 +98,19 @@ def row_has(text):
 
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count(d, BLUE) > 5000, 150)
+if d is None:
+    # A boot the bench's SeaBIOS wedged (its screen
+    # still the 720x400 text mode, Stone 58's disease:
+    # SeaBIOS booting from CD with a USB device on the
+    # xHCI controller stills itself before any boot
+    # sector runs, Cardnull's or a stranger's) is no
+    # verdict on this stone: say so and leave by
+    # exit 2, and prove-stone49.sh relaunches the
+    # boot. Any other failure is a failure.
+    d = dump()
+    if d is not None and d[0] == 720:
+        print("WEDGED: SeaBIOS left the boot in its text mode")
+        sys.exit(2)
 expect(d is not None, "the desktop is drawn")
 
 typewrite("files")
