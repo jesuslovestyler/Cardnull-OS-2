@@ -6354,6 +6354,189 @@ eighth through thirteenth closed at his
 own Escape key, the tunes coming forward
 in its place — is still to come.
 
+### Stone 63 — The Old Drag Censuses Reckoned True
+
+Tyler named this stone "The Timer Takes
+Turns" — preemptive scheduling, the timer
+taking turns by force, a spinning feather
+taken back so another may run. The finding
+that moved it is recorded here in full,
+because the block is not in this system:
+the language's bare runtime owns the
+interrupt table whole — every door filled
+with a stub that simply returns, the
+timer's handler only counting a tick and
+returning — and no word exists by which a
+program may install a handler of its own.
+And `callguest` is a plain call on the
+host's own stack, with no saved context
+and nowhere for a forced return to land.
+A spinning feather therefore cannot be
+taken back by anything this system can
+write: the timer knocks a hundred times a
+second and resumes the spinner every
+time, and the language's runaway guard,
+when a loop trips it, halts the whole
+machine rather than returning it.
+Preemption must begin in the language:
+first a Nifla stone giving the runtime a
+host-registerable timer hook, then a
+context door for callguest (the guest on
+its own stack, the host's context saved,
+a defined landing point), and only then
+this system's eviction slice. Until that
+road is walked, the stone's place is
+taken by the next documented gap, as
+Stone 62's was.
+
+The gap is Stone 47's own record: its
+terminal-drag census (boot 1) and its
+Files owing's payment at the stroke's end
+(boot 5) stood "unproven on this bench:
+their drags never landed", and boot 5's
+mid-stroke check passed vacuously — "no
+picture was ever painted for the list to
+owe." Stone 54 has since taught the bench
+a true press-drag, and Stones 57 and 60
+re-proved other drag proofs with it, but
+Stone 47's censuses were never re-run.
+This stone re-runs them.
+
+The control was run first, whole, on the
+standing tree, and each boot run singly
+after, and the bench spoke more than the
+old record expected. Boot 2 passed whole
+(seven checks), as it stood. The rest:
+
+Boot 1 (two checks failed): the drags
+land now — Stone 54's road healed the
+carriage — and the title and the typing
+prompt followed their window truly. What
+failed was the answer's reading, at the
+new row and again at home: the answer
+stands whole at both places, but the drag
+leaves the bench's arrow parked at its
+own column, and the arrow's patch stands
+over the answer's twenty-fifth cell — the
+'t' of "to" — corrupting that one
+letter's reading in frame after frame,
+though the cell's own pixels, read with
+the arrow gone, match the font exactly.
+The mend is the census's own: after each
+drop the arrow is parked at the screen's
+corner before the rows are read (Stone
+51's parking, taken up here). The same
+rows, the same words, the same spill and
+prompt checks — no check weakened.
+
+Boot 3 (one check failed): the welcome
+window's crossing drag was never even
+attempted. The scenario pressed at
+x=216 and witnessed the hold at x=200,
+and both points stand on the title's own
+letters — the witness on the 'm' of
+"Welcome", whose letter-white the hold's
+witness read forever as no-hold — and
+the press point parked the arrow on the
+title's last letter for the reading after
+the drop. The mend takes the press and
+its witness on a plain stretch of the
+bar at x=300, clear of the letters, in
+the manner Stone 62's proof learned. The
+same six-row crossing, down and home, is
+asserted, and the invitation's lines
+stand whole after it, as before.
+
+Boot 5 (three checks failed): the census
+had gone stale and vacuous in two places
+at once. The files window stands at top
+row 29 now (its heading at 31, not the
+33 the scenario waited for, so its first
+two checks fell together), and its
+picture row — the window's gy + 13 —
+stands at row 42 at that place, under
+the terminal window, where no reading
+can reach it: the old census's payment
+check was unreadable at its own place,
+quite apart from the drag that never
+landed in its day. The mend re-aims the
+heading to row 31 and drags the files
+window up to top row 15 before the
+stroke, so the picture row (28 at the
+dragged place) stands in the open, clear
+of the terminal below and the paint
+window above; and the stroke is now
+witnessed painted — 972 red pixels
+counted in the canvas mid-stroke — so
+the list truly has a picture to owe.
+Mid-stroke the row still does not stand;
+at the button's letting go it stands.
+The owing is paid at the stroke's end,
+proven at last, and not vacuously.
+
+Boot 4 (two checks failed) showed a true
+fault of the system's, and it is fixed
+in the system and recorded plainly. With
+the paint window open behind the forward
+calculator at the same place, a press on
+the calculator's '7' key brought the
+paint window forward over it, and the
+key press was lost whole — isolated on
+the bench both ways: the calculator
+alone, the same press reckons its 7;
+with paint open behind, paint came
+forward and the sum stayed 0. The cause
+stands in the fresh-press chain of
+`src/cardnull.nifla`: the paint window's
+shown-cells block took any press inside
+its cells forward, with no forward test —
+where the packet reckoning above it has
+kept Stone 49's rule since that stone
+(while another window stands forward,
+the press is that window's alone). Both
+feather blocks of the chain now keep the
+same rule: each reckons the other
+window's shown cells in its own figures
+and stands aside when the other window
+stands forward over them. The scenario
+is unchanged, and the neighbouring
+roads were re-proven: the calculator
+alone still reckons, a painting press
+over the behind calculator's keys still
+paints and leaves its sum at 0, and the
+feather-paint proof passes whole (nine
+checks).
+
+The proof (`prove-stone47.sh`, five
+boots off the shipped disc) now passes
+whole, honestly: boot 1, eleven checks;
+boot 2, seven; boot 3, eight; boot 4,
+twenty; boot 5, ten — fifty-six in all,
+and no check weakened anywhere: every
+mend above asserts the same behaviour
+at its true place. The companions were
+run whole after the change:
+prove-stone51 (eighteen checks) and
+prove-stone54 (thirteen) both pass.
+Two older proofs were run as neighbours
+and are reported as they stand, the
+same on the unmodified tree as on this
+one, so neither is this stone's doing
+nor its regression: prove-stone30 passes
+fifty of its checks and fails its last two,
+the start menu's Calculator choice,
+whose reckoning went stale as the menu
+grew; prove-stone49's first boot does
+not draw its desktop on this bench on
+either tree.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM — the terminal's
+answers following their window under his
+own hand, and the picture's row standing
+in the files list at his stroke's end —
+is still to come.
+
 ## The EFI door verified (November 24, 2026)
 
 The disc has carried two doors since it was first

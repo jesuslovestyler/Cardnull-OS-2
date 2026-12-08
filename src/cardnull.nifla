@@ -12197,6 +12197,53 @@ while true {
                                             // above counts it.
                                             let prow = (cyp - qy * cellpx - 2 * cellpx) / 16 + 10
                                             let pcol = (cxp - qx * cellpx - cellpx) / 16 + 14
+                                            // Stone 63: the press
+                                            // is not this window's
+                                            // when the calculator
+                                            // stands forward and
+                                            // the press stands in
+                                            // the calculator's own
+                                            // shown cells — the
+                                            // two feather windows
+                                            // stand at one place,
+                                            // so a press in the
+                                            // shared cells belongs
+                                            // to the window the
+                                            // person sees, exactly
+                                            // as the packet
+                                            // reckoning above has
+                                            // kept since Stone 49
+                                            // (while another
+                                            // window stands
+                                            // forward, the press
+                                            // is that window's
+                                            // alone). Until now
+                                            // this block took the
+                                            // press forward for
+                                            // the paint window
+                                            // even over the
+                                            // forward calculator,
+                                            // and the key press
+                                            // was lost.
+                                            let krow9 = (cyp - ky * cellpx - 2 * cellpx) / 16 + 10
+                                            let kcol9 = (cxp - kx * cellpx - cellpx) / 16 + 14
+                                            let notmine = 0
+                                            if pget(pixdesk, 180) == 8 {
+                                                if pget(pixdesk, 340) == 1 {
+                                                    if pget(pixdesk, 344) == 1 {
+                                                        if krow9 >= 10 {
+                                                            if krow9 <= 20 {
+                                                                if kcol9 >= 14 {
+                                                                    if kcol9 <= 65 {
+                                                                        notmine = 1
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            if notmine == 0 {
                                             if prow >= 10 {
                                                 if prow <= 20 {
                                                     if pcol >= 14 {
@@ -12231,6 +12278,7 @@ while true {
                                                     }
                                                 }
                                             }
+                                            }
                                         }
                                     }
                                 }
@@ -12251,6 +12299,37 @@ while true {
                                         if pget(pixdesk, 344) == 1 {
                                             let krow2 = (cyp - ky * cellpx - 2 * cellpx) / 16 + 10
                                             let kcol2 = (cxp - kx * cellpx - cellpx) / 16 + 14
+                                            // Stone 63: the
+                                            // mirror guard, as
+                                            // at the paint
+                                            // window's block
+                                            // above — the press
+                                            // is not this
+                                            // window's when the
+                                            // paint window stands
+                                            // forward and the
+                                            // press stands in
+                                            // the paint window's
+                                            // own shown cells.
+                                            let prow9 = (cyp - qy * cellpx - 2 * cellpx) / 16 + 10
+                                            let pcol9 = (cxp - qx * cellpx - cellpx) / 16 + 14
+                                            let notmine2 = 0
+                                            if pget(pixdesk, 180) == 6 {
+                                                if pget(pixdesk, 272) == 1 {
+                                                    if pget(pixdesk, 276) == 1 {
+                                                        if prow9 >= 10 {
+                                                            if prow9 <= 20 {
+                                                                if pcol9 >= 14 {
+                                                                    if pcol9 <= 65 {
+                                                                        notmine2 = 1
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            if notmine2 == 0 {
                                             if krow2 >= 10 {
                                                 if krow2 <= 20 {
                                                     if kcol2 >= 14 {
@@ -12268,6 +12347,7 @@ while true {
                                                         }
                                                     }
                                                 }
+                                            }
                                             }
                                         }
                                     }

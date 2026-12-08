@@ -9,21 +9,31 @@
 # empty notes page (sector 64, count 0), and a picture
 # header standing NOT kept (sector 80, kept byte 0).
 # The word 'files' opens the files window (left cell
-# 5, top row 31): its heading says no notes are kept,
-# and no picture row stands in its list. The word
+# 5, top row 29, as the window now stands): its
+# heading at row 31 says no notes are kept. The files
+# window is then dragged up to top row 15, so its
+# picture row (the window's gy + 13, row 28 there)
+# stands clear of the terminal window below and the
+# paint window above and can truly be read — at the
+# window's first place that row stands under the
+# terminal, and a row that cannot be seen cannot be
+# witnessed, which is how this census's first
+# reading stood vacuous at Stone 47. At the dragged
+# place, no picture row stands in its list. The word
 # 'paint' opens the paint window, which is dragged up
 # to top row 6 so the two windows stand apart. A
 # stroke is then painted — the button held down in
-# the canvas and walked right — and MID-STROKE, the
-# button still held and the stroke's presses all
-# received, the files window's list must still show
-# no picture row: the keeping has saved the picture
-# (the desk's standing at 296 has turned), but the
-# list's repaint is owed, not yet paid. When the
-# button is let go, the owing is paid once: the
-# picture's row stands in the list, "A picture you
-# painted", at the window's last row (44), its words
-# at column 9.
+# the canvas and walked right, its red cells counted
+# in the canvas so the picture is proven painted,
+# not presumed — and MID-STROKE, the button still
+# held and the stroke's presses all received, the
+# files window's list must still show no picture row:
+# the keeping has saved the picture (the desk's
+# standing at 296 has turned), but the list's repaint
+# is owed, not yet paid. When the button is let go,
+# the owing is paid once: the picture's row stands
+# in the list, "A picture you painted", at the
+# dragged window's row 28, its words at column 9.
 #
 # Until this stone every press visit ran the region
 # road over the paint window and, when a disk stood,
@@ -257,14 +267,24 @@ PIC = "A picture you painted"
 HEADING = "No notes are kept on the disk yet."
 
 
+PICROW = 28
+
+
 def picrow(d):
     """The picture's row stands in the files list if
-    its words decode at the window's last row — in
-    white when the row stands picked (it does here:
-    no note stands before it), in light gray when
-    not."""
-    return (decode(d, 44, 9, PIC, WHITE) == PIC
-            or decode(d, 44, 9, PIC, LIGHT) == PIC)
+    its words decode at the dragged window's picture
+    row (its top, 15, + 13) — in white when the row
+    stands picked (it does here: no note stands
+    before it), in light gray when not."""
+    return (decode(d, PICROW, 9, PIC, WHITE) == PIC
+            or decode(d, PICROW, 9, PIC, LIGHT) == PIC)
+
+
+def files_top(d):
+    for row in range(10, 40):
+        if decode(d, row, 6, "Files", WHITE) == "Files":
+            return row
+    return 0
 
 
 def paint_top(d):
@@ -280,10 +300,33 @@ expect(d is not None, "the desktop is drawn")
 
 typewrite("files")
 d = waitdump(lambda d: d is not None
-             and (decode(d, 33, 7, HEADING, GRAY) == HEADING
-                  or decode(d, 33, 7, HEADING, WHITE) == HEADING), 25)
+             and (decode(d, 31, 7, HEADING, GRAY) == HEADING
+                  or decode(d, 31, 7, HEADING, WHITE) == HEADING), 25)
 expect(d is not None,
        "the files window opens on the empty keeping disk")
+
+# The files window dragged up to top row 15, where
+# its picture row stands in the open, clear of the
+# terminal below (top row 32) and the paint window
+# above (foot row 20 once it stands at 6).
+top = 29
+for _try in range(3):
+    if not press_takes_hold(400, top * 16 + 8, 500, top * 16 + 10):
+        cmd("mouse_button 0")
+        settle()
+        continue
+    for dy in [-64, -64, -64, -32]:
+        cmd(f"mouse_move 0 {dy}")
+        PY += dy
+        settle()
+    cmd("mouse_button 0")
+    d = settle()
+    top = files_top(d) if d else 0
+    if top == 15:
+        break
+expect(top == 15,
+       f"the files window was truly dragged up to top row 15 (it stands at {top})")
+d = settle()
 expect(d is not None and not picrow(d),
        "no picture row stands in the list yet")
 
@@ -332,6 +375,16 @@ if d is None:
 expect(d is not None and not picrow(d),
        "mid-stroke the files list still shows no picture row — "
        "the repaint is owed, not yet paid")
+RED = (170, 0, 0)
+red = 0
+if d is not None:
+    for _y in range(220, 248):
+        for _x in range(150, 450):
+            if pixel(d, _x, _y) == RED:
+                red += 1
+expect(red > 100,
+       f"the stroke truly painted — {red} red pixels stand in the canvas "
+       "for the list to owe")
 cmd("mouse_button 0")
 d = waitdump(lambda d: d is not None and picrow(d), 20)
 expect(d is not None,

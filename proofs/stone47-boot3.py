@@ -37,6 +37,21 @@
 # the lines its road touches, with the windows
 # standing over a touched line joining its set.
 #
+# Stone 63's mend of the drag itself: the press is
+# taken on a plain stretch of the title bar, at
+# x=300, clear of the title's letters. The standing
+# scenario pressed at (216, ...) and witnessed the
+# hold at (200, ...) — both points stand on the
+# title's own letters (the witness on the 'm' of
+# "Welcome", whose letter-white the hold's witness
+# read forever as no-hold), so on this bench the
+# drag was never even attempted and the window
+# never moved; and the parked arrow at the old
+# press point stood on the title's last letter,
+# corrupting its reading after the drop. The drag
+# asserts the same crossing, at the bar's true
+# place.
+#
 # Prints one ok/NOT OK line per check and PASS or FAIL
 # as the last line; the exit code carries the verdict.
 
@@ -291,7 +306,7 @@ expect(lines_whole(d),
 # both lines, and back up again.
 top = 5
 for _try in range(3):
-    if not press_takes_hold(216, top * 16 + 8, 200, top * 16 + 10):
+    if not press_takes_hold(300, top * 16 + 8, 300, top * 16 + 10):
         cmd("mouse_button 0")
         settle()
         continue
@@ -307,7 +322,7 @@ for _try in range(3):
 expect(top == 11,
        f"the welcome window was truly dragged down six rows (it stands at top row {top})")
 for _try in range(3):
-    if not press_takes_hold(216, top * 16 + 8, 200, top * 16 + 10):
+    if not press_takes_hold(300, top * 16 + 8, 300, top * 16 + 10):
         cmd("mouse_button 0")
         settle()
         continue

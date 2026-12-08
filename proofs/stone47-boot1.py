@@ -34,6 +34,18 @@
 # until the window has truly arrived — the census
 # judges the place the drag reached.)
 #
+# Stone 63's mend of the census itself: after each
+# drop the arrow is parked at the screen's corner
+# before the rows are read. The drag leaves the
+# arrow standing at the bar's own column — the
+# answer row's twenty-fifth cell stands under it,
+# and the arrow's patch over one letter (the 't' of
+# "to", measured on this bench) corrupts that
+# letter's reading in frame after frame, though the
+# answer itself stands whole. The census judges the
+# same rows and the same words, with the bench's
+# arrow no longer standing on the letter it reads.
+#
 # Prints one ok/NOT OK line per check and PASS or FAIL
 # as the last line; the exit code carries the verdict.
 
@@ -298,6 +310,7 @@ for _try in range(3):
 expect(top == 27,
        f"the terminal was truly dragged up five rows (it stands at top row {top})")
 
+go(60, 60)
 d = settle()
 expect(decode(d, 27, 6, "Terminal", WHITE) == "Terminal",
        "after the drop the title stands at the new top (27)")
@@ -334,6 +347,7 @@ for _try in range(3):
         break
 expect(top == 32,
        f"the terminal was truly dragged back home (it stands at top row {top})")
+go(60, 60)
 d = settle()
 expect(decode(d, 33, 7, ANSWER, GRAY) == ANSWER,
        "home again, the answer stands at the first row (33)")

@@ -48,6 +48,18 @@
 # the one that catches the old road red-handed, at
 # the files window's list.
 #
+# Stone 63's record for this boot: its checks stand
+# exactly as written — what failed here was the
+# system, not the census. With the paint window open
+# behind the forward calculator at the same place, a
+# press on the calculator's keys was taken forward
+# for the paint window (its shown-cells block in the
+# fresh-press chain kept no forward test, where the
+# packet reckoning has kept Stone 49's since that
+# stone), and the key press was lost whole. The
+# system's blocks now keep the same guard in both
+# directions; this scenario is unchanged.
+#
 # Prints one ok/NOT OK line per check and PASS or FAIL
 # as the last line; the exit code carries the verdict.
 
