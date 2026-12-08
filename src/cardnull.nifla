@@ -8068,6 +8068,31 @@ while true {
                         ansrow = printline(ansrow, "No network card stands in this machine.", pix, pixdesk)
                     }
                 }
+                if kind == 29 {
+                    // 'carry': the first carriage is
+                    // carried to the bench peer and its
+                    // answer watched for, from the card
+                    // road's ledger (Stone 69) — and
+                    // the standing is told in plain
+                    // words: the carriage went out and
+                    // came back, its words whole; or
+                    // it went out and nothing came back;
+                    // or, when no card stands in this
+                    // machine, that none does. Like the
+                    // asking of Stone 68, the carriage
+                    // is the keeper's own act, asked
+                    // for by this word and no other.
+                    if netup == 1 {
+                        if netcarriage(netdesk) == 1 {
+                            ansrow = printline(ansrow, "A carriage went out, and it came back.", pix, pixdesk)
+                            ansrow = printline(ansrow, "Its words came back whole.", pix, pixdesk)
+                        } else {
+                            ansrow = printline(ansrow, "A carriage went out; nothing came back.", pix, pixdesk)
+                        }
+                    } else {
+                        ansrow = printline(ansrow, "No network card stands in this machine.", pix, pixdesk)
+                    }
+                }
                 if kind == 5 {
                     // 'time': the world's time in words —
                     // the real date and hour (Stone 7), with

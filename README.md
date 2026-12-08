@@ -7563,3 +7563,123 @@ Bench-proved only, as every stone:
 Tyler's witness in UTM — the word 'net'
 typed by his own hand, the answer told
 back to him — is still to come.
+
+### Stone 69 — The First Carriage
+
+The second stone of this sitting: the
+first transport on the packet road — a
+short message carried to the bench peer
+in the wire's carriage kind (the UDP
+kind), and the same words carried back.
+
+The build stands at the end of
+`src/netcard.nifla`. Stone 68's asking
+was generalised to carry it, without
+changing its behaviour: the sending of a
+packet now goes through one hand
+(netlayrow, which lays the sending row
+at the ring's tail for any packet), the
+address-asking takes the number asked
+for as four given bytes (kept at the
+desk's bytes 68 to 71, where the
+answer's reading looks for them), and
+one shared hand (netarpfor) makes an
+asking and watches for its answer within
+the three-hundred-heartbeat bound.
+prove-stone68 passes whole after the
+change, its round trip exactly as it
+was.
+
+The carriage itself (netcarriage, made
+by the new word 'carry', the terminal's
+kind 29): the rings laid if they do not
+stand, the peer's card address learned
+by the same asking Stone 68 makes — the
+peer is the near end of the road out,
+10.0.2.2 — and then the packet built in
+the sending buffer, wearing its three
+headings in the wire's order: the card
+heading (the peer's address, our own,
+the number kind's mark); the number
+heading, twenty bytes, with its
+reckoning computed honestly over the
+heading by the one's-complement rule
+(netipcheck); the carriage heading —
+our sending door 4000, the peer's echo
+door 7, the carriage's length, and its
+reckoning left at zero, which the
+number kind permits. The words carried
+are nineteen bytes, "The first
+carriage.", laid also in a kept copy in
+the estate, where the answer is matched
+against them. The whole packet is
+sixty-one bytes. The wire is watched
+within the same bound, and the answer
+is known by its marks: the number kind,
+the carriage kind within it, the sender
+the peer we sent to, the carriage
+addressed back to our sending door —
+and the words carried back matching the
+kept copy byte for byte. The answer's
+own reckonings are not re-reckoned;
+the marks and the matched words are
+this stone's proof, and the record says
+so. The word 'carry' tells the standing
+in plain words: "A carriage went out,
+and it came back." and "Its words came
+back whole." — or "A carriage went out;
+nothing came back." — or, with no card,
+that no network card stands in this
+machine. The desk keeps the carriage's
+standing at field 72.
+
+The proof (`prove-stone69.sh`, three
+boots off the shipped disc at the BIOS
+door) passes whole, fifteen checks. Its
+bench is new to the house and is
+recorded: boots 1 and 2 fit the card on
+the emulator's socket road in its
+listening shape, whose other end is the
+scenario itself — the scenario is the
+bench peer, answering the asking for
+10.0.2.2 from the card address 52 55 0A
+00 02 02 (the address the emulator's
+own peer used at Stone 68, kept so both
+benches tell one truth) and carrying
+the carriage's words back. (The
+socket road's datagram shape was tried
+first and the emulator never delivered
+a frame on it on this bench; its stream
+shape, frames travelling with a
+four-byte length before them, carries
+them faithfully, and the scenarios read
+and write that framing exactly.) Boot
+1: 'net' is answered as at Stone 68,
+then 'carry' — the screen tells the
+carriage come back with its words
+whole, and the peer's own readings are
+asserted: the asking received
+well-formed, and the carriage received
+whole — its number heading's reckoning
+verified by the peer, its doors and its
+words verified (ten checks). Boot 2:
+the scenario's end of the wire listens
+and never answers, and both words tell
+their honest negatives after their
+bounds (three checks). Boot 3, with
+`-nic none` as usual, rises whole, and
+'carry' answers that no network card
+stands in this machine (two checks).
+
+The companions were run whole after the
+change: prove-stone68 passes whole
+(eight checks) and prove-stone65 passes
+whole.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM — the word
+'carry' typed by his own hand on a wire
+with something on it — is still to
+come; this bench's peer is the proof's
+own, and no wider wire has carried a
+carriage yet.

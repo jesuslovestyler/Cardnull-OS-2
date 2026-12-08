@@ -85,8 +85,10 @@ mkdir -p build
 #   netcard    the network card: an Intel 82540
 #              found on the PCI bus, woken, its link
 #              and its own address read (Stone 65),
-#              and its rings and the first packet
-#              when a keeper asks (Stone 68)
+#              its rings and the first packet when a
+#              keeper asks (Stone 68), and the first
+#              carriage carried and answered
+#              (Stone 69)
 LIBRARIES="src/screenlib.nifla src/clock.nifla src/bootmods.nifla src/featherdoor.nifla src/commands.nifla src/usbkey.nifla src/xhcikey.nifla src/rtclock.nifla src/diskkeep.nifla src/font.nifla src/pixface.nifla src/mouse.nifla src/speaker.nifla src/rest.nifla src/verses.nifla src/helpwords.nifla src/bibletext.nifla src/usbstick.nifla src/twoscreen.nifla src/netcard.nifla"
 PRELUDE=""
 for lib in $LIBRARIES; do

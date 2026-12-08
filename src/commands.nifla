@@ -121,6 +121,10 @@
 //       the road's ledger — Stone 65; since Stone 68
 //       the word also makes the first asking on the
 //       wire and tells its answer)
+//  29 — the first carriage is carried ('carry';
+//       the road itself is netcard.nifla, and the
+//       report is the main body's to give — Stone
+//       69)
 make wordkind(word) {
     if word == "" {
         give 0
@@ -208,6 +212,9 @@ make wordkind(word) {
     }
     if word == "net" {
         give 28
+    }
+    if word == "carry" {
+        give 29
     }
     give 1
 }
