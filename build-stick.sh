@@ -36,7 +36,14 @@ set -e
 cd "$(dirname "$0")"
 
 if [ -d "$HOME/qemu-root/usr/bin" ]; then
-    PATH="$HOME/qemu-root/usr/bin:$PATH"
+    # Appended, not prepended (Stone 57): a PATH the
+    # builder set on purpose — the bench's shims,
+    # which run the tools through their loader —
+    # keeps the first word; qemu-root's own copies
+    # are dynamically bound to a loader this machine
+    # does not give them bare, and shadowing the
+    # shims with them stilled the build at xorriso.
+    PATH="$PATH:$HOME/qemu-root/usr/bin"
     export PATH
 fi
 

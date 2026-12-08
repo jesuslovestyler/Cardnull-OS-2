@@ -5812,6 +5812,54 @@ the First Day stands unharmed. Bench-proved
 only; the round walked by Tyler's own thumb
 in UTM is the witness still to come.
 
+### Stone 57 — The Press Road Proven Whole
+
+The press road is proven whole, end to end.
+Stone 51's own proof had stood failing since
+its stone — its drag and its close the two
+checks that would not pass — and Stone 54
+named and mended their one root (the take-hold
+search's success exit one short, the machine
+wedged inside the press itself). What remained
+was to watch the whole road run: this stone
+changed no system code, and prove-stone51.sh
+now passes whole for the first time — boot 1:
+the word 'tunes' opens the window forward, its
+chip on the bar; a press picks Jesus Loves Me;
+the drag carries the window three cells right;
+the close mark puts it away, chip and all, the
+close that hung from Stone 51 to Stone 54.
+Boot 2: the menu stands with Tunes at its
+thirteenth choice and Rest last; the menu's
+Tunes choice opens the window; Amazing Grace
+sings — at its true length now, Stone 55's
+mend riding under this proof's own nine-second
+wait — and the window stands whole after the
+singing, its pick unmoved. Eighteen checks,
+two boots, passing whole.
+
+Two changes of the proof's own housekeeping
+ride with this stone, both recorded plainly.
+The boots travel a new road — the stick image
+with the USB keyboard on the xHCI controller —
+for the reason Stone 58's record tells in
+full: the old CD road never arrived at all, so
+nothing in this proof had truly run since the
+configuration was set. And build-stick.sh now
+appends the bench's qemu-root to the PATH
+instead of setting it before: its copies of
+the disc tools are bound to a loader this
+machine does not give them bare, and shadowing
+a builder's set PATH with them stilled the
+stick build at xorriso (the build died with
+the bare 'command not found' of a program
+whose interpreter is absent); the disc's own
+build takes its tools from the PATH as given,
+and the stick now does the same. Bench-proved
+only, as every stone: Tyler's witness — the
+drag, the close, the singing — stands where
+it stood, his to give in UTM.
+
 ## The EFI door verified (November 24, 2026)
 
 The disc has carried two doors since it was first

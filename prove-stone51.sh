@@ -43,6 +43,24 @@
 #           sings it, and the window stands whole
 #           after the singing.
 #
+# A note on the road (Stone 58): this proof's boots
+# once travelled the CD with a USB keyboard on the
+# xHCI controller attached, and never arrived —
+# the bench's SeaBIOS stills itself booting from
+# CD with any USB device on an xHCI controller,
+# before any boot sector runs, Cardnull's own or
+# a stranger's (Stone 58's isolation proved it
+# with a hand-built disc that does nothing but
+# print and halt: it wedges the same). The boots
+# now travel the stick image — the same disc's
+# bytes behind a master boot record, the same
+# BIOS doorman — with the USB keyboard still on
+# the xHCI controller, the road SeaBIOS survives.
+# Every check is unchanged; the keyboard is
+# still a USB keyboard on the xHCI road, and the
+# system still has to take the machine up with
+# it attached.
+#
 # Prints PASS or FAIL.
 
 set -u
@@ -58,6 +76,10 @@ trap cleanup EXIT
 
 echo "--- building the shipped disc ---"
 ./build-iso.sh >/dev/null || { echo "FAIL: build-iso.sh failed"; exit 1; }
+# build-stick.sh runs build-iso.sh itself; the disc
+# above is its own first step, rebuilt in place.
+./build-stick.sh >/dev/null || { echo "FAIL: build-stick.sh failed"; exit 1; }
+IMG="$PWD/dist/cardnull-stick.img"
 
 boot() {
     # $1 = scenario, $2 = socket tag.
@@ -65,9 +87,10 @@ boot() {
     DUMP="$WORK/dump-$2.ppm"
     if [ -n "${QEMU:-}" ]; then
         # shellcheck disable=SC2086
-        $QEMU -drive "file=dist/cardnull-os-2.iso,format=raw,if=ide,index=2,media=cdrom,readonly=on" \
-            -device qemu-xhci -device usb-kbd \
-            -boot order=d -display none -m 4096 -nic none \
+        $QEMU -drive "file=$IMG,format=raw,if=none,id=usbstick" \
+            -device qemu-xhci -device usb-storage,drive=usbstick \
+            -device usb-kbd \
+            -boot order=c -display none -m 4096 -nic none \
             -rtc base=2026-11-15T00:00:00 \
             -monitor "unix:$SOCK,server,nowait" &
         QEMU_PID=$!
@@ -75,9 +98,10 @@ boot() {
         "$HOME/qemu10-root/usr/lib64/ld-linux-x86-64.so.2" \
             --library-path "$HOME/qemu10-root/usr/lib/x86_64-linux-gnu:$HOME/qemu10-root/lib/x86_64-linux-gnu" \
             "$HOME/qemu10-root/usr/bin/qemu-system-x86_64" \
-            -drive "file=dist/cardnull-os-2.iso,format=raw,if=ide,index=2,media=cdrom,readonly=on" \
-            -device qemu-xhci -device usb-kbd \
-            -boot order=d -display none -m 4096 -nic none \
+            -drive "file=$IMG,format=raw,if=none,id=usbstick" \
+            -device qemu-xhci -device usb-storage,drive=usbstick \
+            -device usb-kbd \
+            -boot order=c -display none -m 4096 -nic none \
             -rtc base=2026-11-15T00:00:00 \
             -monitor "unix:$SOCK,server,nowait" \
             -L "$HOME/qemu10-root/usr/share/qemu" \
