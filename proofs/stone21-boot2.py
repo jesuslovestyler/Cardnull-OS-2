@@ -95,6 +95,17 @@ expect(d is not None, "the note written in the window stands in its list for the
 typewrite("notes")
 enter()
 
+# (Stone 59: the answer stands in the terminal
+# window, and the editor window stands forward on
+# the terminal's very footprint, covering the
+# answer's rows. Escape puts the editor away —
+# the notes are the sitting's store, not the
+# window's, and stand kept — and the terminal
+# comes forward with the answer in it.)
+import time
+time.sleep(1)
+sendkey("esc")
+
 
 def heading_row(d):
     # (Stone 38: the word's answer stands in the

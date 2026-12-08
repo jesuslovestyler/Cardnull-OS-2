@@ -175,29 +175,37 @@ d = waitdump(lambda d: d is not None
 expect(d is not None, "Escape closed the verse window")
 
 # The menu: a press on the start button opens it,
-# risen from the bar at the screen's foot, its nine
-# choices decoded — the eight windows' names and Rest
-# last. The pointer's point starts at (506, 378); a
-# move of (-490, +374) lays it at (16, 752), the
+# risen from the bar at the screen's foot, its
+# choices decoded. (Stone 59: the menu has grown
+# since this scenario was written — fifteen
+# choices now, its top at row 31: the fourteen
+# windows' names in the painter's order and Rest
+# last — and Verse stands at row 37, not row 42.
+# The reckoning below reads the menu as it stands;
+# the checks assert the same things at their true
+# places.) The pointer's point starts at (506, 378);
+# a move of (-490, +374) lays it at (16, 752), the
 # button's own center.
 mousemove(-490, 374)
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None
-             and decode(d, 42, 1, "Verse", WHITE) == "Verse", 25)
+             and decode(d, 37, 1, "Verse", WHITE) == "Verse", 25)
 expect(d is not None, "a press on the start button opened the menu, with Verse standing in it")
 if d:
-    for i, word in enumerate(("Welcome", "Feather", "Files", "Settings",
-                              "Editor", "Verse", "Calculator", "Help", "Rest")):
-        said = decode(d, 37 + i, 1, word, WHITE)
+    for i, word in enumerate(("Welcome", "Feather", "Files", "Editor",
+                              "Paint", "Calculator", "Verse", "Help",
+                              "Settings", "Terminal", "Bible", "Shield",
+                              "Picture", "Tunes", "Rest")):
+        said = decode(d, 31 + i, 1, word, WHITE)
         expect(said == word,
                f"the menu's choice {i + 1} reads {word!r} (read: {said!r})")
 
 # A press on the Verse choice opens the window again,
 # exactly as the typed word does. The point stands at
-# (16, 752); a move of (+24, -72) lays it at (40, 680),
-# on the menu's sixth row.
-mousemove(24, -72)
+# (16, 752); a move of (+24, -152) lays it at (40, 600),
+# on the menu's seventh row, where Verse stands.
+mousemove(24, -152)
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None
@@ -206,9 +214,9 @@ d = waitdump(lambda d: d is not None
 expect(d is not None, "a press on the menu's Verse choice opened the verse window")
 
 # A press on its close mark closes it. The point
-# stands at (40, 680); two moves of (+440, -80) lay
+# stands at (40, 600); two moves of (+440, -40) lay
 # it at (920, 520), on the close mark's cell (one
-# great move of (+880, -160) saturates the pointer's
+# great move of (+880, -80) saturates the pointer's
 # reckoning on the bench and falls short — measured
 # on the bench while this proof was made). (Stone
 # 38: the terminal window stands on the verse
@@ -216,8 +224,8 @@ expect(d is not None, "a press on the menu's Verse choice opened the verse windo
 # at the very same cell, the top window's mark — so
 # the first press closes the terminal, and the
 # second, on the same cell, closes the verse.)
-mousemove(440, -80)
-mousemove(440, -80)
+mousemove(440, -40)
+mousemove(440, -40)
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None

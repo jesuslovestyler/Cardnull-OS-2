@@ -1,7 +1,10 @@
 # Stone 29 proof, boot 2: the verse window at the
 # LARGE size, with no disk fitted. The settings
 # window's Large row is pressed first (its point at
-# (168, 712), as in Stone 28's boots), Escape closes
+# (168, 632) — Stone 59's re-aim: the window stands
+# at row 27 and its Large row at row 39, the window
+# having grown at Stones 28 and 52 since Stone 28's
+# boots pressed it at (168, 712)), Escape closes
 # the settings window, and the word 'verse' opens the
 # verse window on the narrow large face (forty-two
 # cells across): left cell 1, top row 20 — the
@@ -92,16 +95,31 @@ PX, PY = 506, 378
 
 def click(x, y):
     global PX, PY
-    mousemove(x - PX, y - PY)
-    PX, PY = x, y
+    # (Stone 59: the move is taken in steps of at
+    # most sixty, as the house's other scenarios
+    # step — one great move saturates the pointer's
+    # reckoning on the bench and falls far short,
+    # which is why this press once missed its row.)
+    while PX != x or PY != y:
+        dx = max(-60, min(60, x - PX))
+        dy = max(-60, min(60, y - PY))
+        mousemove(dx, dy)
+        PX += dx
+        PY += dy
     mousebutton(1)
     mousebutton(0)
 
 
 # The settings window's place at the usual size, and
 # at the large size after the press, as in Stone 28.
-UX, UY = 5, 30
-LX, LY = 1, 14
+# (Stone 59: the settings window stands at row 27 —
+# Stone 20's own proof reads its title there — not
+# row 30 as this scenario reckoned.)
+UX, UY = 5, 27
+# (Stone 59: on the large face the settings window's
+# top stands at row 11, not 14 — read off the bench
+# by scanning the standing window's own title.)
+LX, LY = 1, 11
 # The verse window's place at the large size: left
 # cell 1, top row 18, forty wide, twelve high, its
 # verse at its left + 2 wrapped at thirty-six letters,
@@ -119,7 +137,7 @@ d = waitdump(lambda d: d is not None
              and decode(d, UY, UX + 1, "Settings", WHITE, 2) == "Settings", 25)
 expect(d is not None, "the settings window opened at the usual size")
 
-click(168, 680)
+click(168, 632)
 d = waitdump(lambda d: d is not None
              and decode(d, LY + 12, LX + 4, "Large", WHITE, 3) == "Large", 25)
 expect(d is not None, "a press on the Large row stood the words large")
@@ -128,9 +146,13 @@ sendkey("esc")
 # (Stone 38: the closing is read at x=700 now — the
 # old sample at x=100 stands on the Calculator
 # icon's name, which stands on that ground since
-# the desktop gained its icons.)
+# the desktop gained its icons. Stone 59: at the
+# window's true large top the x=700 sample stands
+# on a neighbour window's ground after the closing;
+# the sample moves to x=936, on the title row's own
+# ground, black once the window is gone.)
 d = waitdump(lambda d: d is not None
-             and pixel(d, 700, LY * 24 + 12) == BLACK, 15)
+             and pixel(d, 936, LY * 24 + 12) == BLACK, 15)
 expect(d is not None, "Escape closed the settings window")
 
 # The word 'verse', on the large face: the window

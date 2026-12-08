@@ -68,11 +68,16 @@ expect(d is not None, "Tab a third time brought the welcome window forward")
 # and its window forward. The arrow's square stands
 # at (504, 376); a move of (-490, +374) lays its point
 # on the button's center (16, 752); a further (+24,
-# -136) lays it on the Feather choice at (40, 616).
+# -232) lays it on the Feather choice at (40, 520).
+# (Stone 59: the menu has grown since this scenario
+# was written — fifteen choices now, its top at row
+# 31 — and Feather stands at row 32, not the row 38
+# this press once aimed at; the press is re-aimed,
+# the check unchanged.)
 mousemove(-490, 374)
 mousebutton(1)
 mousebutton(0)
-mousemove(24, -136)
+mousemove(24, -232)
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None and count(d, GREEN) > 10000, 25)
@@ -104,9 +109,9 @@ expect(d is not None, "the word 'feather' opened its window and visited again")
 # A press on the welcome window's close mark closes it:
 # the mark stands at the title bar's right end, the cell
 # at x 880..896, y 80..96; from the arrow's point at
-# (40, 616) two moves of (+424, -264) lay its point there.
-mousemove(424, -264)
-mousemove(424, -264)
+# (40, 520) two moves of (+424, -216) lay its point there.
+mousemove(424, -216)
+mousemove(424, -216)
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None and pixel(d, 200, 120) == BLACK

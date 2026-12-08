@@ -5928,6 +5928,87 @@ unaffected, and the witness of it, if it ever
 stands in his way, is the frozen text frame
 itself. Bench-proved only, as every stone.
 
+### Stone 59 — The Stale Proofs Reconciled
+
+The stale proofs are reconciled, every one of
+them a proof at fault and the system sound —
+and that verdict is earned, not assumed: each
+failure was first run against a pristine
+Stone 52 tree and a Stone 53 tree, failing
+identically there, so no stone of the recent
+run made them; and each was then traced to
+its place in the system's own code before the
+proof was touched. No check was weakened:
+every one asserts the same behaviour at its
+true place. The four:
+
+prove-stone14 — the press that 'brought the
+feather' aimed at (40, 616), the menu's row 38,
+where Help now stands; the menu grew (fifteen
+choices, its top at row 31) and Feather stands
+at row 32. The press is re-aimed to (40, 520),
+and the close-mark moves that reckoned from
+the old landing are re-aimed with it. The
+Escape check that followed was its cascade
+and heals with it. The proof passes whole.
+
+prove-stone20 — the word 'eastern' IS answered
+('The clock now shows Eastern time. The disk
+will remember it.'), but the answer stands in
+the terminal, and the settings window stands
+forward over the answer's rows; by Stone 38's
+paint order an answer never paints over a
+window above the terminal, so the proof read
+covered ground forever. The scenario now puts
+the settings window away by Escape, reads the
+answer in the forward terminal, and opens
+settings again for the presses that follow.
+The proof passes whole.
+
+prove-stone21 — the same shape: the word
+'notes' answers in the terminal, and the
+editor window stands forward on the
+terminal's very footprint. The scenario now
+Escapes the editor away before reading the
+answer — the notes are the sitting's store,
+not the window's, and stand kept. The proof
+passes whole.
+
+prove-stone29 — the menu reckoning was the
+old nine: Verse read at row 42, where Shield
+now stands, the choices read in their old
+order from row 37, and the Verse press aimed
+at row 42. All are re-aimed at the menu as it
+stands — fifteen choices from row 31 in the
+painter's own order, Verse at row 37 — and
+the close-mark moves re-aimed with the press.
+Its second boot had never run in the recent
+record at all (the first boot's failure ended
+the run before it), and it carried stale
+reckonings of its own, found the same way:
+the settings window's usual top is row 27,
+not 30; its Large row stands at row 39
+(pressed at (168, 632)), the window having
+grown at Stones 28 and 52; the press now
+travels in steps, one great move saturating
+the pointer's reckoning and falling short —
+the very fault this scenario's first boot
+names in its own comments; the settings
+window's large-face top is row 11, not 14,
+read off the bench from the standing window's
+title; and its Escape sample moves to x=936,
+the title row's own ground. The proof passes
+whole, both boots — the verse at the large
+size decoded letter by letter into its exact
+WEB wording, as it was written to prove.
+
+One more healing rode along unlooked-for:
+Stone 56's widening of the Tab round also
+mended this proof's older Tab check (the
+welcome brought forward with the verse
+behind), which the Stone 52 control still
+failed. Bench-proved only, as every stone.
+
 ## The EFI door verified (November 24, 2026)
 
 The disc has carried two doors since it was first

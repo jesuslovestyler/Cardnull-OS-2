@@ -125,11 +125,28 @@ if d:
 # kept rows for the answer's line.)
 typewrite("eastern")
 enter()
+# (Stone 59: the answer stands in the terminal
+# window, and the settings window stands forward
+# over the answer's rows — Stone 38's paint order
+# never paints an answer over a window above the
+# terminal, so the answer waits, kept and whole,
+# behind the settings window. Escape puts the
+# settings window away and the terminal comes
+# forward with the answer in it; the word
+# 'settings' then opens the window again for the
+# presses below, its choices kept on the disk as
+# they were.)
+sendkey("esc")
 d = waitdump(lambda d: d is not None
              and any(decode(d, r, 7, "The clock now shows Eastern time.", GRAY)
                      == "The clock now shows Eastern time."
                      for r in range(33, 44)), 15)
 expect(d is not None, "the typed word 'eastern' is answered in plain words, as before")
+typewrite("settings")
+enter()
+d = waitdump(lambda d: d is not None
+             and decode(d, GY, GX + 1, "Settings", WHITE) == "Settings", 15)
+expect(d is not None, "the settings window stands again for the presses")
 
 # A press of the pointer on the world's-standard row
 # (its point at (200, 504), cell row 31): the arrow
