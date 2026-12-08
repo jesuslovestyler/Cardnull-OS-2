@@ -5764,6 +5764,54 @@ window; the tunes window has no Escape close,
 though its close mark serves. It joins the
 known gaps beside the Tab gap Stone 56 closes.
 
+### Stone 56 — Tunes Joins the Cycle
+
+The tunes window takes its place in the round.
+Since Stone 51 the window stood fourteenth on
+the face but outside the Tab key's round: the
+round's reckoning in the key road
+(`src/cardnull.nifla`) still counted thirteen —
+its bound, its wrap, and the open-flag reckoning
+all ended at the picture window — so Tab passed
+the tunes window by forever, and only its word
+or a press could bring it forward. The round
+now counts fourteen: the search runs while its
+count stands under fourteen, the candidate
+wraps past fourteen back to one, the fourteenth
+place reads the tunes window's standing at desk
+516, and the success exit is the bound itself,
+fourteen — counted as Stone 54's lesson taught,
+the exit one short being the very fault that
+wedged the press road. The comment above the
+round grows its line: grown at Stone 56 to
+fourteen.
+
+Proof (prove-stone56.sh, one boot, seven
+checks, passing whole): the tunes window
+stands by its word over the rising's three;
+the help window stands forward; and then Tab
+alone walks the round — the terminal forward
+(its title standing again where the help
+window had covered it), Tab again past the
+closed bible, shield, and picture to the tunes
+window forward, the step this stone adds; Tab
+on to the welcome, first of the fourteen; Tab
+once more to the feather, second — the round
+whole at fourteen. The proof's witnesses are
+positive ones, and their reason is recorded in
+the scenario: the face repaints only what the
+new forward window touches, so a behind
+window's title keeps its old dress outside
+that touch and cannot witness against — the
+scenario's first form asked two such negative
+witnesses and failed them honestly before the
+positive form passed whole. Around it:
+prove-stone53.sh passes whole on this tree
+(148 checks and the completeness walk), so
+the First Day stands unharmed. Bench-proved
+only; the round walked by Tyler's own thumb
+in UTM is the witness still to come.
+
 ## The EFI door verified (November 24, 2026)
 
 The disc has carried two doors since it was first

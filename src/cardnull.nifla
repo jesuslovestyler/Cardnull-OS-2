@@ -8336,11 +8336,12 @@ while true {
                     // at Stone 31 to nine, and at Stone 38
                     // to ten, at Stone 41 to eleven, at
                     // Stone 42 to twelve, and at Stone 48
-                    // to thirteen:
+                    // to thirteen, and at Stone 56 to
+                    // fourteen:
                     // welcome, feather, files, settings,
                     // editor, paint, verse, calculator,
                     // help, terminal, bible, shield,
-                    // picture, and
+                    // picture, tunes, and
                     // round again). Stone 53 mended the
                     // search itself: on a find it formerly
                     // set its count to twelve of thirteen,
@@ -8364,9 +8365,9 @@ while true {
                         let nxt = 0
                         let cand = cur
                         let tries = 0
-                        while tries < 13 {
+                        while tries < 14 {
                             cand = cand + 1
-                            if cand > 13 {
+                            if cand > 14 {
                                 cand = 1
                             }
                             let open = 0
@@ -8409,9 +8410,12 @@ while true {
                             if cand == 13 {
                                 open = pget(pixdesk, 476)
                             }
+                            if cand == 14 {
+                                open = pget(pixdesk, 516)
+                            }
                             if open == 1 {
                                 nxt = cand
-                                tries = 13
+                                tries = 14
                             } else {
                                 tries = tries + 1
                             }
