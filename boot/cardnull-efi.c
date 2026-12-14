@@ -20,7 +20,10 @@
 //      the same door as its sisters), and
 //      \boot\face.fea (Stone 64: the fourth feather, its
 //      own module with its own card, received through
-//      the same door as its sisters)
+//      the same door as its sisters), and
+//      \boot\deskpic.bin (Stone 84: the desktop's
+//      picture, laid at its own home at 0x340000 and
+//      named in the module table's sixth entry)
 //      — the copies the disc lays there for this door.
 //   2. When the system's own header asks for a picture
 //      screen (the multiboot video request, Stone 9), it
@@ -32,7 +35,8 @@
 //      information at 0x4000, the module table at
 //      0x4400, the memory map at 0x4800 (the firmware's
 //      map, turned into the multiboot reckoning), and
-//      the modules in a row at 0x300000.
+//      the modules in a row at 0x300000, the desktop
+//      picture at 0x340000.
 //   4. It lays the system's ELF segments where they
 //      belong, leaves the firmware's services behind
 //      (ExitBootServices), and hands over through the
@@ -421,14 +425,15 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
         stop(L"the disc could not be read as its own.");
     }
 
-    u8 *kernel = 0, *settings = 0, *feather = 0, *paint = 0, *calc = 0, *face = 0;
-    u64 kernel_len = 0, settings_len = 0, feather_len = 0, paint_len = 0, calc_len = 0, face_len = 0;
+    u8 *kernel = 0, *settings = 0, *feather = 0, *paint = 0, *calc = 0, *face = 0, *deskpic = 0;
+    u64 kernel_len = 0, settings_len = 0, feather_len = 0, paint_len = 0, calc_len = 0, face_len = 0, deskpic_len = 0;
     read_file(root, L"\\boot\\cardnull.elf", &kernel, &kernel_len);
     read_file(root, L"\\boot\\settings.bin", &settings, &settings_len);
     read_file(root, L"\\boot\\feather.fea", &feather, &feather_len);
     read_file(root, L"\\boot\\paint.fea", &paint, &paint_len);
     read_file(root, L"\\boot\\calc.fea", &calc, &calc_len);
     read_file(root, L"\\boot\\face.fea", &face, &face_len);
+    read_file(root, L"\\boot\\deskpic.bin", &deskpic, &deskpic_len);
     root->close(root);
 
     // The system's own asking, from its multiboot header
@@ -525,6 +530,9 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
     claim(0x8F000, 1);
     u64 mods_total = settings_len + feather_len + paint_len + calc_len + face_len;
     claim(0x300000, (mods_total + 4095) / 4096);
+    // The desktop picture's home (Stone 84), as at the
+    // BIOS door: 0x340000, clear of the modules' row.
+    claim(0x340000, (deskpic_len + 4095) / 4096);
 
     // The handover's own low page (witness fix): the
     // step down out of the firmware's world is walked
@@ -579,6 +587,10 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
     bytecopy((void *)(0x300000 + settings_len + feather_len + paint_len), calc, calc_len);
     bytecopy((void *)(0x300000 + settings_len + feather_len + paint_len + calc_len), face, face_len);
 
+    // The desktop picture (Stone 84), at its own home
+    // clear of the row, as at the BIOS door.
+    bytecopy((void *)0x340000, deskpic, deskpic_len);
+
     // The multiboot information, in the BIOS doorman's
     // shape. What does not depend on the firmware's final
     // memory map is laid now; the map itself, and the
@@ -586,7 +598,7 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
     // loop below, from the map as it stands at the door.
     u32 *info = (u32 *)0x4000;
     byteset((void *)0x4000, 0, 0x6000);
-    info[5] = 5;                    // mods_count (+20)
+    info[5] = 6;                    // mods_count (+20) — six since Stone 84
     info[6] = 0x4400;               // mods_addr (+24)
     info[12] = 0x4800;              // mmap_addr (+48)
     u32 *mods = (u32 *)0x4400;
@@ -596,6 +608,7 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
     mods[8] = at; at += (u32)paint_len;    mods[9] = at; mods[10] = 0; mods[11] = 0;
     mods[12] = at; at += (u32)calc_len;    mods[13] = at; mods[14] = 0; mods[15] = 0;
     mods[16] = at; at += (u32)face_len;    mods[17] = at; mods[18] = 0; mods[19] = 0;
+    mods[20] = 0x340000; mods[21] = 0x340000 + (u32)deskpic_len; mods[22] = 0; mods[23] = 0;
     if (video_ok) {
         u64 *fbq = (u64 *)(0x4000 + 88);
         *fbq = fb_addr;

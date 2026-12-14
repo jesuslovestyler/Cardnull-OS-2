@@ -80,6 +80,7 @@ FEATHER_FILE="${FEATHER_FILE:-build/welcome.feather}"
 PAINT_FILE="${PAINT_FILE:-build/paint.feather}"
 CALC_FILE="${CALC_FILE:-build/calculator.feather}"
 FACE_FILE="${FACE_FILE:-build/face.feather}"
+DESKPIC_FILE="${DESKPIC_FILE:-deskpic.bin}"
 
 # The stage check (Stone 41): the BIOS doorman stages the
 # system file at 0x20000 (Stone 43's laying; Stone 81:
@@ -114,9 +115,13 @@ FACE_FILE="${FACE_FILE:-build/face.feather}"
 # to 0xCAAA8, overwriting the firmware's shadowed
 # picture code on the q35 laying, and the desktop never
 # rose — the check watched the segment's end but never
-# the span's. The span the doorman actually stages is
-# now the span this check measures, and its end must
-# stand below 0xA0000 as the segment's end must.
+# the span's. Stone 84 took the wall down: the doorman
+# stages the system in windows of 32 KiB and carries
+# each up the bounce to its high home at 0x400000, so
+# the span that stands in low memory is the window
+# alone, and the law this check holds is the high
+# home's — the loadable end, carried up, must stand
+# within the block move's 24-bit reach.
 # A build that breaks the law stops here and says so.
 SYS_BASE=131072        # 0x20000
 STACK_TOP=126976       # 0x1F000
@@ -130,15 +135,17 @@ FAC_BASE=98304;  FAC_SPAN=8192    # 0x18000, 8 KiB (Stone 64: the free
 SYS_SIZE=$(wc -c < "$KERNEL_FILE")
 stage_fail() {
     echo "FAIL: the doorman's stage laying is broken — $1" >&2
-    echo "The system file stands at $SYS_SIZE bytes; the span staged at 0x20000 runs to ${SYS_END:-unknown}." >&2
+    echo "The system file stands at $SYS_SIZE bytes; the staging window at 0x20000 runs to ${SYS_END:-unknown}." >&2
     echo "Move the stages in boot/cardnull-boot.asm and this check together, as the map there tells." >&2
     exit 1
 }
-# The segment's own wall (Stone 43): the end of the
-# last byte the doorman carries home, measured from
-# the file's program headers — each PT_LOAD's offset
-# plus its file size, the greatest of them — must
-# stay below the firmware's reserved ground.
+# The loadable end, measured from the file's program
+# headers — each PT_LOAD's offset plus its file size,
+# the greatest of them. Stone 43 held this end below
+# the firmware's reserved ground, for the copy loop
+# carried it home from the stage; Stone 84 holds it
+# against the high home instead, for the bounce
+# carries it there now.
 PHOFF=$(od -An -tu4 -j 28 -N 4 "$KERNEL_FILE" | tr -d ' ')
 PHENT=$(od -An -tu2 -j 42 -N 2 "$KERNEL_FILE" | tr -d ' ')
 PHNUM=$(od -An -tu2 -j 44 -N 2 "$KERNEL_FILE" | tr -d ' ')
@@ -157,25 +164,21 @@ while [ "$_i" -lt "$PHNUM" ]; do
     fi
     _i=$(( _i + 1 ))
 done
-# The staged span (Stone 81): the doorman stages the
-# system a disc sector at a time, so the span that
-# actually lands in low memory is the loadable end
-# rounded up to a whole sector. That span — not the
-# file's whole length, whose tail of symbol and
-# string tables is never staged now — is the span the
-# checks below hold against the stages, the stack,
-# and the wall.
-SYS_END=$(( SYS_BASE + (SEG_TAIL + 2047) / 2048 * 2048 ))
-SEG_END=$(( SYS_BASE + SEG_TAIL ))
-if [ "$SEG_END" -gt 655360 ]; then
-    stage_fail "the staged segment's end ($SEG_END) crosses 0xA0000, the firmware's reserved ground"
-fi
-# The staged span's own wall (Stone 81): the span's
-# end must also stand below 0xA0000 — past it stand
-# the firmware's picture ground and, on the q35
-# laying, its shadowed picture code.
-if [ "$SYS_END" -gt 655360 ]; then
-    stage_fail "the staged system's span ($SYS_END) crosses 0xA0000, the firmware's reserved ground"
+# The span that stands in low memory (Stone 84): one
+# staging window of 32 KiB at 0x20000, through which
+# the system's windows and the picture's windows pass
+# on their way up the bounce. The checks below hold
+# that window against the stages and the stack, as
+# they held the old span.
+SYS_END=$(( SYS_BASE + 32768 ))
+# The high home's law (Stone 84): the loadable end,
+# carried up to 0x400000, must stand within the
+# firmware block move's reach — its addresses are 24
+# bits, so no home and length together may pass
+# 0x1000000.
+SEG_END=$(( 4194304 + SEG_TAIL ))
+if [ "$SEG_END" -gt 16777216 ]; then
+    stage_fail "the system's loadable end, carried to its high home, runs to $SEG_END — past the block move's reach (0x1000000)"
 fi
 # The stack's top must stand outside the system span.
 if [ "$STACK_TOP" -ge "$SYS_BASE" ] && [ "$STACK_TOP" -lt "$SYS_END" ]; then
@@ -217,6 +220,23 @@ if stages_meet "$SET_BASE" "$SET_SPAN" "$FEA_BASE" "$FEA_SPAN" ||
     stage_fail "two module stages stand inside one another's ground"
 fi
 
+# The desktop picture's law (Stone 84): the picture is
+# staged in windows through the system's stage and
+# carried up by the firmware's block move to its home
+# at 0x340000, so it has no low stage to check — its
+# law is at the high end: its home must stand clear of
+# the modules' row at 0x300000 (the five modules' true
+# sizes, laid in a row) and its end must stand inside
+# the block move's 24-bit reach (0x1000000).
+PIC_SIZE=$(wc -c < "$DESKPIC_FILE")
+MODS_END=$(( 3145728 + $(wc -c < "$SETTINGS_FILE") + $(wc -c < "$FEATHER_FILE") + $(wc -c < "$PAINT_FILE") + $(wc -c < "$CALC_FILE") + $(wc -c < "$FACE_FILE") ))
+if [ "$MODS_END" -gt 3407872 ]; then
+    stage_fail "the modules' row (ending $MODS_END) meets the desktop picture's home at 0x340000"
+fi
+if [ $(( 3407872 + PIC_SIZE )) -gt 16777216 ]; then
+    stage_fail "the desktop picture ($PIC_SIZE bytes) outgrows the block move's reach from its home at 0x340000"
+fi
+
 if command -v clang >/dev/null 2>&1; then
     CLANG=clang
 elif [ -x "$HOME/qemu-root/usr/bin/clang" ]; then
@@ -242,6 +262,7 @@ cp "$FEATHER_FILE" "$WORK/root/boot/feather.fea"
 cp "$PAINT_FILE" "$WORK/root/boot/paint.fea"
 cp "$CALC_FILE" "$WORK/root/boot/calc.fea"
 cp "$FACE_FILE" "$WORK/root/boot/face.fea"
+cp "$DESKPIC_FILE" "$WORK/root/boot/deskpic.bin"
 
 # The BIOS door: Cardnull's own bootloader (Stone 11),
 # assembled from boot/cardnull-boot.asm and linked flat at
@@ -284,6 +305,7 @@ cp "$FEATHER_FILE" "$WORK/esp/boot/feather.fea"
 cp "$PAINT_FILE" "$WORK/esp/boot/paint.fea"
 cp "$CALC_FILE" "$WORK/esp/boot/calc.fea"
 cp "$FACE_FILE" "$WORK/esp/boot/face.fea"
+cp "$DESKPIC_FILE" "$WORK/esp/boot/deskpic.bin"
 dd if=/dev/zero of="$WORK/root/boot/efi.img" bs=1M count=8 2>/dev/null
 mformat -i "$WORK/root/boot/efi.img" ::
 mcopy -i "$WORK/root/boot/efi.img" -s "$WORK/esp/EFI" ::

@@ -11,9 +11,13 @@
 #      disc services (int 13h, the extended read), walking
 #      the ISO9660 filesystem from the primary volume
 #      descriptor: root directory, then BOOT, then the
-#      six files — CARDNULL.ELF, SETTINGS.BIN,
-#      FEATHER.FEA, PAINT.FEA, CALC.FEA, FACE.FEA — each
-#      staged in low memory.
+#      seven files — CARDNULL.ELF, SETTINGS.BIN,
+#      FEATHER.FEA, PAINT.FEA, CALC.FEA, FACE.FEA, and
+#      DESKPIC.BIN, the desktop's picture (Stone 84) —
+#      each staged in low memory; the picture in windows
+#      of 32 KiB, each window carried up to its high
+#      home at once, for the low ground the system fills
+#      has no room to hold it whole.
 #   2. It asks the machine its memory map (int 15h, E820)
 #      and lays the multiboot information down: the map,
 #      the memory figures, and a module table for the
@@ -96,13 +100,16 @@
 #           tucked into the free ground between the
 #           module stages and the system stage — see the
 #           note below)
-#   0x20000 the system file, staged (Stone 43:
-#           brought down the hill from 0x40000 — see the
-#           note below; Stone 81: staged only as far as
-#           the copy loop carries home — see its note
-#           below); the span it covers runs as far as
-#           the file's segments run, reckoned from the
-#           file's own program headers, and nothing else
+#   0x20000 the staging window (Stone 43: the system
+#           file was brought down the hill to here from
+#           0x40000 — see the note below; Stone 81: the
+#           file staged only as far as the copy loop
+#           carries home — see its note below; Stone
+#           84: one 32 KiB window stands here at a
+#           time — the system's windows and the
+#           picture's windows alike pass through it on
+#           their way up the bounce, and nothing is
+#           staged whole below the wall anymore)
 #           may stand inside that span; the segment it
 #           carries home ends below the firmware's
 #           reserved ground at 0xA0000, and the staged
@@ -315,8 +322,44 @@
 # bench's telling — but a doorman that asks a
 # faltering service again is right on any road, for
 # real sticks falter exactly so when they wake.
+# Stone 84 (December 14, 2026) brought the desktop its
+# picture, and the picture is too big for the low
+# ground: Tyler's stained-glass art rides the disc as
+# a seventh file, DESKPIC.BIN — a quarter of a
+# megabyte as it stands — and the low megabyte is
+# full: the system's own stage ended at the wall, the
+# modules keep their stages below it, and no span of
+# low memory stands free to hold the picture whole.
+# So the picture is staged in windows of 32 KiB
+# through the system's stage at 0x20000, and each
+# window is carried up to the picture's home at
+# 0x340000 by the firmware's own block move (int 15h
+# AH=87), the bounce through the machine's high
+# memory that Stone 43 foresaw when it named the road
+# this loader would one day need.
+#
+# And the same bounce became the system's own road in
+# this stone, for the wall Stone 81 left standing was
+# crossed by this stone's own growth: the picture's
+# lift and painter carried the system's loadable end
+# a thousand bytes past 0xA0000's line, and the
+# build's check refused the disc, loudly, as it was
+# built to do. So the system is staged in windows
+# too: its head is read and its loadable end reckoned
+# exactly as Stone 81 taught, then window after
+# window is read and carried up to the system's high
+# home at 0x400000, from which the protected-mode
+# laying below reads its segments. The low stage
+# holds one 32 KiB window and nothing more; the wall
+# is down; and neither the system nor the picture
+# ever stands staged whole in low memory again. On
+# the far side the picture is named in the module
+# table's sixth entry, already home; the system lifts
+# it in its first breath like the rest.
 # and on the far side of the step into protected mode:
 #   0x300000 the five modules, laid in a row
+#   0x340000 the desktop picture (Stone 84), carried
+#           up window by window before the step
 #
 # Assembled flat and linked at 0x7C00 by build-iso.sh.
 
@@ -442,7 +485,7 @@ base_known:
     mov eax, [found_len]
     mov [dir_len], eax
 
-    # The six files, each staged.
+    # The files, each staged — the system first.
     mov si, offset name_kernel
     call find_in_dir
     jc fail_files
@@ -462,9 +505,25 @@ base_known:
     # hunting ground — then the loadable end reckoned
     # from those headers, then the file staged to that
     # end and no further.
-    cmp dword ptr [found_len], 8192
-    jbe sys_stage_it          # a file no bigger than
-                              # its head is staged whole
+    #
+    # Stone 84: the staging itself is windowed now, and
+    # each window is carried up to the system's high
+    # home at 0x400000 before the next is read — the
+    # bounce Stone 43 foresaw and Stone 81 named as the
+    # only road onward once a segment's growth crossed
+    # the wall. This stone's own growth crossed it: the
+    # desktop picture's lift and painter carried the
+    # loadable end a thousand bytes past the wall's
+    # line, and the build's check refused the disc.
+    # The low stage now holds one window of 32 KiB and
+    # nothing more, the wall is down, and the system
+    # may grow to the block move's reach — the build's
+    # check holds that law now, in the span's place.
+    cmp dword ptr [kernel_len], 8192
+    jbe sys_ph_done           # a file no bigger than
+                              # its head: no headers
+                              # are read, and the
+                              # fallback below rules
     mov dword ptr [found_len], 8192
     mov edi, 0x20000
     mov eax, [sys_lba]
@@ -493,21 +552,48 @@ sys_ph_next:
 sys_ph_done:
     xor ax, ax
     mov es, ax
-    cmp dword ptr [sys_tail], 0
-    je sys_stage_whole
+    # The span to carry up: the loadable end, or the
+    # file's whole length when no segment stood in the
+    # headers (the old fallback), rounded up to the
+    # disc sector as the staging rounds it.
     mov eax, [sys_tail]
-    mov [found_len], eax
-    jmp sys_stage_it
-sys_stage_whole:
-    # No segment stood in the headers to reckon by:
-    # fall back to the file's whole length, the old road.
+    test eax, eax
+    jnz sys_span_set
     mov eax, [kernel_len]
+sys_span_set:
+    add eax, 2047
+    and eax, 0xFFFFF800
+    mov [sys_span], eax
+    mov dword ptr [sys_off], 0
+sys_win_loop:
+    mov eax, [sys_span]
+    sub eax, [sys_off]
+    jz sys_win_done
+    cmp eax, 0x8000
+    jbe sys_win_piece
+    mov eax, 0x8000
+sys_win_piece:
     mov [found_len], eax
-sys_stage_it:
+    mov [bounce_len], eax
+    add eax, 1
+    shr eax, 1
+    mov [bounce_words], ax
+    mov eax, [sys_off]
+    shr eax, 11
+    add eax, [sys_lba]
     mov edi, 0x20000
-    mov eax, [sys_lba]
     call stage_file
     jc fail_disc
+    mov dword ptr [bounce_src], 0x20000
+    mov eax, [sys_off]
+    add eax, 0x400000
+    mov [bounce_dest], eax
+    call bounce_move
+    jc fail_lay
+    mov eax, [bounce_len]
+    add [sys_off], eax
+    jmp sys_win_loop
+sys_win_done:
 
     mov si, offset name_settings
     call find_in_dir
@@ -588,6 +674,24 @@ mmap_fig_default:
     mov word ptr [mem_upper_kb], 0
 mmap_fig_done:
 
+    # The system's head stands in the stage again for
+    # the asking below (Stone 84): the windows carried
+    # the system up as they were read, so the stage
+    # holds the file's last window, not its head. The
+    # head's four sectors are read once more — cheap
+    # against the whole, and the asking reads nothing
+    # else from the stage.
+    mov eax, [kernel_len]
+    cmp eax, 8192
+    jbe head_back_set
+    mov eax, 8192
+head_back_set:
+    mov [found_len], eax
+    mov edi, 0x20000
+    mov eax, [sys_lba]
+    call stage_file
+    jc fail_disc
+
     # ---- does the system ask for a picture? ----
     # Its multiboot header stands in the staged file's
     # first 8192 bytes (the file begins with its ELF
@@ -623,6 +727,53 @@ video_decided:
     # try_video sets video_ok when a mode was set and its
     # grant recorded into the fb_* words below.
 
+    # ---- the desktop picture (Stone 84) ----
+    # The picture rides as a seventh file, too big to
+    # stage whole in the low ground. It is staged here
+    # — after the system's head has served the asking
+    # above, the stage's last real-mode work — in
+    # windows of 32 KiB through the system's stage at
+    # 0x20000, and each window is carried up to its
+    # home at 0x340000 by the firmware's block move
+    # before the next window is read. The module table
+    # below names it as the sixth module, already home.
+    mov si, offset name_deskpic
+    call find_in_dir
+    jc fail_files
+    mov [pic_lba], eax
+    mov eax, [found_len]
+    mov [pic_len], eax
+    mov dword ptr [pic_off], 0
+pic_piece:
+    mov eax, [pic_len]
+    sub eax, [pic_off]
+    jz pic_done
+    cmp eax, 0x8000
+    jbe pic_piece_set
+    mov eax, 0x8000
+pic_piece_set:
+    mov [found_len], eax
+    mov [bounce_len], eax
+    add eax, 1
+    shr eax, 1
+    mov [bounce_words], ax
+    mov eax, [pic_off]
+    shr eax, 11
+    add eax, [pic_lba]
+    mov edi, 0x20000
+    call stage_file
+    jc fail_disc
+    mov dword ptr [bounce_src], 0x20000
+    mov eax, [pic_off]
+    add eax, 0x340000
+    mov [bounce_dest], eax
+    call bounce_move
+    jc fail_lay
+    mov eax, [bounce_len]
+    add [pic_off], eax
+    jmp pic_piece
+pic_done:
+
 info_lay:
     # ---- the multiboot information, at 0x4000 ----
     xor ax, ax
@@ -643,15 +794,17 @@ info_flags_done:
     mov eax, 0
     mov ax, [mem_upper_kb]
     mov dword ptr [0x4008], eax
-    mov dword ptr [0x4014], 5          # mods_count (+20)
+    mov dword ptr [0x4014], 6          # mods_count (+20) — six since Stone 84
     mov dword ptr [0x4018], 0x4400     # mods_addr (+24)
     mov eax, [mmap_count]
     imul eax, 24
     mov dword ptr [0x402C], eax        # mmap_length (+44)
     mov dword ptr [0x4030], 0x4800     # mmap_addr (+48)
-    # The module table: five entries of start, end, and
-    # two quiet words. The modules are laid at 0x300000
-    # on the far side; their lengths are known now.
+    # The module table: six entries of start, end, and
+    # two quiet words. The five modules are laid at
+    # 0x300000 on the far side; their lengths are known
+    # now. The sixth (Stone 84) is the desktop picture,
+    # already home at 0x340000.
     mov eax, 0x300000
     mov dword ptr [0x4400], eax
     add eax, [settings_len]
@@ -678,6 +831,16 @@ info_flags_done:
     mov dword ptr [0x4444], eax
     mov dword ptr [0x4448], 0
     mov dword ptr [0x444C], 0
+    # The sixth entry (Stone 84): the desktop picture,
+    # already home at 0x340000 — it was carried up
+    # window by window before this laying, and no copy
+    # below touches it.
+    mov dword ptr [0x4450], 0x340000
+    mov eax, 0x340000
+    add eax, [pic_len]
+    mov dword ptr [0x4454], eax
+    mov dword ptr [0x4458], 0
+    mov dword ptr [0x445C], 0
     # The picture grant's fields, when there is one.
     cmp dword ptr [video_ok], 0
     je info_done
@@ -894,6 +1057,64 @@ stage_fail:
     stc
     ret
 
+# bounce_move: carry [bounce_words] words from
+# [bounce_src] to [bounce_dest] — both 24-bit
+# addresses — through the firmware's own block move
+# (int 15h, AH=87), the service the AT's firmware has
+# always offered for laying a thing above the first
+# megabyte while the machine still stands in real
+# mode. The table below is the service's own shape:
+# a dummy descriptor, the table's own, the source's,
+# the destination's, and two the firmware fills for
+# its code and stack. Stone 84's road: the system's
+# staged span up to its high home, and the desktop
+# picture up window by window. Carry set = the move
+# was refused (its AH tells why to whoever reads
+# halted memory; the door's words stay plain).
+bounce_move:
+    mov di, offset bounce_gdt
+    # the table's own descriptor
+    mov word ptr [di + 8], 47
+    mov word ptr [di + 10], di
+    mov byte ptr [di + 12], 0
+    mov byte ptr [di + 13], 0x93
+    mov word ptr [di + 14], 0
+    # the source's descriptor
+    mov word ptr [di + 16], 0xFFFF
+    mov eax, [bounce_src]
+    mov word ptr [di + 18], ax
+    shr eax, 16
+    mov byte ptr [di + 20], al
+    mov byte ptr [di + 21], 0x93
+    mov word ptr [di + 22], 0
+    # the destination's descriptor
+    mov word ptr [di + 24], 0xFFFF
+    mov eax, [bounce_dest]
+    mov word ptr [di + 26], ax
+    shr eax, 16
+    mov byte ptr [di + 28], al
+    mov byte ptr [di + 29], 0x93
+    mov word ptr [di + 30], 0
+    # the firmware's two, wiped for it to fill
+    mov dword ptr [di + 32], 0
+    mov dword ptr [di + 36], 0
+    mov dword ptr [di + 40], 0
+    mov dword ptr [di + 44], 0
+    mov cx, [bounce_words]
+    mov si, offset bounce_gdt
+    xor ax, ax
+    mov es, ax
+    mov ah, 0x87
+    int 0x15
+    jc bounce_bad
+    test ah, ah
+    jnz bounce_bad
+    clc
+    ret
+bounce_bad:
+    stc
+    ret
+
 # ----------------------------------------------------------------
 # try_video: find and set the VESA mode the system's
 # header asks for (its width/height/depth at the staged
@@ -1095,6 +1316,9 @@ fail_disc:
 fail_files:
     mov si, offset msg_files
     jmp fail_say
+fail_lay:
+    mov si, offset msg_lay
+    jmp fail_say
 fail_say:
     mov ax, 0xB800
     mov es, ax
@@ -1125,12 +1349,14 @@ pm_entry:
     mov esp, 0x1F000
 
     # The system's segments, from its ELF header at its
-    # stage (0x20000): program headers at e_phoff (+28),
+    # high home (0x400000 — Stone 84: the staged span
+    # was carried up before the step, and the header is
+    # read there): program headers at e_phoff (+28),
     # of e_phentsize (+42) bytes, e_phnum (+44) of them.
     # Each PT_LOAD (type 1): copy p_filesz (+16) bytes
-    # from stage + p_offset (+4) to p_paddr (+12), and
+    # from home + p_offset (+4) to p_paddr (+12), and
     # wipe the rest of p_memsz (+20).
-    mov esi, 0x20000
+    mov esi, 0x400000
     movzx ecx, word ptr [esi + 44]
     movzx eax, word ptr [esi + 42]
     mov edx, dword ptr [esi + 28]
@@ -1142,7 +1368,7 @@ ph_loop:
     jne ph_next
     push ecx
     push edx
-    mov esi, 0x20000
+    mov esi, 0x400000
     add esi, dword ptr [edx + 4]
     mov edi, dword ptr [edx + 12]
     mov ecx, dword ptr [edx + 16]
@@ -1154,7 +1380,7 @@ ph_loop:
     pop edx
     pop ecx
 ph_next:
-    movzx eax, word ptr [0x20000 + 42]
+    movzx eax, word ptr [0x400000 + 42]
     add edx, eax
     dec ecx
     jmp ph_loop
@@ -1179,7 +1405,7 @@ ph_done:
     rep movsb
 
     # Hand over.
-    mov eax, dword ptr [0x20000 + 24]   # the entry
+    mov eax, dword ptr [0x400000 + 24]   # the entry, at the high home
     mov ebx, 0x4000
     mov ecx, 0x2BADB002
     xchg eax, ecx
@@ -1269,6 +1495,12 @@ sys_tail:
     .long 0
 kernel_len:
     .long 0
+# The windowed staging's reckoning (Stone 84): the
+# span to carry up, and how much of it has gone.
+sys_span:
+    .long 0
+sys_off:
+    .long 0
 settings_len:
     .long 0
 feather_len:
@@ -1279,6 +1511,30 @@ calc_len:
     .long 0
 face_len:
     .long 0
+# The desktop picture's keeping (Stone 84): where it
+# stands on the disc, how long it is, and how much of
+# it has been carried up.
+pic_lba:
+    .long 0
+pic_len:
+    .long 0
+pic_off:
+    .long 0
+# The bounce's keeping (Stone 84): the move's source,
+# destination, length in bytes, and count in words.
+bounce_src:
+    .long 0
+bounce_dest:
+    .long 0
+bounce_len:
+    .long 0
+bounce_words:
+    .word 0
+# The block move's table: six descriptors, laid by
+# bounce_move each time it is called.
+    .align 8
+bounce_gdt:
+    .fill 48, 1, 0
 mmap_count:
     .long 0
 mem_upper_kb:
@@ -1340,6 +1596,8 @@ name_calc:
     .asciz "CALC.FEA"
 name_face:
     .asciz "FACE.FEA"
+name_deskpic:
+    .asciz "DESKPIC.BIN"
 
 msg_services:
     .asciz "Cardnull could not start: this machine's disc services are not the extended kind it needs."
@@ -1347,3 +1605,5 @@ msg_disc:
     .asciz "Cardnull could not start: the disc could not be read as its own."
 msg_files:
     .asciz "Cardnull could not start: the disc does not carry the system whole."
+msg_lay:
+    .asciz "Cardnull could not start: the system could not be laid in this machine's memory."

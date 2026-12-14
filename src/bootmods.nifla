@@ -27,7 +27,7 @@
 // a module begins, where it ends, the name it was given,
 // and a spare word.
 //
-// Five modules ride the Cardnull disc:
+// Six modules ride the Cardnull disc since Stone 84:
 //   the settings (512 bytes): the letters C and N, then one
 //     byte holding the clock's hour offset with 64 added
 //     (so -5 is kept as 59 and 0 as 64; a byte of 0 means
@@ -60,6 +60,11 @@
 //     told apart by the name on its card (facemark in
 //     featherdoor.nifla) and received through the same
 //     door, checked first, exactly as its sisters are.
+//   the desktop picture (Stone 84): Tyler's stained-
+//     glass art as a palette and its runs, told by the
+//     mark CNDP at its head, and lifted whole in the
+//     first breath like the rest; the ground painter in
+//     pixface reads its unpacked shape through the desk.
 //
 // One discipline governs all of it: the loader leaves its
 // table and the modules in low memory that this system's

@@ -339,7 +339,18 @@
 //       there and its 1 as 2, and a card byte of 0
 //       — every card laid before this stone — reads
 //       as the verse, as the page always stood).
-//       The desk stands 536 bytes now.
+//       The desk stood 536 bytes then.
+//  536  the desktop picture's standing (Stone 84):
+//       1 when the picture module rode the disc and
+//       was lifted and unpacked at the rising, 0 when
+//       no picture stands — and the ground is the
+//       plain black it has always been.
+//  540  the desktop picture's unpacked block address
+//       (Stone 84): the palette's 768 bytes, then one
+//       palette number for each of the picture's
+//       512 by 384 pixels — laid by the main body at
+//       the rising, where the ground painter reads it.
+//       The desk stands 544 bytes now.
 //  320  the letter cell's size in pixels (Stone 28):
 //       sixteen at the words' usual size — the font's
 //       eight by eight drawn at twice size — and
@@ -672,6 +683,115 @@ make pixfill(desk: bytes, x: number, y: number, w: number, h: number) {
     }
 }
 
+// ---- the desktop's picture (Stone 84) ----
+//
+// The desktop's ground is Tyler's stained-glass art:
+// a cardinal on a blossoming branch over the hills
+// and a little stone church, approved by him for this
+// place. It rides the disc as a module (deskpic.bin),
+// is lifted in the first breath and unpacked at the
+// rising into the block the desk names at 540 — the
+// palette's 768 bytes, then one palette number for
+// each of the picture's 512 by 384 kept pixels — when
+// its standing (536) is 1. pixground fills a rectangle
+// of the ground with the picture: each screen pixel
+// takes the kept pixel its place maps to, reckoned
+// proportionally, so the picture covers the ground
+// whole at any granted shape — two kept pixels to a
+// screen pixel each way at the usual 1024 by 768.
+// Where no picture stands, pixground is pixfill with
+// the caller's pen, the ground exactly as it was laid
+// before the picture came. The painting is one floor,
+// like pixfill's: a whole repaint walks every pixel
+// of the ground, and the palette is composed for this
+// screen once, on the stack, before the walking.
+make pixgroundpic(desk: bytes, x: number, y: number, w: number, h: number) {
+    floor(desk, x, y, w, h) {
+        sub rsp, 1088
+        mov r9d, dword ptr [rbx + 540]
+        xor r8d, r8d
+    dpq_pal:
+        lea rax, [r8 + r8 * 2]
+        movzx edx, byte ptr [r9 + rax]
+        mov ecx, dword ptr [rbx + 16]
+        shl rdx, cl
+        mov r11, rdx
+        movzx edx, byte ptr [r9 + rax + 1]
+        mov ecx, dword ptr [rbx + 20]
+        shl rdx, cl
+        or r11, rdx
+        movzx edx, byte ptr [r9 + rax + 2]
+        mov ecx, dword ptr [rbx + 24]
+        shl rdx, cl
+        or r11, rdx
+        mov dword ptr [rsp + r8 * 4], r11d
+        inc r8
+        cmp r8, 256
+        jne dpq_pal
+        mov eax, dword ptr [rbx + 8]
+        mov qword ptr [rsp + 1056], rax
+        mov eax, dword ptr [rbx + 12]
+        mov qword ptr [rsp + 1064], rax
+        mov eax, dword ptr [rbx + 4]
+        mov qword ptr [rsp + 1072], rax
+        mov eax, dword ptr [rbx]
+        mov qword ptr [rsp + 1080], rax
+        mov rax, [r10 + 8]
+        mov qword ptr [rsp + 1040], rax
+        add rax, [r10 + 24]
+        mov qword ptr [rsp + 1032], rax
+        mov rax, [r10]
+        add rax, [r10 + 16]
+        mov qword ptr [rsp + 1024], rax
+    dpq_row:
+        mov rax, qword ptr [rsp + 1040]
+        cmp rax, qword ptr [rsp + 1032]
+        jae dpq_done
+        mov rax, qword ptr [rsp + 1040]
+        imul rax, rax, 384
+        xor edx, edx
+        div qword ptr [rsp + 1064]
+        imul rax, rax, 512
+        lea rsi, [r9 + rax + 768]
+        mov rax, qword ptr [rsp + 1040]
+        imul rax, qword ptr [rsp + 1072]
+        mov rdi, qword ptr [rsp + 1080]
+        add rdi, rax
+        mov rax, [r10]
+        lea rdi, [rdi + rax * 4]
+        mov r8, [r10]
+    dpq_px:
+        cmp r8, qword ptr [rsp + 1024]
+        jae dpq_rownext
+        mov rax, r8
+        imul rax, rax, 512
+        xor edx, edx
+        div qword ptr [rsp + 1056]
+        movzx eax, byte ptr [rsi + rax]
+        mov eax, dword ptr [rsp + rax * 4]
+        mov dword ptr [rdi], eax
+        add rdi, 4
+        inc r8
+        jmp dpq_px
+    dpq_rownext:
+        inc qword ptr [rsp + 1040]
+        jmp dpq_row
+    dpq_done:
+        add rsp, 1088
+    }
+}
+
+// Fills a rectangle of the desktop's ground: with the
+// picture, when a picture stands; with the pen, as
+// pixfill, when none does.
+make pixground(desk: bytes, x: number, y: number, w: number, h: number) {
+    if pget(desk, 536) == 1 {
+        pixgroundpic(desk, x, y, w, h)
+    } else {
+        pixfill(desk, x, y, w, h)
+    }
+}
+
 // ---- the glass drawing (Stone 33) ----
 
 // The bar's top edge, in pixels: the bar stands at the
@@ -734,8 +854,9 @@ make pixshadow(desk: bytes, x: number, y: number, w: number, h: number) {
     }
 }
 
-// Wipes one window's whole place back to the plain
-// desktop: its frame's place and its shadow's, the six
+// Wipes one window's whole place back to the
+// desktop's ground — the picture since Stone 84, the
+// plain black before it: its frame's place and its shadow's, the six
 // pixels the shadow reaches past the frame's right and
 // foot — clipped at the bar's top and the screen's right
 // edge, the very places the shadow itself is clipped to,
@@ -755,7 +876,7 @@ make pixwashwin(desk: bytes, gx: number, gy: number, gw: number, gh: number) {
     }
     pixink(desk, 0)
     if hh > 0 {
-        pixfill(desk, gx * cs, y0, ww, hh)
+        pixground(desk, gx * cs, y0, ww, hh)
     }
 }
 
@@ -950,9 +1071,9 @@ make pixglyph(desk: bytes, x: number, y: number, code: number, sc: number) {
         mov r8d, dword ptr [rbx + 56]
         mov r11d, dword ptr [rbx + 4]
         xor esi, esi
-    pg_row:
+    dpg_row:
         cmp esi, 8
-        jae pg_done
+        jae dpg_done
         mov eax, esi
         imul eax, r13d
         imul eax, r11d
@@ -984,8 +1105,8 @@ make pixglyph(desk: bytes, x: number, y: number, code: number, sc: number) {
         jmp pg_rep
     pg_rowdone:
         inc esi
-        jmp pg_row
-    pg_done:
+        jmp dpg_row
+    dpg_done:
     }
 }
 

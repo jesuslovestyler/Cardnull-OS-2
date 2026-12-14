@@ -71,9 +71,57 @@ def decode(d, prow, pcol, text, ink):
     return "".join(out)
 
 
+def load_picture():
+    """Stone 84: the desktop's picture, decoded from
+    deskpic.bin as the system's own unpacking leaves
+    it — the palette's 256 colors, then one palette
+    number for each of the picture's 512 by 384 kept
+    pixels. The remnants reckoning below holds the
+    vacated ground against it: the ground is the
+    picture now, where before this stone it was plain
+    black."""
+    try:
+        with open("deskpic.bin", "rb") as f:
+            data = f.read()
+    except OSError:
+        return None
+    if len(data) < 778 or data[0:4] != b"CNDP":
+        return None
+    pal = []
+    for i in range(256):
+        o = 10 + i * 3
+        pal.append((data[o], data[o + 1], data[o + 2]))
+    idx = bytearray(512 * 384)
+    pos = 778
+    n = 0
+    total = 512 * 384
+    while pos + 1 < len(data) and n < total:
+        run = data[pos]
+        v = data[pos + 1]
+        pos += 2
+        for _ in range(run):
+            if n >= total:
+                break
+            idx[n] = v
+            n += 1
+    if n < total:
+        return None
+    return pal, idx
+
+
+PIC = load_picture()
+
+
+def pic_pixel(d, x, y):
+    pal, idx = PIC
+    w, h, _ = d
+    return pal[idx[(y * 384 // h) * 512 + (x * 512 // w)]]
+
+
 def old_place_remnants(d):
     """Pixels of the window's first place that are not
-    plain black desktop, leaving out the ground that is
+    the desktop's picture (Stone 84; plain black
+    before it), leaving out the ground that is
     another window's own: the part its new place covers,
     and the part the feather window covers (it stands
     open behind, at left cell 5, top row 26, fifty-four
@@ -102,7 +150,7 @@ def old_place_remnants(d):
             if GX * 16 <= x < (GX + 54) * 16 + 5 and 32 * 16 <= y < 46 * 16 + 5:
                 continue
             o = (y * w + x) * 3
-            if px[o] != 0 or px[o + 1] != 0 or px[o + 2] != 0:
+            if (px[o], px[o + 1], px[o + 2]) != pic_pixel(d, x, y):
                 bad.append((x, y))
                 if len(bad) > 8:
                     return bad
@@ -226,8 +274,8 @@ if d:
            f"the second note stands listed at the new place (read: {said!r})")
     bad = old_place_remnants(d)
     expect(len(bad) == 0,
-           "the ground the window stood on is plain desktop again, "
-           f"no remnants ({len(bad)} non-black pixels, first of them {bad[:8]})")
+           "the ground the window stood on is the desktop's picture again, "
+           f"no remnants ({len(bad)} off-picture pixels, first of them {bad[:8]})")
 
 # A press on the second note's row in the DRAGGED
 # window: the pointer's point stands at (480, 328); a
@@ -265,9 +313,15 @@ mousebutton(0)
 # press the title decoded nowhere and the ground at
 # (400, NY * 16 + 40) stood black, while the feather's
 # bar at the old sample stood at its lit glass.)
+# Stone 84: that ground is the desktop's picture now
+# — the same probe on the new build finds the title
+# gone and (400, NY * 16 + 40) standing in the
+# picture's own color for that place, so the sample
+# is held against the picture, as the remnants
+# reckoning above is.
 d = waitdump(lambda d: d is not None
              and decode(d, NY, NX + 1, "Files", WHITE) != "Files"
-             and pixel(d, 400, NY * 16 + 40) == BLACK, 15)
+             and pixel(d, 400, NY * 16 + 40) == pic_pixel(d, 400, NY * 16 + 40), 15)
 expect(d is not None, "the close mark at the dragged place closed the window")
 
 done()

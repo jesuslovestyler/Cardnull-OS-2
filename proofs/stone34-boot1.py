@@ -480,6 +480,15 @@ expect(pixel(d, 90, 600) == BLACK,
        "the verse window's place (Stone 38: the terminal stands over "
        "the verse there — the verse's own light ground is proved whole "
        "below, when Tab brings the verse forward again)")
+# Stone 84 note: these two samples stand on window
+# bodies — the feather window's dark panel and the
+# terminal window's dark body, which cover the files
+# window's old place there — not on the desktop's
+# ground, so the desktop's picture never stood in
+# them and they stand black as they always have.
+# (Stone 22's vacated-ground reckonings, which do
+# read the ground itself, were re-aimed at the
+# picture in that stone.)
 expect(pixel(d, 5 * 16 + 8, 29 * 16 + 8) == BLACK,
        "the files window's old title ground, beyond the verse window's cover, stands plain")
 expect(pixel(d, 7 * 16, 44 * 16 + 8) == BLACK,

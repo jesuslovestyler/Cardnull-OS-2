@@ -1637,7 +1637,11 @@ make drawface(offset, utcnow, pix, pixdesk) {
     if pix == 1 {
         let cs = pget(pixdesk, 320)
         pixink(pixdesk, 0)
-        pixfill(pixdesk, 0, 0, pget(pixdesk, 8), pget(pixdesk, 12))
+        // The ground (Stone 84): the desktop's picture,
+        // laid whole at the rising — the plain black
+        // fill's own place, taken by pixground, which
+        // is that fill itself when no picture stands.
+        pixground(pixdesk, 0, 0, pget(pixdesk, 8), pget(pixdesk, 12))
         // The glass bar at the screen's foot (Stone 33):
         // pixface draws it — its sheen, its tint, and the
         // round start button with the cardinal — and the
@@ -5946,7 +5950,8 @@ make layplaces(desk) {
 // (the discipline bootmods.nifla's note tells in full).
 // First the module
 // table's addresses, into plain numbers — the disc carries
-// five modules since Stone 64; up to five are read.
+// five modules since Stone 64, and a sixth since Stone 84
+// (the desktop's picture); up to six are read.
 let nmods = modcount()
 let s0 = 0
 let l0 = 0
@@ -5958,6 +5963,8 @@ let s3 = 0
 let l3 = 0
 let s4 = 0
 let l4 = 0
+let s5 = 0
+let l5 = 0
 if nmods > 0 {
     s0 = modstart(0)
     l0 = modend(0) - s0
@@ -5977,6 +5984,10 @@ if nmods > 3 {
 if nmods > 4 {
     s4 = modstart(4)
     l4 = modend(4) - s4
+}
+if nmods > 5 {
+    s5 = modstart(5)
+    l5 = modend(5) - s5
 }
 
 // In the same first breath, the loader's answer to the
@@ -6097,6 +6108,33 @@ while mi2 < nmods {
         }
     }
     mi2 = mi2 + 1
+}
+
+// The desktop picture (Stone 84): a sixth module rides
+// the disc, told by the mark at its own head — the
+// letters C, N, D, P — and lifted whole, as the feathers
+// are. It is no feather: its head spells no card, and
+// the feather loop above steps over it. Its unpacking
+// into the painting shape waits for the pixel face's
+// desk, below; here it is only lifted, in the first
+// breath like everything the loader brought.
+let deskpicimg = makebytes(0)
+let deskpicgot = 0
+if nmods > 5 {
+    if l5 > 10 {
+        let blk = makebytes(l5)
+        let c = modcopyfrom(s5, l5, blk)
+        if blk[0] == 67 {
+            if blk[1] == 78 {
+                if blk[2] == 68 {
+                    if blk[3] == 80 {
+                        deskpicimg = blk
+                        deskpicgot = c
+                    }
+                }
+            }
+        }
+    }
 }
 
 // Remembers for real (Stone 8): if a hard disk is fitted,
@@ -6484,8 +6522,10 @@ if pix == 1 {
     // Mend, and the tunes window's standing, its
     // pick, and its place at 516 to 531, since
     // Stone 51, and the second screen's choice at
-    // 532 to 535, since Stone 52).
-    pixdesk = makebytes(536)
+    // 532 to 535, since Stone 52, and the desktop
+    // picture's standing and its decoded block's
+    // address at 536 to 543, since Stone 84).
+    pixdesk = makebytes(544)
     fontblock = makebytes(1024)
     fontload(fontblock)
     // The pointer's shapes and its save block (Stone 13):
@@ -6511,6 +6551,46 @@ if pix == 1 {
     pset(pixdesk, 40, blockaddr(pdblock))
     pset(pixdesk, 44, blockaddr(arrowblock))
     pset(pixdesk, 48, blockaddr(saveblock))
+    // The desktop picture (Stone 84): the lifted
+    // module is unpacked here into its painting shape
+    // — the palette's 768 bytes, then one palette
+    // number for each of the picture's 512 by 384
+    // pixels, the runs of the module's keeping opened
+    // out — and the block's address is laid in the
+    // desk (540), with its standing (536), for the
+    // ground painter in pixface. A disc whose picture
+    // module did not ride, or whose head does not
+    // spell the mark, leaves the standing at 0 and the
+    // ground keeps its plain black, as it always has.
+    if deskpicgot > 778 {
+        let deskpicblock = makebytes(197376)
+        let pi = 0
+        while pi < 768 {
+            deskpicblock[pi] = deskpicimg[10 + pi]
+            pi = pi + 1
+        }
+        let psrc = 778
+        let pdst = 768
+        while pdst < 197376 {
+            if psrc + 1 >= deskpicgot {
+                pdst = 197376
+            } else {
+                let runlen = deskpicimg[psrc]
+                let runidx = deskpicimg[psrc + 1]
+                psrc = psrc + 2
+                let pk = 0
+                while pk < runlen {
+                    if pdst < 197376 {
+                        deskpicblock[pdst] = runidx
+                        pdst = pdst + 1
+                    }
+                    pk = pk + 1
+                }
+            }
+        }
+        pset(pixdesk, 536, 1)
+        pset(pixdesk, 540, blockaddr(deskpicblock))
+    }
     // The two windows' standing (Stone 14), kept in the
     // desk at 172 to 184: both windows stand open, the
     // welcome forward, and no feather has visited yet.

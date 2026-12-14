@@ -9444,3 +9444,146 @@ bench's weather for what it is.
 Bench-proved only, as every stone:
 Tyler's witness in UTM is still to
 come.
+
+### Stone 84 — The Desktop Gets Its Picture
+
+The desktop's ground was plain
+black from the first day of the
+face of light — every window, the
+bar, the invitation, all standing
+on darkness. Tyler had chosen the
+art for it on December 8, 2026: a
+stained-glass cardinal on a
+blossoming branch over rolling
+hills, a little stone church in
+the valley, the sun rising behind
+the glass — "That's perfect," he
+said. This stone lays it.
+
+The art rides the disc as a
+seventh file, DESKPIC.BIN, made
+by tools/make-deskpic.py from the
+approved picture: the mark CNDP,
+a palette of 256 colors reckoned
+by median cut, and the picture's
+512 by 384 pixels kept as runs of
+palette numbers — 258,718 bytes
+as it stands, against the disc's
+room. It rides as a sixth module,
+named in the module table's sixth
+entry at both doors; the system
+lifts it in its first breath like
+the rest (its head spells no
+feather's card, so the feather
+loop passes it by and its own
+pass claims it), unpacks it at
+the rising into a block of
+palette and numbers, and the
+ground painter — one floor beside
+pixfill, composing the palette
+for the granted screen as it
+walks — lays it over the whole
+ground at the rising, each screen
+pixel taking the kept pixel its
+place maps to, and lays it again
+wherever a window's washing
+repaints the ground. Where no
+picture stands, the ground is the
+plain black it has always been:
+the painter's other hand is
+pixfill itself.
+
+The carrying was its own work.
+The picture is a quarter of a
+megabyte and the low megabyte is
+full — the system's stage ending
+at the wall, the modules' stages
+below it, no span free to hold
+it. And this stone's own growth
+crossed the wall Stone 81 had
+left standing: the picture's lift
+and painter carried the system's
+loadable end a thousand bytes
+past 0xA0000's line, and the
+build's check refused the disc,
+loudly, as it was built to do.
+So the doorman walks the road
+Stone 43 foresaw and Stone 81
+named as the only road onward:
+the firmware's own block move,
+int 15h AH=87. The system is
+staged in windows of 32 KiB now —
+its head read and its loadable
+end reckoned exactly as Stone 81
+taught, then window after window
+read and carried up to the
+system's high home at 0x400000,
+from which the protected-mode
+laying reads its segments; the
+picture is staged in windows the
+same way, to its home at
+0x340000, after the picture-
+screen asking has had the
+system's head (read once more
+for the asking, four sectors,
+cheap against the whole). The
+low stage holds one window and
+nothing more; the wall is down;
+neither the system nor the
+picture ever stands staged whole
+in low memory again. The EFI
+door, which loads its files
+whole, claims the picture's span
+at the same home and names it in
+the same sixth entry. The build's
+stage check holds the new law in
+the old span's place: the window
+against the stages and the stack,
+and the loadable end, carried
+up, within the block move's
+24-bit reach. A machine whose
+firmware refuses the move is
+told so in plain words — "the
+system could not be laid in this
+machine's memory" — and the boot
+stops there, honest.
+
+The proof (prove-stone84) boots
+the shipped disc and decodes the
+picture file itself, holding the
+screen against it: the ground at
+the rising is the picture, sample
+for sample (909 of 909 above the
+windows, 418 of 432 at the
+screen's right edge), the bar
+stands blue at the foot over it,
+and when the welcome window is
+dragged down, the ground it stood
+on is the picture again — 867 of
+867 samples in the vacated band —
+the wash laying the picture, not
+a plain fill. One older proof was
+re-aimed at the ground's new
+face, honestly: Stone 22's
+remnants reckoning and its close
+sample now hold the vacated
+ground against the picture's own
+colors, where they held it
+against black. (Stone 34's two
+"stands plain" samples were
+examined for the same re-aiming
+and left as they stand: a probe
+showed they read window bodies —
+the feather's dark panel and the
+terminal's dark body, covering
+the old place there — not the
+ground, so the picture never
+stood in them.) The doorman's
+proofs (Stones 81, 82, 17), both
+doors (prove-nowitness,
+prove-efi), and the pointer's
+trail all pass on the new build.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM is still to
+come.
