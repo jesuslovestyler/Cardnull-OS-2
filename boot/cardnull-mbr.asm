@@ -36,6 +36,12 @@
 #      and — Stone 50 — takes the same beginning from
 #      this record's table for its own reads).
 #
+# Stone 82: the read below is asked again when the
+# firmware's disc service falters, up to eight askings
+# in all, the packet laid fresh each time — the same
+# discipline the doorman's own reads learned in that
+# stone, for the same faltering on the same road.
+#
 # If the read fails, it says so on the screen in plain
 # words and stops.
 #
@@ -93,11 +99,39 @@ here:
     jc fail
     cmp bx, 0xAA55
     jne fail
+    # The read, asked again when the service falters
+    # (Stone 82): the firmware's USB road refuses
+    # scattered reads with a transmission timeout and
+    # answers the very same read when it is asked
+    # again, and it writes its own reckoning back into
+    # a faltering packet, so each asking lays the
+    # packet fresh — the count from the baked measure,
+    # the address from the table — and the drive woken
+    # with the service's reset (AH=0) between askings,
+    # for a faltering read can leave the road stalled.
+    # Eight askings in all; a device that refuses eight
+    # times is refused in earnest, and the plain words
+    # below stand.
+    mov byte ptr [tries], 7
+read_ask:
     mov si, offset dap
     mov ah, 0x42
     mov dl, [drive]
     int 0x13
-    jc fail
+    jnc got_boot
+    cmp byte ptr [tries], 0
+    je fail
+    dec byte ptr [tries]
+    mov ah, 0x00
+    mov dl, [drive]
+    int 0x13
+    mov eax, [part0 + 8]
+    inc eax
+    mov [dap + 8], eax
+    mov dword ptr [dap + 12], 0
+    mov word ptr [dap + 2], BOOT_SECTORS
+    jmp read_ask
+got_boot:
     # The bootloader takes the doorstep, with the drive
     # number in DL as the firmware gave it.
     mov dl, [drive]
@@ -120,6 +154,8 @@ fail_stop:
     jmp fail_stop
 
 drive:
+    .byte 0
+tries:
     .byte 0
 
     .align 4

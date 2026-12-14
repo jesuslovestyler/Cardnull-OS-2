@@ -290,6 +290,31 @@
 # staging, the build will refuse it, and the road
 # Stone 43 foresaw, a bounce through protected mode,
 # is then the only road onward.
+# Stone 82 (December 14, 2026) taught this doorman to
+# ask again. On the stick's road the firmware's disc
+# service falters on scattered reads — its own debug
+# voice names a transmission timeout — and returns a
+# refusal for a read it can perfectly well make: the
+# descriptor read in one boot, a staged sector in
+# another, never the same one twice, and the door
+# refused the whole boot for it. Read out of a halted
+# doorman, its reckonings stood true (the sector
+# measure asked and answered, the image's beginning
+# at 0); the reads themselves were the fault. Asked
+# again, the very same read answers — in the observed
+# boots never needing more than three askings. So
+# read_dap now asks again, up to eight askings in
+# all, laying the packet fresh from its kept
+# translation each time (the firmware writes its own
+# reckoning back into a faltering packet — its count
+# was seen standing at nothing afterwards). A device
+# that refuses eight times is refused in earnest, and
+# the plain words stand as before. The record says
+# plainly what the bench could not prove: why the
+# firmware's USB road falters at all is beyond this
+# bench's telling — but a doorman that asks a
+# faltering service again is right on any road, for
+# real sticks falter exactly so when they wake.
 # and on the far side of the step into protected mode:
 #   0x300000 the five modules, laid in a row
 #
@@ -703,6 +728,21 @@ info_done:
 # address: on a device whose image stands at its head —
 # every CD, and the stick — the beginning is 0 and the
 # address is the translated one, exactly as before.
+# Stone 82: a faltering read is asked again, up to
+# eight askings in all. The translated packet is kept
+# whole below (again_*), and each asking lays the
+# packet fresh from the keeping, for the firmware
+# writes its own reckoning back into a packet it
+# falters on. Between askings the drive is woken with
+# the disc service's own reset (AH=0): a faltering
+# read can leave the firmware's road stalled — on the
+# bench one boot's first reading refused eight plain
+# askings in a row with the stage still empty — and
+# the reset is the waking word every bootloader that
+# asks again knocks with. The verdict that stands is
+# the last asking's: carry clear when any asking was
+# answered, carry set when eight refusals stand in a
+# row.
 read_dap:
     mov eax, [dap_lba]
     mov cl, byte ptr [sec_shift]
@@ -711,10 +751,37 @@ read_dap:
     mov [dap_lba], eax
     mov ax, [sec_mult]
     mov [dap_count], ax
+    mov [again_lba], eax
+    mov [again_count], ax
+    mov ax, [dap_buf_off]
+    mov [again_buf_off], ax
+    mov ax, [dap_buf_seg]
+    mov [again_buf_seg], ax
+    mov word ptr [again_left], 7
+read_ask:
     mov si, offset dap
     mov ah, 0x42
     mov dl, [bootdrive]
     int 0x13
+    jnc read_done
+    cmp word ptr [again_left], 0
+    je read_refused
+    dec word ptr [again_left]
+    mov ah, 0x00
+    mov dl, [bootdrive]
+    int 0x13
+    mov eax, [again_lba]
+    mov [dap_lba], eax
+    mov ax, [again_count]
+    mov [dap_count], ax
+    mov ax, [again_buf_off]
+    mov [dap_buf_off], ax
+    mov ax, [again_buf_seg]
+    mov [dap_buf_seg], ax
+    jmp read_ask
+read_refused:
+    stc
+read_done:
     ret
 
 # ----------------------------------------------------------------
@@ -1161,6 +1228,18 @@ sec_shift:
 # the door above.
 img_base:
     .long 0
+# The translated packet, kept whole for the askings
+# again (Stone 82), and how many askings remain.
+again_lba:
+    .long 0
+again_count:
+    .word 0
+again_buf_off:
+    .word 0
+again_buf_seg:
+    .word 0
+again_left:
+    .word 0
 drvparams:
     .fill 64, 1, 0
     .align 4

@@ -9093,3 +9093,142 @@ shapes.
 Bench-proved only, as every stone:
 Tyler's witness in UTM is still to
 come.
+
+### Stone 82 — The Doorman Asks Again
+
+The census found the stick road
+refused: booting the shipped stick
+image as a USB hard disc, SeaBIOS
+hands off fine, and then Cardnull's
+doorman refuses with its own words —
+"the disc could not be read as its
+own" (prove-stone17, prove-stone51,
+and prove-stone58's second boot;
+never a pass on a working bench).
+The image passes every standing
+check, and the disc road and the
+IDE-disc road both rise, so the
+fault lived only on the USB road.
+
+The first suspect was innocent.
+The halted doorman's own cells,
+read out of a core dump, showed
+the sector measure standing right
+— four 512-byte sectors to the
+disc's one, the image's beginning
+right, the translated packet right
+— and the refusal's own trail
+showed the failure was a staged
+reading of the system file, far
+past the door's first questions.
+The firmware's own debug voice
+named the faltering: "Timeout at
+wait_pipe", "USB transmission
+failed". SeaBIOS's USB road
+falters on scattered single
+readings — it refuses a reading it
+can make (the refusal carries
+AH 0x0C, once 0x04), and it writes
+its own reckoning back into the
+packet it falters on, the count
+zeroed in the halted packet the
+bench read. Asked again, the very
+same reading answers: in the
+traced boots no reading needed
+more than three askings, and a
+full staging of some 330 readings
+completed with a dozen falters
+healed on the way.
+
+Why the fault hid: on a quiet
+bench the same image boots clean,
+in seconds — Stone 17 passed in
+its day, and passed again on a
+quiet bench during this stone's
+own hunt. The faltering is a
+chance the bench's load feeds:
+under ordinary working load a
+strike somewhere among the boot's
+hundreds of readings is a
+near-certainty, and the cargo's
+growth fed it too — the system
+file grew from 483,936 bytes at
+Stone 41 to 699,112, some 44% more
+staged readings, so a possible
+strike became a certain one. No
+line of the doorman broke; the
+road drowned as the cargo grew —
+the growth disease of Stones 41,
+43, and 81 in a fourth dress.
+
+One boot taught the healing's
+second half: its first reading
+refused eight plain askings in a
+row, the stage still empty when
+the doorman gave its refusal — a
+faltering read can leave the road
+stalled, and asking the same
+question of a stalled road earns
+the same silence. Between askings
+the doorman now wakes the drive
+with the disc service's own reset
+(AH=0), the knock every bootloader
+that asks again knocks with.
+
+The healing, then: the doorman's
+reading (read_dap) keeps the
+translated packet whole in its own
+cells and asks again up to eight
+askings in all, laying the packet
+fresh from the keeping each time —
+for the firmware scribbles on a
+faltering packet — and waking the
+drive between askings. The stick's
+master record, which reads the
+loader through the same service,
+asks again the same way, its count
+and address laid fresh from the
+baked measure and the table each
+time. Why the firmware's USB road
+falters under load is beyond the
+bench's proof — its own words name
+a transmission timeout and no
+more — but asking again is right
+on any road: real sticks falter so
+when they wake, and a doorman who
+asks once and refuses makes the
+whole boot a hostage to the road's
+worst moment.
+
+The proof (prove-stone82.sh) keeps
+Stone 17's structural checks on
+the image whole, then boots the
+stick as a USB hard disc under
+Stone 9's boot-1 checks — the
+drawn desktop, the clock's
+advance, the feather's visit —
+with the first wait's patience
+raised to 240 seconds, for each
+faltering costs its timeout while
+the doorman asks again, and the
+first wait stands on the welcome
+panel itself so the checks sample
+a settled face. Before this stone
+the boot died at the doorman's
+refusal; it passes now, twice
+running on the quiet bench, and
+the companions pass whole on the
+healed build: prove-stone17,
+prove-stone81, and prove-nowitness
+with all five of its boots. Under
+a deliberately saturated host the
+rising can still be slow — those
+are the firmware's timeouts, not
+the doorman's refusals — and the
+census stone that follows reckons
+the older proofs' patience on this
+road.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM is still to
+come.
