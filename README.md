@@ -8255,3 +8255,55 @@ awaiting his word for their ferry.
 Bench-proved only, as every stone:
 Tyler's witness in UTM is still to
 come.
+
+### Stone 76 — The Fresh Dist Delivered
+
+The dist Tyler boots in UTM had stood
+at Stone 53's build of November 30:
+every stone since — the healed drag,
+the sounding tunes, the feathers with
+faces, the whole network road, the
+door's seal and signature — stood
+beyond his witness, proved on the
+bench but not laid where his own
+machine could rise on them. This stone
+lays the fresh dist from the current
+head of the work (Stone 75, 7dd6135),
+and changes no line of the system.
+
+The build was the house's own:
+`build-iso.sh` and `build-stick.sh`,
+each run clean from the Stone 75 tree.
+The artifacts stand in `dist/`, where
+the house keeps them (they are not
+carried in this repository; this
+record is their standing word):
+
+- `dist/cardnull-os-2.iso` —
+  9,500,672 bytes, SHA-256
+  8b44a03434b9a0619677f320a9f05c1
+  ed9978451c08925ece3fbc19c191bc
+  d50.
+- `dist/cardnull-stick.img` —
+  9,500,672 bytes, SHA-256
+  0430e74664290660e6cdb7e5499641
+  b8da4f1db2538e582f1d63f6cac7b1
+  16c8.
+
+The bench's word that the fresh disc
+rises whole: `prove-iso.sh` passes on
+it, its refusal and desktop checks
+standing as written. What his witness
+can now reach, when he boots it: the
+drag of Stone 54, the tunes of Stones
+55 and 56, the Escape closings of
+Stones 61 and 62, the face feather of
+Stone 64, the wire's words — 'net'
+and 'carry' — of Stones 65, 68, 69
+and 70, and the door's two reckonings,
+the seal of Stone 66 and the signature
+of Stones 74 and 75.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM is still to
+come — and now has a disc to come to.
