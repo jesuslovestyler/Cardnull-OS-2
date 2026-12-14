@@ -8307,3 +8307,219 @@ of Stones 74 and 75.
 Bench-proved only, as every stone:
 Tyler's witness in UTM is still to
 come — and now has a disc to come to.
+
+### Stone 77 — The Neighbour's Greeting
+
+The first true use of the network road
+(Stones 65, 68, 69, 70): two Cardnull
+instances on one wire exchange a
+greeting — one sends, the other
+answers, and both keepers read the
+exchange in plain words on their own
+screens.
+
+The build stands at the end of
+`src/netcard.nifla`, and two new words
+stand in the terminal: 'greet' (kind
+30) and 'attend' (kind 31). 'greet'
+lays the rings if they do not stand
+and sends ONE greeting carriage: the
+card heading addressed to the
+broadcast call (the all-ones address
+the card's receiving has stood open
+to since Stone 68), our own address
+as its source; the number heading
+from our standing number 10.0.2.15
+to the road's broadcast number
+10.0.2.255, its reckoning computed
+honestly (netipcheck); the carriage
+heading with both doors at 4000; and
+the words, eighteen bytes, "Peace be
+with you." Then it watches — the
+carriage's own bound, three hundred
+heartbeats — for the answer, known by
+its marks: the number kind, the
+carriage kind, addressed back to
+door 4000, the sender's card address
+not our own, and the words exactly
+"And also with you." Its tellings:
+"A greeting went out, and the
+neighbour answered." and "The
+neighbour answered: 'And also with
+you.'" — or "A greeting went out; no
+neighbour answered." — or, with no
+card, the same no-card answer 'net'
+and 'carry' give.
+
+'attend' lays the rings if they do
+not stand and opens ONE bounded
+watch — three thousand heartbeats,
+longer than the carriage's bound
+because a neighbour's keeper must
+have time to speak on the other
+machine, to walk to it and type
+'greet' before the watch runs out —
+polling the receiving rows for the
+greeting's marks: the broadcast call
+or our own card address as its
+destination, the number kind, the
+carriage kind, door 4000, the words
+exactly "Peace be with you.", and
+the sender's card address not our
+own. On finding it, it answers at
+once: a carriage to the greeter's
+card address and number, read from
+the greeting frame itself (kept at
+the desk's fields 84 and 88 and
+bytes 92 to 95), door 4000, the
+words "And also with you." — then
+tells its keeper: "A neighbour
+greeted this machine: 'Peace be with
+you.'" and "This machine answered:
+'And also with you.'" If the watch
+ends empty: "No neighbour greeted
+this machine." The attend poll
+reckons the words at one named place
+in the code — THE PAYLOAD KINDS'
+PLACE — where a later stone (Stone
+80) will add a second kind, a
+question, beside the greeting, under
+the same watch. The desk keeps the
+greeting's standing at field 76 and
+the attending's at field 80, and the
+heard words in the estate's kept
+copy; greetings and answers move the
+sent and heard reckonings (fields 40
+and 44) as the carriage's packets do,
+through the one sending hand and the
+polls' one discipline.
+
+Stone 70's law is kept whole, and
+the record says exactly how: the ear
+opens only at the keeper's word, for
+a bound, for one named purpose —
+nothing listens unsought or
+unbounded. 'greet' listens only after
+speaking, for the answer alone;
+'attend' is the keeper's own spoken
+word opening the one watch. But two
+standing texts ceased to be wholly
+true once 'attend' stood in the
+system, and this house sets its
+words right rather than leaving them
+narrow, by Stone 70's own precedent.
+The 'net' telling "Nothing listens
+on this wire." is re-aimed to
+"Nothing listens unless you ask it
+to." (the line beside it, "It speaks
+only when you ask it to.", stands as
+it was), and the Shield window's
+"and nothing listens for what may
+come." is re-aimed to "and it
+listens only when you ask it to."
+The affected proof expectations are
+re-aimed with them: prove-stone70's
+boot-1 decode of the 'net' answer,
+and prove-stone42's Shield lines, as
+Stone 72 re-aimed them before. No
+other standing text carries the old
+wordings; the Stones 70 and 72
+sections above keep them as the
+history they are.
+
+A word on the build, recorded
+plainly: the greeting's first shape
+carried the staged segment's end
+past the firmware's wall at 0xA0000
+(Stone 43's law), and the build
+refused it. The section was therefore
+built in shared hands — one building
+hand and one polling hand for the
+two carriages, the words read by one
+byte hand — and the segment now ends
+thirty-two bytes below the wall.
+Thirty-two bytes: the low ground is
+full in earnest now, and the next
+stone that grows the system will
+need the new staging road Stone 43's
+note foresaw. Nothing was weakened
+to fit: every mark and telling
+stands as designed.
+
+The proof (`prove-stone77.sh`, three
+boots off the shipped disc at the
+BIOS door) passes whole, twelve
+checks. Its bench is new: two QEMU
+instances joined by the emulator's
+socket road in its stream shape —
+instance B listening on the bench
+port with the card address
+52:54:00:12:34:58, instance A
+connecting with 52:54:00:12:34:57,
+each with its own monitor socket,
+driven by a two-machine harness
+(proofs/stone77bench.py, the house's
+pixels road generalised to two
+machines: type words with sendkey,
+read screens by screendump, decode
+the kept answers letter by letter).
+A wedged boot on either machine
+(720x400) is no verdict: the scenario
+leaves by exit 2 and the script
+relaunches the PAIR, up to five
+tries. Boot 1 (the exchange): 'attend'
+typed on B, then 'greet' on A — A's
+screen tells the greeting answered
+with the answer's words, and B's
+tells the greeting heard with its
+words and this machine's answer
+(six checks; each machine types one
+word, well inside the kept answers'
+region, so Stone 70's recorded
+terminal fault is not approached —
+and B's first telling, at fifty-four
+letters, stands wrapped over two
+rows by the terminal's own wrapping,
+and is decoded as the joined rows).
+Boot 2 (no neighbour attends): the
+pair rises, but B's keeper never
+types 'attend' — this shape was
+chosen over A alone on an
+unconnected wire, and the reason is
+recorded: it is the stronger check,
+proving the answer comes from the
+attending and not the wire's mere
+population, and it is the truthful
+state, B's rings never being laid —
+'greet' on A tells its honest
+negative after its bound (three
+checks). Boot 3: one instance with
+`-nic none`; 'greet' and 'attend'
+each answer that no network card
+stands in this machine, the line
+counted standing once, then twice,
+so the second word's answer is
+proved its own (three checks). The
+companions were run whole after the
+change: prove-stone65, prove-stone68,
+prove-stone69, prove-stone70
+(re-aimed) and prove-stone42
+(re-aimed) all pass whole.
+
+The honest limit, said plainly: the
+bench's wire joins two instances of
+the same system on one bench — no
+wider wire has carried a greeting.
+And both machines stand at the same
+wire number, 10.0.2.15, the only
+number this road has ever given
+itself: on this wire they are told
+apart by their card addresses, which
+the bench sets. A greeting between
+two machines that share a number is
+what this stone proves; numbered
+neighbours are a later stone's work.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM is still to
+come.

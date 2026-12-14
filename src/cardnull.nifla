@@ -3949,7 +3949,7 @@ make oneshield(desk) {
         pixline(desk, (gy + 12) * 256 + (gx + 2), "Feathers turned away: " + pget(desk, 460), 112)
         pixline(desk, (gy + 14) * 256 + (gx + 2), "The Shield has no switch. It cannot be turned", 112)
         pixline(desk, (gy + 15) * 256 + (gx + 2), "off. On the wire it sends only when you ask,", 112)
-        pixline(desk, (gy + 16) * 256 + (gx + 2), "and nothing listens for what may come.", 112)
+        pixline(desk, (gy + 16) * 256 + (gx + 2), "and it listens only when you ask it to.", 112)
     }
 }
 
@@ -8080,12 +8080,13 @@ while true {
                         // 70, with the wire's reckonings
                         // since the rising — Tyler's law
                         // of November 7, 2026, in plain
-                        // words: nothing listens, the
+                        // words: nothing listens unless
+                        // the keeper asks it to, the
                         // system speaks only when asked,
                         // and every packet it has sent
                         // or heard stands counted where
                         // the keeper can read it.
-                        ansrow = printline(ansrow, "Nothing listens on this wire.", pix, pixdesk)
+                        ansrow = printline(ansrow, "Nothing listens unless you ask it to.", pix, pixdesk)
                         ansrow = printline(ansrow, "It speaks only when you ask it to.", pix, pixdesk)
                         ansrow = printline(ansrow, "Packets sent since the rising: " + netsentcount(netdesk) + ".", pix, pixdesk)
                         ansrow = printline(ansrow, "Packets heard since the rising: " + netheardcount(netdesk) + ".", pix, pixdesk)
@@ -8113,6 +8114,67 @@ while true {
                             ansrow = printline(ansrow, "Its words came back whole.", pix, pixdesk)
                         } else {
                             ansrow = printline(ansrow, "A carriage went out; nothing came back.", pix, pixdesk)
+                        }
+                    } else {
+                        ansrow = printline(ansrow, "No network card stands in this machine.", pix, pixdesk)
+                    }
+                }
+                if kind == 30 {
+                    // 'greet': a greeting carriage is
+                    // sent by the broadcast call to a
+                    // neighbour on the wire, and the
+                    // answer watched for within the
+                    // carriage's bound, from the card
+                    // road's ledger (Stone 77) — and
+                    // the standing is told in plain
+                    // words: the greeting went out and
+                    // the neighbour answered, with the
+                    // answer's own words; or it went
+                    // out and no neighbour answered;
+                    // or, when no card stands in this
+                    // machine, that none does. Like the
+                    // asking and the carriage, the
+                    // greeting is the keeper's own act,
+                    // asked for by this word and no
+                    // other.
+                    if netup == 1 {
+                        if netgreet(netdesk) == 1 {
+                            ansrow = printline(ansrow, "A greeting went out, and the neighbour answered.", pix, pixdesk)
+                            ansrow = printline(ansrow, "The neighbour answered: 'And also with you.'", pix, pixdesk)
+                        } else {
+                            ansrow = printline(ansrow, "A greeting went out; no neighbour answered.", pix, pixdesk)
+                        }
+                    } else {
+                        ansrow = printline(ansrow, "No network card stands in this machine.", pix, pixdesk)
+                    }
+                }
+                if kind == 31 {
+                    // 'attend': the ear is opened for
+                    // ONE bounded watch — three
+                    // thousand heartbeats, the bound
+                    // and its reason recorded in
+                    // netcard.nifla — for a neighbour's
+                    // greeting alone, and a greeting
+                    // found is answered at once, from
+                    // the card road's ledger (Stone
+                    // 77). The standing is told in
+                    // plain words: a neighbour greeted
+                    // this machine, with the greeting's
+                    // own words, and this machine
+                    // answered, with the answer's; or
+                    // no neighbour greeted this
+                    // machine; or, when no card stands
+                    // in this machine, that none does.
+                    // The ear opens only at this word,
+                    // for the bound, for that one named
+                    // purpose — Stone 70's law, kept
+                    // whole.
+                    if netup == 1 {
+                        if netattend(netdesk) == 1 {
+                            ansrow = printline(ansrow, "A neighbour greeted this machine: 'Peace be with you.'", pix, pixdesk)
+                            ansrow = printline(ansrow, "This machine answered: 'And also with you.'", pix, pixdesk)
+                        } else {
+                            ansrow = printline(ansrow, "No neighbour greeted this machine.", pix, pixdesk)
                         }
                     } else {
                         ansrow = printline(ansrow, "No network card stands in this machine.", pix, pixdesk)

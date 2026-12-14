@@ -13,9 +13,11 @@
 # this rising (none let in, none turned away), and
 # its two standing truths, that it has no switch and
 # that on the wire it sends only when the keeper
-# asks, and nothing listens for what may come
+# asks, and it listens only when you ask it to
 # (Stone 70's rewording, when the Quiet Network
-# stood guard over a card that truly carries).
+# stood guard over a card that truly carries;
+# Stone 77's re-aiming, when 'attend' gave the
+# wire an ear that opens at the keeper's word).
 # Escape closes it. A press
 # on its icon opens it again, and a press on its
 # close mark — at (920, 456), the mark's own cell:
@@ -154,7 +156,7 @@ LINES = (
     (SY + 9, "never runs."),
     (SY + 14, "The Shield has no switch. It cannot be turned"),
     (SY + 15, "off. On the wire it sends only when you ask,"),
-    (SY + 16, "and nothing listens for what may come."),
+    (SY + 16, "and it listens only when you ask it to."),
 )
 
 d = waitdump(lambda d: d is not None and d[0] == 1024

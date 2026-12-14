@@ -43,6 +43,18 @@
 // what was sent. The word that asks for it is
 // 'carry'.
 //
+// Stone 77 — The Neighbour's Greeting — stands at
+// this file's end: the first true use of the road
+// between two of this system. One machine greets
+// by the broadcast call ('greet'), and another,
+// whose keeper has opened a bounded watch for
+// exactly that greeting ('attend'), answers it at
+// once, the answer addressed from the greeting
+// frame's own card address and number. The ear
+// opens only at the keeper's word, for a bound,
+// for one named purpose — Stone 70's law, kept
+// whole: nothing listens unsought or unbounded.
+//
 // The card spoken is the Intel 82540 (the e1000 kind):
 // the PCI numbers vendor 0x8086, device 0x100E — the
 // card the bench's emulator offers under those
@@ -101,6 +113,21 @@
 //  72  the carriage's standing (Stone 69): 0
 //      never carried, 1 carried and answered,
 //      2 carried and nothing answered
+//  76  the greeting's standing (Stone 77): 0
+//      never greeted, 1 greeted and answered,
+//      2 greeted and no neighbour answered
+//  80  the attending's standing (Stone 77): 0
+//      never attended, 1 a neighbour greeted and
+//      this machine answered, 2 the watch ended
+//      empty
+//  84  the greeter's card address, its low four
+//      bytes (Stone 77, read from the greeting
+//      frame itself)
+//  88  the greeter's card address, its high two
+//      bytes (Stone 77)
+//  92  the greeter's number, as single bytes at
+//      92, 93, 94, 95 (Stone 77, read from the
+//      greeting frame itself)
 //
 // The page scratch itself stands from 512 on (the
 // place field 20 names): the desk wants 65536
@@ -386,7 +413,11 @@ make netinit(desk: bytes) -> number {
 //                 of 2048 bytes (32768 bytes)
 //   base + 33280  the sending buffer (2048 bytes)
 //   base + 35328  the carriage's kept copy of its
-//                 words (64 bytes; Stone 69)
+//                 words (64 bytes; Stone 69) —
+//                 and, since Stone 77, the kept
+//                 copy of the greeting words this
+//                 road last sent or heard, in the
+//                 same keeping (64 bytes)
 //
 // The estate ends at base + 35392. A row of either
 // ring is the card's own sixteen-byte reckoning: the
@@ -966,3 +997,381 @@ make netcarriage(desk: bytes) -> number {
 make netcarried(desk: bytes) -> number {
     give get32(desk, 72)
 }
+
+// ---- the neighbour's greeting (Stone 77) ----
+//
+// The first true use of the packet road between
+// two of this system: one machine greets, another
+// answers, and both keepers read the exchange in
+// plain words on their own screens.
+//
+// The greeting is a carriage (the number kind
+// carrying the carriage kind, as Stone 69's) sent
+// to the broadcast call — the card address of all
+// ones, which the card's receiving has stood open
+// to since Stone 68 — at the road's broadcast
+// number, 10.0.2.255: its sending door and its
+// answering door are both 4000, and its words are
+// eighteen bytes, "Peace be with you." The answer
+// is a carriage of the same shape, addressed not
+// to any standing peer but to the greeter as read
+// from the greeting frame itself — its card
+// address from the frame's sender place, its
+// number from the frame's number heading — and
+// its words are eighteen bytes, "And also with
+// you."
+//
+// Stone 70's law stands over the whole of it,
+// stated exactly: the ear opens only at the
+// keeper's word, for a bound, for one named
+// purpose — nothing listens unsought or
+// unbounded. 'greet' opens its ear only after
+// speaking, for three hundred heartbeats, for the
+// answer alone. 'attend' opens its ear for three
+// thousand heartbeats — longer than the
+// carriage's bound, and the bound is recorded
+// here with its reason: a neighbour's keeper must
+// have time to speak on the other machine, to
+// walk to it and type the word 'greet', before the
+// watch runs out — and for the greeting alone.
+// Both watches reckon every packet they pass over
+// in the heard reckoning, as the carriage's watch
+// does, and every packet this road hands to the
+// card moves the sent reckoning through the one
+// hand (netlayrow), as every packet before it.
+
+// One byte of this section's words, counting from
+// 0: which == 0 gives the greeting's words, "Peace
+// be with you.", and which == 1 the answer's,
+// "And also with you." — the same which the
+// building and polling hands below carry.
+make netpeacebyte(which: number, i: number) -> number {
+    if which == 0 {
+        give textbyte("Peace be with you.", i)
+    }
+    give textbyte("And also with you.", i)
+}
+
+// 1 when the card address standing at a frame's
+// sender place (its bytes 6 to 11) is not this
+// machine's own address — the mark that keeps a
+// machine from greeting or answering itself.
+make netnotours(desk: bytes, buf: number) -> number {
+    let i = 0
+    while i < 6 {
+        if desk[buf + 6 + i] != netmacbyte(desk, i) {
+            give 1
+        }
+        i = i + 1
+    }
+    give 0
+}
+
+// Builds one of this section's two carriages in
+// the sending buffer and hands it to the card by
+// the shared hand: which == 0 builds the greeting
+// (the broadcast call and the road's broadcast
+// number as its destinations, the greeting's
+// words, also laid in the kept copy at the
+// estate's base + 35328), and which == 1 builds
+// the answer (the greeter's card address and
+// number, as kept at fields 84, 88 and the desk's
+// bytes 92 to 95, and the answer's words). Both
+// wear the same headings: our own card address,
+// the number kind's mark, the number heading from
+// our standing number 10.0.2.15 with its reckoning
+// honestly computed, and the carriage heading with
+// both doors at 4000 and its reckoning left at
+// zero, which the number kind permits. The whole
+// packet is sixty bytes.
+make netsendgreet(desk: bytes, which: number) {
+    let b = get32(desk, 24)
+    let buf = b + 33280
+    xzero(desk, buf, 60)
+    // The headings are laid in whole words, each
+    // word holding its four bytes in the wire's
+    // order read backwards (the desk's own order,
+    // as netpoll's address keeping reads them):
+    //   +0   the destination's card address, its
+    //        low four bytes: all ones for the
+    //        greeting (the broadcast call), the
+    //        greeter's keeping at field 84 for the
+    //        answer
+    //   +4   the destination's high two bytes, then
+    //        our own address's low two bytes
+    //   +8   our own address's high four bytes
+    //   +12  the number kind's mark (8, 0), then the
+    //        number heading's first two bytes
+    //        (69, 0: the fourth kind, five words)
+    //   +16  the packet's whole number length (46,
+    //        in its second byte), then the name
+    //        number (0, 0 — the wiped buffer's own)
+    //   +20  the road's count (64, in its third
+    //        byte) and the carriage kind's mark
+    //        (17, in its fourth)
+    //   +24  the heading's reckoning (0, 0 — laid
+    //        below, once reckoned), then our
+    //        number's first two bytes (10, 0)
+    //   +28  our number's last two bytes (2, 15),
+    //        then the destination number's first
+    //        two bytes: (10, 0) for the greeting —
+    //        the road's broadcast number is
+    //        10.0.2.255 — the greeter's kept number
+    //        for the answer
+    //   +32  the destination number's last two
+    //        bytes — (2, 255) for the greeting, the
+    //        greeter's for the answer — then the
+    //        sending door (15, 160: door 4000)
+    //   +36  the answering door (15, 160: door
+    //        4000) and the carriage's length (0,
+    //        26)
+    // The carriage's own reckoning (at +40) stands
+    // at the wiped buffer's zero, which the number
+    // kind permits, and the words follow at +42.
+    let srclo = get32(desk, 12)
+    let srchi = get32(desk, 16)
+    if which == 0 {
+        put32(desk, buf, 4294967295)
+        put32(desk, buf + 4, 65535 + lobyte(srclo) * 65536 + hibyte(srclo) * 16777216)
+        put32(desk, buf + 28, 659202)
+        put32(desk, buf + 32, 2685402882)
+    } else {
+        put32(desk, buf, get32(desk, 84))
+        put32(desk, buf + 4, get32(desk, 88) + lobyte(srclo) * 65536 + hibyte(srclo) * 16777216)
+        put32(desk, buf + 28, 3842 + desk[92] * 65536 + desk[93] * 16777216)
+        put32(desk, buf + 32, desk[94] + desk[95] * 256 + 2685337600)
+    }
+    put32(desk, buf + 8, srclo / 65536 + lobyte(srchi) * 65536 + hibyte(srchi) * 16777216)
+    put32(desk, buf + 12, 4521992)
+    put32(desk, buf + 16, 11776)
+    put32(desk, buf + 20, 289406976)
+    put32(desk, buf + 24, 655360)
+    put32(desk, buf + 36, 436248591)
+    let ck = netipcheck(desk, buf + 14)
+    desk[buf + 24] = ck / 256
+    desk[buf + 25] = ck - (ck / 256) * 256
+    let i = 0
+    while i < 18 {
+        if which == 0 {
+            let wb = netpeacebyte(0, i)
+            desk[buf + 42 + i] = wb
+            desk[b + 35328 + i] = wb
+        } else {
+            desk[buf + 42 + i] = netpeacebyte(1, i)
+        }
+        i = i + 1
+    }
+    netlayrow(desk, 60)
+}
+
+// Looks over the receiving rows for one of this
+// section's two carriages, in netpolludp's
+// discipline: each whole packet not yet reckoned
+// moves the heard reckoning and is read for what
+// it is. The marks the two watches share: the
+// number kind in the card heading (bytes 12 and
+// 13: 8 then 0), the carriage kind in the number
+// heading (byte 23: 17), the carriage addressed to
+// door 4000 (bytes 36 and 37: 15 then 160), and
+// the sender's card address not our own.
+//
+//   which == 0 — the greeting's answer (the watch
+//     'greet' keeps): the words carried exactly
+//     the answer's words, "And also with you.",
+//     byte for byte. The greeting's standing is
+//     set to answered.
+//   which == 1 — a neighbour's greeting (the
+//     watch 'attend' keeps): the card heading
+//     addressed to the broadcast call or to our
+//     own card address, and the words carried
+//     exactly the greeting's words. The greeter
+//     is kept as read from the frame itself — its
+//     card address at fields 84 and 88, its number
+//     at the desk's bytes 92 to 95 — and the heard
+//     words are laid in the kept copy at the
+//     estate's base + 35328, where the tellings'
+//     keeping stands.
+//
+// THE PAYLOAD KINDS (Stone 77): under the
+// 'attend' watch the words are reckoned at one
+// named place below, and the first kind is the
+// greeting. A later stone adds a second kind —
+// a question — beside this one, at that place,
+// under the same watch.
+//
+// Gives back 1 when the sought carriage stands
+// found, 0 when not yet.
+make netpollgreet(desk: bytes, which: number) -> number {
+    let b = get32(desk, 24)
+    let seen = get32(desk, 60)
+    let i = 0
+    while i < 16 {
+        let bit = 1
+        let k = 0
+        while k < i {
+            bit = bit * 2
+            k = k + 1
+        }
+        if andmask(seen, bit) == 0 {
+            if andmask(desk[b + i * 16 + 12], 1) == 1 {
+                seen = seen + bit
+                put32(desk, 60, seen)
+                put32(desk, 44, get32(desk, 44) + 1)
+                let buf = b + 512 + i * 2048
+                if desk[buf + 12] == 8 {
+                    if desk[buf + 13] == 0 {
+                        if desk[buf + 23] == 17 {
+                            if desk[buf + 36] == 15 {
+                                if desk[buf + 37] == 160 {
+                                    if netnotours(desk, buf) == 1 {
+                                        let ok = 1
+                                        if which == 1 {
+                                            // The heading's
+                                            // destination:
+                                            // the broadcast
+                                            // call (every
+                                            // byte 255) or
+                                            // our own card
+                                            // address —
+                                            // either is a
+                                            // greeting
+                                            // spoken to us.
+                                            let bcast = 1
+                                            let ours = 1
+                                            let m = 0
+                                            while m < 6 {
+                                                if desk[buf + m] != 255 {
+                                                    bcast = 0
+                                                }
+                                                if desk[buf + m] != netmacbyte(desk, m) {
+                                                    ours = 0
+                                                }
+                                                m = m + 1
+                                            }
+                                            if bcast == 0 {
+                                                if ours == 0 {
+                                                    ok = 0
+                                                }
+                                            }
+                                        }
+                                        if ok == 1 {
+                                            // THE PAYLOAD
+                                            // KINDS' PLACE:
+                                            // the words are
+                                            // matched here —
+                                            // the answer's
+                                            // under 'greet',
+                                            // the greeting's
+                                            // under 'attend',
+                                            // where a second
+                                            // kind (a
+                                            // question) will
+                                            // stand beside
+                                            // the greeting.
+                                            let same = 1
+                                            let j = 0
+                                            while j < 18 {
+                                                if desk[buf + 42 + j] != netpeacebyte(1 - which, j) {
+                                                    same = 0
+                                                }
+                                                j = j + 1
+                                            }
+                                            if same == 1 {
+                                                if which == 0 {
+                                                    put32(desk, 76, 1)
+                                                } else {
+                                                    put32(desk, 84, desk[buf + 6] + desk[buf + 7] * 256 + desk[buf + 8] * 65536 + desk[buf + 9] * 16777216)
+                                                    put32(desk, 88, desk[buf + 10] + desk[buf + 11] * 256)
+                                                    desk[92] = desk[buf + 26]
+                                                    desk[93] = desk[buf + 27]
+                                                    desk[94] = desk[buf + 28]
+                                                    desk[95] = desk[buf + 29]
+                                                    let c = 0
+                                                    while c < 18 {
+                                                        desk[b + 35328 + c] = desk[buf + 42 + c]
+                                                        c = c + 1
+                                                    }
+                                                }
+                                                give 1
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        i = i + 1
+    }
+    give 0
+}
+
+// The whole exchange, as the words 'greet' and
+// 'attend' make it — one hand for both, since the
+// two are the one road walked from its two ends:
+// the rings laid if they do not stand, and then
+// the bounded watch. which == 0 is 'greet': the
+// greeting carriage is built and handed to the
+// card first, and the wire is watched for the
+// answer within three hundred heartbeats, the
+// carriage's own bound; the greeting's standing
+// (field 76) is set as it ends — greeted and
+// answered (1), or greeted and no neighbour
+// answered (2). which == 1 is 'attend': ONE
+// bounded watch is opened — three thousand
+// heartbeats, longer than the carriage's bound
+// because a neighbour's keeper must have time to
+// speak on the other machine (the bound and its
+// reason stand recorded at this section's head) —
+// polling the receiving rows for the greeting's
+// marks, and a greeting found is answered at once
+// by the shared building hand, a carriage to the
+// greeter's card address and number as read from
+// the greeting frame; the attending's standing
+// (field 80) is set as it ends — a neighbour
+// greeted and this machine answered (1), or the
+// watch ended empty (2). Gives back 1 when the
+// exchange completed, 0 when not — and 0 at once
+// when no card stands.
+make netexchange(desk: bytes, which: number) -> number {
+    if netfound(desk) == 0 {
+        give 0
+    }
+    netrings(desk)
+    let bound = 3000
+    if which == 0 {
+        put32(desk, 76, 2)
+        netsendgreet(desk, 0)
+        bound = 300
+    } else {
+        put32(desk, 80, 2)
+    }
+    let w = 0
+    while w < bound {
+        if netpollgreet(desk, which) == 1 {
+            if which == 1 {
+                netsendgreet(desk, 1)
+                put32(desk, 80, 1)
+            }
+            give 1
+        }
+        usbwait(1)
+        w = w + 1
+    }
+    give 0
+}
+
+// The whole greeting, as the word 'greet' makes
+// it: netexchange walked from the greeter's end.
+make netgreet(desk: bytes) -> number {
+    give netexchange(desk, 0)
+}
+
+// The whole attending, as the word 'attend' makes
+// it: netexchange walked from the attender's end.
+make netattend(desk: bytes) -> number {
+    give netexchange(desk, 1)
+}
+

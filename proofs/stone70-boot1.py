@@ -271,9 +271,9 @@ if d:
     said = find_line("The answer came from 52 55 0A 00 02 02.")
     expect(said == "The answer came from 52 55 0A 00 02 02.",
            f"the answerer's address reads as the peer's six groups (read: {said!r})")
-    said = find_line("Nothing listens on this wire.")
-    expect(said == "Nothing listens on this wire.",
-           f"the guard is told: nothing listens (read: {said!r})")
+    said = find_line("Nothing listens unless you ask it to.")
+    expect(said == "Nothing listens unless you ask it to.",
+           f"the guard is told: nothing listens unless the keeper asks (read: {said!r})")
     said = find_line("It speaks only when you ask it to.")
     expect(said == "It speaks only when you ask it to.",
            f"the guard is told: it speaks only when asked (read: {said!r})")

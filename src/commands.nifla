@@ -125,6 +125,13 @@
 //       the road itself is netcard.nifla, and the
 //       report is the main body's to give — Stone
 //       69)
+//  30 — a neighbour is greeted ('greet'; the road
+//       itself is netcard.nifla, and the report is
+//       the main body's to give — Stone 77)
+//  31 — the ear is opened for a neighbour's
+//       greeting ('attend'; the road itself is
+//       netcard.nifla, and the report is the main
+//       body's to give — Stone 77)
 make wordkind(word) {
     if word == "" {
         give 0
@@ -215,6 +222,12 @@ make wordkind(word) {
     }
     if word == "carry" {
         give 29
+    }
+    if word == "greet" {
+        give 30
+    }
+    if word == "attend" {
+        give 31
     }
     give 1
 }
