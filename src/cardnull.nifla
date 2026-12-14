@@ -13070,6 +13070,9 @@ while true {
         if how == 4 {
             shieldout = shieldout + 1
         }
+        if how == 5 {
+            shieldout = shieldout + 1
+        }
         if pix == 1 {
             pset(pixdesk, 456, shieldin)
             pset(pixdesk, 460, shieldout)
@@ -13119,6 +13122,10 @@ while true {
         if how == 4 {
             refusenote()
             ansrow = printline(ansrow, "The feather's maker's seal does not match, so it was not let in.", pix, pixdesk)
+        }
+        if how == 5 {
+            refusenote()
+            ansrow = printline(ansrow, "The feather's maker's signature does not reckon true, so it was not let in.", pix, pixdesk)
         }
         if how == 3 {
             if pix == 1 {
@@ -13194,6 +13201,10 @@ while true {
                 pset(pixdesk, 460, shieldout)
             }
             if phow == 4 {
+                shieldout = shieldout + 1
+                pset(pixdesk, 460, shieldout)
+            }
+            if phow == 5 {
                 shieldout = shieldout + 1
                 pset(pixdesk, 460, shieldout)
             }
@@ -13380,6 +13391,10 @@ while true {
                 refusenote()
                 ansrow = printline(ansrow, "The paint feather's maker's seal does not match, so it was not let in.", pix, pixdesk)
             }
+            if phow == 5 {
+                refusenote()
+                ansrow = printline(ansrow, "The paint feather's maker's signature does not reckon true, so it was not let in.", pix, pixdesk)
+            }
             if phow == 3 {
                 if pgift == 1 {
                     ansrow = printline(ansrow, "The paint feather visited. Pick a color, then draw.", pix, pixdesk)
@@ -13427,6 +13442,10 @@ while true {
                 shieldout = shieldout + 1
                 pset(pixdesk, 460, shieldout)
             }
+            if chow == 5 {
+                shieldout = shieldout + 1
+                pset(pixdesk, 460, shieldout)
+            }
             if chow == 3 {
                 pset(pixdesk, 344, 1)
                 if cgift == 1 {
@@ -13467,6 +13486,10 @@ while true {
             if chow == 4 {
                 refusenote()
                 ansrow = printline(ansrow, "The calculator feather's maker's seal does not match, so it was not let in.", pix, pixdesk)
+            }
+            if chow == 5 {
+                refusenote()
+                ansrow = printline(ansrow, "The calculator feather's maker's signature does not reckon true, so it was not let in.", pix, pixdesk)
             }
             if chow == 3 {
                 if cgift == 1 {
@@ -13527,6 +13550,9 @@ while true {
             shieldout = shieldout + 1
         }
         if fhow == 4 {
+            shieldout = shieldout + 1
+        }
+        if fhow == 5 {
             shieldout = shieldout + 1
         }
         if pix == 1 {
@@ -13591,6 +13617,10 @@ while true {
         if fhow == 4 {
             refusenote()
             ansrow = printline(ansrow, "The face feather's maker's seal does not match, so it was not let in.", pix, pixdesk)
+        }
+        if fhow == 5 {
+            refusenote()
+            ansrow = printline(ansrow, "The face feather's maker's signature does not reckon true, so it was not let in.", pix, pixdesk)
         }
         if fhow == 3 {
             if fgift == 1 {

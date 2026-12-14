@@ -8117,3 +8117,141 @@ itself, not only by its readers.
 Bench-proved only, as every stone:
 Tyler's witness in UTM is still to
 come.
+
+### Stone 75 — The Door Reckons the Signature
+
+The reckoning Stone 74 named as the
+next stone on its road, landed: the
+feather door now verifies a feather's
+Ed25519 signature itself, on every
+visit, after the checksum and after
+the seal — the natural order, each
+reckoning speaking in its place —
+and a signature that does not reckon
+true over maker‖program is refused
+at the door, with its own return
+word (5) and its own plain words at
+each feather's receiving: "The
+feather's maker's signature does not
+reckon true, so it was not let in,"
+and its sisters for paint,
+calculator and face. The Shield
+counts a signature refusal as a
+turning away, as it counts the
+seal's.
+
+The reckoning stands in a new floor
+of the feather door, sigok, in the
+house's shape beside sealok: it
+reads the one hundred twenty-eight
+hex letters at the signature line's
+recorded place into the signature's
+sixty-four bytes (R, then S,
+little-endian); it spends the
+maker's public key — the same
+thirty-two bytes as
+tools/maker-public-key.txt, standing
+as a table inside the floor — and it
+proves the RFC 8032 reckoning whole:
+SHA-512 over the stream R ‖ A ‖ M,
+where M is the maker line's value
+followed by the program bytes (the
+very stream tools/makerkey.py
+reckons on the ground), the hash
+reduced mod L by a plain doubling
+reckoning that walks its 512 bits;
+S proven less than L; the public
+key and R taken onto the curve, y
+from the low 255 bits and the top
+bit the sign of x, x recovered by
+the p ≡ 5 (mod 8) root; and the
+cofactorless equation [S]B = R +
+[k]A proven in extended
+twisted-Edwards coordinates
+(a = −1), compared projectively.
+The field is the prime 2^255−19,
+carried as four sixty-four-bit
+limbs and reckoned fully after
+every working — a product's rows
+folded at bit 255, where 2^255
+stands for 19, twice, and the prime
+taken away when a sum reaches it.
+Stone 66's seal check stands
+exactly as it was, still speaking
+first in its place; nothing of the
+door's older reckonings was
+weakened or moved.
+
+The proof (`prove-stone75.sh`)
+passes whole, and its gate stands
+before any disc is built, as Stone
+66's gate taught the house: first
+the ground truth proves itself —
+tools/makerkey.py agrees with RFC
+8032's first test vector — then a
+scratch bare program carrying the
+feather door as its prelude runs
+the door's own sigok floor over
+synthetic feather images laid in
+memory, the four real feathers'
+maker, program and signature taken
+from the built feathers. The
+verdicts stand 1111000: all four
+true feathers reckon TRUE over
+their own bytes; the paint
+feather's signature over the
+welcome feather's bytes, one
+flipped program byte, and one
+flipped signature letter reckon
+FALSE. Boot 1: all four feathers
+visit, the Shield at four let in,
+none turned away. Boot 2: the
+swapped-signature disc Stone 74's
+third boot was built on — the
+welcome feather carrying the paint
+feather's signature, checksum and
+seal honest — is now REFUSED with
+the signature's words, no visit
+standing, the Shield at one turned
+away: Stone 74's named limit,
+closed in the same pixels that
+proved it. Boot 3: the re-sealed
+forgery — one program byte flipped,
+checksum and seal both honestly
+recomputed over the tampered
+bytes, the signature left stale —
+is refused by the signature alone,
+the one reckoning no reader of
+this public source can re-make.
+The companions were run whole
+after the change: prove-stone66.sh
+passes (its seal unforged and
+unbroken, its refusals still in
+their own words), prove-stone53.sh
+passes, and prove-stone74.sh
+passes with its third boot
+re-aimed at the refusal this stone
+brings, its header recording the
+supersession honestly.
+
+This stone opens a sitting of
+nine. Tyler's word "Okay, let's
+make seven more stones" named
+75–81 as Noki's picks from the
+recorded roads — 75 The Door
+Reckons the Signature; 76 The
+Fresh Dist Delivered; 77 The
+Neighbour's Greeting; 78 The
+Forty-Ninth Proof Run Anew; 79
+The Browser Door Surveyed; 80 The
+Feather's Errand; 81 The Whole
+House Reckoned True — and Tyler
+then added two more of his own
+asking: 82 The Desktop Gets Its
+Picture and 83 The First Browser.
+Nine stones, 75–83, local only,
+awaiting his word for their ferry.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM is still to
+come.

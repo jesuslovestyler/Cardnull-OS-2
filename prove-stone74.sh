@@ -32,13 +32,20 @@
 #     exactly its shape; the card is damaged, and the
 #     feather is turned away as not whole
 #     (proofs/stone74-boot2.py).
-#   Boot 3: THE SWAPPED SIGNATURE — the stone's limit,
-#     proved as plainly as its strength: a welcome
-#     feather carrying the paint feather's signature.
-#     The door does not reckon signatures yet — that
-#     reckoning is the next stone on this road — so
-#     the visit stands on the seal, and the Shield
-#     shows one let in (proofs/stone74-boot3.py).
+#   Boot 3: THE SWAPPED SIGNATURE — the stone's limit
+#     in its own day, proved as plainly as its
+#     strength: a welcome feather carrying the paint
+#     feather's signature. As this proof first stood,
+#     the door did not reckon signatures yet, so the
+#     visit stood on the seal and the Shield showed
+#     one let in. SUPERSEDED BY STONE 75: the door
+#     now reckons the signature itself, and
+#     proofs/stone74-boot3.py is re-aimed to expect
+#     the refusal — no visit stands, the signature's
+#     own plain words are spoken, and the Shield
+#     shows one turned away. The record of the limit
+#     stands in Stone 74's README section; this boot
+#     now proves the limit closed.
 #
 # The bench's SeaBIOS wedges roughly half of disc
 # boots (720x400 = wedged): a wedged boot is no
@@ -177,7 +184,7 @@ print("Swapped signature: the welcome feather now carries the paint feather's si
 PYEOF
 ISO_OUT="$WORK/cardnull-swappedsig.iso" FEATHER_FILE="$WORK/feather-swappedsig.feather" ./build-iso.sh >/dev/null || { echo "FAIL: variant build failed"; exit 1; }
 
-echo "--- boot 3 (the swapped signature: the visit stands on the seal — the stone's named limit) ---"
+echo "--- boot 3 (the swapped signature: refused since Stone 75 — the stone's named limit, closed) ---"
 boot proofs/stone74-boot3.py 3 "$WORK/cardnull-swappedsig.iso" || exit 1
 
 echo "PASS"

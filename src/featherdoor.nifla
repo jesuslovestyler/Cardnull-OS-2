@@ -82,7 +82,11 @@
 // swaps, and a forged checksum line; it does NOT stop a
 // determined re-sealer. It is NOT public-key signing —
 // no bignum or curve code exists here — and true maker
-// verification is a later road, not this stone.
+// verification is a later road, not this stone. (That
+// road was taken: Stone 74 laid the true signature in
+// the card, and Stone 75 reckons it at this door, in
+// the sigok floor below; the seal keeps its place and
+// its limits, speaking before the signature.)
 //
 // Since Stone 74 the card carries a third added line,
 // after 'seal:': 'signature:', carrying the maker's
@@ -105,15 +109,24 @@
 // line, as it counts 'maker:' and 'seal:': a card
 // without it, or with a signature that is not
 // exactly one hundred twenty-eight hex letters, is
-// a damaged card. But the door does not yet RECKON
-// the signature — the reckoning (SHA-512 and the
-// curve's arithmetic, in a floor of this door) is
-// the next stone on this road. Until it lands, the
-// seal above remains the door's guard on every
-// visit, and the signature stands in the card as
-// the maker's true signature: verifiable today by
-// any reader holding the public key, through
-// tools/makerkey.py, and awaiting its door.
+// a damaged card. Stone 74 left the reckoning of
+// the signature to the next stone on this road, and
+// Stone 75 is that stone: the door now RECKONS the
+// signature itself, in the sigok floor below —
+// SHA-512 over R ‖ A ‖ the maker value and the
+// program bytes, and the Ed25519 curve reckoning of
+// RFC 8032, spending the maker's public key that
+// stands in that floor — after the checksum and
+// after the seal, in that order, on every visit. A
+// signature that does not reckon true over
+// maker‖program is refused at the door with its own
+// return word (5, below), in its own plain words:
+// the limit Stone 74 named and proved in its third
+// boot — a welcome feather let in on its seal while
+// carrying the paint feather's signature — is
+// closed. The seal above remains, exactly as Stone
+// 66 left it, speaking before the signature in its
+// place.
 
 // Whether the first bytes of a lifted module spell the
 // card's first line — "CARDNULL FEATHER 1" and a newline,
@@ -371,8 +384,8 @@ make cardhex(img, p, e) {
 // needed line as well, of exactly one hundred
 // twenty-eight hex letters; the signature is kept as
 // hex TEXT at its recorded offset, as the seal is —
-// it is not yet reckoned by this door (see the
-// header). The seal is kept as hex TEXT at its
+// and since Stone 75 it is reckoned by this door,
+// in the sigok floor below (see the header). The seal is kept as hex TEXT at its
 // recorded offset — a 256-bit value is never parsed
 // into a number. The 'name:' and 'needs:' lines are
 // for people; the walk steps over them, and over any
@@ -1083,6 +1096,1184 @@ slo_end:
     }
 }
 
+// Whether a feather's maker's signature reckons
+// true (Stone 75): the Ed25519 reckoning of RFC 8032,
+// made by this door itself. The signature text stands
+// in the card at 'sigpos' as one hundred twenty-eight
+// hex letters — R (thirty-two bytes) then S
+// (thirty-two bytes), little-endian — over the stream
+// R ‖ A ‖ M, where A is the maker's public key (the
+// .byte table inside the floor: the same thirty-two
+// bytes as tools/maker-public-key.txt) and M is the
+// maker line's value followed by the program bytes —
+// exactly the stream tools/makerkey.py reckons on the
+// ground. The reckoning: SHA-512 of that stream,
+// reduced mod L; the public key and R taken onto the
+// curve (y from the low 255 bits, the top bit the sign
+// of x, x recovered by the p ≡ 5 (mod 8) root); S
+// proven less than L; and the cofactorless equation
+// [S]B = R + [k]A proven in extended twisted-Edwards
+// coordinates (a = −1), compared projectively. The
+// field is the prime 2^255−19, carried as four
+// sixty-four-bit limbs, fully reckoned after every
+// working: the product of two limbs' rows is folded
+// at bit 255 (where 2^255 stands for 19) twice and
+// the prime taken away when the sum reaches it. The
+// scalar reduction walks the hash's 512 bits down
+// through a doubling reckoning mod L — slow, plain,
+// and true. 1 when the signature reckons true, 0
+// when it does not. (The maker value's place and
+// length travel packed in one word, as in sealok.)
+make sigok(img: bytes, start: number, count: number, makerpacked: number, sigpos: number) -> number {
+    give floor(img, start, count, makerpacked, sigpos) {
+    push r12
+    push r13
+    push r14
+    push r15
+    push rbx
+    push rbp
+    mov rbp, rsp
+    sub rsp, 4096
+    mov rax, [r10]
+    mov qword ptr [rbp - 8], rax
+    mov rax, [r10 + 8]
+    mov qword ptr [rbp - 16], rax
+    mov rax, [r10 + 16]
+    mov rdx, rax
+    shr rdx, 12
+    mov qword ptr [rbp - 24], rdx
+    and rax, 4095
+    mov qword ptr [rbp - 32], rax
+    mov rax, [r10 + 24]
+    mov qword ptr [rbp - 40], rax
+    mov rax, qword ptr [rbp - 32]
+    add rax, qword ptr [rbp - 16]
+    add rax, 64
+    mov qword ptr [rbp - 48], rax
+    add rax, 144
+    shr rax, 7
+    shl rax, 7
+    mov qword ptr [rbp - 56], rax
+    lea rdi, [rbp - 2752]
+    call sg_fezero
+    lea rdi, [rbp - 2784]
+    call sg_fezero
+    mov qword ptr [rbp - 2784], 1
+    lea rdi, [rbp - 2688]
+    mov rsi, offset sg_d
+    call sg_fecopy
+    lea rdi, [rbp - 2720]
+    mov rsi, offset sg_iconst
+    call sg_fecopy
+    xor r12d, r12d
+sg_hexloop:
+    cmp r12d, 64
+    jae sg_hexdone
+    mov rax, qword ptr [rbp - 40]
+    lea rcx, [r12 + r12]
+    add rax, rcx
+    movzx eax, byte ptr [rbx + rax]
+    call sg_nib
+    shl rax, 4
+    mov r13, rax
+    mov rax, qword ptr [rbp - 40]
+    lea rcx, [r12 + r12]
+    add rax, rcx
+    movzx eax, byte ptr [rbx + rax + 1]
+    call sg_nib
+    or rax, r13
+    lea rcx, [rbp - 128]
+    mov byte ptr [rcx + r12], al
+    inc r12d
+    jmp sg_hexloop
+sg_hexdone:
+    mov rcx, 24
+sg_scmp:
+    mov rax, qword ptr [rbp - 96 + rcx]
+    mov rdx, offset sg_lbytes
+    cmp rax, qword ptr [rdx + rcx]
+    ja sg_fail
+    jb sg_sok
+    sub rcx, 8
+    jns sg_scmp
+    jmp sg_fail
+sg_sok:
+    lea rdi, [rbp - 1280]
+    mov rsi, offset sg_pub
+    call sg_decompress
+    test rax, rax
+    jz sg_fail
+    lea rdi, [rbp - 1408]
+    lea rsi, [rbp - 128]
+    call sg_decompress
+    test rax, rax
+    jz sg_fail
+    call sg_sha512
+    lea rdi, [rbp - 224]
+    lea rsi, [rbp - 192]
+    call sg_modl
+    lea rdi, [rbp - 1536]
+    mov rsi, offset sg_bx
+    call sg_fecopy
+    lea rdi, [rbp - 1504]
+    mov rsi, offset sg_by
+    call sg_fecopy
+    lea rdi, [rbp - 1472]
+    lea rsi, [rbp - 2784]
+    call sg_fecopy
+    lea rdi, [rbp - 1440]
+    lea rsi, [rbp - 1536]
+    lea rdx, [rbp - 1504]
+    call sg_femul
+    lea rdi, [rbp - 1664]
+    lea rsi, [rbp - 1536]
+    lea rdx, [rbp - 96]
+    call sg_scalarmult
+    lea rdi, [rbp - 1792]
+    lea rsi, [rbp - 1280]
+    lea rdx, [rbp - 224]
+    call sg_scalarmult
+    lea rdi, [rbp - 1920]
+    lea rsi, [rbp - 1408]
+    lea rdx, [rbp - 1792]
+    call sg_ptadd
+    lea rdi, [rbp - 2848]
+    lea rsi, [rbp - 1664]
+    lea rdx, [rbp - 1856]
+    call sg_femul
+    lea rdi, [rbp - 2880]
+    lea rsi, [rbp - 1920]
+    lea rdx, [rbp - 1600]
+    call sg_femul
+    lea rsi, [rbp - 2848]
+    lea rdx, [rbp - 2880]
+    call sg_feq
+    test rax, rax
+    jz sg_fail
+    lea rdi, [rbp - 2848]
+    lea rsi, [rbp - 1632]
+    lea rdx, [rbp - 1856]
+    call sg_femul
+    lea rdi, [rbp - 2880]
+    lea rsi, [rbp - 1888]
+    lea rdx, [rbp - 1600]
+    call sg_femul
+    lea rsi, [rbp - 2848]
+    lea rdx, [rbp - 2880]
+    call sg_feq
+    test rax, rax
+    jz sg_fail
+    mov rax, 1
+    jmp sg_out
+sg_fail:
+    xor eax, eax
+sg_out:
+    add rsp, 4096
+    pop rbp
+    pop rbx
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    jmp sg_end
+sg_nib:
+    cmp al, 58
+    jb sg_nibnum
+    cmp al, 71
+    jb sg_nibupper
+    sub al, 87
+    movzx rax, al
+    ret
+sg_nibnum:
+    sub al, 48
+    movzx rax, al
+    ret
+sg_nibupper:
+    sub al, 55
+    movzx rax, al
+    ret
+sg_fecopy:
+    xor ecx, ecx
+sg_fecopyloop:
+    cmp rcx, 32
+    jae sg_fecopydone
+    mov rax, qword ptr [rsi + rcx]
+    mov qword ptr [rdi + rcx], rax
+    add rcx, 8
+    jmp sg_fecopyloop
+sg_fecopydone:
+    ret
+sg_fezero:
+    xor eax, eax
+    mov qword ptr [rdi], rax
+    mov qword ptr [rdi + 8], rax
+    mov qword ptr [rdi + 16], rax
+    mov qword ptr [rdi + 24], rax
+    ret
+sg_feq:
+    xor ecx, ecx
+sg_feqloop:
+    cmp rcx, 32
+    jae sg_feqtrue
+    mov rax, qword ptr [rsi + rcx]
+    cmp rax, qword ptr [rdx + rcx]
+    jne sg_feqfalse
+    add rcx, 8
+    jmp sg_feqloop
+sg_feqtrue:
+    mov rax, 1
+    ret
+sg_feqfalse:
+    xor eax, eax
+    ret
+sg_feadd:
+    mov r8, qword ptr [rsi]
+    mov r9, qword ptr [rsi + 8]
+    mov r10, qword ptr [rsi + 16]
+    mov r11, qword ptr [rsi + 24]
+    add r8, qword ptr [rdx]
+    adc r9, qword ptr [rdx + 8]
+    adc r10, qword ptr [rdx + 16]
+    adc r11, qword ptr [rdx + 24]
+    mov qword ptr [rbp - 384], r8
+    mov qword ptr [rbp - 376], r9
+    mov qword ptr [rbp - 368], r10
+    mov qword ptr [rbp - 360], r11
+    mov rax, r8
+    mov rcx, -19
+    sub rax, rcx
+    mov rax, r9
+    sbb rax, -1
+    mov rax, r10
+    sbb rax, -1
+    mov rax, r11
+    mov rcx, 0x7fffffffffffffff
+    sbb rax, rcx
+    jc sg_feaddkeep
+    mov qword ptr [rbp - 384], r8
+    mov rax, qword ptr [rbp - 384]
+    mov rcx, -19
+    sub rax, rcx
+    mov qword ptr [rbp - 384], rax
+    mov rax, qword ptr [rbp - 376]
+    sbb rax, -1
+    mov qword ptr [rbp - 376], rax
+    mov rax, qword ptr [rbp - 368]
+    sbb rax, -1
+    mov qword ptr [rbp - 368], rax
+    mov rax, qword ptr [rbp - 360]
+    mov rcx, 0x7fffffffffffffff
+    sbb rax, rcx
+    mov qword ptr [rbp - 360], rax
+sg_feaddkeep:
+    lea rsi, [rbp - 384]
+    call sg_fecopy
+    ret
+sg_fesub:
+    mov r8, qword ptr [rsi]
+    mov r9, qword ptr [rsi + 8]
+    mov r10, qword ptr [rsi + 16]
+    mov r11, qword ptr [rsi + 24]
+    sub r8, qword ptr [rdx]
+    sbb r9, qword ptr [rdx + 8]
+    sbb r10, qword ptr [rdx + 16]
+    sbb r11, qword ptr [rdx + 24]
+    jnc sg_fesubstore
+    mov rcx, -19
+    add r8, rcx
+    adc r9, -1
+    adc r10, -1
+    mov rcx, 0x7fffffffffffffff
+    adc r11, rcx
+sg_fesubstore:
+    mov qword ptr [rbp - 384], r8
+    mov qword ptr [rbp - 376], r9
+    mov qword ptr [rbp - 368], r10
+    mov qword ptr [rbp - 360], r11
+    lea rsi, [rbp - 384]
+    call sg_fecopy
+    ret
+sg_femul:
+    push r12
+    push r13
+    push r14
+    push r15
+    mov r12, rsi
+    mov r13, rdx
+    mov r14, rdi
+    lea r15, [rbp - 320]
+    xor ecx, ecx
+sg_mulzero:
+    cmp rcx, 64
+    jae sg_mulzerodone
+    mov qword ptr [r15 + rcx], 0
+    add rcx, 8
+    jmp sg_mulzero
+sg_mulzerodone:
+    xor r8d, r8d
+sg_muli:
+    cmp r8d, 4
+    jae sg_mulidone
+    mov r9, qword ptr [r12 + r8 * 8]
+    xor r10d, r10d
+    xor r11d, r11d
+sg_mulj:
+    cmp r11d, 4
+    jae sg_muljdone
+    mov rax, r9
+    mul qword ptr [r13 + r11 * 8]
+    mov ecx, r8d
+    add ecx, r11d
+    add rax, qword ptr [r15 + rcx * 8]
+    adc rdx, 0
+    add rax, r10
+    adc rdx, 0
+    mov qword ptr [r15 + rcx * 8], rax
+    mov r10, rdx
+    inc r11d
+    jmp sg_mulj
+sg_muljdone:
+    mov ecx, r8d
+    add ecx, 4
+    add qword ptr [r15 + rcx * 8], r10
+    inc r8d
+    jmp sg_muli
+sg_mulidone:
+    mov rax, qword ptr [r15]
+    mov qword ptr [rbp - 2944], rax
+    mov rax, qword ptr [r15 + 8]
+    mov qword ptr [rbp - 2936], rax
+    mov rax, qword ptr [r15 + 16]
+    mov qword ptr [rbp - 2928], rax
+    mov rax, qword ptr [r15 + 24]
+    mov rcx, 0x7fffffffffffffff
+    and rax, rcx
+    mov qword ptr [rbp - 2920], rax
+    mov qword ptr [rbp - 2912], 0
+    mov rax, qword ptr [r15 + 24]
+    shr rax, 63
+    mov rcx, qword ptr [r15 + 32]
+    shl rcx, 1
+    or rax, rcx
+    mov qword ptr [rbp - 2992], rax
+    mov rax, qword ptr [r15 + 32]
+    shr rax, 63
+    mov rcx, qword ptr [r15 + 40]
+    shl rcx, 1
+    or rax, rcx
+    mov qword ptr [rbp - 2984], rax
+    mov rax, qword ptr [r15 + 40]
+    shr rax, 63
+    mov rcx, qword ptr [r15 + 48]
+    shl rcx, 1
+    or rax, rcx
+    mov qword ptr [rbp - 2976], rax
+    mov rax, qword ptr [r15 + 48]
+    shr rax, 63
+    mov rcx, qword ptr [r15 + 56]
+    shl rcx, 1
+    or rax, rcx
+    mov qword ptr [rbp - 2968], rax
+    mov rax, qword ptr [r15 + 56]
+    shr rax, 63
+    mov qword ptr [rbp - 2960], rax
+    xor r8d, r8d
+sg_fold:
+    cmp r8d, 5
+    jae sg_folddone
+    lea rax, [rbp - 2992]
+    mov rax, qword ptr [rax + r8 * 8]
+    mov rcx, 19
+    mul rcx
+    lea rcx, [rbp - 2944]
+    add qword ptr [rcx + r8 * 8], rax
+    adc qword ptr [rcx + r8 * 8 + 8], rdx
+    adc qword ptr [rcx + r8 * 8 + 16], 0
+    adc qword ptr [rcx + r8 * 8 + 24], 0
+    adc qword ptr [rcx + r8 * 8 + 32], 0
+    inc r8d
+    jmp sg_fold
+sg_folddone:
+    mov rax, qword ptr [rbp - 2920]
+    shr rax, 63
+    mov rcx, qword ptr [rbp - 2912]
+    shl rcx, 1
+    or rax, rcx
+    mov r10, rax
+    mov rax, qword ptr [rbp - 2944]
+    mov qword ptr [rbp - 352], rax
+    mov rax, qword ptr [rbp - 2936]
+    mov qword ptr [rbp - 344], rax
+    mov rax, qword ptr [rbp - 2928]
+    mov qword ptr [rbp - 336], rax
+    mov rax, qword ptr [rbp - 2920]
+    mov rcx, 0x7fffffffffffffff
+    and rax, rcx
+    mov qword ptr [rbp - 328], rax
+    mov rax, r10
+    imul rax, 19
+    add qword ptr [rbp - 352], rax
+    adc qword ptr [rbp - 344], 0
+    adc qword ptr [rbp - 336], 0
+    adc qword ptr [rbp - 328], 0
+    mov rax, qword ptr [rbp - 352]
+    mov rcx, -19
+    sub rax, rcx
+    mov rax, qword ptr [rbp - 344]
+    sbb rax, -1
+    mov rax, qword ptr [rbp - 336]
+    sbb rax, -1
+    mov rax, qword ptr [rbp - 328]
+    mov rcx, 0x7fffffffffffffff
+    sbb rax, rcx
+    jc sg_mulkeep
+    mov rax, qword ptr [rbp - 352]
+    mov rcx, -19
+    sub rax, rcx
+    mov qword ptr [rbp - 352], rax
+    mov rax, qword ptr [rbp - 344]
+    sbb rax, -1
+    mov qword ptr [rbp - 344], rax
+    mov rax, qword ptr [rbp - 336]
+    sbb rax, -1
+    mov qword ptr [rbp - 336], rax
+    mov rax, qword ptr [rbp - 328]
+    mov rcx, 0x7fffffffffffffff
+    sbb rax, rcx
+    mov qword ptr [rbp - 328], rax
+sg_mulkeep:
+    lea rsi, [rbp - 352]
+    mov rdi, r14
+    call sg_fecopy
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    ret
+sg_fesqr:
+    mov rdx, rsi
+    jmp sg_femul
+sg_fepow:
+    push r12
+    push r13
+    push r15
+    mov r13, rdi
+    mov r15, rdx
+    lea rdi, [rbp - 2112]
+    call sg_fecopy
+    lea rdi, [rbp - 2080]
+    call sg_fezero
+    mov qword ptr [rbp - 2080], 1
+    mov r12d, 255
+sg_powloop:
+    lea rdi, [rbp - 2080]
+    lea rsi, [rbp - 2080]
+    call sg_fesqr
+    mov eax, r12d
+    shr eax, 3
+    movzx eax, byte ptr [r15 + rax]
+    mov ecx, r12d
+    and ecx, 7
+    shr eax, cl
+    and eax, 1
+    jz sg_powskip
+    lea rdi, [rbp - 2080]
+    lea rsi, [rbp - 2080]
+    lea rdx, [rbp - 2112]
+    call sg_femul
+sg_powskip:
+    sub r12d, 1
+    cmp r12d, -1
+    jne sg_powloop
+    lea rsi, [rbp - 2080]
+    mov rdi, r13
+    call sg_fecopy
+    pop r15
+    pop r13
+    pop r12
+    ret
+sg_ptadd:
+    push r12
+    push r13
+    push r14
+    mov r12, rsi
+    mov r13, rdx
+    mov r14, rdi
+    lea rdi, [rbp - 2624]
+    lea rsi, [r12 + 32]
+    lea rdx, [r12]
+    call sg_fesub
+    lea rdi, [rbp - 2656]
+    lea rsi, [r13 + 32]
+    lea rdx, [r13]
+    call sg_fesub
+    lea rdi, [rbp - 2368]
+    lea rsi, [rbp - 2624]
+    lea rdx, [rbp - 2656]
+    call sg_femul
+    lea rdi, [rbp - 2624]
+    lea rsi, [r12 + 32]
+    lea rdx, [r12]
+    call sg_feadd
+    lea rdi, [rbp - 2656]
+    lea rsi, [r13 + 32]
+    lea rdx, [r13]
+    call sg_feadd
+    lea rdi, [rbp - 2400]
+    lea rsi, [rbp - 2624]
+    lea rdx, [rbp - 2656]
+    call sg_femul
+    lea rdi, [rbp - 2624]
+    lea rsi, [r12 + 96]
+    lea rdx, [r13 + 96]
+    call sg_femul
+    lea rdi, [rbp - 2656]
+    lea rsi, [rbp - 2624]
+    lea rdx, [rbp - 2688]
+    call sg_femul
+    lea rdi, [rbp - 2432]
+    lea rsi, [rbp - 2656]
+    lea rdx, [rbp - 2656]
+    call sg_feadd
+    lea rdi, [rbp - 2624]
+    lea rsi, [r12 + 64]
+    lea rdx, [r13 + 64]
+    call sg_femul
+    lea rdi, [rbp - 2464]
+    lea rsi, [rbp - 2624]
+    lea rdx, [rbp - 2624]
+    call sg_feadd
+    lea rdi, [rbp - 2496]
+    lea rsi, [rbp - 2400]
+    lea rdx, [rbp - 2368]
+    call sg_fesub
+    lea rdi, [rbp - 2528]
+    lea rsi, [rbp - 2464]
+    lea rdx, [rbp - 2432]
+    call sg_fesub
+    lea rdi, [rbp - 2560]
+    lea rsi, [rbp - 2464]
+    lea rdx, [rbp - 2432]
+    call sg_feadd
+    lea rdi, [rbp - 2592]
+    lea rsi, [rbp - 2400]
+    lea rdx, [rbp - 2368]
+    call sg_feadd
+    lea rdi, [r14]
+    lea rsi, [rbp - 2496]
+    lea rdx, [rbp - 2528]
+    call sg_femul
+    lea rdi, [r14 + 32]
+    lea rsi, [rbp - 2560]
+    lea rdx, [rbp - 2592]
+    call sg_femul
+    lea rdi, [r14 + 96]
+    lea rsi, [rbp - 2496]
+    lea rdx, [rbp - 2592]
+    call sg_femul
+    lea rdi, [r14 + 64]
+    lea rsi, [rbp - 2528]
+    lea rdx, [rbp - 2560]
+    call sg_femul
+    pop r14
+    pop r13
+    pop r12
+    ret
+sg_ptdouble:
+    push r12
+    push r14
+    mov r12, rsi
+    mov r14, rdi
+    lea rdi, [rbp - 2368]
+    lea rsi, [r12]
+    call sg_fesqr
+    lea rdi, [rbp - 2400]
+    lea rsi, [r12 + 32]
+    call sg_fesqr
+    lea rdi, [rbp - 2624]
+    lea rsi, [r12 + 64]
+    call sg_fesqr
+    lea rdi, [rbp - 2432]
+    lea rsi, [rbp - 2624]
+    lea rdx, [rbp - 2624]
+    call sg_feadd
+    lea rdi, [rbp - 2464]
+    lea rsi, [rbp - 2752]
+    lea rdx, [rbp - 2368]
+    call sg_fesub
+    lea rdi, [rbp - 2624]
+    lea rsi, [r12]
+    lea rdx, [r12 + 32]
+    call sg_feadd
+    lea rdi, [rbp - 2656]
+    lea rsi, [rbp - 2624]
+    call sg_fesqr
+    lea rdi, [rbp - 2624]
+    lea rsi, [rbp - 2368]
+    lea rdx, [rbp - 2400]
+    call sg_feadd
+    lea rdi, [rbp - 2496]
+    lea rsi, [rbp - 2656]
+    lea rdx, [rbp - 2624]
+    call sg_fesub
+    lea rdi, [rbp - 2560]
+    lea rsi, [rbp - 2464]
+    lea rdx, [rbp - 2400]
+    call sg_feadd
+    lea rdi, [rbp - 2528]
+    lea rsi, [rbp - 2560]
+    lea rdx, [rbp - 2432]
+    call sg_fesub
+    lea rdi, [rbp - 2592]
+    lea rsi, [rbp - 2464]
+    lea rdx, [rbp - 2400]
+    call sg_fesub
+    lea rdi, [r14]
+    lea rsi, [rbp - 2496]
+    lea rdx, [rbp - 2528]
+    call sg_femul
+    lea rdi, [r14 + 32]
+    lea rsi, [rbp - 2560]
+    lea rdx, [rbp - 2592]
+    call sg_femul
+    lea rdi, [r14 + 96]
+    lea rsi, [rbp - 2496]
+    lea rdx, [rbp - 2592]
+    call sg_femul
+    lea rdi, [r14 + 64]
+    lea rsi, [rbp - 2528]
+    lea rdx, [rbp - 2560]
+    call sg_femul
+    pop r14
+    pop r12
+    ret
+sg_scalarmult:
+    push r12
+    push r13
+    push r14
+    push r15
+    mov r12, rdi
+    mov r13, rsi
+    mov r14, rdx
+    lea rdi, [rbp - 2048]
+    call sg_fezero
+    lea rdi, [rbp - 2016]
+    call sg_fezero
+    mov qword ptr [rbp - 2016], 1
+    lea rdi, [rbp - 1984]
+    call sg_fezero
+    mov qword ptr [rbp - 1984], 1
+    lea rdi, [rbp - 1952]
+    call sg_fezero
+    mov r15d, 255
+sg_smloop:
+    lea rdi, [rbp - 2048]
+    lea rsi, [rbp - 2048]
+    call sg_ptdouble
+    mov eax, r15d
+    shr eax, 3
+    movzx eax, byte ptr [r14 + rax]
+    mov ecx, r15d
+    and ecx, 7
+    shr eax, cl
+    and eax, 1
+    jz sg_smskip
+    lea rdi, [rbp - 2048]
+    lea rsi, [rbp - 2048]
+    mov rdx, r13
+    call sg_ptadd
+sg_smskip:
+    sub r15d, 1
+    cmp r15d, -1
+    jne sg_smloop
+    lea rsi, [rbp - 2048]
+    mov rdi, r12
+    call sg_fecopy
+    lea rsi, [rbp - 2016]
+    lea rdi, [r12 + 32]
+    call sg_fecopy
+    lea rsi, [rbp - 1984]
+    lea rdi, [r12 + 64]
+    call sg_fecopy
+    lea rsi, [rbp - 1952]
+    lea rdi, [r12 + 96]
+    call sg_fecopy
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    ret
+sg_decompress:
+    push r12
+    push r13
+    push r14
+    mov r12, rdi
+    mov r13, rsi
+    movzx eax, byte ptr [r13 + 31]
+    shr eax, 7
+    mov r14d, eax
+    lea rdi, [r12 + 32]
+    mov rsi, r13
+    call sg_fecopy
+    mov rcx, 0x7fffffffffffffff
+    and qword ptr [r12 + 56], rcx
+    lea rdi, [rbp - 2304]
+    lea rsi, [r12 + 32]
+    call sg_fecopy
+    mov rax, qword ptr [rbp - 2304]
+    mov rcx, -19
+    sub rax, rcx
+    mov rax, qword ptr [rbp - 2296]
+    sbb rax, -1
+    mov rax, qword ptr [rbp - 2288]
+    sbb rax, -1
+    mov rax, qword ptr [rbp - 2280]
+    mov rcx, 0x7fffffffffffffff
+    sbb rax, rcx
+    jnc sg_decfail
+    lea rdi, [rbp - 2144]
+    lea rsi, [r12 + 32]
+    call sg_fesqr
+    lea rdi, [rbp - 2176]
+    lea rsi, [rbp - 2144]
+    lea rdx, [rbp - 2784]
+    call sg_fesub
+    lea rdi, [rbp - 2304]
+    lea rsi, [rbp - 2688]
+    lea rdx, [rbp - 2144]
+    call sg_femul
+    lea rdi, [rbp - 2208]
+    lea rsi, [rbp - 2304]
+    lea rdx, [rbp - 2784]
+    call sg_feadd
+    lea rdi, [rbp - 2336]
+    lea rsi, [rbp - 2208]
+    mov rdx, offset sg_pm2
+    call sg_fepow
+    lea rdi, [rbp - 2240]
+    lea rsi, [rbp - 2176]
+    lea rdx, [rbp - 2336]
+    call sg_femul
+    lea rdi, [rbp - 2272]
+    lea rsi, [rbp - 2240]
+    mov rdx, offset sg_sqe
+    call sg_fepow
+    lea rdi, [rbp - 2304]
+    lea rsi, [rbp - 2272]
+    call sg_fesqr
+    lea rsi, [rbp - 2304]
+    lea rdx, [rbp - 2240]
+    call sg_feq
+    test rax, rax
+    jnz sg_decroot
+    lea rdi, [rbp - 2272]
+    lea rsi, [rbp - 2272]
+    lea rdx, [rbp - 2720]
+    call sg_femul
+    lea rdi, [rbp - 2304]
+    lea rsi, [rbp - 2272]
+    call sg_fesqr
+    lea rsi, [rbp - 2304]
+    lea rdx, [rbp - 2240]
+    call sg_feq
+    test rax, rax
+    jz sg_decfail
+sg_decroot:
+    mov rax, qword ptr [rbp - 2272]
+    or rax, qword ptr [rbp - 2264]
+    or rax, qword ptr [rbp - 2256]
+    or rax, qword ptr [rbp - 2248]
+    jnz sg_decnotzero
+    cmp r14d, 1
+    je sg_decfail
+sg_decnotzero:
+    mov rax, qword ptr [rbp - 2272]
+    and eax, 1
+    cmp eax, r14d
+    je sg_decfill
+    lea rdi, [rbp - 2272]
+    lea rsi, [rbp - 2752]
+    lea rdx, [rbp - 2272]
+    call sg_fesub
+sg_decfill:
+    lea rdi, [r12]
+    lea rsi, [rbp - 2272]
+    call sg_fecopy
+    lea rdi, [r12 + 64]
+    lea rsi, [rbp - 2784]
+    call sg_fecopy
+    lea rdi, [r12 + 96]
+    lea rsi, [rbp - 2272]
+    lea rdx, [r12 + 32]
+    call sg_femul
+    mov rax, 1
+    pop r14
+    pop r13
+    pop r12
+    ret
+sg_decfail:
+    xor eax, eax
+    pop r14
+    pop r13
+    pop r12
+    ret
+sg_modl:
+    push r12
+    push r13
+    push r14
+    mov r13, rsi
+    mov r14, rdi
+    lea rdi, [rbp - 2816]
+    call sg_fezero
+    mov r12d, 511
+sg_modlloop:
+    xor eax, eax
+    rcl qword ptr [rbp - 2816], 1
+    rcl qword ptr [rbp - 2808], 1
+    rcl qword ptr [rbp - 2800], 1
+    rcl qword ptr [rbp - 2792], 1
+    mov eax, r12d
+    shr eax, 3
+    movzx eax, byte ptr [r13 + rax]
+    mov ecx, r12d
+    and ecx, 7
+    shr eax, cl
+    and eax, 1
+    add qword ptr [rbp - 2816], rax
+    lea rdi, [rbp - 2848]
+    lea rsi, [rbp - 2816]
+    call sg_fecopy
+    mov rax, qword ptr [rbp - 2848]
+    mov rdx, offset sg_lbytes
+    sub rax, qword ptr [rdx]
+    mov qword ptr [rbp - 2848], rax
+    mov rax, qword ptr [rbp - 2840]
+    sbb rax, qword ptr [rdx + 8]
+    mov qword ptr [rbp - 2840], rax
+    mov rax, qword ptr [rbp - 2832]
+    sbb rax, qword ptr [rdx + 16]
+    mov qword ptr [rbp - 2832], rax
+    mov rax, qword ptr [rbp - 2824]
+    sbb rax, qword ptr [rdx + 24]
+    mov qword ptr [rbp - 2824], rax
+    jc sg_modlskip
+    lea rdi, [rbp - 2816]
+    lea rsi, [rbp - 2848]
+    call sg_fecopy
+sg_modlskip:
+    sub r12d, 1
+    cmp r12d, -1
+    jne sg_modlloop
+    lea rsi, [rbp - 2816]
+    mov rdi, r14
+    call sg_fecopy
+    pop r14
+    pop r13
+    pop r12
+    ret
+sg_sha512:
+    push r12
+    push r13
+    push r14
+    push r15
+    xor ecx, ecx
+sg_hinit:
+    cmp rcx, 64
+    jae sg_hinitdone
+    mov rax, offset sg_h0
+    mov rax, qword ptr [rax + rcx]
+    mov qword ptr [rbp - 512 + rcx], rax
+    add rcx, 8
+    jmp sg_hinit
+sg_hinitdone:
+    mov qword ptr [rbp - 3000], 0
+sg_block:
+    mov rax, qword ptr [rbp - 3000]
+    cmp rax, qword ptr [rbp - 56]
+    jae sg_hashout
+    xor r12d, r12d
+sg_w16:
+    cmp r12d, 16
+    jae sg_w16done
+    xor r8d, r8d
+    xor r13d, r13d
+sg_wbyte:
+    cmp r13d, 8
+    jae sg_wbytedone
+    mov rsi, qword ptr [rbp - 3000]
+    mov eax, r12d
+    shl eax, 3
+    add rsi, rax
+    add rsi, r13
+    call sg_fetch
+    shl r8, 8
+    or r8, rax
+    inc r13d
+    jmp sg_wbyte
+sg_wbytedone:
+    lea rax, [rbp - 1152]
+    mov qword ptr [rax + r12 * 8], r8
+    inc r12d
+    jmp sg_w16
+sg_w16done:
+    mov r12d, 16
+sg_w80:
+    cmp r12d, 80
+    jae sg_w80done
+    lea rax, [rbp - 1152]
+    mov r8, qword ptr [rax + r12 * 8 - 120]
+    mov rcx, r8
+    ror rcx, 1
+    mov rdx, r8
+    ror rdx, 8
+    xor rcx, rdx
+    mov rdx, r8
+    shr rdx, 7
+    xor rcx, rdx
+    mov r9, qword ptr [rax + r12 * 8 - 16]
+    mov rdx, r9
+    ror rdx, 19
+    mov rsi, r9
+    ror rsi, 61
+    xor rdx, rsi
+    mov rsi, r9
+    shr rsi, 6
+    xor rdx, rsi
+    mov r8, qword ptr [rax + r12 * 8 - 128]
+    add r8, rcx
+    add r8, qword ptr [rax + r12 * 8 - 56]
+    add r8, rdx
+    mov qword ptr [rax + r12 * 8], r8
+    inc r12d
+    jmp sg_w80
+sg_w80done:
+    mov r8, qword ptr [rbp - 512]
+    mov r9, qword ptr [rbp - 504]
+    mov r10, qword ptr [rbp - 496]
+    mov r11, qword ptr [rbp - 488]
+    mov r12, qword ptr [rbp - 480]
+    mov r13, qword ptr [rbp - 472]
+    mov r14, qword ptr [rbp - 464]
+    mov r15, qword ptr [rbp - 456]
+    xor ecx, ecx
+sg_round:
+    cmp rcx, 80
+    jae sg_rounddone
+    mov rax, r12
+    ror rax, 14
+    mov rdx, r12
+    ror rdx, 18
+    xor rax, rdx
+    mov rdx, r12
+    ror rdx, 41
+    xor rax, rdx
+    mov rdx, r12
+    and rdx, r13
+    mov rsi, r12
+    not rsi
+    and rsi, r14
+    xor rdx, rsi
+    mov rsi, r15
+    add rsi, rax
+    add rsi, rdx
+    mov rax, offset sg_k512
+    add rsi, qword ptr [rax + rcx * 8]
+    lea rax, [rbp - 1152]
+    add rsi, qword ptr [rax + rcx * 8]
+    mov rax, r8
+    ror rax, 28
+    mov rdx, r8
+    ror rdx, 34
+    xor rax, rdx
+    mov rdx, r8
+    ror rdx, 39
+    xor rax, rdx
+    mov rdx, r8
+    and rdx, r9
+    mov rdi, r8
+    and rdi, r10
+    xor rdx, rdi
+    mov rdi, r9
+    and rdi, r10
+    xor rdx, rdi
+    add rax, rdx
+    mov r15, r14
+    mov r14, r13
+    mov r13, r12
+    mov r12, r11
+    add r12, rsi
+    mov r11, r10
+    mov r10, r9
+    mov r9, r8
+    add rsi, rax
+    mov r8, rsi
+    inc rcx
+    jmp sg_round
+sg_rounddone:
+    add qword ptr [rbp - 512], r8
+    add qword ptr [rbp - 504], r9
+    add qword ptr [rbp - 496], r10
+    add qword ptr [rbp - 488], r11
+    add qword ptr [rbp - 480], r12
+    add qword ptr [rbp - 472], r13
+    add qword ptr [rbp - 464], r14
+    add qword ptr [rbp - 456], r15
+    add qword ptr [rbp - 3000], 128
+    jmp sg_block
+sg_hashout:
+    xor r12d, r12d
+sg_hashword:
+    cmp r12d, 8
+    jae sg_hashdone
+    lea rax, [rbp - 512]
+    mov r8, qword ptr [rax + r12 * 8]
+    xor r13d, r13d
+sg_hashbyte:
+    cmp r13d, 8
+    jae sg_hashbytedone
+    mov rax, r8
+    mov ecx, 7
+    sub ecx, r13d
+    shl ecx, 3
+    shr rax, cl
+    lea rcx, [rbp - 192]
+    mov edx, r12d
+    shl edx, 3
+    add rdx, r13
+    mov byte ptr [rcx + rdx], al
+    inc r13d
+    jmp sg_hashbyte
+sg_hashbytedone:
+    inc r12d
+    jmp sg_hashword
+sg_hashdone:
+    pop r15
+    pop r14
+    pop r13
+    pop r12
+    ret
+sg_fetch:
+    cmp rsi, qword ptr [rbp - 48]
+    jb sg_fetchraw
+    je sg_fetch80
+    mov rax, qword ptr [rbp - 56]
+    sub rax, 16
+    cmp rsi, rax
+    jb sg_fetchzero
+    sub rsi, rax
+    cmp rsi, 8
+    jb sg_fetchzero
+    mov rdx, rsi
+    mov rax, qword ptr [rbp - 48]
+    shl rax, 3
+    mov ecx, 15
+    sub ecx, edx
+    shl ecx, 3
+    shr rax, cl
+    and rax, 255
+    ret
+sg_fetchraw:
+    cmp rsi, 32
+    jb sg_fetchsig
+    cmp rsi, 64
+    jb sg_fetchpub
+    mov rcx, rsi
+    sub rcx, 64
+    cmp rcx, qword ptr [rbp - 32]
+    jb sg_fetchmaker
+    mov rax, rcx
+    sub rax, qword ptr [rbp - 32]
+    add rax, qword ptr [rbp - 8]
+    movzx rax, byte ptr [rbx + rax]
+    ret
+sg_fetchsig:
+    lea rax, [rbp - 128]
+    movzx rax, byte ptr [rax + rsi]
+    ret
+sg_fetchpub:
+    lea rcx, [rsi - 32]
+    mov rax, offset sg_pub
+    movzx rax, byte ptr [rax + rcx]
+    ret
+sg_fetchmaker:
+    mov rax, qword ptr [rbp - 24]
+    add rax, rcx
+    movzx rax, byte ptr [rbx + rax]
+    ret
+sg_fetch80:
+    mov eax, 128
+    ret
+sg_fetchzero:
+    xor eax, eax
+    ret
+sg_pub:
+    .byte 60, 199, 52, 135, 232, 131, 54, 78
+    .byte 102, 212, 95, 106, 157, 1, 74, 60
+    .byte 180, 156, 31, 42, 175, 238, 91, 139
+    .byte 30, 44, 69, 135, 17, 62, 102, 117
+sg_d:
+    .byte 163, 120, 89, 19, 202, 77, 235, 117
+    .byte 171, 216, 65, 65, 77, 10, 112, 0
+    .byte 152, 232, 121, 119, 121, 64, 199, 140
+    .byte 115, 254, 111, 43, 238, 108, 3, 82
+sg_iconst:
+    .byte 176, 160, 14, 74, 39, 27, 238, 196
+    .byte 120, 228, 47, 173, 6, 24, 67, 47
+    .byte 167, 215, 251, 61, 153, 0, 77, 43
+    .byte 11, 223, 193, 79, 128, 36, 131, 43
+sg_bx:
+    .byte 26, 213, 37, 143, 96, 45, 86, 201
+    .byte 178, 167, 37, 149, 96, 199, 44, 105
+    .byte 92, 220, 214, 253, 49, 226, 164, 192
+    .byte 254, 83, 110, 205, 211, 54, 105, 33
+sg_by:
+    .byte 88, 102, 102, 102, 102, 102, 102, 102
+    .byte 102, 102, 102, 102, 102, 102, 102, 102
+    .byte 102, 102, 102, 102, 102, 102, 102, 102
+    .byte 102, 102, 102, 102, 102, 102, 102, 102
+sg_lbytes:
+    .byte 237, 211, 245, 92, 26, 99, 18, 88
+    .byte 214, 156, 247, 162, 222, 249, 222, 20
+    .byte 0, 0, 0, 0, 0, 0, 0, 0
+    .byte 0, 0, 0, 0, 0, 0, 0, 16
+sg_pm2:
+    .byte 235, 255, 255, 255, 255, 255, 255, 255
+    .byte 255, 255, 255, 255, 255, 255, 255, 255
+    .byte 255, 255, 255, 255, 255, 255, 255, 255
+    .byte 255, 255, 255, 255, 255, 255, 255, 127
+sg_sqe:
+    .byte 254, 255, 255, 255, 255, 255, 255, 255
+    .byte 255, 255, 255, 255, 255, 255, 255, 255
+    .byte 255, 255, 255, 255, 255, 255, 255, 255
+    .byte 255, 255, 255, 255, 255, 255, 255, 15
+sg_h0:
+    .quad 0x6a09e667f3bcc908, 0xbb67ae8584caa73b, 0x3c6ef372fe94f82b, 0xa54ff53a5f1d36f1
+    .quad 0x510e527fade682d1, 0x9b05688c2b3e6c1f, 0x1f83d9abfb41bd6b, 0x5be0cd19137e2179
+sg_k512:
+    .quad 0x428a2f98d728ae22, 0x7137449123ef65cd, 0xb5c0fbcfec4d3b2f, 0xe9b5dba58189dbbc
+    .quad 0x3956c25bf348b538, 0x59f111f1b605d019, 0x923f82a4af194f9b, 0xab1c5ed5da6d8118
+    .quad 0xd807aa98a3030242, 0x12835b0145706fbe, 0x243185be4ee4b28c, 0x550c7dc3d5ffb4e2
+    .quad 0x72be5d74f27b896f, 0x80deb1fe3b1696b1, 0x9bdc06a725c71235, 0xc19bf174cf692694
+    .quad 0xe49b69c19ef14ad2, 0xefbe4786384f25e3, 0xfc19dc68b8cd5b5, 0x240ca1cc77ac9c65
+    .quad 0x2de92c6f592b0275, 0x4a7484aa6ea6e483, 0x5cb0a9dcbd41fbd4, 0x76f988da831153b5
+    .quad 0x983e5152ee66dfab, 0xa831c66d2db43210, 0xb00327c898fb213f, 0xbf597fc7beef0ee4
+    .quad 0xc6e00bf33da88fc2, 0xd5a79147930aa725, 0x6ca6351e003826f, 0x142929670a0e6e70
+    .quad 0x27b70a8546d22ffc, 0x2e1b21385c26c926, 0x4d2c6dfc5ac42aed, 0x53380d139d95b3df
+    .quad 0x650a73548baf63de, 0x766a0abb3c77b2a8, 0x81c2c92e47edaee6, 0x92722c851482353b
+    .quad 0xa2bfe8a14cf10364, 0xa81a664bbc423001, 0xc24b8b70d0f89791, 0xc76c51a30654be30
+    .quad 0xd192e819d6ef5218, 0xd69906245565a910, 0xf40e35855771202a, 0x106aa07032bbd1b8
+    .quad 0x19a4c116b8d2d0c8, 0x1e376c085141ab53, 0x2748774cdf8eeb99, 0x34b0bcb5e19b48a8
+    .quad 0x391c0cb3c5c95a63, 0x4ed8aa4ae3418acb, 0x5b9cca4f7763e373, 0x682e6ff3d6b2b8a3
+    .quad 0x748f82ee5defb2fc, 0x78a5636f43172f60, 0x84c87814a1f0ab72, 0x8cc702081a6439ec
+    .quad 0x90befffa23631e28, 0xa4506cebde82bde9, 0xbef9a3f7b2c67915, 0xc67178f2e372532b
+    .quad 0xca273eceea26619c, 0xd186b8c721c0c207, 0xeada7dd6cde0eb1e, 0xf57d4f7fee6ed178
+    .quad 0x6f067aa72176fba, 0xa637dc5a2c898a6, 0x113f9804bef90dae, 0x1b710b35131c471b
+    .quad 0x28db77f523047d84, 0x32caab7b40c72493, 0x3c9ebe0a15c9bebc, 0x431d67c49c100d4c
+    .quad 0x4cc5d4becb3e42b6, 0x597f299cfc657e2a, 0x5fcb6fab3ad6faec, 0x6c44198c4a475817
+sg_end:
+    }
+}
+
 // Lays the feather's program at the doorstep: the region
 // is wiped clean first (a feather's scratch memory must
 // start at zero, as a booted program's does), then the
@@ -1123,14 +2314,17 @@ make placefeather(img: bytes, start: number, count: number, paintbase: number) {
 // its maker and seal lines, well-formed, or the feather
 // is refused as not whole), the program bytes are
 // reckoned against the card's checksum FIRST, and only
-// then is the maker's seal reckoned; only a feather
-// whole in both reckonings is laid at the doorstep and
-// called. Gives back a number saying how it went: 1 —
+// then is the maker's seal reckoned, and after the seal
+// the maker's signature (Stone 75); only a feather
+// whole in all three reckonings is laid at the doorstep
+// and called. Gives back a number saying how it went: 1 —
 // there is no feather on this disc; 2 — the feather on
 // this disc is not whole, and was refused; 3 — the
 // feather visited and went home again; 4 — the
 // feather's maker's seal does not match, and it was
-// refused (Stone 66).
+// refused (Stone 66); 5 — the feather's maker's
+// signature does not reckon true, and it was refused
+// (Stone 75).
 make runfeather(img, got, paintbase, gift) {
     if feathermark(img, got) == false {
         give 1
@@ -1154,6 +2348,9 @@ make runfeather(img, got, paintbase, gift) {
     }
     if sealok(img, start, want, cardparse(img, got, 5) * 4096 + cardparse(img, got, 6), cardparse(img, got, 4)) == 0 {
         give 4
+    }
+    if sigok(img, start, want, cardparse(img, got, 5) * 4096 + cardparse(img, got, 6), cardparse(img, got, 7)) == 0 {
+        give 5
     }
     placefeather(img, start, want, paintbase)
     let back = callguest(2097152, gift)

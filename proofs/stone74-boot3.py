@@ -1,25 +1,20 @@
 # Boot 3 of Stone 74's proof: THE SWAPPED SIGNATURE —
-# the stone's limit, proved as plainly as its
-# strength. A variant of the shipped welcome feather
-# whose signature line carries the PAINT feather's
-# signature (the making is in prove-stone74.sh): a
-# true signature by the maker's own hand, of exactly
-# the signature's shape — but made over the paint
-# feather's bytes, not this one's. The signature
-# does not belong to this feather, and anyone
-# reckoning it against the public key finds it
-# false for these bytes (the proof's gate reckons
-# exactly that, on the ground).
-#
-# The door does not reckon signatures yet — that
-# reckoning is the next stone on this road — so
-# this feather is let in on its seal, which reckons
-# true, and its visit stands. This boot asserts
-# exactly that, so the limit stands proved and
-# named, not hidden: until the verification stone
-# lands, a signature in a card is the maker's true
-# signature for a reader to reckon, and the seal
-# remains the door's guard.
+# re-aimed by Stone 75. As this proof first stood,
+# this boot asserted Stone 74's named limit in
+# pixels: a welcome feather carrying the paint
+# feather's signature was let in on its seal, which
+# reckons true, because Stone 74's door did not
+# reckon signatures yet. Stone 75 is the stone that
+# closed that limit: the door now reckons the
+# signature itself, after the checksum and the
+# seal. The same swapped feather is therefore
+# REFUSED here — no visit stands, the refusal
+# speaks the signature's own plain words, and the
+# Shield shows one turned away. The old
+# expectation is superseded, and this scenario
+# records the supersession rather than hiding it:
+# what boot 3 proved as a limit in Stone 74's day
+# it now proves as a refusal in Stone 75's.
 #
 # A wedged SeaBIOS boot leaves by exit 2, as in
 # boot 1.
@@ -32,6 +27,7 @@ WHITE = (255, 255, 255)
 BLACK = (0, 0, 0)
 GREEN = (0, 170, 0)
 GRAY = (170, 170, 170)
+PURPLE = (170, 0, 170)
 
 _vals = {}
 for _m in re.finditer(r"block\[(\d+)\] = (\d+)",
@@ -72,6 +68,15 @@ def decode(d, prow, pcol, text, ink):
     return "".join(out)
 
 
+def cell_center(row, col):
+    return (col * 16 + 8, row * 16 + 8)
+
+
+def cell_pixel(d, row, col):
+    x, y = cell_center(row, col)
+    return pixel(d, x, y)
+
+
 def desktop():
     d = waitdump(lambda d: d is not None and d[0] == 1024
                  and count(d, BLUE) > 5000, 40)
@@ -83,7 +88,25 @@ def desktop():
     return d
 
 
-GX, GY = 5, 26
+def terminal_line(needle):
+    """Cycle the windows with Tab until the terminal
+    stands forward, then scan its answer rows for the
+    needle's first line (Stone 64's way)."""
+    for _ in range(8):
+        sendkey("tab")
+        time.sleep(0.6)
+        d = dump()
+        if d is None:
+            continue
+        if decode(d, 32, 6, "Terminal", WHITE) != "Terminal":
+            continue
+        for row in range(33, 44):
+            got = decode(d, row, 7, needle, GRAY)
+            if got == needle:
+                return got
+    return None
+
+
 SX, SY = 5, 28
 
 d = desktop()
@@ -91,27 +114,36 @@ expect(d is not None, "the desktop is drawn")
 
 typewrite("feather")
 enter()
-d = waitdump(lambda d: d is not None and count(d, GREEN) > 10000, 25)
-expect(d is not None, "the swapped-signature feather visited: the door does not reckon signatures yet")
+# The feather window comes forward, but no visit
+# stands in it: the door reckoned the swapped
+# feather's checksum and seal true — they are
+# honest there — and, since Stone 75, its maker's
+# signature false for these bytes, and turned it
+# away.
+d = waitdump(lambda d: d is not None
+             and decode(d, 26, 6, "Feather", WHITE) == "Feather"
+             and decode(d, 28, 7, "No feather has visited yet.", GRAY)
+             == "No feather has visited yet.", 25)
+expect(d is not None, "the swapped-signature feather never visited: the window still says so")
 if d:
-    said = decode(d, GY + 4, GX + 3,
-                  "Hello. I am a small program, here as a feather.", WHITE)
-    expect(said == "Hello. I am a small program, here as a feather.",
-           f"the welcome feather's own line reads whole (read: {said!r})")
-sendkey("esc")
-time.sleep(0.8)
+    expect(count(d, GREEN) < 1000,
+           "no feather panel stands in the pixels")
+
+said = terminal_line("The feather's maker's signature does not reckon")
+expect(said == "The feather's maker's signature does not reckon",
+       f"the refusal speaks the signature's own plain words (read: {said!r})")
 
 typewrite("shield")
 enter()
 d = waitdump(lambda d: d is not None
              and decode(d, SY, SX + 1, "Shield", WHITE) == "Shield"
-             and decode(d, SY + 11, SX + 2,
-                        "Feathers let in since this rising: 1", BLACK)
-             == "Feathers let in since this rising: 1", 25)
-expect(d is not None, "the Shield window's reckoning shows the visit let in on its seal")
+             and decode(d, SY + 12, SX + 2, "Feathers turned away: 1", BLACK)
+             == "Feathers turned away: 1", 25)
+expect(d is not None, "the Shield window's reckoning shows the swapped-signature feather turned away")
 if d:
-    said = decode(d, SY + 12, SX + 2, "Feathers turned away: 0", BLACK)
-    expect(said == "Feathers turned away: 0",
-           f"and none turned away (read: {said!r})")
+    said = decode(d, SY + 11, SX + 2,
+                  "Feathers let in since this rising: 0", BLACK)
+    expect(said == "Feathers let in since this rising: 0",
+           f"and none let in (read: {said!r})")
 
 done()
