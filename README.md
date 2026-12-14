@@ -8590,3 +8590,149 @@ no line of the system or the proof.
 Bench state only, as every stone:
 Tyler's witness in UTM is still to
 come.
+
+### Stone 79 — The Browser Door Surveyed
+
+The browser road was decided on
+November 16, 2026: v86 is closed —
+it emulates a 32-bit machine only,
+with no long mode, and this system
+is a 64-bit kernel with no 32-bit
+build to fall back to — and the next
+road is QEMU compiled to
+WebAssembly. This stone surveys that
+road whole, runs the first smoke the
+bench honestly permits, and records
+where the road truly stands. It
+builds no page and changes no line
+of the system. The survey itself,
+with every source fetched and every
+log kept, stands at
+~/workspace/os2-scratch/stone79-survey.md;
+the smoke harnesses and logs stand
+beside it (stone79-smoke-*).
+
+The candidates, examined against
+evidence. Upstream QEMU 10.1 carries
+experimental Wasm support — but
+32-bit guests on the interpreter
+only; the 64-bit and JIT patch
+series were still in review through
+the autumn of 2026, so upstream
+cannot run this guest in a browser
+today. JSLinux and TinyEMU offer
+nothing to build on: no source x86
+software CPU, no BIOS or ISO boot
+path, no embedding terms. Qemu.js
+is 32-bit only and has no block
+devices. CheerpX emulates a Linux
+system-call surface, not a PC, and
+stands on proprietary terms. The
+chosen port is therefore ktock/
+qemu-wasm — Kohei Tokunaga's fork
+of QEMU 8.2 carrying the Wasm TCG
+(JIT) backend — the only candidate
+that runs a 64-bit guest today: a
+real qemu-system-x86_64, the same
+machine, SeaBIOS ROMs, IDE CD-ROM
+and standard VGA the native bench
+boots this system with. Its costs
+stand recorded plainly: experimental
+software on a QEMU 8.2 base; the
+fork's master quiet since September
+2025 while its upstreaming series
+moves; an emulator download of
+about forty megabytes; a Wasm
+memory ceiling of about 2.3 GB in
+the documented build, so the
+bench's 4 GB guest cannot be
+carried over (the demo's guest runs
+at 512M); cross-origin isolation
+required for its threads, which on
+a static host means the
+coi-serviceworker shim; and the
+emulator is GPLv2 QEMU — lawful to
+serve beside a public-domain system,
+with its corresponding source owed
+beside it, and never to be mistaken
+for the system's own terms.
+
+The smoke — further than expected,
+and claimed no further than it
+went. The fork ships no releases,
+but its demo site serves a complete
+build; that prebuilt binary (bench
+smoke only — not a distribution
+channel) was fetched and run under
+this bench's Node, the ROM pack
+unpacked by hand after the packager
+script's silent failure under ESM,
+and the dist ISO then standing on
+the bench was booted with the
+bench's own shape: -M pc, -boot
+order=d, the ISO on the IDE CD
+drive, at the demo's 512M. Observed
+through the emulator's monitor: the
+machine running, and guest memory
+at the VGA text address decoding,
+at thirty, sixty and ninety
+seconds, to "SeaBIOS (version…" —
+SeaBIOS rose under the Wasm
+emulator and painted its banner,
+exactly as on the native bench. And
+the honest edge: at every sample
+the guest still stood inside
+SeaBIOS, paging off, EFER at zero —
+the Cardnull kernel was NOT
+observed within about ninety-five
+seconds. SeaBIOS was visibly
+progressing between samples, so the
+record is "SeaBIOS up and working,
+the boot not completed in the
+window watched" — slow or stuck,
+this smoke cannot tell. The build's
+monitor also has no screendump
+command, which names the road's
+largest unknown in one line: the
+VGA device emulates and the guest
+paints, but no path from those
+pixels to a browser canvas — nor
+from browser keys to the PS/2
+devices — is demonstrated anywhere
+in the port's materials.
+
+The remaining road, as the survey
+lays it: build our own emulator
+binary from the fork (or from
+upstream, if its wasm64 series has
+landed by then), stripped, with the
+display question answered in the
+build's shape and the GPLv2 source
+published beside it; finish the
+boot in the Node harness on a
+longer clock, the kernel's own
+screen — the text face first —
+decoded as the success word; wire
+the display and input, by an
+Emscripten display backend if the
+fork carries one or by the
+frame-grab pattern a third-party
+build of the same fork already
+uses; prove the guest memory floor
+under the ceiling; and only then a
+hosting page, its cross-origin
+isolation proved on Tyler's phone
+before anything else on it is
+believed. Networking through the
+in-browser fetch proxy and a
+writable disk are later stones
+still. The survey's own suggested
+split of that road into stones
+stands in its file; the numbering
+of future sittings is Tyler's and
+the road's, not this stone's.
+
+Bench state only, as every stone:
+no browser has yet shown this
+system's face, and Tyler's witness
+is still to come.
