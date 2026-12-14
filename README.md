@@ -8736,3 +8736,238 @@ Bench state only, as every stone:
 no browser has yet shown this
 system's face, and Tyler's witness
 is still to come.
+
+### Stone 80 — The Feather's Errand
+
+A guest program uses the network
+through the feather door: the face
+feather asks its neighbour a
+question over the wire and brings
+the answer home to its window, in
+plain words.
+
+The honesty of the shape stands
+first, as the door's record has
+always stood: a feather owns no
+wire. The compiler refuses machine
+tools in a guest build, so the
+feather cannot speak on the wire
+itself, and it does not pretend
+to. Exactly as the host already
+couriers typed letters to this
+feather, the host couriers the
+feather's errand over the wire —
+the feather asks and reads; the
+host carries. Every visit of the
+conversation still passes the
+door's whole reckoning — checksum,
+seal, and signature (Stones 66, 74
+and 75) — as every visit does.
+
+The question and the answer are a
+fixed word-pair, as the greeting's
+is (Stone 77): the question is
+exactly "What is your name?" and
+the neighbour's answer is exactly
+"My name is Cardinal."
+
+The trigger is Enter. While the
+face feather's face stands forward,
+letters typed are carried to the
+feather and never reach the typing
+line, so the line stands empty
+there — and Enter on an empty line
+in that standing is claimed by no
+other window: it is the errand
+key, resolved by the host as the
+asking visit, gift 3000. The
+feather's errand visits, and what
+each paints in its window (rows 16
+to 19 of the shared panel):
+
+  gift 3000 — the asking visit: the
+    question pair stands on rows 16
+    and 17 — "My question for the
+    neighbour:" and "'What is your
+    name?'" — and the answer line
+    (row 18) stands at "Asking the
+    neighbour...", with the count
+    line repainted from the keeping.
+  gift 3001 — the answer came back
+    whole: row 18 names it, "The
+    neighbour answered:", and row
+    19 carries the answer's own
+    words, "'My name is Cardinal.'"
+  gift 3002 — the watch ended
+    empty: row 18 says "No neighbour
+    answered.", and the count line
+    is repainted from the keeping.
+  gift 3003 — no network card
+    stands in the machine: rows 18
+    and 19 say so, "No network card
+    stands in this machine," and
+    "so the question could not be
+    asked."
+
+When the gift-3000 visit stands
+(the door's 3), the host runs the
+errand on the wire at once, then
+carries ONE more visit — 3001,
+3002 or 3003 — and only the host's
+wire truth decides which: the
+feather paints the answer words
+only on the 3001 visit, exactly as
+it paints a letter only when the
+host carries it. Its count of
+letters answered is untouched by
+errand visits; the keeping gains
+one cell for them (row 0, column
+2: asked, answered, no answer, no
+card), and the count and the last
+letter stand where they were.
+
+The errand itself stands in
+`src/netcard.nifla`, beside the
+greeting's hand — one exchange
+hand now walked from three ends.
+It broadcasts the question
+carriage in the greeting's own
+wire shape: the broadcast card
+address, our number to the road's
+broadcast number, the number
+heading's reckoning honestly
+computed, doors 4000 to 4000, and
+the question's eighteen bytes.
+Then it watches the carriage's own
+bound, three hundred heartbeats,
+for the answer, known by its
+marks: door 4000, the sender's
+card address not our own, and the
+words exactly the answer's twenty
+bytes. Its standing stands at the
+desk's field 96.
+
+On the neighbour's side, 'attend'
+grew its second kind at the very
+place Stone 77 named for it — THE
+PAYLOAD KINDS' PLACE in the attend
+poll: the watch now also matches a
+carriage whose words are exactly
+the question, under the greeting's
+same other marks (the broadcast
+call or our own address as its
+destination, the number kind, the
+carriage kind, door 4000, the
+sender not ourselves), and answers
+it at once with the answer's
+words, addressed to the asker's
+card address and number read from
+the frame — the same keeping
+(fields 84, 88 and bytes 92 to 95)
+the greeting uses. The kind heard
+is marked at field 100 (1 the
+greeting, 2 the question), beside
+the attending's standing at field
+80, and the tellings follow the
+kind: "A neighbour asked this
+machine: 'What is your name?'"
+and "This machine answered: 'My
+name is Cardinal.'" The greeting
+kind's behaviour and tellings are
+unchanged. The carriage-building,
+polling and word-byte hands are
+shared by all of it, as Stone 77's
+mend left them — the question and
+its answer are two more words for
+the one byte hand (which == 2 and
+3), and the answer's twenty bytes
+are carried by the builder's one
+length reckoning.
+
+Stone 70's law stands untouched:
+the errand speaks only at the
+asking — the keeper's Enter,
+through the feather — and the
+attend ear opens only at its
+keeper's word, for its bound. No
+Shield or 'net' wording changed;
+none ceased to be true.
+
+The stage wall, recorded plainly:
+Stone 77 left the staged segment
+thirty-two bytes below 0xA0000,
+and this stone's honest first
+build stood 1,863 bytes over the
+wall — the build refused it, as
+it must. The fitting was done in
+shared hands inside the network
+library, and nowhere else: the
+carriage's words are now read by
+the one byte hand (textbyte, as
+the greeting's words already
+were), and the carriage's and the
+asking's headings are laid in
+whole words, as the greeting's
+builder already laid them — the
+same bytes on the wire, reckoned
+once instead of byte by byte.
+Nothing was weakened and no check
+or telling was cut. The segment
+now ends 1,286 bytes below the
+wall. The Stones 68, 69 and 70
+proofs, whose roads those builders
+serve, were run whole again after
+the change and pass whole.
+
+The proof (`prove-stone80.sh`,
+three boots off the shipped disc
+at the BIOS door, on Stone 77's
+two-machine bench, proofs/
+stone77bench.py unmodified) passes
+whole, twenty-one checks. Boot 1
+(the errand answered): 'attend' on
+B, then 'face' and Enter on A —
+A's feather window shows the
+question pair and the neighbour's
+answer lines, decoded letter by
+letter; B's terminal tells the
+question kind's two tellings; and
+a letter pressed afterwards is
+answered with the count at 1, the
+errand visits never having touched
+it (eleven checks). Boot 2 (no
+neighbour answers): B booted but
+never attending; A's window shows
+"No neighbour answered." and the
+count line standing at none (six
+checks). Boot 3: A alone with
+`-nic none`; the window shows the
+no-card telling over its two lines
+(four checks). A wedged boot on
+either machine (720x400) is no
+verdict: the scenario leaves by
+exit 2 and the pair is relaunched,
+up to five tries, as Stone 77's
+proof does. The companions were
+run whole: prove-stone77 (the
+greeting exchange unchanged),
+prove-stone64 (the face feather's
+letters and count unchanged) and
+prove-stone75 (the door's
+reckonings unchanged) all pass
+whole.
+
+The honest limit is Stone 77's,
+said again: the bench's wire joins
+two instances of the same system
+on one bench wire, and both stand
+at the same wire number, 10.0.2.15
+— they are told apart by their
+card addresses, which the bench
+sets. A feather's errand between
+two machines that share a number
+is what this stone proves.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM is still to
+come.

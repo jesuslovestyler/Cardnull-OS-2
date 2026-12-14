@@ -67,6 +67,17 @@
 //                   reckoning, below: the answer line
 //                   names the letter, and the count of
 //                   letters answered grows by one.
+//   gift 3000–3003 — errand visits (Stone 80): the
+//                   feather asks its neighbour a
+//                   question over the wire — through
+//                   the host, which couriers the
+//                   errand as it couriers letters,
+//                   for this feather owns no wire.
+//                   3000 is the asking, 3001 the
+//                   answer carried home, 3002 the
+//                   empty watch, 3003 no card in the
+//                   machine; the painting for each
+//                   stands at the errand block below.
 //
 // The keeping must live somewhere that stands between
 // visits — a feather's own heap is fresh each call, and
@@ -261,6 +272,7 @@ make paintcount(base: number, count: number) {
 make paintall(base: number) {
     setcell(base, 0, 0, 0, 7)
     setcell(base, 0, 1, 32, 7)
+    setcell(base, 0, 2, 0, 7)
     paintrect(base, 15, 14, 52, 5, 47)
     paintline(base, 16, 16, 47, "I am the face feather.")
     paintline(base, 17, 16, 47, "Press a letter and I will answer.")
@@ -274,7 +286,68 @@ if gift == 1 {
     // The opening visit.
     paintall(base)
 }
+if gift >= 3000 {
+    if gift <= 3003 {
+        // An errand visit (Stone 80, "The Feather's
+        // Errand"): this feather owns no wire — the
+        // compiler refuses it the machine's tools —
+        // so the host couriers its question over the
+        // wire, exactly as the host couriers typed
+        // letters to it, and the visit's gift says
+        // what the wire gave back. The feather paints
+        // only what the gift carries, exactly as it
+        // paints a letter only when the host carries
+        // it. The question pair stands on rows 16
+        // and 17 for every errand visit:
+        //   gift 3000 — the asking visit: the answer
+        //               line (row 18) stands at
+        //               asking, and the count line
+        //               is repainted from the
+        //               keeping, untouched.
+        //   gift 3001 — the answer came back whole:
+        //               row 18 names the answering,
+        //               row 19 carries the answer's
+        //               own words.
+        //   gift 3002 — the watch ended empty:
+        //               row 18 says no neighbour
+        //               answered, and the count line
+        //               is repainted, untouched.
+        //   gift 3003 — no network card stands in
+        //               the machine: rows 18 and 19
+        //               say so, in the system's own
+        //               no-card words.
+        // The keeping gains a third cell for these
+        // visits (row 0, column 2: 1 asked and
+        // awaiting, 2 answered, 3 no answer, 4 no
+        // card); the count in column 0 and the last
+        // letter in column 1 are never touched here.
+        paintrect(base, 16, 14, 52, 4, 47)
+        paintline(base, 16, 16, 47, "My question for the neighbour:")
+        paintline(base, 17, 16, 47, "'What is your name?'")
+        if gift == 3000 {
+            paintline(base, 18, 16, 47, "Asking the neighbour...")
+            paintcount(base, cellletter(base, 0, 0))
+            setcell(base, 0, 2, 1, 7)
+        }
+        if gift == 3001 {
+            paintline(base, 18, 16, 47, "The neighbour answered:")
+            paintline(base, 19, 16, 47, "'My name is Cardinal.'")
+            setcell(base, 0, 2, 2, 7)
+        }
+        if gift == 3002 {
+            paintline(base, 18, 16, 47, "No neighbour answered.")
+            paintcount(base, cellletter(base, 0, 0))
+            setcell(base, 0, 2, 3, 7)
+        }
+        if gift == 3003 {
+            paintline(base, 18, 16, 47, "No network card stands in this machine,")
+            paintline(base, 19, 16, 47, "so the question could not be asked.")
+            setcell(base, 0, 2, 4, 7)
+        }
+    }
+}
 if gift >= 2000 {
+    if gift < 3000 {
     // A key visit: the letter the host carried across
     // the desk, unpacked from the gift. The keeping is
     // read from row 0, the count grows by one, the
@@ -290,5 +363,6 @@ if gift >= 2000 {
     paintcount(base, count)
     setcell(base, 0, 0, count, 7)
     setcell(base, 0, 1, letter, 7)
+    }
 }
 guestgive(64)

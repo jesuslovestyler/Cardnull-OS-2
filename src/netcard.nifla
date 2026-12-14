@@ -128,6 +128,15 @@
 //  92  the greeter's number, as single bytes at
 //      92, 93, 94, 95 (Stone 77, read from the
 //      greeting frame itself)
+//  96  the errand's standing (Stone 80): 0 never
+//      asked, 1 asked and answered, 2 asked and
+//      no neighbour answered
+// 100  the attending's kind (Stone 80): 0 no
+//      neighbour heard yet, 1 the greeting kind
+//      answered, 2 the question kind answered —
+//      the kind-marked standing beside field 80,
+//      which still says only that the watch
+//      answered (1) or ended empty (2)
 //
 // The page scratch itself stands from 512 on (the
 // place field 20 names): the desk wants 65536
@@ -587,14 +596,16 @@ make netsendarp(desk: bytes, t1: number, t2: number, t3: number, t4: number) {
         desk[buf + 6 + i] = netmacbyte(desk, i)
         i = i + 1
     }
-    desk[buf + 12] = 8
-    desk[buf + 13] = 6
-    desk[buf + 14] = 0
-    desk[buf + 15] = 1
-    desk[buf + 16] = 8
-    desk[buf + 17] = 0
-    desk[buf + 18] = 6
-    desk[buf + 19] = 4
+    // The heading's fixed words are laid whole,
+    // as the carriage's are (Stone 80's shared
+    // hands): +12 the asking kind's mark and the
+    // body's first bytes, +16 the addresses'
+    // kind and lengths; the asking word at +20
+    // and our number at +28 are laid as they
+    // stand — +28's word carries our standing
+    // number 10.0.2.15 whole.
+    put32(desk, buf + 12, 16778760)
+    put32(desk, buf + 16, 67502088)
     desk[buf + 20] = 0
     desk[buf + 21] = 1
     i = 0
@@ -602,10 +613,7 @@ make netsendarp(desk: bytes, t1: number, t2: number, t3: number, t4: number) {
         desk[buf + 22 + i] = netmacbyte(desk, i)
         i = i + 1
     }
-    desk[buf + 28] = 10
-    desk[buf + 29] = 0
-    desk[buf + 30] = 2
-    desk[buf + 31] = 15
+    put32(desk, buf + 28, 251789322)
     desk[buf + 38] = t1
     desk[buf + 39] = t2
     desk[buf + 40] = t3
@@ -791,25 +799,7 @@ make netheardcount(desk: bytes) -> number {
 // One byte of the carriage's words, counting from
 // 0: the words are "The first carriage."
 make networdbyte(i: number) -> number {
-    if i == 0 { give 84 }
-    if i == 1 { give 104 }
-    if i == 2 { give 101 }
-    if i == 3 { give 32 }
-    if i == 4 { give 102 }
-    if i == 5 { give 105 }
-    if i == 6 { give 114 }
-    if i == 7 { give 115 }
-    if i == 8 { give 116 }
-    if i == 9 { give 32 }
-    if i == 10 { give 99 }
-    if i == 11 { give 97 }
-    if i == 12 { give 114 }
-    if i == 13 { give 114 }
-    if i == 14 { give 105 }
-    if i == 15 { give 97 }
-    if i == 16 { give 103 }
-    if i == 17 { give 101 }
-    give 46
+    give textbyte("The first carriage.", i)
 }
 
 // The number heading's reckoning: the wire's
@@ -938,39 +928,33 @@ make netcarriage(desk: bytes) -> number {
         desk[buf + 6 + i] = netmacbyte(desk, i)
         i = i + 1
     }
-    desk[buf + 12] = 8
-    desk[buf + 13] = 0
-    desk[buf + 14] = 69
-    desk[buf + 15] = 0
-    desk[buf + 16] = 0
-    desk[buf + 17] = 47
-    desk[buf + 18] = 0
-    desk[buf + 19] = 1
-    desk[buf + 20] = 0
-    desk[buf + 21] = 0
-    desk[buf + 22] = 64
-    desk[buf + 23] = 17
-    desk[buf + 24] = 0
-    desk[buf + 25] = 0
-    desk[buf + 26] = 10
-    desk[buf + 27] = 0
-    desk[buf + 28] = 2
-    desk[buf + 29] = 15
-    desk[buf + 30] = 10
-    desk[buf + 31] = 0
-    desk[buf + 32] = 2
-    desk[buf + 33] = 2
+    // The headings are laid in whole words, each
+    // word holding its four bytes in the wire's
+    // order read backwards (the desk's own order,
+    // as the greeting's builder lays them — Stone
+    // 80's shared hands, taken so the system still
+    // stands below the stage wall): +12 the number
+    // kind's mark and the heading's first bytes,
+    // +16 the whole length and name number, +20
+    // the road's count and the carriage kind, +24
+    // the reckoning's place (zero, reckoned below)
+    // and our number's first bytes, +28 our
+    // number's last bytes and the peer's first,
+    // +32 the peer's last bytes and the sending
+    // door, +36 the echo door, the carriage's
+    // length, and its zero reckoning's first byte
+    // (its second stands at the wiped buffer's
+    // zero, at +40 with +41).
+    put32(desk, buf + 12, 4521992)
+    put32(desk, buf + 16, 16789248)
+    put32(desk, buf + 20, 289406976)
+    put32(desk, buf + 24, 655360)
+    put32(desk, buf + 28, 659202)
+    put32(desk, buf + 32, 2685338114)
+    put32(desk, buf + 36, 452986624)
     let ck = netipcheck(desk, buf + 14)
     desk[buf + 24] = ck / 256
     desk[buf + 25] = ck - (ck / 256) * 256
-    desk[buf + 34] = 15
-    desk[buf + 35] = 160
-    desk[buf + 36] = 0
-    desk[buf + 37] = 7
-    desk[buf + 38] = 0
-    desk[buf + 39] = 27
-    desk[buf + 40] = 0
-    desk[buf + 41] = 0
     i = 0
     while i < 19 {
         let wb = networdbyte(i)
@@ -1049,7 +1033,29 @@ make netpeacebyte(which: number, i: number) -> number {
     if which == 0 {
         give textbyte("Peace be with you.", i)
     }
+    if which == 2 {
+        give textbyte("What is your name?", i)
+    }
+    if which == 3 {
+        give textbyte("My name is Cardinal.", i)
+    }
     give textbyte("And also with you.", i)
+}
+
+// 1 when the words standing at a frame's payload
+// (its bytes 42 on) are exactly the words 'which'
+// names, for 'n' bytes — the one word-matching
+// hand (Stone 80, shared by both watches at THE
+// PAYLOAD KINDS' PLACE below).
+make netmatchwords(desk: bytes, buf: number, which: number, n: number) -> number {
+    let j = 0
+    while j < n {
+        if desk[buf + 42 + j] != netpeacebyte(which, j) {
+            give 0
+        }
+        j = j + 1
+    }
+    give 1
 }
 
 // 1 when the card address standing at a frame's
@@ -1067,16 +1073,16 @@ make netnotours(desk: bytes, buf: number) -> number {
     give 0
 }
 
-// Builds one of this section's two carriages in
+// Builds one of this section's carriages in
 // the sending buffer and hands it to the card by
-// the shared hand: which == 0 builds the greeting
-// (the broadcast call and the road's broadcast
-// number as its destinations, the greeting's
-// words, also laid in the kept copy at the
-// estate's base + 35328), and which == 1 builds
-// the answer (the greeter's card address and
-// number, as kept at fields 84, 88 and the desk's
-// bytes 92 to 95, and the answer's words). Both
+// the shared hand: which names the destination —
+// 0 the broadcast call and the road's broadcast
+// number, 1 the asker as kept at fields 84, 88
+// and the desk's bytes 92 to 95 — and pay names
+// the words (netpeacebyte's reckoning: 0 the
+// greeting, also laid in the kept copy at the
+// estate's base + 35328; 1 the greeting's answer;
+// 2 the question and 3 its answer, Stone 80). Both
 // wear the same headings: our own card address,
 // the number kind's mark, the number heading from
 // our standing number 10.0.2.15 with its reckoning
@@ -1084,7 +1090,7 @@ make netnotours(desk: bytes, buf: number) -> number {
 // both doors at 4000 and its reckoning left at
 // zero, which the number kind permits. The whole
 // packet is sixty bytes.
-make netsendgreet(desk: bytes, which: number) {
+make netsendgreet(desk: bytes, which: number, pay: number) {
     let b = get32(desk, 24)
     let buf = b + 33280
     xzero(desk, buf, 60)
@@ -1147,21 +1153,31 @@ make netsendgreet(desk: bytes, which: number) {
     put32(desk, buf + 20, 289406976)
     put32(desk, buf + 24, 655360)
     put32(desk, buf + 36, 436248591)
+    // Stone 80: the words' length — eighteen for
+    // the greeting, its answer, and the question;
+    // twenty for the question's answer, whose two
+    // length bytes (the number heading's whole
+    // length at +17, the carriage's length at +39)
+    // are set right here, before the reckoning.
+    let plen = 18
+    if pay == 3 {
+        plen = 20
+        desk[buf + 17] = 48
+        desk[buf + 39] = 28
+    }
     let ck = netipcheck(desk, buf + 14)
     desk[buf + 24] = ck / 256
     desk[buf + 25] = ck - (ck / 256) * 256
     let i = 0
-    while i < 18 {
-        if which == 0 {
-            let wb = netpeacebyte(0, i)
-            desk[buf + 42 + i] = wb
+    while i < plen {
+        let wb = netpeacebyte(pay, i)
+        desk[buf + 42 + i] = wb
+        if pay == 0 {
             desk[b + 35328 + i] = wb
-        } else {
-            desk[buf + 42 + i] = netpeacebyte(1, i)
         }
         i = i + 1
     }
-    netlayrow(desk, 60)
+    netlayrow(desk, 42 + plen)
 }
 
 // Looks over the receiving rows for one of this
@@ -1258,28 +1274,47 @@ make netpollgreet(desk: bytes, which: number) -> number {
                                             // THE PAYLOAD
                                             // KINDS' PLACE:
                                             // the words are
-                                            // matched here —
-                                            // the answer's
-                                            // under 'greet',
-                                            // the greeting's
-                                            // under 'attend',
-                                            // where a second
-                                            // kind (a
-                                            // question) will
-                                            // stand beside
-                                            // the greeting.
-                                            let same = 1
-                                            let j = 0
-                                            while j < 18 {
-                                                if desk[buf + 42 + j] != netpeacebyte(1 - which, j) {
-                                                    same = 0
+                                            // matched here, by
+                                            // the one matching
+                                            // hand — the
+                                            // greeting's answer
+                                            // under 'greet'
+                                            // (which == 0), the
+                                            // question's answer
+                                            // under the errand
+                                            // (which == 2), and
+                                            // under 'attend'
+                                            // (which == 1) the
+                                            // greeting first
+                                            // and then, beside
+                                            // it, Stone 80's
+                                            // second kind: the
+                                            // question, whose
+                                            // asker is kept
+                                            // exactly as the
+                                            // greeter's is, and
+                                            // whose kind is
+                                            // marked at field
+                                            // 100.
+                                            let want = 1 - which
+                                            let wlen = 18
+                                            if which == 2 {
+                                                want = 3
+                                                wlen = 20
+                                            }
+                                            let kfound = 1
+                                            let same = netmatchwords(desk, buf, want, wlen)
+                                            if which == 1 {
+                                                if same == 0 {
+                                                    if netmatchwords(desk, buf, 2, 18) == 1 {
+                                                        same = 1
+                                                        kfound = 2
+                                                    }
                                                 }
-                                                j = j + 1
                                             }
                                             if same == 1 {
-                                                if which == 0 {
-                                                    put32(desk, 76, 1)
-                                                } else {
+                                                if which == 1 {
+                                                    put32(desk, 100, kfound)
                                                     put32(desk, 84, desk[buf + 6] + desk[buf + 7] * 256 + desk[buf + 8] * 65536 + desk[buf + 9] * 16777216)
                                                     put32(desk, 88, desk[buf + 10] + desk[buf + 11] * 256)
                                                     desk[92] = desk[buf + 26]
@@ -1290,6 +1325,12 @@ make netpollgreet(desk: bytes, which: number) -> number {
                                                     while c < 18 {
                                                         desk[b + 35328 + c] = desk[buf + 42 + c]
                                                         c = c + 1
+                                                    }
+                                                } else {
+                                                    if which == 0 {
+                                                        put32(desk, 76, 1)
+                                                    } else {
+                                                        put32(desk, 96, 1)
                                                     }
                                                 }
                                                 give 1
@@ -1341,18 +1382,34 @@ make netexchange(desk: bytes, which: number) -> number {
     }
     netrings(desk)
     let bound = 3000
-    if which == 0 {
-        put32(desk, 76, 2)
-        netsendgreet(desk, 0)
-        bound = 300
-    } else {
+    if which == 1 {
         put32(desk, 80, 2)
+    } else {
+        bound = 300
+        if which == 0 {
+            put32(desk, 76, 2)
+            netsendgreet(desk, 0, 0)
+        } else {
+            // Stone 80: the errand — the question
+            // carriage broadcast, the answer watched
+            // for within the carriage's own bound,
+            // its standing at field 96.
+            put32(desk, 96, 2)
+            netsendgreet(desk, 0, 2)
+        }
     }
     let w = 0
     while w < bound {
         if netpollgreet(desk, which) == 1 {
             if which == 1 {
-                netsendgreet(desk, 1)
+                // The answer's words follow the kind
+                // heard (field 100): the greeting's
+                // answer, or the question's.
+                let apay = 1
+                if get32(desk, 100) == 2 {
+                    apay = 3
+                }
+                netsendgreet(desk, 1, apay)
                 put32(desk, 80, 1)
             }
             give 1
@@ -1373,5 +1430,21 @@ make netgreet(desk: bytes) -> number {
 // it: netexchange walked from the attender's end.
 make netattend(desk: bytes) -> number {
     give netexchange(desk, 1)
+}
+
+// The whole errand (Stone 80): netexchange walked
+// from the asker's end — the question broadcast,
+// the answer watched for within the carriage's
+// bound. The host carries this errand for the face
+// feather, which owns no wire of its own.
+make neterrand(desk: bytes) -> number {
+    give netexchange(desk, 2)
+}
+
+// The attending's kind (Stone 80): field 100 —
+// 1 when the watch last answered the greeting
+// kind, 2 when it answered the question kind.
+make netattendkind(desk: bytes) -> number {
+    give get32(desk, 100)
 }
 

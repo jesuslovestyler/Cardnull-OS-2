@@ -6797,7 +6797,11 @@ let calcask = 0
 // across the desk — 1 for the opening visit the word
 // 'face' asks for, or 2000 plus a typed letter's byte
 // for a letter the typing's diversion below carries in
-// while the feather's face stands forward. The one
+// while the feather's face stands forward — and, since
+// Stone 80, 3000 for the errand's asking visit Enter
+// asks for while its face stands forward, and 3001 to
+// 3003 for the one visit the host carries back from the
+// wire when that asking stands. The one
 // receiving below serves every asking, as its sisters'
 // receivings do. 'faceactive' is the face's standing:
 // 1 while the face feather's face is the one standing
@@ -7721,6 +7725,36 @@ while true {
                         }
                     }
                 }
+                // The face feather's Enter (Stone 80):
+                // while the face feather's face stands
+                // forward in the feather window, Enter
+                // on an EMPTY typing line is the
+                // feather's own key, not a command's —
+                // the letters typed while its face
+                // stands forward are carried to it and
+                // never reach the typing line, so the
+                // line stands empty there, and Enter —
+                // which no other window claims in that
+                // standing — is the errand key: it asks
+                // for the asking visit, gift 3000,
+                // through the door below. 'faceused'
+                // marks the line as the feather's, so
+                // no command kind fires for it. The
+                // setup gate's waiting answer is never
+                // the feather's, as with the other
+                // windows' Enters.
+                let faceused = 0
+                if awaiting == 0 {
+                    if klen == 0 {
+                        if pix == 1 {
+                            if pget(pixdesk, 180) == 2 {
+                                if faceactive == 1 {
+                                    faceused = 1
+                                }
+                            }
+                        }
+                    }
+                }
                 let edused = 0
                 if awaiting == 0 {
                     if klen == 0 {
@@ -7907,6 +7941,15 @@ while true {
                     kind = 0
                     pset(pixdesk, 428, bibchapterpage(pget(pixdesk, 440), bibwidth(pixdesk)))
                     paintwindows(pixdesk, cellblock, notesblock)
+                }
+                if faceused == 1 {
+                    // The line was the face feather's own
+                    // (Stone 80): Enter while its face
+                    // stands forward asks for the errand's
+                    // asking visit, gift 3000, through the
+                    // door below; no kind's doing fires.
+                    kind = 0
+                    faceask = 3000
                 }
                 if awaiting == 1 {
                     // The setup gate's answer (Stone 8):
@@ -8171,8 +8214,20 @@ while true {
                     // whole.
                     if netup == 1 {
                         if netattend(netdesk) == 1 {
-                            ansrow = printline(ansrow, "A neighbour greeted this machine: 'Peace be with you.'", pix, pixdesk)
-                            ansrow = printline(ansrow, "This machine answered: 'And also with you.'", pix, pixdesk)
+                            // The tellings follow the kind
+                            // the watch answered (Stone 80):
+                            // the greeting's words, or the
+                            // question's — the attending's
+                            // kind standing in the card
+                            // road's ledger (field 100).
+                            let at1 = "A neighbour greeted this machine: 'Peace be with you.'"
+                            let at2 = "This machine answered: 'And also with you.'"
+                            if netattendkind(netdesk) == 2 {
+                                at1 = "A neighbour asked this machine: 'What is your name?'"
+                                at2 = "This machine answered: 'My name is Cardinal.'"
+                            }
+                            ansrow = printline(ansrow, at1, pix, pixdesk)
+                            ansrow = printline(ansrow, at2, pix, pixdesk)
                         } else {
                             ansrow = printline(ansrow, "No neighbour greeted this machine.", pix, pixdesk)
                         }
@@ -13664,6 +13719,31 @@ while true {
                     } else {
                         layroadwins(pixdesk, 2, 0)
                         paintregion(pixdesk, cellblock, notesblock)
+                    }
+                }
+            }
+        }
+        if fhow == 3 {
+            if fgift == 3000 {
+                // The errand's carrying (Stone 80): the
+                // asking visit stands, so the host runs
+                // the feather's errand on the wire at
+                // once — the feather owns no wire, and
+                // the host is its courier, as it is for
+                // the typed letters — and carries ONE
+                // more visit back, its gift named by the
+                // wire's own truth alone: 3001 when the
+                // answer came back whole, 3002 when the
+                // watch ended empty, 3003 when no
+                // network card stands in this machine.
+                // That visit passes the door's whole
+                // reckoning like every visit, in its own
+                // pass below.
+                faceask = 3003
+                if netup == 1 {
+                    faceask = 3002
+                    if neterrand(netdesk) == 1 {
+                        faceask = 3001
                     }
                 }
             }
