@@ -96,15 +96,17 @@
 #           tucked into the free ground between the
 #           module stages and the system stage — see the
 #           note below)
-#   0x20000 the system file, staged entire (Stone 43:
+#   0x20000 the system file, staged (Stone 43:
 #           brought down the hill from 0x40000 — see the
-#           note below); the span it covers runs as far
-#           as the file itself runs (as the file stands
-#           at Stone 43, 540,576 bytes, ending at
-#           0xA3FA0), and nothing else may stand inside
-#           that span; the segment it carries home ends
-#           at 0x839D7, below the firmware's reserved
-#           ground at 0xA0000, and must never cross it
+#           note below; Stone 81: staged only as far as
+#           the copy loop carries home — see its note
+#           below); the span it covers runs as far as
+#           the file's segments run, reckoned from the
+#           file's own program headers, and nothing else
+#           may stand inside that span; the segment it
+#           carries home ends below the firmware's
+#           reserved ground at 0xA0000, and the staged
+#           span itself must never cross it
 # (The modules' stages stand above the system's WHOLE
 # stage, all 256 KiB of its claim: the system's file is
 # staged entire, and any byte of it may be wanted by the
@@ -248,6 +250,46 @@
 # it should expect to prove it the way this stone
 # proved its own road: by the running kernel standing
 # byte-identical to its file.
+# Stone 81 (December 14, 2026) found the class Stone
+# 43 named, wearing a third dress. The system file
+# grew to 699,112 bytes — its segment still ending
+# at 0x9FAFA in the stage, within the wall, as the
+# build's check measures it — but the file was still
+# staged ENTIRE, so the staged span ran from 0x20000
+# to 0xCAAA8: through the firmware's picture ground
+# at 0xA0000 (whose bytes landing in the text buffer
+# painted the screen with the file's own string
+# table — the spray the census saw) and on into the
+# ground at 0xC0000 where, on the q35 laying, the
+# firmware's picture code stands shadowed in RAM.
+# The staging overwrote that code with the file's
+# tail; when this loader then asked the firmware for
+# a picture, the call walked into the overwritten
+# ground and never returned, and the desktop never
+# rose. On the ordinary laying the same writes are
+# turned away from the shadow, the firmware stands,
+# and the machine rises — which is why the fault
+# wore one machine shape's face and not the other's.
+# The build's check watched the segment's end and
+# the stages, never the staged span's own end
+# against the wall, so the class returned silently
+# again. The healing is in the staging itself: the
+# loader now stages the system's head, reckons the
+# loadable end from the file's own program headers —
+# the same measure the build's check takes — and
+# stages to that end and no further; the file's tail
+# of symbol and string tables, which no one reads,
+# never enters low memory at all. And the build's
+# check now holds the staged span itself, sector-
+# rounded as the staging rounds it, below 0xA0000,
+# so the class stops the build loudly if it ever
+# returns. The room is thin and this note says so
+# plainly: the staged span ends at 0xA0000's very
+# doorstep as the file stands — a segment that grows
+# one more disc sector crosses the wall in the
+# staging, the build will refuse it, and the road
+# Stone 43 foresaw, a bounce through protected mode,
+# is then the only road onward.
 # and on the far side of the step into protected mode:
 #   0x300000 the five modules, laid in a row
 #
@@ -379,11 +421,68 @@ base_known:
     mov si, offset name_kernel
     call find_in_dir
     jc fail_files
-    mov edi, 0x20000
-    call stage_file
-    jc fail_disc
+    mov [sys_lba], eax
     mov eax, [found_len]
     mov [kernel_len], eax
+    # The system is staged only as far as the copy loop
+    # below can carry home (Stone 81): the file's tail
+    # past its segments — its symbol and string tables —
+    # is never read by anyone, and staging it entire
+    # carried the span across the firmware's reserved
+    # ground and, on the q35 laying, across the
+    # firmware's own shadowed picture code, which the
+    # asking below then called into and never returned
+    # from. So: first the head — 8192 bytes hold the
+    # ELF header, its program headers, and the mark's
+    # hunting ground — then the loadable end reckoned
+    # from those headers, then the file staged to that
+    # end and no further.
+    cmp dword ptr [found_len], 8192
+    jbe sys_stage_it          # a file no bigger than
+                              # its head is staged whole
+    mov dword ptr [found_len], 8192
+    mov edi, 0x20000
+    mov eax, [sys_lba]
+    call stage_file
+    jc fail_disc
+    mov dword ptr [sys_tail], 0
+    mov ax, 0x2000
+    mov es, ax
+    mov di, word ptr es:[28]        # e_phoff
+    movzx ecx, word ptr es:[44]     # e_phnum
+    movzx ebx, word ptr es:[42]     # e_phentsize
+sys_ph_loop:
+    test ecx, ecx
+    jz sys_ph_done
+    cmp dword ptr es:[di], 1        # PT_LOAD
+    jne sys_ph_next
+    mov eax, dword ptr es:[di + 4]
+    add eax, dword ptr es:[di + 16]
+    cmp eax, [sys_tail]
+    jbe sys_ph_next
+    mov [sys_tail], eax
+sys_ph_next:
+    add di, bx
+    dec ecx
+    jmp sys_ph_loop
+sys_ph_done:
+    xor ax, ax
+    mov es, ax
+    cmp dword ptr [sys_tail], 0
+    je sys_stage_whole
+    mov eax, [sys_tail]
+    mov [found_len], eax
+    jmp sys_stage_it
+sys_stage_whole:
+    # No segment stood in the headers to reckon by:
+    # fall back to the file's whole length, the old road.
+    mov eax, [kernel_len]
+    mov [found_len], eax
+sys_stage_it:
+    mov edi, 0x20000
+    mov eax, [sys_lba]
+    call stage_file
+    jc fail_disc
 
     mov si, offset name_settings
     call find_in_dir
@@ -1084,6 +1183,10 @@ stage_seg:
 stage_off:
     .word 0
 stage_left:
+    .long 0
+sys_lba:
+    .long 0
+sys_tail:
     .long 0
 kernel_len:
     .long 0

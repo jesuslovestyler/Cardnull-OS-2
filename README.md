@@ -8971,3 +8971,125 @@ is what this stone proves.
 Bench-proved only, as every stone:
 Tyler's witness in UTM is still to
 come.
+
+### Stone 81 — The Stage Stops at the Wall
+
+The whole-house census (the stone
+that follows the two repairs)
+found the desktop failing to rise
+on the q35 machine shape: the
+screen stood at the 720x400 text
+mode, filled with the system
+file's own encoded strings sprayed
+in random colors, while the same
+disc on the ordinary shape rose in
+seconds. This stone is the fault's
+healing, and the fault was the
+stage map's old disease in a third
+dress.
+
+The doorman staged the system file
+entire at 0x20000. The file has
+grown to 699,112 bytes, so the
+staged span ran to 0xCAAA8 —
+through the firmware's picture
+ground at 0xA0000 (the bytes that
+landed in the text buffer are the
+spray the census saw) and on into
+the ground at 0xC0000 where, on the
+q35 laying, the firmware's picture
+code stands shadowed in RAM. The
+staging overwrote that code with
+the file's tail of symbol and
+string tables. When the doorman
+then asked the firmware for a
+picture, the call walked into the
+overwritten ground, struck an
+invalid instruction, and was
+handed back to the same spot by
+the firmware's empty exception
+door, forever. The desktop never
+rose. On the ordinary laying the
+same writes are turned away from
+the shadow, the firmware stands,
+and the machine rises — the fault
+wore one shape's face, which is
+why it hid behind the bench's
+wedge doctrine as long as it did.
+Found at the dump level: the
+doorman's own cells showed every
+file staged and the picture asking
+entered and never returned, and
+the firmware's entry point read as
+zeros where its code had stood.
+
+The segment itself never crossed
+the wall — it ends at 0x9FAFA in
+the stage, as Stone 43's check
+measures it. What crossed was the
+staged span, and no check watched
+the span. Stone 43's note named
+this class and this loader's wall
+plainly; the class returned
+silently because the check
+measured the segment and the
+stages, never the span's own end.
+
+The healing is in the staging. The
+doorman now stages the system's
+head — 8192 bytes, which hold the
+ELF header, its program headers,
+and the multiboot mark's hunting
+ground — reckons the loadable end
+from those headers (the greatest
+segment offset-plus-size, the very
+measure the build's check takes),
+and stages the file to that end
+and no further. The tail past the
+segments, which no reader has ever
+read — the copy loop carries only
+segments home — never enters low
+memory at all. The build's check
+learns the same lesson: it now
+holds the staged span itself,
+sector-rounded as the staging
+rounds it, below 0xA0000, and
+refuses the build if the span
+crosses.
+
+The room that remains is thin, and
+this record says so as plainly as
+Stone 43's did: the staged span
+ends at 0xA0000's very doorstep as
+the file stands. A segment that
+grows one more disc sector crosses
+the wall in the staging, the build
+will refuse it loudly, and the
+road onward is then the one Stone
+43 foresaw — a bounce through
+protected mode, proved by the
+running kernel standing
+byte-identical to its file.
+
+The proof (prove-stone81.sh) boots
+the shipped disc at the BIOS door
+with no input at all on both
+machine shapes. On q35 the
+scenario tells the spray screen
+from a wedged SeaBIOS screen —
+both stand 720 wide, but the spray
+is dense with colored letters and
+a wedge is sparse — and fails on
+the spray, as it failed before
+this stone; both shapes now rise
+and stand through the no-witness
+landmarks. The companion proofs
+were run whole on the healed
+build: prove-nowitness passes all
+five of its boots, the disc and
+the stick at both doors on both
+shapes.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM is still to
+come.

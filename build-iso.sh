@@ -82,31 +82,42 @@ CALC_FILE="${CALC_FILE:-build/calculator.feather}"
 FACE_FILE="${FACE_FILE:-build/face.feather}"
 
 # The stage check (Stone 41): the BIOS doorman stages the
-# system file entire at 0x20000 (Stone 43's laying), the
-# five modules on the low ground below it, and works in
-# protected mode on a stack whose top stands at 0x1F000
-# (boot/cardnull-boot.asm's own map tells the laying).
+# system file at 0x20000 (Stone 43's laying; Stone 81:
+# only as far as the copy loop carries home — the
+# loadable end reckoned from the file's program
+# headers, sector-rounded as the staging rounds it),
+# the five modules on the low ground below it, and
+# works in protected mode on a stack whose top stands
+# at 0x1F000 (boot/cardnull-boot.asm's own map tells
+# the laying).
 # Stone 41's growth
 # carried the staged file's span across the old stages
 # and the old stack silently — the file outgrew the
 # header's claim while the claim went on being believed
 # — and the running machine reset on a pointer press.
 # So the laying is checked here, on every build, by the
-# files' ACTUAL sizes and never any claim: the system
-# span [0x20000, 0x20000 + its size) must meet no
-# module stage and not the stack's top, every module's
-# stage span must meet neither the system span nor
-# another stage, and every module file must fit its
-# stage. Stone 43 added the segment's own wall to the
-# law: the staged segment's end — measured from the
-# file's own program headers, never a claim — must
-# stay below 0xA0000, where the firmware's reserved
-# ground begins; the segment's tail was lost into that
-# ground when its span crossed the line from the old
-# stage at 0x40000, and the stage stands at 0x20000
-# now, with the stack's top tucked at 0x1F000 between
-# the module stages and it. A build that breaks the
-# law stops here and says so.
+# files' ACTUAL sizes and never any claim: the staged
+# system span must meet no module stage and not the
+# stack's top, every module's stage span must meet
+# neither the system span nor another stage, and every
+# module file must fit its stage. Stone 43 added the
+# segment's own wall to the law: the staged segment's
+# end — measured from the file's own program headers,
+# never a claim — must stay below 0xA0000, where the
+# firmware's reserved ground begins; the segment's
+# tail was lost into that ground when its span crossed
+# the line from the old stage at 0x40000, and the stage
+# stands at 0x20000 now, with the stack's top tucked at
+# 0x1F000 between the module stages and it. Stone 81
+# added the staged span's own wall: while the file was
+# still staged entire, the span ran past 0xA0000 and on
+# to 0xCAAA8, overwriting the firmware's shadowed
+# picture code on the q35 laying, and the desktop never
+# rose — the check watched the segment's end but never
+# the span's. The span the doorman actually stages is
+# now the span this check measures, and its end must
+# stand below 0xA0000 as the segment's end must.
+# A build that breaks the law stops here and says so.
 SYS_BASE=131072        # 0x20000
 STACK_TOP=126976       # 0x1F000
 SET_BASE=65536;  SET_SPAN=2048    # 0x10000, 2 KiB
@@ -117,10 +128,9 @@ FAC_BASE=98304;  FAC_SPAN=8192    # 0x18000, 8 KiB (Stone 64: the free
                                   # ground above the calculator's
                                   # stage, below the stack's top)
 SYS_SIZE=$(wc -c < "$KERNEL_FILE")
-SYS_END=$(( SYS_BASE + SYS_SIZE ))
 stage_fail() {
     echo "FAIL: the doorman's stage laying is broken — $1" >&2
-    echo "The system file stands at $SYS_SIZE bytes, staged at 0x20000 (span to $SYS_END)." >&2
+    echo "The system file stands at $SYS_SIZE bytes; the span staged at 0x20000 runs to ${SYS_END:-unknown}." >&2
     echo "Move the stages in boot/cardnull-boot.asm and this check together, as the map there tells." >&2
     exit 1
 }
@@ -147,9 +157,25 @@ while [ "$_i" -lt "$PHNUM" ]; do
     fi
     _i=$(( _i + 1 ))
 done
+# The staged span (Stone 81): the doorman stages the
+# system a disc sector at a time, so the span that
+# actually lands in low memory is the loadable end
+# rounded up to a whole sector. That span — not the
+# file's whole length, whose tail of symbol and
+# string tables is never staged now — is the span the
+# checks below hold against the stages, the stack,
+# and the wall.
+SYS_END=$(( SYS_BASE + (SEG_TAIL + 2047) / 2048 * 2048 ))
 SEG_END=$(( SYS_BASE + SEG_TAIL ))
 if [ "$SEG_END" -gt 655360 ]; then
     stage_fail "the staged segment's end ($SEG_END) crosses 0xA0000, the firmware's reserved ground"
+fi
+# The staged span's own wall (Stone 81): the span's
+# end must also stand below 0xA0000 — past it stand
+# the firmware's picture ground and, on the q35
+# laying, its shadowed picture code.
+if [ "$SYS_END" -gt 655360 ]; then
+    stage_fail "the staged system's span ($SYS_END) crosses 0xA0000, the firmware's reserved ground"
 fi
 # The stack's top must stand outside the system span.
 if [ "$STACK_TOP" -ge "$SYS_BASE" ] && [ "$STACK_TOP" -lt "$SYS_END" ]; then
