@@ -8523,3 +8523,70 @@ neighbours are a later stone's work.
 Bench-proved only, as every stone:
 Tyler's witness in UTM is still to
 come.
+
+### Stone 78 — The Forty-Ninth Proof Run Anew
+
+Stone 73's caveat asked for a healthier
+bench window, and this stone ran
+`prove-stone49.sh` again, exactly as
+Stone 73 mended it, in the fresh window
+of this sitting — after Stones 75, 76
+and 77 had landed and their own proofs
+had passed on the same bench. The
+record of the attempt is this stone,
+and it is an honest one: the caveat
+stands open.
+
+The run, as it happened. The disc was
+built and the keeping disk and the
+blank stick laid, as the proof asks.
+Boot 1 — two notes and a painted
+picture copied to a blank stick, and
+the refusals — wedged at its rising:
+SeaBIOS left the boot in its text
+mode, the frame at the 720 measure,
+before any Cardnull code ran. The
+mend did its work exactly as Stone 73
+proved it would: each wedged attempt
+was named WEDGED, left by exit 2, and
+relaunched — five tries in all, and
+all five wedged. The proof spoke its
+honest FAIL: boot 1 wedged at its
+rising in every try, and went no
+further; the later boots were not
+attempted, the proof stopping at its
+first boot as it is written to.
+
+The wedge's tally on this bench now
+stands: seventeen of seventeen in
+Stone 73's diagnosis, five of five in
+Stone 73's own run, and five of five
+today — twenty-seven of twenty-seven
+recorded attempts of this proof's
+first boot on the CD road with the
+USB devices standing on the xHCI
+controller. In Stone 49's own day the
+same boots passed whole in healthier
+windows, and Stone 73 proved the
+rising itself healthy — the same disc
+with no xHCI devices drew its desktop
+in under eight seconds — so the fault
+remains where Stone 73 laid it: in
+this bench's SeaBIOS, on this road,
+and not in the system. But a passing
+run is a passing run, and this bench
+has not given one: prove-stone49.sh
+has NOT passed tonight either, and
+this record does not say it has.
+
+The remaining road is unchanged and
+still not taken: Stone 51 and 57's —
+to travel the stick image rather than
+the CD — changes what the proof
+travels, and it is Tyler's call. This
+stone took no other road and touched
+no line of the system or the proof.
+
+Bench state only, as every stone:
+Tyler's witness in UTM is still to
+come.
