@@ -61,6 +61,20 @@
 #     system whole, exactly as before — the installing
 #     is an addition, not a replacement.
 #
+# A note on the road (Stone 83, as Stone 49's proof
+# carries it): the installing boots travel the CD
+# road with USB devices on the xHCI controller, and
+# this bench's SeaBIOS stills itself on that road —
+# after its "Booting from DVD/CD..." line, the frame
+# frozen at its 720x400 text measure, before any boot
+# sector runs. A wedged boot is no verdict on the
+# stone: the scenarios name it and leave by exit 2,
+# and the boot road below relaunches it (up to five
+# tries, as Stone 49's does). A wedged attempt ran no
+# Cardnull code at all, so the laid disk and stick
+# stand exactly as laid for the relaunch. Every check
+# stands exactly as written; no check is weakened.
+#
 # Prints PASS or FAIL.
 
 set -u
@@ -182,15 +196,32 @@ boot_cd() {
     elif [ "$4" = "keepstick" ]; then
         STICKARGS="$STICKARGS -device usb-storage,drive=stickd -drive if=none,id=stickd,file=$WORK/keepstick.img,format=raw"
     fi
-    # shellcheck disable=SC2086
-    run_qemu "$2" -drive "file=dist/cardnull-os-2.iso,format=raw,if=ide,index=2,media=cdrom,readonly=on" \
-        $DISKARGS $STICKARGS -boot order=d
-    python3 tools/pixels.py "$1" "$SOCK" "$DUMP"
-    RC=$?
-    [ -n "$QEMU_PID" ] && kill "$QEMU_PID" 2>/dev/null
-    QEMU_PID=""
-    sleep 1
-    return $RC
+    # Stone 83: the relaunch reckoning Stone 49's proof
+    # carries (Stone 58's disease — this bench's SeaBIOS
+    # stills itself on the CD road with the xHCI devices
+    # standing, before any boot sector runs). A wedged
+    # boot is no verdict: the scenario names it and
+    # leaves by exit 2, and the boot is relaunched, up
+    # to five tries. A wedged attempt ran no Cardnull
+    # code at all, so the laid disk and stick stand
+    # exactly as laid for the relaunch. Every check
+    # stands exactly as written.
+    try=0
+    while [ "$try" -lt 5 ]; do
+        try=$((try + 1))
+        # shellcheck disable=SC2086
+        run_qemu "$2" -drive "file=dist/cardnull-os-2.iso,format=raw,if=ide,index=2,media=cdrom,readonly=on" \
+            $DISKARGS $STICKARGS -boot order=d
+        python3 tools/pixels.py "$1" "$SOCK" "$DUMP"
+        RC=$?
+        [ -n "$QEMU_PID" ] && kill "$QEMU_PID" 2>/dev/null
+        QEMU_PID=""
+        sleep 1
+        [ "$RC" -ne 2 ] && return $RC
+        echo "note: boot $2 wedged at its rising (the bench's SeaBIOS wedge); relaunching (try $try of 5)"
+    done
+    echo "FAIL: boot $2 wedged at its rising in every try"
+    return 1
 }
 
 boot_disk_alone() {
@@ -310,10 +341,32 @@ else
 fi
 
 echo "--- boot 8 (the shipped stick ALONE, Stone 17's shape: the stick still boots whole) ---"
-run_qemu 8 -drive "if=none,id=usbstick,file=$WORK/stick.img,format=raw" \
-    -device usb-storage,drive=usbstick -usb -boot order=c
-python3 tools/pixels.py proofs/stone9-boot1.py "$SOCK" "$DUMP" || exit 1
-[ -n "$QEMU_PID" ] && kill "$QEMU_PID" 2>/dev/null
-QEMU_PID=""
+# Stone 83: the same relaunch reckoning as boot_cd —
+# the stick road wedges at the firmware too (the
+# census's boot 8 met the wedge and the scenario's
+# band reckoning crashed on the 720-wide frame before
+# the gate was laid; the band is bounded now and the
+# wedge is named by exit 2). Stone 9's checks in
+# their stick-patience form (proofs/stone82-boot.py),
+# as in prove-stone17.
+try=0
+boot8_rc=2
+while [ "$try" -lt 5 ] && [ "$boot8_rc" -eq 2 ]; do
+    try=$((try + 1))
+    run_qemu 8 -drive "if=none,id=usbstick,file=$WORK/stick.img,format=raw" \
+        -device usb-storage,drive=usbstick -usb -boot order=c
+    python3 tools/pixels.py proofs/stone82-boot.py "$SOCK" "$DUMP"
+    boot8_rc=$?
+    [ -n "$QEMU_PID" ] && kill "$QEMU_PID" 2>/dev/null
+    QEMU_PID=""
+    if [ "$boot8_rc" -eq 2 ] && [ "$try" -lt 5 ]; then
+        echo "note: boot 8 wedged at its rising (try $try) — relaunched"
+    fi
+done
+if [ "$boot8_rc" -eq 2 ]; then
+    echo "FAIL: boot 8 wedged at its rising in every try"
+    exit 1
+fi
+[ "$boot8_rc" -eq 0 ] || exit 1
 
 echo "PASS"

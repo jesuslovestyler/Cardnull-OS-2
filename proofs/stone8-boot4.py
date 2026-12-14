@@ -11,7 +11,12 @@ def region_has(rows_, text):
 
 found = waitfor(lambda r: r[4][10:29] == "Welcome to Cardnull", 25)
 expect(found is not None, "the desktop is up")
-expect(region_has(found, "A hard disk is here."),
+# Stone 83: the offer is waited for on its own, as in
+# boot 1 — the greeting's first frame can stand before
+# the offer is spoken.
+found = waitfor(
+    lambda r: region_has(r, "A hard disk is here."), 25)
+expect(found is not None,
        "the disk is offered in plain words at boot")
 
 typewrite("hello")

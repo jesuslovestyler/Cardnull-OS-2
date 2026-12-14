@@ -5,17 +5,18 @@
 # 64, one sector to a note from sector 65).
 #
 # The word 'files' opens the files window at the place
-# its measures have always reckoned (left cell 5, top
-# row 32 on this face), and its rendered list is DECODED
+# its measures reckon now (left cell 5, top row 29 on
+# this face — row 32 in this proof's first day, row 30
+# until Stone 50, row 29 since), and its rendered list is DECODED
 # letter by letter against the system's own letter
 # shapes (parsed from src/font.nifla, the way
 # prove-featherpaint.sh reads). The pointer is then laid
 # on the window's title bar, the button pressed, and the
 # pointer carried — button held, in small steps, the
 # motion of a hand dragging — up and to the right by
-# five cells across and ten rows up. The button is let
+# five cells across and nine rows up. The button is let
 # go, and the window must now render at the new place
-# (left cell 10, top row 22): its title and its list are
+# (left cell 10, top row 20): its title and its list are
 # decoded THERE, letter by letter. The ground the window
 # stood on must stand plain black desktop again — every
 # pixel of the old place that the new place does not
@@ -144,22 +145,74 @@ if d:
     expect(said == SECOND,
            f"the second note stands listed at the first place (read: {said!r})")
 
-# The pointer's point starts at (506, 378). A move of
-# (-106, +110) lays its point at (400, 488): on the
-# window's title bar (row 30, spanning the window's
-# width), well away from the close mark at its right
-# end. The button goes down there — the drag begins.
-mousemove(-106, 110)
-mousebutton(1)
-# The drag itself: four small steps, the button held
-# throughout, carrying the point by (+80, -160) in all
-# — five cells across, ten rows up.
-for _ in range(4):
-    mousemove(20, -40)
-mousebutton(0)
+# The pointer's point starts at (506, 378), and this
+# proof tracks it from there. The drag is taken the
+# way the house's drags are taken: the press stands on
+# the title bar's TAKING-HOLD row — the window's top
+# row alone, the one row the drag's reckoning in the
+# system reads (cardnull.nifla's press reckoning tries
+# a window's top row, (wt + 1) * cellpx the bound). A
+# press one row lower stands in the window's body and
+# takes nothing. (Stone 83: this proof's press stood
+# at (400, 488) — row 30, the bar's second row when
+# the window's first place was row 30; Stone 50 raised
+# the place to row 29, the press stayed, and the press
+# fell through the bar's reckoning into the feather
+# window's panel reach behind — the panel stands at
+# the feather window's place + 2 rows, 80 pixels tall,
+# which covers (400, 488) — and asked the feather to
+# visit instead of taking the files window. The drag
+# road itself was never at fault: the press was one
+# row low.) The taking is judged by where the window
+# stands after the drop, and taken again from the
+# window's own decoded present place if a packet went
+# astray — three takings in all, the discipline Stones
+# 34 and 46 keep.
+PX, PY = 506, 378
 
-d = waitdump(lambda d: d is not None
-             and decode(d, NY, NX + 1, "Files", WHITE) == "Files", 25)
+
+def pointer_to(x, y):
+    global PX, PY
+    mousemove(x - PX, y - PY)
+    PX, PY = x, y
+
+
+def files_place(d):
+    for row in range(4, 45):
+        for col in range(0, 11):
+            if decode(d, row, col + 1, "Files", WHITE) == "Files":
+                return (col, row)
+    return None
+
+
+def drag_files_to(tx, ty):
+    global PX, PY
+    d0 = dump()
+    place = files_place(d0) if d0 else None
+    if place is None:
+        return None
+    fx, fy = place
+    # The press point: the bar's top row, 320 pixels
+    # into the window — well away from the close mark
+    # at its right end.
+    pointer_to(fx * 16 + 320, fy * 16 + 8)
+    mousebutton(1)
+    # Four small steps, the button held throughout,
+    # carrying the point by the whole way in all.
+    sx, sy = (tx - fx) * 4, (ty - fy) * 4
+    for _ in range(4):
+        mousemove(sx, sy)
+        PX, PY = PX + sx, PY + sy
+    mousebutton(0)
+    return waitdump(lambda d: d is not None
+                    and decode(d, ty, tx + 1, "Files", WHITE) == "Files", 25)
+
+
+d = None
+for _taking in range(3):
+    d = drag_files_to(NX, NY)
+    if d is not None:
+        break
 expect(d is not None, "after the drag the window's title reads at the new place")
 if d:
     said = decode(d, NY + 2, NX + 2, "Notes kept on the disk:", GRAY)
@@ -201,8 +254,20 @@ if d:
 mousemove(700, -64)
 mousebutton(1)
 mousebutton(0)
-d = waitdump(lambda d: d is not None and pixel(d, 400, NY * 16 + 40) == BLACK
-             and pixel(d, 300, NY * 16 + 100) == BLACK, 15)
+# Stone 83: the close is judged by the window's
+# absence and its vacated ground standing plain —
+# the old second sample, (300, NY * 16 + 100), stands
+# on the feather window's title bar (its top row is
+# 26, the sample's row), and when the files window
+# closes the feather comes forward and its bar stands
+# lit there, never black; the sample could not pass
+# on any true close. (Stone 83's probe: after the
+# press the title decoded nowhere and the ground at
+# (400, NY * 16 + 40) stood black, while the feather's
+# bar at the old sample stood at its lit glass.)
+d = waitdump(lambda d: d is not None
+             and decode(d, NY, NX + 1, "Files", WHITE) != "Files"
+             and pixel(d, 400, NY * 16 + 40) == BLACK, 15)
 expect(d is not None, "the close mark at the dragged place closed the window")
 
 done()

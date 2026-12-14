@@ -104,11 +104,32 @@ boot() {
 }
 
 echo "--- boot 1 (the CD road with the USB keyboard: wedged) ---"
-run_qemu 1 \
-    -drive "file=dist/cardnull-os-2.iso,format=raw,if=ide,index=2,media=cdrom,readonly=on" \
-    -device qemu-xhci -device usb-kbd \
-    -boot order=d
-boot proofs/stone58-boot1.py 1 || exit 1
+# Stone 83: the wedge is witnessed, not assumed — it
+# strikes about half of these boots, so a boot that
+# rises is this witness's no-verdict (the scenario
+# names it and leaves by exit 2) and the boot is
+# relaunched, up to eight tries, the mirror of Stone
+# 49's relaunch reckoning. Eight rises in a row
+# witness nothing, and the proof says so plainly.
+try=0
+rc1=2
+while [ "$try" -lt 8 ] && [ "$rc1" -eq 2 ]; do
+    try=$((try + 1))
+    run_qemu 1 \
+        -drive "file=dist/cardnull-os-2.iso,format=raw,if=ide,index=2,media=cdrom,readonly=on" \
+        -device qemu-xhci -device usb-kbd \
+        -boot order=d
+    boot proofs/stone58-boot1.py 1
+    rc1=$?
+    if [ "$rc1" -eq 2 ] && [ "$try" -lt 8 ]; then
+        echo "note: boot 1 rose without the wedge (try $try) — relaunched to witness it"
+    fi
+done
+if [ "$rc1" -eq 2 ]; then
+    echo "FAIL: the wedge did not occur in eight tries — nothing witnessed"
+    exit 1
+fi
+[ "$rc1" -eq 0 ] || exit 1
 
 echo "--- boot 2 (the stick road with the USB keyboard: it stands) ---"
 run_qemu 2 \

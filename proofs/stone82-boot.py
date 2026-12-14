@@ -23,10 +23,16 @@ BLACK = (0, 0, 0)
 
 
 def band(d, y0, y1, rgb, x0=0, x1=1024):
+    # Stone 83: the band is reckoned inside the frame's
+    # own measure — a frame at the firmware's text
+    # measure (the SeaBIOS wedge, 720x400) has no rows
+    # at 704, and counting there walked off the frame's
+    # end and crashed the reckoning instead of letting
+    # the wait run out and the wedge be named.
     w, h, px = d
     n = 0
-    for y in range(y0, y1):
-        for x in range(x0, x1):
+    for y in range(y0, min(y1, h)):
+        for x in range(x0, min(x1, w)):
             o = (y * w + x) * 3
             if (px[o], px[o + 1], px[o + 2]) == rgb:
                 n += 1
@@ -35,6 +41,17 @@ def band(d, y0, y1, rgb, x0=0, x1=1024):
 
 d = waitdump(lambda d: d is not None and d[0] == 1024 and count(d, BLUE) > 5000
              and pixel(d, 200, 120) == GRAY, 240)
+if d is None:
+    # Stone 83: the wedge gate, Stone 66's pattern — a
+    # boot the firmware wedged at its rising is the
+    # bench's no-verdict, named plainly (exit 2), so a
+    # shell that relaunches wedged boots can take it
+    # again.
+    import sys
+    d = dump()
+    if d is not None and d[0] == 720:
+        print("WEDGED: SeaBIOS left the boot in its text mode")
+        sys.exit(2)
 expect(d is not None, "a picture screen was granted and the desktop is drawn")
 if d:
     expect(d[1] == 768, f"the granted screen is 1024x768 (height {d[1]})")

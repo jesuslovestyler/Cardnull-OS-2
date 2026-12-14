@@ -30,7 +30,9 @@
 # The proof makes two drags.
 #
 # Drag 1 — a lone window over a populated desktop.
-# The files window (left cell 5, top row 31) and the
+# The files window (left cell 5, top row 29 since
+# Stone 50; it stood at row 31 when this proof was
+# restored at Stone 45) and the
 # verse window (left cell 5, top row 32) stand open
 # low; the feather window stands open between; the
 # welcome window stands high (left cell 6, top row 5,
@@ -375,7 +377,18 @@ for attempt in range(3):
             steps_clean = False
     cmd("mouse_button 0")
     d = settle()
-    go((pl + 4) * 16, 5 * 16 + 8)
+    # Stone 83: the pointer is parked on the bar's
+    # empty stretch, NOT back at the press point. The
+    # drag carries the window to where the press point
+    # stood, so parking there lays the arrow over the
+    # dragged title's first letters, and the title's
+    # decoding below read the arrow's own pixels and
+    # found no title — the census's "it stands at left
+    # cell 0" was the arrow standing on the words. The
+    # park at (700, 88) stands over the bar's empty
+    # blue, above the hashed ground (which begins at
+    # y 312), clear of the title and of the body.
+    go(700, 5 * 16 + 8)
     d = settle()
     moved_to = welcome_left(d)
     if moved_to > pl:
@@ -426,17 +439,23 @@ expect(decode(d, 32, 6, "Terminal", WHITE) == "Terminal",
 
 # ---- Drag 2: the files window across the verse -----
 #
-# Press the files window's title bar (row 31, above
-# the verse window's top at 32 — the press point is
-# Stone 33's own, (400, 504), deep in the bar) and
+# Press the files window's title bar (its top row,
+# row 29 since Stone 50 grew the window's list by the
+# Cardinal door's row and its first place rose from
+# row 31 — the press point is (400, 472), in the
+# bar's taking-hold row, above the verse window's
+# top at 32) and
 # carry it right
 # five cells and up three rows, in the standing
 # proofs' larger steps (small steps can outrun the
 # bench mouse's packet under a repaint's load). New
-# place: (10, 28).
+# place: (10, 26). (Stone 83 re-aimed this drag and
+# the one back home from Stone 50's geometry; as the
+# census found them, the press stood at row 31, in
+# the window's body, and no hold was ever taken.)
 held = False
 for _try in range(3):
-    held = press_takes_hold(400, 31 * 16 + 8, 8 * 16, 31 * 16 + 10)
+    held = press_takes_hold(400, 29 * 16 + 8, 8 * 16, 29 * 16 + 10)
     if held:
         break
     cmd("mouse_button 0")
@@ -451,8 +470,8 @@ cmd("mouse_button 0")
 settle()
 go(700, 400)
 d = settle()
-expect(decode(d, 28, 11, "Files", WHITE) == "Files",
-       "the dragged files window decodes at its new place (left cell 10, top row 28)")
+expect(decode(d, 26, 11, "Files", WHITE) == "Files",
+       "the dragged files window decodes at its new place (left cell 10, top row 26)")
 expect(pixel(d, 90, 520) == FRAME,
        "the crossed verse window's title bar stands in the frame's gray — "
        "repainted as the window behind, neither washed black nor left blue")
@@ -461,16 +480,16 @@ expect(pixel(d, 90, 600) == BLACK,
        "the verse window's place (Stone 38: the terminal stands over "
        "the verse there — the verse's own light ground is proved whole "
        "below, when Tab brings the verse forward again)")
-expect(pixel(d, 5 * 16 + 8, 31 * 16 + 8) == BLACK,
+expect(pixel(d, 5 * 16 + 8, 29 * 16 + 8) == BLACK,
        "the files window's old title ground, beyond the verse window's cover, stands plain")
 expect(pixel(d, 7 * 16, 44 * 16 + 8) == BLACK,
        "the files window's old foot ground, below the verse window's foot, stands plain")
 
 # Drag the files window back home (left cell 5, top
-# row 31), the same five steps reversed.
+# row 29), the same five steps reversed.
 held = False
 for _try in range(3):
-    held = press_takes_hold(400, 28 * 16 + 8, 13 * 16, 28 * 16 + 10)
+    held = press_takes_hold(400, 26 * 16 + 8, 13 * 16, 26 * 16 + 10)
     if held:
         break
     cmd("mouse_button 0")
@@ -485,7 +504,7 @@ cmd("mouse_button 0")
 settle()
 go(700, 400)
 d = settle()
-expect(decode(d, 31, 6, "Files", WHITE) == "Files",
+expect(decode(d, 29, 6, "Files", WHITE) == "Files",
        "the files window decodes back at its home place")
 
 # Tab brings the verse window forward again (it stood

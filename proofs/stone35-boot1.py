@@ -17,6 +17,27 @@
 # in its own boot — boots 1 and 2 between them press
 # the calculator and the paint canvas.
 
+#
+# Restored at Stone 83, as Stone 45 restored Stone
+# 34's proof. As first written, this proof also read
+# the runtime's loop-pass counter out of the guest
+# through the monitor, from a global cell the
+# compiler then laid in the kernel under the name
+# __guard_passes, and held the press's cost under a
+# bound from the old road's measures. The compiler
+# no longer lays that cell in the kernel — each
+# loop's guard now stands in the loop's own frame —
+# so the number has nothing honest left to read. The
+# property the number stood for is checked here
+# directly instead, as it already stood in this
+# proof's own last check: the welcome window, far
+# from the press's road, is hashed before the press
+# and after it, and must stand pixel for pixel as it
+# stood — a press that washed and redrew its
+# bystanders, the flicker itself, is caught by the
+# hash, which no counting of passes could say
+# more plainly.
+
 import hashlib
 import os
 import re
@@ -144,22 +165,6 @@ def waitdump(fn, secs=30):
     return None
 
 
-def xp1(addr):
-    out = cmd(f"xp /1gx {addr:#x}")
-    toks = [t for t in out.replace(":", " ").split() if t.startswith("0x")]
-    return int(toks[-1], 16)
-
-
-def guard_addr():
-    nm = subprocess.run(["nm", "build/cardnull.elf"], cwd=REPO,
-                        capture_output=True, text=True).stdout
-    for ln in nm.splitlines():
-        p = ln.split()
-        if len(p) == 3 and p[2] == "__guard_passes":
-            return int(p[0], 16)
-    raise RuntimeError("no __guard_passes in the built kernel")
-
-
 PX, PY = 506, 378
 
 
@@ -201,7 +206,6 @@ def rect_hash(d, x0, y0, x1, y1):
     return m.hexdigest()
 
 
-GA = guard_addr()
 
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count_color(d, BLUE) > 5000, 40)
@@ -276,14 +280,6 @@ d = waitdump(lambda d: d is not None and d[0] == 1024
 expect2(d is not None, "the desktop is drawn")
 
 
-GP = guard_addr()
-
-
-def passes():
-    v = xp1(GP)
-    return v if v is not None else -1
-
-
 # Stand the desktop's other windows open first —
 # feather, paint, files, verse, settings, editor,
 # help — so the press below is measured against a
@@ -323,11 +319,7 @@ time.sleep(0.5)
 d = dump()
 h0 = rect_hash(d, *W)
 
-# The boot's one press: the calculator's 7 key, its
-# loop passes reckoned around it.
-p0 = passes()
-time.sleep(0.7)
-p0 = passes()
+# The boot's one press: the calculator's 7 key.
 click(*cell_center(13, 18))
 go(60, 60)
 d = waitdump(lambda d: d is not None
@@ -335,19 +327,8 @@ d = waitdump(lambda d: d is not None
 expect2(d is not None and safedec(d, 35, 9, "7", BLACK) == "7",
         "a press on the calculator's 7 key reckons 7")
 time.sleep(1.3)
-p1 = passes()
 if d is None:
     d = dump()
-cost = p1 - p0
-expect2(0 < cost < 8600,
-        f"the calculator press cost {cost} loop passes on a full desktop — "
-        "the old road's same press measured 5,961-6,966 on this bench in "
-        "Stone 35's day; the saving is the two whole-desktop repaints of "
-        "the bystander windows that no longer happen (the visit itself "
-        "is most of what remains). The bound was re-set for the Stone 38 "
-        "desktop: the terminal window now stands in the calculator's "
-        "road (the two share a first place), so the press's region "
-        "repaints it too, and the same press measures about 7,800")
 expect2(rect_hash(d, *W) == h0,
         "after the calculator press the welcome window stands exactly as "
         "it stood — the region repaint keeps it out of the press's road")

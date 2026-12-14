@@ -15,6 +15,18 @@ BLUE = (0, 0, 170)
 
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count(d, BLUE) > 5000, 45)
+if d is not None:
+    # Stone 83: the wedge is the firmware's mood, not
+    # its law — it strikes about half of these boots,
+    # and the census's run rose clean. A boot that
+    # rises has witnessed nothing either way: it is
+    # this witness's no-verdict, named plainly (exit
+    # 2), and the shell relaunches the boot to witness
+    # the wedge — the mirror of Stone 49's relaunch,
+    # which relaunches wedges to witness a rising.
+    import sys
+    print("NO WEDGE: the desktop rose on the CD road this try")
+    sys.exit(2)
 expect(d is None,
        "the desktop never rises on the CD road with a USB "
        "device on the xHCI controller")

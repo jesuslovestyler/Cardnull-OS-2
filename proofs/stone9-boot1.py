@@ -18,10 +18,14 @@ BLACK = (0, 0, 0)
 
 
 def band(d, y0, y1, rgb, x0=0, x1=1024):
+    # Stone 83: the band is reckoned inside the frame's
+    # own measure, as in stone82-boot.py — a frame at
+    # the firmware's text measure has no rows at 704,
+    # and counting there walked off the frame's end.
     w, h, px = d
     n = 0
-    for y in range(y0, y1):
-        for x in range(x0, x1):
+    for y in range(y0, min(y1, h)):
+        for x in range(x0, min(x1, w)):
             o = (y * w + x) * 3
             if (px[o], px[o + 1], px[o + 2]) == rgb:
                 n += 1

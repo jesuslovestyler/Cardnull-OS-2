@@ -17,10 +17,18 @@ def region_has(rows_, text):
 
 found = waitfor(lambda r: r[4][10:29] == "Welcome to Cardnull", 25)
 expect(found is not None, "the desktop is up")
-expect(region_has(found, "A hard disk is here."),
+# Stone 83: the offer is waited for on its own, the way
+# Stone 43's proof waits — the greeting's first frame
+# can stand before the disk's offer is spoken, and a
+# check sampled from that frame judged a line the
+# machine was still in the middle of saying.
+found = waitfor(
+    lambda r: region_has(r, "A hard disk is here."), 25)
+expect(found is not None,
        "the disk is offered in plain words at boot")
-expect(hour_of(found) == "19",
-       f"the disc's Eastern choice rules before setup (hour {hour_of(found)})")
+if found:
+    expect(hour_of(found) == "19",
+           f"the disc's Eastern choice rules before setup (hour {hour_of(found)})")
 
 typewrite("setup")
 enter()

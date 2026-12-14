@@ -146,6 +146,20 @@ def press_yes(final, final_secs):
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count(d, BLUE) > 5000, 150)
 expect(d is not None, "the desktop is drawn")
+if d is None:
+    # A wedged boot (Stone 83, the reckoning Stone 49's
+    # proof carries: Stone 58's disease, this bench's
+    # SeaBIOS stilling itself on the CD road with the
+    # xHCI devices standing, before any boot sector
+    # runs): the scenario names it and leaves by exit
+    # 2, and the proof's boot road relaunches it — a
+    # wedged attempt ran no Cardnull code at all, so
+    # the laid disk and stick stand as laid.
+    import sys
+    d = dump()
+    if d is not None and d[0] == 720:
+        print("WEDGED: SeaBIOS left the boot in its text mode")
+        sys.exit(2)
 
 # The files window lists the disk's keeping, and the
 # making's words stand on its new last row.

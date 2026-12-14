@@ -15,6 +15,8 @@
 #                     44's second screen, "vga2"); None when
 #                     no such device stands
 #   pixel(d, x, y)    the (red, green, blue) at one point
+#                     (None when the point stands
+#                     outside the frame the dump holds)
 #   count(d, rgb)     how many pixels are exactly that color
 #   region(d, x0, y0, x1, y1)  how many distinct colors a
 #                     rectangle holds (text shows as many)
@@ -141,7 +143,20 @@ def dump2(dev):
 
 
 def pixel(d, x, y):
+    # A point outside the picture the dump holds — a
+    # text-mode frame read at picture coordinates, in
+    # the boots' early polls — is no color at all:
+    # None, which no reckoning of a color can match,
+    # so a scenario polling for a drawn thing simply
+    # finds it not yet drawn and polls on, instead of
+    # dying on an index the frame does not hold
+    # (Stone 83: the census's IndexError crashes in
+    # the mend49, stone17, and stone50 scenarios were
+    # this, and they reported a crash where an honest
+    # failed check belonged).
     w, h, px = d
+    if x < 0 or y < 0 or x >= w or y >= h:
+        return None
     o = (y * w + x) * 3
     return (px[o], px[o + 1], px[o + 2])
 

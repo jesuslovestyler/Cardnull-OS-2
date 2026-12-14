@@ -67,7 +67,11 @@ def arrow_white(d, x0, y0):
     return n
 
 
-d = waitdump(lambda d: d is not None and d[0] == 1024 and count(d, BLUE) > 5000, 40)
+# Stone 83: the first wait stands on the arrow itself,
+# not on the bar alone — the desktop's first drawn
+# frame can stand before the arrow's first painting.
+d = waitdump(lambda d: d is not None and d[0] == 1024 and count(d, BLUE) > 5000
+             and arrow_white(d, 504, 376) > 20, 40)
 expect(d is not None, "the desktop is drawn")
 if d:
     expect(count(d, GREEN) == 0, "no feather panel stands before the press")
@@ -92,14 +96,19 @@ d = waitdump(lambda d: d is not None and arrow_white(d, 14, 750) > 20, 15)
 expect(d is not None, "the arrow stands on the start button")
 mousebutton(1)
 mousebutton(0)
+# Stone 83: the menu's rows are reckoned from its
+# present top — Stone 51's Tunes choice grew the menu
+# to fifteen rows and its top rose to row 31, so the
+# Feather choice (the second) stands at row 32, where
+# this scenario once read row 38 of a shorter menu.
 d = waitdump(lambda d: d is not None
-             and decode(d, 38, 1, "Feather", WHITE) == "Feather", 15)
+             and decode(d, 32, 1, "Feather", WHITE) == "Feather", 15)
 expect(d is not None, "the press raised the menu from the start button: its Feather choice stands")
 
 # Onto the menu's Feather choice (its second row, row
-# 38; the point (40, 616)), and press: the visit the
+# 32; the point (40, 520)), and press: the visit the
 # word 'feather' brings.
-mousemove(24, -136)
+mousemove(24, -232)
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None and count(d, GREEN) > 10000, 25)

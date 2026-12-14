@@ -2,8 +2,21 @@
 # The bench types on the emulated keyboard and reads the
 # screen back: the typing line must echo (with a Backspace
 # correction along the way), and each word must be answered
-# in plain words. 'clear' must wipe the screen — and the
-# machine must still answer afterwards.
+# in plain words. 'clear' must wipe the answers away — and
+# the machine must still answer afterwards.
+#
+# Re-aimed at Stone 83, in two places where the face has
+# grown since this scenario was written. The invitation
+# now names the face's whole company of words ("Type a
+# word: hello, time, memory, eastern, utc, feather, usb,
+# setup, clear") where it once named four. And 'clear' no
+# longer leaves a bare screen with a typing line: by the
+# face's present design it wipes the answers and redraws
+# the whole face as it stood at the rising — the greeting,
+# the invitation, and the words-face line back in their
+# places, the answer rows empty. The check below judges
+# that design: the face redrawn whole, and nothing of the
+# answers left standing.
 import re
 
 
@@ -15,7 +28,8 @@ def anywhere_match(rows_, pattern):
     return any(re.search(pattern, row) for row in rows_)
 
 
-found = waitfor(lambda r: anywhere(r, "Try: hello, time, memory, clear"), 25)
+found = waitfor(lambda r: anywhere(
+    r, "Type a word: hello, time, memory, eastern, utc, feather, usb, setup, clear"), 25)
 expect(found is not None, "the boot greeting and the invitation appeared")
 
 # Type "hellx", erase the x, finish "hello": the typing line
@@ -55,10 +69,12 @@ expect(found is not None, "an unknown word got the kind plain-words answer")
 typewrite("clear")
 enter()
 found = waitfor(
-    lambda r: all(row.strip() == "" for row in r[:24]) and r[24].startswith(">"),
+    lambda r: "Welcome to Cardnull" in r[4]
+    and anywhere(r, "Type a word: hello, time, memory")
+    and all(row.strip() == "" for row in r[14:24]),
     15,
 )
-expect(found is not None, "'clear' wiped the screen, leaving only the typing line")
+expect(found is not None, "'clear' wiped the answers and redrew the face")
 
 typewrite("hello")
 enter()

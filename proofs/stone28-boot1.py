@@ -108,8 +108,16 @@ if d:
     expect(said == "Cardnull", f"the bar's title stands at the usual size (read: {said!r})")
     expect(pixel(d, 300, 767) == BLUE,
            "the bar stands at the screen's foot at the usual size, two rows tall")
-    expect(decode(d, 44, 6, ">", GRAY, 2) == ">",
-           "the typing line stands at the terminal window's foot, one row above the bar (Stone 38)")
+
+# Stone 83: the typing line is waited for on its own —
+# the first frame that shows the bar can stand before
+# the terminal window's foot is painted, and the
+# identical check in Stones 33 and 38 reads the line
+# only after other waits have let the face settle.
+d = waitdump(lambda d: d is not None
+             and decode(d, 44, 6, ">", GRAY, 2) == ">", 25)
+expect(d is not None,
+       "the typing line stands at the terminal window's foot, one row above the bar (Stone 38)")
 
 typewrite("settings")
 enter()

@@ -75,15 +75,58 @@ def frame_diff(a, b):
     return out
 
 
-d = waitdump(lambda d: d is not None and d[0] == 1024
-             and count(d, BLUE) > 5000, 40)
+def patch_bytes(d, x0, y0):
+    """The arrow patch's own bytes, for the settling
+    reckoning below."""
+    w, h, px = d
+    out = []
+    for y in range(y0, y0 + 17):
+        o = (y * w + x0) * 3
+        out.append(px[o:o + 16 * 3])
+    return b"".join(out)
+
+
+def settled_home():
+    """A wait condition that holds only when the arrow
+    stands at home AND its patch stands unchanged
+    between two samples — the arrow wholly painted,
+    not caught in the middle of its painting."""
+    seen = [None]
+
+    def holds(d):
+        if d is None or d[0] != 1024 or count(d, BLUE) <= 5000:
+            return False
+        if arrow_white(d, HOME[0], HOME[1]) <= 20:
+            return False
+        p = patch_bytes(d, HOME[0], HOME[1])
+        ok = seen[0] == p
+        seen[0] = p
+        return ok
+
+    return holds
+
+
+# Stone 83: the first wait stands on the arrow itself,
+# not on the bar alone — the desktop's first drawn
+# frame can stand before the arrow's first painting,
+# and a check sampled from that frame found no arrow
+# at home though the machine was still in the middle
+# of drawing it there. The wait stands further, on
+# the arrow's patch standing SETTLED (unchanged
+# between two samples): the census's run caught the
+# reference picture with the arrow half-painted —
+# its white edge partly laid — and the whole-desktop
+# comparison below then charged the drag with the
+# forty edge pixels the rising had not finished
+# drawing. The reference picture is the settled frame
+# itself.
+d = waitdump(settled_home(), 40)
 expect(d is not None, "the desktop is drawn")
 if d:
     expect(arrow_white(d, HOME[0], HOME[1]) > 20,
            "the arrow stands at the screen's middle")
 
-time.sleep(1)
-ref = dump()
+ref = d
 expect(ref is not None, "the reference desktop is taken, the arrow at home")
 
 # The path: wide moves across the desktop, each stop a
@@ -118,13 +161,14 @@ if ref:
     expect(d is not None, "the drag brought the arrow back to (704, 316)")
 
     # And home to the middle, where the reference stands.
+    # The second picture is a settled frame too, taken
+    # by the same reckoning as the reference — a single
+    # loose sample here could catch the arrow mid-paint
+    # on its return and charge the drag with the arrow's
+    # own unfinished edge.
     mousemove(-200, 60)
-    d = waitdump(lambda d: d is not None
-                 and arrow_white(d, HOME[0], HOME[1]) > 20, 15)
-    expect(d is not None, "the arrow stands at home for the reckoning")
-
-    time.sleep(1)
-    after = dump()
+    after = waitdump(settled_home(), 15)
+    expect(after is not None, "the arrow stands at home for the reckoning")
     expect(after is not None, "the desktop is read again after the dragging")
     if after:
         diff = frame_diff(ref, after)

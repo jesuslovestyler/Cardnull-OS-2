@@ -145,27 +145,29 @@ d = waitdump(lambda d: d is not None
 expect(d is not None, "a press on the Bible window's close mark closed it")
 
 # The menu: a press on the start button opens it, its
-# fourteen choices decoded — the thirteen windows'
-# names in the icons' order (Stone 46; Stone 48 added
-# the Picture choice) with Bible the eleventh choice,
-# Picture the thirteenth, and Rest last.
+# fifteen choices decoded — the windows' names in the
+# icons' order (Stone 46; Stone 48 added the Picture
+# choice; Stone 51 the Tunes choice, fourteenth) with
+# Bible the eleventh choice, Picture the thirteenth,
+# and Rest last. The menu's top stands at row 31
+# since Stone 51 grew it (re-aimed at Stone 83).
 click(16, 752)
 d = waitdump(lambda d: d is not None
-             and decode(d, 42, 1, "Bible", WHITE) == "Bible", 25)
+             and decode(d, 41, 1, "Bible", WHITE) == "Bible", 25)
 expect(d is not None, "a press on the start button opened the menu, with Bible standing in it")
 if d:
     for i, word in enumerate(("Welcome", "Feather", "Files", "Editor",
                               "Paint", "Calculator", "Verse", "Help",
                               "Settings", "Terminal", "Bible", "Shield",
-                              "Picture", "Rest")):
-        said = decode(d, 32 + i, 1, word, WHITE)
+                              "Picture", "Tunes", "Rest")):
+        said = decode(d, 31 + i, 1, word, WHITE)
         expect(said == word,
                f"the menu's choice {i + 1} reads {word!r} (read: {said!r})")
 
 # A press on the Bible choice opens the window again,
 # exactly as the typed word does. The choice's row
-# stands at (40, 680).
-click(40, 680)
+# stands at (40, 664).
+click(40, 664)
 d = waitdump(lambda d: d is not None
              and decode(d, BY, BX + 1, "Bible", WHITE) == "Bible"
              and decode(d, BY + 3, BX + 2, "One whole book stands here:", BLACK) == "One whole book stands here:", 25)

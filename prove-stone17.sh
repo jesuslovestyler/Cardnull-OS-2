@@ -18,8 +18,15 @@
 #     record loads the loader, the loader (told in
 #     512-byte sectors now) walks the ISO filesystem and
 #     brings up the drawn desktop, and the feather
-#     visits (proofs/stone9-boot1.py, the drawn-desktop
-#     scenario: desktop, the clock's advance, the visit).
+#     visits (proofs/stone82-boot.py: Stone 9's
+#     drawn-desktop checks whole — desktop, the clock's
+#     advance, the visit — with the first wait's
+#     patience sized for this road, 240 seconds in
+#     place of the disc scenario's 40, for the
+#     firmware falters on this road and each faltering
+#     costs its timeout while the doorman asks again;
+#     Stone 83 reckoned the patience here, where
+#     Stone 82 laid the asking-again).
 #
 # The physical witness — a real stick in a real machine —
 # is NOT covered here and the README says so plainly.
@@ -98,7 +105,7 @@ else
     echo "FAIL: no QEMU found (looked for ~/qemu10-root; set QEMU to a qemu-system-x86_64 command)" >&2
     exit 1
 fi
-python3 tools/pixels.py proofs/stone9-boot1.py "$SOCK" "$DUMP" || exit 1
+python3 tools/pixels.py proofs/stone82-boot.py "$SOCK" "$DUMP" || exit 1
 [ -n "$QEMU_PID" ] && kill "$QEMU_PID" 2>/dev/null
 QEMU_PID=""
 

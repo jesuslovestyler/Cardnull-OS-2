@@ -7,10 +7,14 @@
 
 found = waitfor(lambda r: r[4][10:29] == "Welcome to Cardnull", 40)
 expect(found is not None, "the text desktop came up when no picture was granted")
-if found:
-    said = any("No picture screen was granted, so this face stays in words." in r
-               for r in found)
-    expect(said, "the fallback is said in plain words on the desktop")
+# Stone 83: the fallback line is waited for on its own —
+# the greeting's first frame can stand before the line
+# is spoken, and a check sampled from that frame judged
+# words the machine was still in the middle of saying.
+found = waitfor(
+    lambda r: any("No picture screen was granted, so this face stays in words."
+                  in row for row in r), 25)
+expect(found is not None, "the fallback is said in plain words on the desktop")
 
 typewrite("hello")
 enter()

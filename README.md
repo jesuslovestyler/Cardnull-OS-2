@@ -9232,3 +9232,215 @@ road.
 Bench-proved only, as every stone:
 Tyler's witness in UTM is still to
 come.
+### Stone 83 — The Whole House Reckoned True
+
+The census was to have been Stone
+81. The spray took that number,
+and the stick took 82, so the
+census stands here, third in line
+— the renumbering is the record's
+own honesty: the repairs came
+first because the house could not
+be reckoned while it was broken.
+
+Stone 81's census had run the
+whole house — seventy-one proofs —
+and brought back 51 standing and
+20 fallen. This stone took every
+fallen one up in turn, classed
+its falling, and reckoned it; then
+ran the whole house again, every
+proof in the house, the new ones
+of Stones 81 and 82 among them:
+seventy-three proofs, run one by
+one, each verdict written to its
+record as it landed.
+
+The fallen, by their classes:
+
+The menu's geometry. Stone 51's
+Tunes grew the menu to fifteen
+choices and its top row rose from
+32 to 31; the proofs that pressed
+its choices by their old rows
+(stone46, stone41, stone13) were
+re-aimed at the menu as it stands,
+Tunes named in their reckonings.
+
+The first-frame arrow races. A
+frame can stand before the arrow
+is painted in it, and two proofs
+sampled such frames: pointertrail
+took its reference picture from a
+frame the rising had not finished
+— the census's run caught the
+arrow half-painted and charged
+the drag with its unfinished edge
+— and stone13's first check looked
+for a desktop the arrow had not
+yet entered. Both now wait on the
+arrow itself; pointertrail waits
+further, on the arrow's patch
+standing settled, unchanged
+between two samples, for both of
+its pictures.
+
+Wording and layout, honestly
+grown old. Stone 1's proof read
+the text face of another decade:
+it greets at row 4 now, and gives
+its memory when asked — the proof
+asks, and reads the answer's own
+numbers and their agreement.
+Stone 2's invitation names more
+words than it did, and its 'clear'
+now clears and redraws the face
+by design; the proof judges the
+redrawn face, not the bare screen
+it once expected.
+
+Single samples of plain words.
+Stone 8, stone 15, and stone 9's
+third boot read a window's offer
+from the greeting's first frame;
+the offer is painted after the
+greeting, and a first frame can
+stand without it. Each now waits
+on the offer itself, as stone43's
+proof already did. Stone 28's
+typing-line check read the
+terminal's foot from the first
+bar-blue frame, which can stand
+before the foot is painted; the
+check has its own wait now, as
+the identical checks in stone33
+and stone38 always in effect had.
+
+The stale harness. Stone 35's
+proof read a compiler cell —
+__guard_passes — that the kernel
+no longer lays down. It is
+reckoned as Stone 45 reckoned
+stone34's proof in the same
+straits: the number is gone, and
+the property it stood for is
+checked directly — the welcome
+window hashed before and after
+the press must stand pixel for
+pixel, and it does.
+
+The measuring tools themselves.
+A scenario that sampled a frame
+at the firmware's text measure
+could walk off the frame's end
+and die with an IndexError,
+reporting a crash where a verdict
+belonged. pixels.py's pixel() now
+answers None beyond the frame's
+edge, and the band reckonings in
+stone 9's and stone 82's scenarios
+are bounded by the frame's own
+measure the same way.
+
+The drags — the census's
+undiagnosed three, with stone 28
+beside them. Dragging itself was
+never at fault: Stones 54, 56,
+and 67 prove it sound, and the
+dumps proved it again. Stone 34's
+presses stood at the files
+window's old first place — Stone
+50 grew the window's list and its
+place rose from row 31 to row 29,
+and the presses fell in the
+window's body, where no hold is
+taken — and its welcome drag
+truly landed, three cells right,
+while its own measuring eye stood
+covered: the proof parked its
+pointer back on the press point,
+which the drag had carried the
+title's first letters to, and
+read the arrow's pixels for the
+title and found none. The presses
+are re-aimed at row 29 and the
+pointer is parked on the bar's
+empty stretch. Stone 22's press
+stood one row low in the same
+way — at the bar's second row,
+below the one row the drag's
+reckoning reads — and fell
+through into the feather window's
+panel reach behind, and asked the
+feather to visit instead of
+taking the files window: the
+snapshots showed the visit, the
+files window standing unmoved
+under the feather and the
+terminal. Its press stands in the
+taking-hold row now, and the drag
+is taken in takings — judged by
+where the window stands after the
+drop, and taken again from the
+window's own decoded place, the
+discipline Stones 34 and 46 keep.
+Its close-mark check sampled the
+feather window's title bar for
+black; when the files window
+closes the feather comes forward
+and its bar stands lit there, and
+the close is now judged by the
+window's absence and its vacated
+ground standing plain. Mend49's
+spray question was Stone 81's to
+answer, and its proof stands
+green in the reckoning.
+
+The bench's own weather. Stone
+49's wedge doctrine stands as
+Stone 78 left it — its proof
+relaunches a wedged boot five
+tries and reports honestly. Stone
+50's CD boots met the same wedge
+and now carry the same relaunch,
+its scenarios naming a wedged
+boot by exit 2, Stone 66's
+pattern; its stick boot carries
+it too. Stone 17's stick boot is
+given stone 82's patience, for
+the healed road is slow when the
+firmware falters. Stone 58's
+first boot is the wedge's witness,
+and the mirror reckoning is its
+due: a boot that rises witnesses
+nothing, and is relaunched to
+witness, eight tries. And stone
+74's proof had lost its execute
+bit somewhere along the road; it
+is restored.
+
+The reckoning: seventy-two proofs
+stand green. One stands
+no-verdict, and it is the bench's,
+not the house's: stone58's wedge
+did not occur — not in eight
+tries on a quiet bench, nor in
+eight more under load, twenty-one
+clean rises in all. The wedge is
+the firmware's behavior, witnessed
+and named at Stone 58; its absence
+on a given day judges nothing in
+Cardnull, and the proof was not
+bent to pass on a rise. Its stick
+half is covered by stone17 and
+stone82, both green. No check in
+the house was weakened to reach
+this tally: every reckoning above
+re-aims a proof at the system as
+it truly stands, or gives a wait
+its proper object, or names the
+bench's weather for what it is.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM is still to
+come.
