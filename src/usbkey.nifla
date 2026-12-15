@@ -187,13 +187,19 @@ make usbframebase(desk: bytes) {
 
 // Walks the PCI bus (bus 0, every device, every function)
 // asking for a UHCI: the class numbers above, and a fourth
-// base register that names an I/O door standing. The first
-// that answers is taken — its door and its bus mastery
-// switched on, and the old firmware's legacy hold on the
-// bus released, exactly as the first Cardnull OS took it.
-// Gives back the I/O door, or 0 when no UHCI answers.
-make pcifinduhci() -> number {
-    give floor() {
+// base register that names an I/O door standing. The one
+// taken is the (skip + 1)-th that answers — its door and
+// its bus mastery switched on, and the old firmware's
+// legacy hold on the bus released, exactly as the first
+// Cardnull OS took it. (Stone 88: machines that carry
+// more than one UHCI — the three companions of an EHCI
+// stack among them — keep their keyboards on any of
+// them, so the finding must be able to pass the earlier
+// ones by.) Gives back the I/O door, or 0 when no
+// (skip + 1)-th UHCI answers.
+make pcifinduhciN(skip: number) -> number {
+    give floor(skip) {
+        mov r14, [r10]
         mov r8, 0
     pf_dev:
         cmp r8, 32
@@ -249,6 +255,11 @@ make pcifinduhci() -> number {
         test eax, eax
         jz pf_nextfn
         mov r15, rax
+        cmp r14, 0
+        je pf_take
+        dec r14
+        jmp pf_nextfn
+    pf_take:
         mov rax, r11
         or rax, 4
         mov dx, 0xCF8
@@ -783,6 +794,16 @@ make usbwake(desk: bytes) -> number {
 // turn whether anything stands on it, and anything
 // standing woken. Comes home 1 when a keyboard stands
 // ready, 0 when the road is not there to be walked.
+// Stone 88: the walk is made on EVERY UHCI the bus
+// carries, in the finding's order, until a keyboard
+// stands ready — a machine whose keyboard stands on
+// the second or third controller (the companions of
+// an EHCI stack among them) is no longer passed by
+// for the first controller's empty ports. A
+// controller that wakes no keyboard is stopped
+// again before the walk moves on, and the desk is
+// left holding the ready controller's own keeping,
+// exactly as the single-controller walk left it.
 make usbinit(desk: bytes) -> number {
     let st = get32(desk, 4)
     if st == 2 {
@@ -791,54 +812,73 @@ make usbinit(desk: bytes) -> number {
     if st != 0 {
         give 0
     }
-    let io = pcifinduhci()
-    if io == 0 {
-        put32(desk, 4, 255)
-        give 0
-    }
-    put32(desk, 0, io)
-    usbbuild(desk)
-    regwrite(desk, 0, 0)
-    regwrite(desk, 0, 4)
-    usbwait(2)
-    regwrite(desk, 0, 0)
-    regwrite(desk, 0, 2)
-    let waited = 0
-    let clearing = 1
-    while clearing == 1 {
-        if andmask(regread(desk, 0), 2) == 0 {
-            clearing = 0
-        }
-        if waited > 100 {
-            clearing = 0
-            put32(desk, 4, 255)
-            give 0
-        }
-        if clearing == 1 {
-            usbwait(1)
-            waited = waited + 1
-        }
-    }
-    regwrite(desk, 4, 0)
-    regwrite(desk, 2, 63)
-    regwrite(desk, 6, 0)
-    usbframebase(desk)
-    regwrite(desk, 0, 321)
-    put32(desk, 4, 1)
     let ready = 0
-    let p = 0
-    while p < 2 {
-        if ready == 0 {
-            if andmask(regread(desk, 16 + p * 2), 1) != 0 {
-                put32(desk, 8, p)
-                if usbresetport(desk, p) == 1 {
-                    if usbwake(desk) == 4 {
-                        ready = 1
-                    }
+    let n = 0
+    let walking = 1
+    while walking == 1 {
+        let io = pcifinduhciN(n)
+        n = n + 1
+        if io == 0 {
+            walking = 0
+        } else {
+            put32(desk, 0, io)
+            put32(desk, 4, 0)
+            usbbuild(desk)
+            regwrite(desk, 0, 0)
+            regwrite(desk, 0, 4)
+            usbwait(2)
+            regwrite(desk, 0, 0)
+            regwrite(desk, 0, 2)
+            let waited = 0
+            let clearing = 1
+            let failed = 0
+            while clearing == 1 {
+                if andmask(regread(desk, 0), 2) == 0 {
+                    clearing = 0
+                }
+                if waited > 100 {
+                    clearing = 0
+                    failed = 1
+                }
+                if clearing == 1 {
+                    usbwait(1)
+                    waited = waited + 1
                 }
             }
+            if failed == 0 {
+                regwrite(desk, 4, 0)
+                regwrite(desk, 2, 63)
+                regwrite(desk, 6, 0)
+                usbframebase(desk)
+                regwrite(desk, 0, 321)
+                put32(desk, 4, 1)
+                let p = 0
+                while p < 2 {
+                    if ready == 0 {
+                        if andmask(regread(desk, 16 + p * 2), 1) != 0 {
+                            put32(desk, 8, p)
+                            if usbresetport(desk, p) == 1 {
+                                if usbwake(desk) == 4 {
+                                    ready = 1
+                                }
+                            }
+                        }
+                    }
+                    p = p + 1
+                }
+            }
+            if ready == 1 {
+                walking = 0
+            } else {
+                // No keyboard on this controller:
+                // stop it, and walk to the next.
+                regwrite(desk, 0, 0)
+                put32(desk, 4, 0)
+            }
         }
-        p = p + 1
+    }
+    if ready == 0 {
+        put32(desk, 4, 255)
     }
     give ready
 }

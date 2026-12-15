@@ -9828,3 +9828,89 @@ sat — his own witness, that clicking the desktop
 and typing now leaves the terminal alone until he
 chooses it or presses Escape, is the stone's true
 closing proof, and it is his to give.
+
+
+### Stone 88 — The USB Road Walks Every Controller
+
+Tyler's last word from the witness was the `usb`
+word's answer — "No USB keyboard is plugged in." —
+with UTM's USB keyboard enabled and his keystrokes
+plainly arriving (they arrived, as UTM's own
+keeping says they do for compatible guests, over
+the PS/2 road, which UTM always adds; the question
+was never his typing but the USB roads' sight).
+The bench took the question apart by wiring, and
+found two truths under it.
+
+The first was Cardnull's own fault, and it is the
+stone. The UHCI road's finding (`pcifinduhci` in
+usbkey.nifla) took the FIRST controller on the bus
+that answered, and `usbinit` raised that one alone
+and scanned its two root ports. A machine that
+carries more than one UHCI — and the standard
+USB 2.0 stack carries three, the companions of an
+EHCI — keeps its keyboard on whichever controller
+it stands on, and a keyboard on the second or
+third was never seen: the word answered "not
+plugged in" over a keyboard standing in plain
+sight. The finding is now a reckoning —
+`pcifinduhciN(skip)` walks the same bus and takes
+the (skip + 1)-th UHCI that answers, passing the
+earlier ones by without waking them — and
+`usbinit` makes its whole walk (the schedule
+built, both resets, the ports asked in turn) on
+each controller in order until a keyboard stands
+ready. A controller that wakes no keyboard is
+stopped again before the walk moves on; the desk
+is left holding the ready controller's own keeping
+exactly as the single-controller walk left it, and
+when no controller carries a keyboard the road
+comes home quiet exactly as before. The modern
+road (Stone 32's xHCI) needed nothing: on the
+bench's q35 shape — UTM's own machine — it finds
+UTM's USB 3.0 keyboard whole, keys and all.
+
+The second truth is a presentation Cardnull cannot
+honestly see, and the stone does not pretend
+otherwise. In the USB 2.0 wiring itself (an EHCI
+with its three companions), the emulator's own
+ledger (`info usb`) shows its keyboard standing on
+the EHCI at high speed — 480 Mb/s — handed to no
+companion at all. Cardnull speaks UHCI and xHCI;
+it has no EHCI road, and a high-speed keyboard on
+an EHCI is simply not on any road it walks, so for
+that wiring the word's answer was the plain truth.
+(A real keyboard passed through to the guest
+stands at its own low or full speed and IS handed
+to a companion — and there the stone's walk now
+finds it, on whichever companion it stands.) If
+Tyler wants the emulated USB 2.0 keyboard seen,
+the honest roads are UTM's USB 3.0 setting, which
+the modern road already reads, or a whole new
+EHCI road of its own, which is a stone for another
+day and his to call for.
+
+The proof (`prove-stone88.sh`, four boots) holds
+both truths. Boots 1 and 2 stand a keyboard on the
+SECOND controller — two PIIX3 UHCIs, then two
+standalone ICH9 UHCIs on the q35 shape — and the
+word `usb` is typed over the USB road itself (the
+emulator gives its keystrokes to the USB keyboard
+when one stands, so the word can only be typed at
+all if the road found it): the answer names it
+ready and tells the keys it has brought. On the
+Stone 87 tree both boots fail — the keys never
+land — and on this tree they pass. Boot 3 wires
+the EHCI companion stack and reads the emulator's
+ledger instead: the keyboard at 480 Mb/s on the
+EHCI, the evidence for the second truth; it passes
+before and after, as evidence should. Boot 4, no
+USB at all, keeps the old answer whole. Spot
+checks pass: the single-controller UHCI road
+unchanged (Stone 6), the modern road (Stone 32),
+the keys' new keeping (Stone 87), and the
+calculator and Paint standing whole (Stone 30).
+Tyler's own re-witness — the
+`usb` word in UTM, under whichever USB setting his
+machine carries — is the stone's closing proof,
+and it is his to give.
