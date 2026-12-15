@@ -10024,3 +10024,82 @@ and Paint standing whole (Stone 30). With this stone the house stands
 whole — Milestone 1's building is done; what
 remains of it is Tyler's own UTM witnesses, which
 are his to give.
+
+### Stone 89 — The Far Shelf Asked by Number
+
+Milestone 2 — Chirpy Learns to Wander — begins.
+Stone 85's browser could fetch only from a
+neighbour: the page-ask was broadcast to every
+machine on the wire, and only an attending
+Cardnull machine's shelf answered. But a real
+page server is not a neighbour running this
+system — it is a program that keeps one number
+and answers asks addressed to it. This stone
+builds the addressed asking, the transport
+piece the wandering stands on.
+
+When the neighbour's watch ends empty, the host
+now asks a second time, by number
+(`netfarfetchgo`, in the wire's card module):
+the wire's address-asking (Stone 68's road)
+first learns the card address of the road's
+near end, 10.0.2.2 — the number every road here
+already treats as the wire's other end (the
+'net' word asks it; the first carriage was
+addressed to it) — and the page-ask is then
+laid to that address and that number alone, in
+a new shape of the page carriage
+(`netsendpage`, which == 2) wearing the ask's
+own words. The answer is watched for by the
+page watch itself, and a page that comes home
+by this road is laid into the feather's cells
+and carried to the window exactly as a
+neighbour's page is — the feather neither
+knows nor needs to know which road brought it.
+
+Proven by `prove-stone89.sh`. The wire's other
+end is a bench program that is not this system
+(`proofs/stone89-server.py`): a page server at
+10.0.2.2 keeping a page, 'river', that stands on
+no Cardnull shelf. Boot 1: the keeper asks
+Chirpy for 'river'; the server's own log —
+reckoned by the proof — tells the broadcast ask
+heard and NOT answered, the address-asking
+answered, the addressed ask answered with the
+page, and the feather window shows the page,
+its name on the heading row and its three lines
+beneath. Boot 2: the server hears everything
+and answers nothing, and the window tells the
+empty watch in the same words as ever. On the
+Stone 85 tree the proof fails boot 1 in four
+checks: the fetch ends at the empty telling, for
+there is no far road. Spot checks pass: the
+neighbour's road whole (Stone 85, all four
+boots), the address-asking (Stone 68), the
+first carriage (Stone 69), and the hearing law
+the fetch still speaks only under (Stone 70).
+
+Honest limits: the near end is addressed by its
+number, not by a name — name-resolution is a
+road of its own, and page names already travel
+inside the ask and are resolved by the server
+that keeps them, so this stone does not fake
+the layer. The page a far server sends is
+bounded as every page here is (the page keeping
+holds 1024 bytes), and it is read as three
+lines, as Stone 85 left the reading — the
+plainer reading is the next stone. And the
+bench's own honesty: on the keeper's machine
+the same addressed ask rides the emulator's
+user network, whose own address-answering for
+10.0.2.2 the bench confirmed by the 'net' word
+(it answers from its own card address, as the
+wire's address-asking expects); but this bench
+cannot itself hold a UDP conversation with a
+server on its host — the bench's sandbox
+refuses its own processes' outbound UDP
+sendings — so the far road is proven here on
+the stream wire, against a server program
+standing at the near end's number and address,
+which is the road's own shape in either
+dressing.

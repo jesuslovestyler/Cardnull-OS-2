@@ -14315,7 +14315,19 @@ while true {
                         aski = aski + 1
                     }
                     netasklay(netdesk, asklen)
-                    if netfetchgo(netdesk) == 1 {
+                    let chfar = netfetchgo(netdesk)
+                    if chfar == 0 {
+                        // Stone 89: the neighbour's
+                        // watch ended empty — before
+                        // the empty watch is carried
+                        // home, the far shelf is asked
+                        // by number, and its page, if
+                        // it comes, is laid and
+                        // carried exactly as the
+                        // neighbour's is.
+                        chfar = netfarfetchgo(netdesk)
+                    }
+                    if chfar == 1 {
                         let plen = netpagelen(netdesk)
                         cellblock[(1 * 80 + 0) * 2] = plen - (plen / 256) * 256
                         cellblock[(1 * 80 + 0) * 2 + 1] = 7

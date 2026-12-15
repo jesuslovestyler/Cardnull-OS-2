@@ -1581,6 +1581,21 @@ make netattendkind(desk: bytes) -> number {
 // only at its keeper's word, for its bound. The
 // fetch's watch is the carriage's own bound,
 // three hundred heartbeats.
+//
+// Stone 89 — The Far Shelf Asked by Number —
+// adds the addressed asking beside the
+// broadcast: when no neighbour answers, the
+// host asks the road's near end, 10.0.2.2,
+// directly (netfarfetchgo below), at the card
+// address the address-asking learns for it.
+// What stands at the near end is not a
+// neighbour running this system — it is
+// whatever page server keeps that number: on
+// the bench, a program of the bench's own; on
+// a keeper's machine, the host of the road
+// out. It answers by the road's own marks, or
+// it does not answer, and the watch ends as
+// honestly as the neighbour's does.
 
 // 1 when the words standing at a frame's payload
 // open with the page-ask's mark, "page:" — the
@@ -1713,7 +1728,10 @@ make netpagelinelen(page: number, line: number) -> number {
 // fields 84, 88 and the desk's bytes 92 to 95,
 // its words the answer's mark, the asked name, a
 // newline, and the shelf page's three lines with
-// newlines between them. The headings are the
+// newlines between them; 2 the far ask (Stone
+// 89), the ask's own words addressed to the
+// road's near end, 10.0.2.2, at the card address
+// the asking learned for it (fields 32 and 36). The headings are the
 // greeting carriages' own, laid in whole words
 // as netsendgreet lays them, with the two length
 // reckonings — the number heading's whole length
@@ -1738,7 +1756,25 @@ make netsendpage(desk: bytes, which: number) {
         put32(desk, buf + 4, 65535 + lobyte(srclo) * 65536 + hibyte(srclo) * 16777216)
         put32(desk, buf + 28, 659202)
         put32(desk, buf + 32, 2685402882)
-    } else {
+    }
+    if which == 2 {
+        // Stone 89: the far ask — the ask's own
+        // words, addressed: the destination's card
+        // address is the one the asking learned for
+        // the road's near end (fields 32 and 36,
+        // Stone 68's keeping of the answerer), and
+        // the destination number is the near end's
+        // own, 10.0.2.2 — its last two bytes (2, 2)
+        // stand in the word at +32 beside the
+        // sending door, as the first carriage's
+        // word stood for the same number (Stone
+        // 69).
+        put32(desk, buf, get32(desk, 32))
+        put32(desk, buf + 4, get32(desk, 36) + lobyte(srclo) * 65536 + hibyte(srclo) * 16777216)
+        put32(desk, buf + 28, 659202)
+        put32(desk, buf + 32, 2685338114)
+    }
+    if which == 1 {
         put32(desk, buf, get32(desk, 84))
         put32(desk, buf + 4, get32(desk, 88) + lobyte(srclo) * 65536 + hibyte(srclo) * 16777216)
         put32(desk, buf + 28, 3842 + desk[92] * 65536 + desk[93] * 16777216)
@@ -1757,27 +1793,28 @@ make netsendpage(desk: bytes, which: number) {
     let ck = netipcheck(desk, buf + 14)
     desk[buf + 24] = ck / 256
     desk[buf + 25] = ck - (ck / 256) * 256
-    // The words: the mark — "page:" for the ask,
-    // "PAGE:" for the answer — then the name.
-    if which == 0 {
-        desk[buf + 42] = 112
-    } else {
+    // The words: the mark — "page:" for the ask
+    // and for the far ask (Stone 89), "PAGE:" for
+    // the answer — then the name.
+    if which == 1 {
         desk[buf + 42] = 80
-    }
-    if which == 0 {
-        desk[buf + 43] = 97
     } else {
+        desk[buf + 42] = 112
+    }
+    if which == 1 {
         desk[buf + 43] = 65
-    }
-    if which == 0 {
-        desk[buf + 44] = 103
     } else {
+        desk[buf + 43] = 97
+    }
+    if which == 1 {
         desk[buf + 44] = 71
-    }
-    if which == 0 {
-        desk[buf + 45] = 101
     } else {
+        desk[buf + 44] = 103
+    }
+    if which == 1 {
         desk[buf + 45] = 69
+    } else {
+        desk[buf + 45] = 101
     }
     desk[buf + 46] = 58
     let at = 47
@@ -1927,6 +1964,48 @@ make netasklay(desk: bytes, n: number) {
 // came home, 0 when the watch ended empty.
 make netfetchgo(desk: bytes) -> number {
     give netexchange(desk, 3)
+}
+
+// The far fetch (Stone 89): the same page asked
+// for by name, but the asking is ADDRESSED — to
+// the road's near end, 10.0.2.2, where a page
+// server that is no neighbour of ours may stand
+// (a program on the wire's other end, or the
+// host of the machine's own road out). The near
+// end's card address is learned first by the
+// wire's address-asking, Stone 68's road, and
+// the ask is laid to that address and that
+// number alone; the answer is watched for by
+// the page watch itself, whose marks the far
+// answer wears as any answer does. The host
+// carries this fetch after the neighbour's
+// watch ends empty, so a page is sought first
+// on the neighbour's shelf, then over the
+// water. The fetch's standing is the page
+// fetch's own (field 104), as the neighbour's
+// fetch leaves it. Gives back 1 when the page
+// came home, 0 when the asking could not be
+// made or the watch ended empty — and 0 at
+// once when no card stands.
+make netfarfetchgo(desk: bytes) -> number {
+    if netfound(desk) == 0 {
+        give 0
+    }
+    netrings(desk)
+    put32(desk, 104, 2)
+    if netarpfor(desk, 10, 0, 2, 2) == 0 {
+        give 0
+    }
+    netsendpage(desk, 2)
+    let w = 0
+    while w < 300 {
+        if netpollpage(desk) == 1 {
+            give 1
+        }
+        usbwait(1)
+        w = w + 1
+    }
+    give 0
 }
 
 // The fetched page's length in bytes, as it
