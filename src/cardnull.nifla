@@ -6008,6 +6008,43 @@ let fbrpos = mbbyteat(112)
 let fbgpos = mbbyteat(114)
 let fbbpos = mbbyteat(116)
 
+// The doorstep kept clear of the heap (Stone 86): the
+// feathers' doorstep — the half megabyte at 2097152
+// where every guest is laid, wiped clean at every
+// visit (featherdoor's placefeather) — stands in the
+// low memory the heap grows up through, and the heap
+// is a bump that never looks back. On a machine whose
+// rising allocates a little more than the bench's
+// barest shape — a network card standing in the
+// machine is enough, as in Tyler's UTM — the rising's
+// own blocks come to stand inside the doorstep: the
+// desktop picture's kept pixels, the feathers' three
+// cell blocks. Every visit then wipes the system's
+// own keeping: the picture's zeroed numbers paint the
+// ground the palette's first cream (the blank slates
+// Tyler witnessed standing on his desktop, and the
+// cream a drag left behind it), a canvas's painted
+// cells vanish under their own feather (Paint losing
+// its strokes, the calculator its keys), and the
+// calculator's keeping is wiped with its keys, so its
+// sums forget themselves between presses. The bench
+// never saw it: its proofs boot with no network card,
+// and there the heap happens to stop short of the
+// doorstep. So before anything else is allocated, the
+// heap is leapt over the doorstep in one sacrificial
+// block, measured from the heap's own foot — a
+// nothing block's address is the bump's next slice —
+// and from this breath on no block the system keeps
+// can stand where a guest is laid. The block is never
+// read; the doorstep's half of it is wiped at every
+// visit like the rest of the guests' floor, and
+// nothing cares.
+let doorstepmark = makebytes(0)
+let doorstepfoot = blockaddr(doorstepmark)
+if doorstepfoot < 2621440 {
+    let doorstepkeep = makebytes(2621440 - doorstepfoot)
+}
+
 // What the lift gathers: the clock's offset (Eastern, -5,
 // unless the disc's settings carry a choice), and the
 // feather itself — the whole module as it rode the disc,

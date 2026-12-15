@@ -7861,6 +7861,7 @@ Bench-proved only, as every stone:
 Tyler's witness in UTM is still to
 come.
 
+
 ### Stone 72 — The Forty-Second Proof Reckoned True
 
 Stone 42's proof of the Shield showing
@@ -9587,3 +9588,120 @@ trail all pass on the new build.
 Bench-proved only, as every stone:
 Tyler's witness in UTM is still to
 come.
+
+### Stone 86 — The Doorstep Kept Clear
+
+Tyler's first witness of the whole
+house (December 14, 2026, in UTM on
+his Mac) found it almost a full
+desktop, with glitches: blank cream
+slates standing where windows'
+contents should be, Paint glitching
+when used, the calculator's numbers
+vanishing at a click, and a drag
+leaving cream and noise across the
+picture. Every one of them was the
+same wound, and the bench had never
+seen it, because the bench boots its
+proofs with no network card in the
+machine.
+
+The feathers' doorstep — the half
+megabyte at 0x200000 where every
+guest is laid, wiped clean at every
+visit — stands in the low memory
+the heap grows up through, and the
+heap is a bump allocator that never
+looks back: it hands out memory
+from the system's own end upward,
+slice after slice, and knows
+nothing of the doorstep's
+reservation. On the bench's barest
+shape the rising's allocations
+happen to stop short of the
+doorstep. On a machine that
+allocates a little more at the
+rising — Tyler's UTM carries a
+network card, and the card's
+keeping is enough — the heap
+crosses into the doorstep, and the
+system's own blocks come to stand
+inside the guests' floor: the
+desktop picture's kept pixels, and
+the feathers' three cell blocks —
+the feather window's canvas,
+Paint's canvas, the calculator's
+cells. From then on, every visit
+wipes the system's own keeping.
+placefeather's half-megabyte
+clearing zeroes the picture's
+numbers, so ground repainted from
+it stands the palette's first
+color — a cream, the blank slates
+and the drag's leavings — and the
+guest's own image, laid over the
+picture's numbers, is the noise
+band. Paint's every press wiped
+its canvas and laid one cell back:
+the strokes vanished as they were
+made. The calculator's press wiped
+its keys and its keeping together,
+so the feather reckoned each press
+from nothing — 7, then Add reading
+a wiped keeping and answering
+"0 add" — and the window repainted
+from the wiped cells showed the
+sum's line alone over black. The
+bench read the calculator's block
+out of a running machine and saw
+it plainly: at 0x22EC50, inside
+the doorstep, its key rows zeroed
+by a single press.
+
+The stone is one leap, taken in
+the first breath before anything
+else is allocated: a nothing
+block's address is the heap's own
+foot, and from it one sacrificial
+block is allocated clear past the
+doorstep's top (0x280000), so no
+block the system keeps can ever
+stand where a guest is laid. The
+block is never read; the
+doorstep's half of it is wiped at
+every visit like the rest of the
+guests' floor, and nothing cares.
+The doorstep is the guests' again,
+whole, as Stone 13 laid it — and
+on the mended build the
+calculator's block stands at
+0x325C50, clear of the doorstep,
+its keys and its keeping whole
+across presses.
+
+The proof (prove-stone86) is the
+first that boots its machine WITH
+a network card standing in it —
+the shape under test — and walks
+Tyler's session: the calculator
+reckons 7 add 5 is 12 across four
+presses and its keys still stand
+after them; Paint's first red cell
+still stands when the second is
+laid; and the ground a drag of the
+welcome window vacates is the
+picture itself, sample for sample
+— 867 of 867, where before the
+stone it stood 23 of 867 and the
+Add press had answered "0 add".
+The calculator's own proof, the
+picture's, Paint's, the feather
+window's, and the feather door's
+all pass on the new build, in the
+bench's barest shape as before.
+
+Bench-proved: Tyler's re-witness
+in UTM is still to come — the
+glitches of December 14 stand
+answered here, and his machine is
+the judge.
