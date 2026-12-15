@@ -151,6 +151,14 @@ if [ -f src/welcome-feather.nifla ]; then
     python3 tools/seal-feather.py build/face.feather
     python3 tools/sign-feather.py build/face.feather
     echo "Built build/face.feather (the face feather, with its card)"
+    # The Chirpy feather (Stone 85): a fifth feather,
+    # the first browser, built the same way — its own
+    # card at its head, sealed and signed the moment
+    # it is built, as its sisters are.
+    "$NIFLA_REPO/niflac" --bare --guest --feather src/chirpy-feather.nifla -o build/chirpy.feather
+    python3 tools/seal-feather.py build/chirpy.feather
+    python3 tools/sign-feather.py build/chirpy.feather
+    echo "Built build/chirpy.feather (the Chirpy feather, with its card)"
     # The one small module that still rides beside it on the
     # disc: the settings (Stone 4). The feather's card is no
     # longer a module of its own — it stands at the feather's

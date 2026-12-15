@@ -1,0 +1,392 @@
+// The Chirpy feather — Cardnull OS 2's fifth feather
+// (Stone 85, "The First Browser"). This program is
+// never booted: like its sisters, it is built with
+// `niflac --bare --guest --feather` into a flat image
+// with its plain-text card at its head, laid on the
+// disc as its own module (chirpy.fea), and received
+// by the system through the same feather door as the
+// welcome, paint, calculator, and face feathers: the
+// card is read and the program bytes are reckoned
+// against it FIRST, and only a whole feather is laid
+// at the doorstep and called. It is a separate
+// feather — the door tells the five apart by the
+// name on the card (featherdoor.nifla's chirpymark).
+//
+// What Chirpy is: the first browser. The keeper
+// types a page's name; Chirpy asks its neighbour
+// over the wire for that page; the page comes home
+// and stands in Chirpy's window, three lines of
+// plain words under the page's name. The honesty of
+// the shape stands first, as the face feather's
+// record stands: Chirpy owns no wire — the compiler
+// refuses machine tools in a guest build — so the
+// host couriers its errand over the wire, exactly
+// as the host couriers the face feather's question
+// (Stone 80) and the typed letters both feathers
+// receive. Every visit of the conversation still
+// passes the door's whole reckoning — checksum,
+// seal, and signature — as every visit does.
+//
+// The conversation is one of visits:
+//
+//   gift 1        — the opening visit: Chirpy
+//                   paints its whole face: its
+//                   name, its invitation, the
+//                   address line standing at
+//                   "Page: " with no name yet, and
+//                   "No page fetched yet." — and
+//                   lays its keeping fresh in
+//                   row 0.
+//   gift 2000 + a letter's byte
+//                 — a key visit: while Chirpy's
+//                   face stands forward, the host
+//                   carries a typed letter across
+//                   the desk as this number, as it
+//                   carries the face feather's
+//                   letters. The letter joins the
+//                   page's name in the keeping, and
+//                   the address line is painted
+//                   again with the name as it
+//                   stands. (A letter typed after
+//                   a fetch has ended begins a new
+//                   name — the old one is done
+//                   with, as a browser's address
+//                   is written over.)
+//   gift 4000–4003 — fetch visits: 4000 is the
+//                   asking (Enter, the fetch key,
+//                   while Chirpy's face stands
+//                   forward — the host claims that
+//                   Enter as it claims the face
+//                   feather's errand key), 4001 the
+//                   page carried home, 4002 the
+//                   empty watch, 4003 no card in
+//                   the machine. The painting for
+//                   each stands at the fetch block
+//                   below.
+//
+// The page itself crosses the desk in the cells,
+// as the keeping does: before the 4001 visit the
+// host lays the fetched page's words — the whole
+// answer carriage's payload, "PAGE:", the name, a
+// newline, and the page's text — into the block's
+// unshown rows, byte by byte as letter bytes:
+// the payload's length in row 1 (its low byte in
+// column 0, its high byte in column 1), and the
+// payload's bytes from row 2 on, eighty to a row.
+// Chirpy reads them from there on the 4001 visit
+// and paints the page into the shown rows. No
+// other feather's visits touch those rows, and
+// the page stands there until the next fetch
+// lays another.
+//
+// The keeping lives in row 0 of the painted
+// block, as its sisters' keepings do:
+//   column 0        the page name's length
+//                   (0 to 16)
+//   columns 1–16    the page name's letters
+//   column 17       the standing: 0 fresh,
+//                   1 a name being typed,
+//                   2 asking, 3 a page stands
+//                   shown, 4 no neighbour
+//                   answered, 5 no card stands
+//
+// The face Chirpy paints (the feather window's
+// shown region, rows 15 to 19, columns 14 to 65 —
+// the panel its sisters paint, in the same white
+// on green):
+//   row 15        the panel's ground
+//   row 16        its name: "I am Chirpy, the
+//                 browser feather." — or, with a
+//                 page shown, the page's heading:
+//                 "Page: " and the page's name
+//   row 17        the invitation: "Type a page's
+//                 name, then press Enter." — or
+//                 the fetched page's first line
+//   row 18        the address line: "Page: " and
+//                 the name as typed — or the
+//                 page's second line
+//   row 19        "No page fetched yet." — or
+//                 the page's third line
+//
+// The drawing tools are this feather's own, as
+// every feather's are.
+
+// The screen this feather is to paint: the doorstep
+// word (address 0x27FFF8), or the text screen's
+// address when no word was laid — its sisters' own
+// reckoning.
+make paintbase() -> number {
+    give floor() {
+        mov rax, qword ptr [0x27FFF8]
+        test rax, rax
+        jnz pb_done
+        mov rax, 0xB8000
+    pb_done:
+    }
+}
+
+// Paints a filled rectangle of spaces in one color.
+make paintrect(base: number, row: number, col: number, wide: number, high: number, color: number) {
+    floor(base, row, col, wide, high, color) {
+        mov rax, [r10]
+        mov rcx, [r10 + 8]
+        imul rcx, 160
+        add rax, rcx
+        mov rcx, [r10 + 16]
+        shl rcx, 1
+        add rax, rcx
+        mov rdi, rax
+        mov r8, [r10 + 32]
+        mov rdx, [r10 + 40]
+        shl rdx, 8
+        or rdx, 32
+        mov eax, edx
+    pr_row:
+        mov rcx, [r10 + 24]
+        rep stosw
+        mov rcx, [r10 + 24]
+        shl rcx, 1
+        mov rdx, 160
+        sub rdx, rcx
+        add rdi, rdx
+        dec r8
+        jnz pr_row
+    }
+}
+
+// Writes one line of text at (row, col) in one
+// color, from the words it is handed.
+make paintline(base: number, row: number, col: number, color: number, text: text) {
+    floor(text, base, row, col, color) {
+        mov rax, [r10]
+        mov rcx, [r10 + 8]
+        imul rcx, 160
+        add rax, rcx
+        mov rcx, [r10 + 16]
+        shl rcx, 1
+        add rax, rcx
+        mov rdi, rax
+        mov rdx, [r10 + 24]
+        shl rdx, 8
+        mov rcx, 0
+    pl_loop:
+        cmp rcx, r12
+        jae pl_done
+        movzx eax, byte ptr [rbx + rcx]
+        or rax, rdx
+        mov word ptr [rdi + rcx * 2], ax
+        inc rcx
+        jmp pl_loop
+    pl_done:
+    }
+}
+
+// Lays one cell: the letter and the color byte
+// named, at (row, col) of the painted block.
+make setcell(base: number, row: number, col: number, letter: number, color: number) {
+    floor(base, row, col, letter, color) {
+        mov rax, [r10 + 8]
+        imul rax, 80
+        add rax, [r10 + 16]
+        shl rax, 1
+        add rax, [r10]
+        mov rdx, [r10 + 32]
+        shl rdx, 8
+        or rdx, [r10 + 24]
+        mov word ptr [rax], dx
+    }
+}
+
+// Reads one cell's letter byte back — how the
+// feather finds its own keeping, and the page
+// the host laid, in the block's rows.
+make cellletter(base: number, row: number, col: number) -> number {
+    give floor(base, row, col) {
+        mov rax, [r10 + 8]
+        imul rax, 80
+        add rax, [r10 + 16]
+        shl rax, 1
+        add rax, [r10]
+        movzx eax, byte ptr [rax]
+    }
+}
+
+// The address line (row 18), painted whole from
+// the keeping: "Page: " and the name as it
+// stands, the line's ground wiped first so a
+// name that shrinks leaves no letter standing.
+make paintaddr(base: number) {
+    paintrect(base, 18, 14, 52, 1, 47)
+    paintline(base, 18, 16, 47, "Page: ")
+    let n = cellletter(base, 0, 0)
+    let i = 0
+    while i < n {
+        setcell(base, 18, 22 + i, cellletter(base, 0, 1 + i), 47)
+        i = i + 1
+    }
+}
+
+// One byte of the page the host laid: byte i of
+// the payload stands at row 2 + i / 80, column
+// i's remainder — eighty bytes to a row, from
+// row 2 on.
+make pagebyte(base: number, i: number) -> number {
+    give cellletter(base, 2 + i / 80, i - (i / 80) * 80)
+}
+
+// The opening visit's whole painting, and the
+// keeping laid fresh: no name typed, standing
+// fresh.
+make paintall(base: number) {
+    setcell(base, 0, 0, 0, 7)
+    setcell(base, 0, 17, 0, 7)
+    paintrect(base, 15, 14, 52, 5, 47)
+    paintline(base, 16, 16, 47, "I am Chirpy, the browser feather.")
+    paintline(base, 17, 16, 47, "Type a page's name, then press Enter.")
+    paintaddr(base)
+    paintline(base, 19, 16, 47, "No page fetched yet.")
+}
+
+let gift = guestvalue()
+let base = paintbase()
+if gift == 1 {
+    // The opening visit.
+    paintall(base)
+}
+if gift >= 2000 {
+    if gift < 3000 {
+        // A key visit: the letter the host carried.
+        // After a fetch has ended (the standing at
+        // 2 or beyond), the first letter begins a
+        // new name; the name then grows letter by
+        // letter, to sixteen, and the address line
+        // is painted again with it.
+        let letter = gift - 2000
+        if cellletter(base, 0, 17) >= 2 {
+            setcell(base, 0, 0, 0, 7)
+            setcell(base, 0, 17, 1, 7)
+        }
+        if cellletter(base, 0, 17) == 0 {
+            setcell(base, 0, 17, 1, 7)
+        }
+        let n = cellletter(base, 0, 0)
+        if n < 16 {
+            setcell(base, 0, 1 + n, letter, 7)
+            setcell(base, 0, 0, n + 1, 7)
+        }
+        paintaddr(base)
+    }
+}
+if gift >= 4000 {
+    if gift <= 4003 {
+        // A fetch visit (Stone 85): this feather
+        // owns no wire, so the host couriers its
+        // fetching over the wire, exactly as the
+        // host couriers the face feather's errand,
+        // and the visit's gift says what the wire
+        // gave back. The name line and the address
+        // stand for every fetch visit:
+        //   gift 4000 — the asking visit: the
+        //               asking stands on row 17.
+        //   gift 4001 — the page came home whole:
+        //               the host has laid it in
+        //               the block's unshown rows
+        //               (its length in row 1, its
+        //               bytes from row 2), and it
+        //               is painted here: its
+        //               heading on row 16, its
+        //               three lines on rows 17
+        //               to 19.
+        //   gift 4002 — the watch ended empty:
+        //               row 17 says no neighbour
+        //               answered.
+        //   gift 4003 — no network card stands in
+        //               the machine: rows 17 and
+        //               18 say so, in the system's
+        //               own no-card words, and the
+        //               address stands on row 19.
+        if gift == 4000 {
+            paintrect(base, 16, 14, 52, 4, 47)
+            paintline(base, 16, 16, 47, "I am Chirpy, the browser feather.")
+            paintline(base, 17, 16, 47, "Asking the neighbour for it...")
+            paintaddr(base)
+            setcell(base, 0, 17, 2, 7)
+        }
+        if gift == 4001 {
+            let plen = cellletter(base, 1, 0) + cellletter(base, 1, 1) * 256
+            // The heading: "PAGE:", the name, a
+            // newline. The name is painted after
+            // "Page: " on row 16.
+            paintrect(base, 16, 14, 52, 4, 47)
+            paintline(base, 16, 16, 47, "Page: ")
+            let at = 5
+            let col = 22
+            let naming = 1
+            while naming == 1 {
+                if at >= plen {
+                    naming = 0
+                } else {
+                    let ch = pagebyte(base, at)
+                    at = at + 1
+                    if ch == 10 {
+                        naming = 0
+                    } else {
+                        if col < 65 {
+                            setcell(base, 16, col, ch, 47)
+                            col = col + 1
+                        }
+                    }
+                }
+            }
+            // The page's lines, one to a row,
+            // rows 17 to 19, each clipped at the
+            // panel's edge.
+            let row = 17
+            while row <= 19 {
+                let c = 16
+                let inLine = 1
+                while inLine == 1 {
+                    if at >= plen {
+                        inLine = 0
+                    } else {
+                        let ch = pagebyte(base, at)
+                        at = at + 1
+                        if ch == 10 {
+                            inLine = 0
+                        } else {
+                            if c < 65 {
+                                setcell(base, row, c, ch, 47)
+                                c = c + 1
+                            }
+                        }
+                    }
+                }
+                row = row + 1
+            }
+            setcell(base, 0, 17, 3, 7)
+        }
+        if gift == 4002 {
+            paintrect(base, 16, 14, 52, 4, 47)
+            paintline(base, 16, 16, 47, "I am Chirpy, the browser feather.")
+            paintline(base, 17, 16, 47, "No neighbour answered.")
+            paintaddr(base)
+            paintline(base, 19, 16, 47, "The shelf may be unattended.")
+            setcell(base, 0, 17, 4, 7)
+        }
+        if gift == 4003 {
+            paintrect(base, 16, 14, 52, 4, 47)
+            paintline(base, 16, 16, 47, "I am Chirpy, the browser feather.")
+            paintline(base, 17, 16, 47, "No network card stands in this machine,")
+            paintline(base, 18, 16, 47, "so the page could not be fetched.")
+            paintline(base, 19, 16, 47, "Page: ")
+            let n = cellletter(base, 0, 0)
+            let i = 0
+            while i < n {
+                setcell(base, 19, 22 + i, cellletter(base, 0, 1 + i), 47)
+                i = i + 1
+            }
+            setcell(base, 0, 17, 5, 7)
+        }
+    }
+}
+guestgive(64)

@@ -425,8 +425,8 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
         stop(L"the disc could not be read as its own.");
     }
 
-    u8 *kernel = 0, *settings = 0, *feather = 0, *paint = 0, *calc = 0, *face = 0, *deskpic = 0;
-    u64 kernel_len = 0, settings_len = 0, feather_len = 0, paint_len = 0, calc_len = 0, face_len = 0, deskpic_len = 0;
+    u8 *kernel = 0, *settings = 0, *feather = 0, *paint = 0, *calc = 0, *face = 0, *deskpic = 0, *chirpy = 0;
+    u64 kernel_len = 0, settings_len = 0, feather_len = 0, paint_len = 0, calc_len = 0, face_len = 0, deskpic_len = 0, chirpy_len = 0;
     read_file(root, L"\\boot\\cardnull.elf", &kernel, &kernel_len);
     read_file(root, L"\\boot\\settings.bin", &settings, &settings_len);
     read_file(root, L"\\boot\\feather.fea", &feather, &feather_len);
@@ -434,6 +434,7 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
     read_file(root, L"\\boot\\calc.fea", &calc, &calc_len);
     read_file(root, L"\\boot\\face.fea", &face, &face_len);
     read_file(root, L"\\boot\\deskpic.bin", &deskpic, &deskpic_len);
+    read_file(root, L"\\boot\\chirpy.fea", &chirpy, &chirpy_len);
     root->close(root);
 
     // The system's own asking, from its multiboot header
@@ -528,7 +529,7 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
     // page, and the modules' row at 0x300000.
     claim(0x4000, 6);
     claim(0x8F000, 1);
-    u64 mods_total = settings_len + feather_len + paint_len + calc_len + face_len;
+    u64 mods_total = settings_len + feather_len + paint_len + calc_len + face_len + chirpy_len;
     claim(0x300000, (mods_total + 4095) / 4096);
     // The desktop picture's home (Stone 84), as at the
     // BIOS door: 0x340000, clear of the modules' row.
@@ -578,14 +579,15 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
 
     // The modules, in a row at 0x300000 — settings,
     // feather, paint feather, calculator feather, face
-    // feather, as at the BIOS door. (Each feather carries
-    // its card at its own head — Nifla Stone 20 — so no
-    // card module rides anymore.)
+    // feather, Chirpy feather, as at the BIOS door.
+    // (Each feather carries its card at its own head —
+    // Nifla Stone 20 — so no card module rides anymore.)
     bytecopy((void *)0x300000, settings, settings_len);
     bytecopy((void *)(0x300000 + settings_len), feather, feather_len);
     bytecopy((void *)(0x300000 + settings_len + feather_len), paint, paint_len);
     bytecopy((void *)(0x300000 + settings_len + feather_len + paint_len), calc, calc_len);
     bytecopy((void *)(0x300000 + settings_len + feather_len + paint_len + calc_len), face, face_len);
+    bytecopy((void *)(0x300000 + settings_len + feather_len + paint_len + calc_len + face_len), chirpy, chirpy_len);
 
     // The desktop picture (Stone 84), at its own home
     // clear of the row, as at the BIOS door.

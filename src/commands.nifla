@@ -132,6 +132,16 @@
 //       greeting ('attend'; the road itself is
 //       netcard.nifla, and the report is the main
 //       body's to give — Stone 77)
+//  32 — the Chirpy feather is asked for
+//       ('chirpy'; the receiving through the door
+//       is the main body's, Stone 85 — the first
+//       browser: the word asks for the feather's
+//       opening visit in the feather window it
+//       shares with its sisters, and while its
+//       face stands forward the typing's letters
+//       are carried to it as further visits, and
+//       Enter is its fetch key, as Enter is the
+//       face feather's errand key)
 make wordkind(word) {
     if word == "" {
         give 0
@@ -216,6 +226,9 @@ make wordkind(word) {
     }
     if word == "face" {
         give 27
+    }
+    if word == "chirpy" {
+        give 32
     }
     if word == "net" {
         give 28

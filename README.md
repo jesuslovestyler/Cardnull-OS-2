@@ -9914,3 +9914,113 @@ Tyler's own re-witness — the
 `usb` word in UTM, under whichever USB setting his
 machine carries — is the stone's closing proof,
 and it is his to give.
+
+
+### Stone 85 — The First Browser
+
+(A note on the numbering, honestly kept: this
+stone was begun before Stones 86, 87, and 88 —
+the witness repairs Tyler's UTM evening called
+for — and it lands after them, because those
+repairs were his first word for the day. The
+number stands as it was set when the work began;
+the stones land in the order they were finished,
+not the order they were numbered.)
+
+The fifth feather is a browser. Chirpy is its
+name — the word `chirpy` summons it into the
+feather window it shares with its sisters, behind
+the same door and the same whole reckoning
+(checksum, seal, and signature, on every visit) —
+and it is the seventh module the doorman lifts
+from the disc, told apart from the welcome
+feather by the name on its card (featherdoor's
+`chirpymark`), as the face is told from the paint.
+Its face is the sisters' panel, white on green:
+its name, its invitation, an address line, and
+"No page fetched yet."
+
+The keeper types a page's name — the letters are
+carried to the feather as visits, gift 2000 and
+the letter's byte, over the same diversion the
+face feather's letters travel, the two standings
+(`faceactive`, `chirpyactive`) never set at once,
+for each feather's opening clears the other's —
+and presses Enter, the fetch key, which the host
+claims for the feather while its face stands
+forward on an empty line, as it claims the face
+feather's errand key. The fetch visit is gift
+4000, and the answer comes back as one more visit
+through the same door: 4001 the page, 4002 the
+empty watch, 4003 no card in the machine.
+
+Chirpy owns no wire — the compiler refuses machine
+tools in a guest build, as it refused them for the
+face — so the host is its courier, exactly as the
+host couriers the face feather's question. The
+asked name is read from the feather's own keeping
+in the shared cells, laid into the card road's
+keeping (netcard's desk, the bytes at 49088 and
+the length at field 112), and `netfetchgo` walks
+`netexchange` from the fetcher's end: the page-ask
+carriage broadcast — its words the mark "page:"
+and the name — and the page watched for within the
+carriage's own bound. Under `attend`, the watch
+that Stones 77 and 80 built learned the third kind
+beside the greeting and the question
+(`netpollgreet`'s kinds' place, `netmatchpageask`):
+a page asked for by name is answered by
+`netsendpage` with the page itself from the
+attending machine's shelf — "PAGE:", the name, a
+newline, and the page's three lines. The shelf is
+the card road's own keeping, honestly small:
+'welcome', 'cardinal', and 'help', whose page
+names the shelf's pages; a name the shelf does not
+hold is answered with the not-held page, which
+says so and points at 'help'. The page that comes
+home is laid into the shared cells' unshown rows
+before the answer visit — its length in row 1, its
+bytes from row 2 — and the feather paints it: the
+heading "Page: " and the name on row 16, its three
+lines on rows 17 to 19. The fetch's tellings stand
+on both machines, as the greeting's and the
+question's do: the fetcher's feather shows the
+page or the empty watch ("No neighbour answered."
+— "The shelf may be unattended."), and the
+attender's terminal tells "A neighbour asked this
+machine for a page." and "This machine sent the
+page it asked for."
+
+The proof (`prove-stone85.sh`, four boots) walks
+the whole road on the socket wire. Boot 1: B
+attends; A opens Chirpy, types 'welcome', and
+presses the fetch key — A's window heads the
+fetched page with its name and shows its three
+lines, and B's terminal tells both attend
+tellings. Boot 2: B never attends, and A's window
+tells the empty watch. Boot 3: no card fitted, and
+the window tells the system's own no-card words,
+the address standing beneath them. Boot 4: A asks
+for 'zzz', and the not-held page stands in A's
+window under the asked name. (The stone's
+completion found the partial work's one fault in
+the proof itself, not the system: its address
+reads were aimed at the panel's row 19 where the
+feather paints the address on row 18 — a miss
+that also burned the attender's bounded watch in
+bench time before the fetch key was pressed. The
+reads stand at the feather's own rows now, and
+the four boots pass whole.) On the Stone 87 tree
+— the bench as it stood when this stone was set
+aside — the proof fails nine of boot 1's checks:
+there is no Chirpy on that disc, and no page
+comes home. Spot checks pass: the greeting road
+the page kind stands beside (Stone 77), the face
+feather's errand over the same exchange
+(featherstart), the feather door's family
+(featherpaint), the doorstep kept clear under the
+new module's lift (Stone 86), and the calculator
+and Paint standing whole (Stone 30). With this stone the house stands
+whole — Milestone 1's building is done; what
+remains of it is Tyler's own UTM witnesses, which
+are his to give.

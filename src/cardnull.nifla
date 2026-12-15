@@ -5965,6 +5965,8 @@ let s4 = 0
 let l4 = 0
 let s5 = 0
 let l5 = 0
+let s6 = 0
+let l6 = 0
 if nmods > 0 {
     s0 = modstart(0)
     l0 = modend(0) - s0
@@ -5988,6 +5990,10 @@ if nmods > 4 {
 if nmods > 5 {
     s5 = modstart(5)
     l5 = modend(5) - s5
+}
+if nmods > 6 {
+    s6 = modstart(6)
+    l6 = modend(6) - s6
 }
 
 // In the same first breath, the loader's answer to the
@@ -6091,6 +6097,8 @@ let calcimg = makebytes(0)
 let calcgot = 0
 let faceimg = makebytes(0)
 let facegot = 0
+let chirpyimg = makebytes(0)
+let chirpygot = 0
 let mi2 = 0
 while mi2 < nmods {
     let s = 0
@@ -6100,30 +6108,31 @@ while mi2 < nmods {
     if mi2 == 2 { s = s2  l = l2 }
     if mi2 == 3 { s = s3  l = l3 }
     if mi2 == 4 { s = s4  l = l4 }
+    if mi2 == 6 { s = s6  l = l6 }
     if l > 19 {
         if l <= 525312 {
             let blk = makebytes(l)
             let c = modcopyfrom(s, l, blk)
             if feathermark(blk, c) {
-                // Four feathers ride the disc since
-                // Stone 64, told apart by the name on
+                // Five feathers ride the disc since
+                // Stone 85, told apart by the name on
                 // the card: the paint feather (its card
                 // names it — paintmark), the calculator
-                // feather (calcmark), and the face
-                // feather (facemark) are kept apart, and
-                // every other carded feather is the
-                // welcome feather the word 'feather'
-                // receives, as it always has been. The
-                // face feather's branch MUST stand here,
-                // before the welcome else: an
-                // unrecognized carded feather falls
-                // through to the welcome feather, and a
-                // face module routed there would be
-                // received as its sister and paint the
-                // wrong face. The name only routes the
-                // module; each feather is still let in
-                // by its own card's reckoning at the
-                // door, or not at all.
+                // feather (calcmark), the face feather
+                // (facemark), and the Chirpy feather
+                // (chirpymark) are kept apart, and every
+                // other carded feather is the welcome
+                // feather the word 'feather' receives,
+                // as it always has been. The named
+                // branches MUST stand here, before the
+                // welcome else: an unrecognized carded
+                // feather falls through to the welcome
+                // feather, and a named module routed
+                // there would be received as its sister
+                // and paint the wrong face. The name
+                // only routes the module; each feather
+                // is still let in by its own card's
+                // reckoning at the door, or not at all.
                 if paintmark(blk, c) {
                     paintimg = blk
                     paintgot = c
@@ -6136,8 +6145,13 @@ while mi2 < nmods {
                             faceimg = blk
                             facegot = c
                         } else {
-                            featherimg = blk
-                            feathergot = c
+                            if chirpymark(blk, c) {
+                                chirpyimg = blk
+                                chirpygot = c
+                            } else {
+                                featherimg = blk
+                                feathergot = c
+                            }
                         }
                     }
                 }
@@ -6149,24 +6163,40 @@ while mi2 < nmods {
 
 // The desktop picture (Stone 84): a sixth module rides
 // the disc, told by the mark at its own head — the
-// letters C, N, D, P — and lifted whole, as the feathers
-// are. It is no feather: its head spells no card, and
-// the feather loop above steps over it. Its unpacking
-// into the painting shape waits for the pixel face's
-// desk, below; here it is only lifted, in the first
-// breath like everything the loader brought.
-let deskpicimg = makebytes(0)
+// letters C, N, D, P. It is no feather: its head spells
+// no card, and the feather loop above steps over it.
+// Stone 84 lifted it whole, as the feathers are — and
+// Stone 85's bench found what that costs, at dump
+// level: the whole-module block is a quarter megabyte
+// of the heap, and the heap grows upward through the
+// doorstep's ground (0x200000 to 0x280000, the half
+// megabyte every feather visit wipes clean for its
+// guest — featherdoor.nifla's placefeather). Stone
+// 84's growth had already carried the heap's later
+// blocks to the doorstep's very edge — the pixel
+// face's desk stood some eight thousand bytes below
+// it, by measure — and Stone 85's own growth (one
+// more feather's lift) carried the desk and the font
+// across the line: the first feather visit after the
+// crossing wiped the desk where it stood, and the
+// loop hung in the wreck, its clock frozen. So the
+// picture is no longer lifted whole: only its mark is
+// read here, from a small head block, and its
+// unpacking below reads the module in pieces from
+// where the loader laid it, through the same
+// modcopyfrom the lifts use. deskpicgot keeps the
+// module's true length when the mark spelled true,
+// and 0 when it did not ride.
 let deskpicgot = 0
 if nmods > 5 {
     if l5 > 10 {
-        let blk = makebytes(l5)
-        let c = modcopyfrom(s5, l5, blk)
+        let blk = makebytes(16)
+        let c = modcopyfrom(s5, 16, blk)
         if blk[0] == 67 {
             if blk[1] == 78 {
                 if blk[2] == 68 {
                     if blk[3] == 80 {
-                        deskpicimg = blk
-                        deskpicgot = c
+                        deskpicgot = l5
                     }
                 }
             }
@@ -6588,32 +6618,75 @@ if pix == 1 {
     pset(pixdesk, 40, blockaddr(pdblock))
     pset(pixdesk, 44, blockaddr(arrowblock))
     pset(pixdesk, 48, blockaddr(saveblock))
-    // The desktop picture (Stone 84): the lifted
-    // module is unpacked here into its painting shape
-    // — the palette's 768 bytes, then one palette
-    // number for each of the picture's 512 by 384
-    // pixels, the runs of the module's keeping opened
-    // out — and the block's address is laid in the
-    // desk (540), with its standing (536), for the
-    // ground painter in pixface. A disc whose picture
-    // module did not ride, or whose head does not
-    // spell the mark, leaves the standing at 0 and the
-    // ground keeps its plain black, as it always has.
+    // The desktop picture (Stone 84): the module is
+    // unpacked here into its painting shape — the
+    // palette's 768 bytes, then one palette number
+    // for each of the picture's 512 by 384 pixels,
+    // the runs of the module's keeping opened out —
+    // and the block's address is laid in the desk
+    // (540), with its standing (536), for the ground
+    // painter in pixface. A disc whose picture module
+    // did not ride, or whose head does not spell the
+    // mark, leaves the standing at 0 and the ground
+    // keeps its plain black, as it always has.
+    //
+    // The unpacking reads the module in pieces
+    // (Stone 85's mending, for the reason the lift's
+    // note above tells): a scratch block of 8192
+    // bytes is filled from the module's place again
+    // and again, and the palette and the runs are
+    // read out of it — a run's two bytes are always
+    // read from one filling, the filling being
+    // renewed at the run's first byte whenever the
+    // pair would straddle its end.
+    //
+    // And the painting block itself is laid ABOVE
+    // the doorstep, deliberately: before it is made,
+    // the heap is filled up to the doorstep's far
+    // edge (0x280000) with a sacrificial block that
+    // holds nothing and is never read — the
+    // doorstep's ground given to the doorstep, whose
+    // wiping is its own law — so the picture's block,
+    // and every block made after it (the shared cell
+    // block among them), stands above the half
+    // megabyte a visit wipes, and no visit can ever
+    // wipe a living block again, however the heap
+    // below grows. The probe block reads the heap's
+    // standing before the filling: should the heap
+    // already stand at or past the far edge, no
+    // filling is needed and none is made.
     if deskpicgot > 778 {
+        let pscratch = makebytes(8192)
+        let doorprobe = makebytes(1)
+        let dtop = blockaddr(doorprobe)
+        if dtop < 2621440 {
+            let doorfill = makebytes(2621440 - dtop)
+        }
         let deskpicblock = makebytes(197376)
+        let ph = modcopyfrom(s5 + 10, 768, pscratch)
         let pi = 0
         while pi < 768 {
-            deskpicblock[pi] = deskpicimg[10 + pi]
+            deskpicblock[pi] = pscratch[pi]
             pi = pi + 1
         }
         let psrc = 778
         let pdst = 768
+        let pbase = 0
+        let pfill = 0
         while pdst < 197376 {
             if psrc + 1 >= deskpicgot {
                 pdst = 197376
             } else {
-                let runlen = deskpicimg[psrc]
-                let runidx = deskpicimg[psrc + 1]
+                if psrc + 1 >= pbase + pfill {
+                    pbase = psrc
+                    pfill = deskpicgot - psrc
+                    if pfill > 8192 {
+                        pfill = 8192
+                    }
+                    let pc = modcopyfrom(s5 + psrc, pfill, pscratch)
+                }
+                let runlen = pscratch[psrc - pbase]
+                let runidx = pscratch[psrc + 1 - pbase]
                 psrc = psrc + 2
                 let pk = 0
                 while pk < runlen {
@@ -6929,6 +7002,8 @@ let calcask = 0
 // are the face's only while its own face stands there.
 let faceask = 0
 let faceactive = 0
+let chirpyask = 0
+let chirpyactive = 0
 // The files window's owing (Stone 47): 1 when a paint
 // stroke's press visits have changed the kept
 // picture's standing — the files window's list's own
@@ -7894,6 +7969,29 @@ while true {
                         }
                     }
                 }
+                // The Chirpy feather's Enter (Stone
+                // 85): while Chirpy's face stands
+                // forward in the feather window, Enter
+                // on an empty typing line is the
+                // feather's own key, as the face
+                // feather's Enter is its errand key —
+                // it asks for the fetch visit, gift
+                // 4000, through the door below.
+                // 'chirpyused' marks the line as the
+                // feather's, so no command kind fires
+                // for it.
+                let chirpyused = 0
+                if awaiting == 0 {
+                    if klen == 0 {
+                        if pix == 1 {
+                            if pget(pixdesk, 180) == 2 {
+                                if chirpyactive == 1 {
+                                    chirpyused = 1
+                                }
+                            }
+                        }
+                    }
+                }
                 let edused = 0
                 if awaiting == 0 {
                     if klen == 0 {
@@ -8120,6 +8218,15 @@ while true {
                     // door below; no kind's doing fires.
                     kind = 0
                     faceask = 3000
+                }
+                if chirpyused == 1 {
+                    // The line was the Chirpy feather's
+                    // own (Stone 85): Enter while its
+                    // face stands forward asks for the
+                    // fetch visit, gift 4000, through the
+                    // door below; no kind's doing fires.
+                    kind = 0
+                    chirpyask = 4000
                 }
                 if awaiting == 1 {
                     // The setup gate's answer (Stone 8):
@@ -8395,6 +8502,10 @@ while true {
                             if netattendkind(netdesk) == 2 {
                                 at1 = "A neighbour asked this machine: 'What is your name?'"
                                 at2 = "This machine answered: 'My name is Cardinal.'"
+                            }
+                            if netattendkind(netdesk) == 3 {
+                                at1 = "A neighbour asked this machine for a page."
+                                at2 = "This machine sent the page it asked for."
                             }
                             ansrow = printline(ansrow, at1, pix, pixdesk)
                             ansrow = printline(ansrow, at2, pix, pixdesk)
@@ -8802,6 +8913,26 @@ while true {
                         ansrow = printline(ansrow, "This face has no windows to open.", pix, pixdesk)
                     }
                 }
+                if kind == 32 {
+                    // 'chirpy': the Chirpy feather is
+                    // asked for — its opening visit,
+                    // gift 1 — through the door below,
+                    // where the letters typed while its
+                    // face stands forward meet the same
+                    // receiving, and Enter is its fetch
+                    // key (Stone 85). The feather paints
+                    // in the feather window it shares
+                    // with its sisters; the receiving
+                    // opens that window and brings it
+                    // forward, as theirs do. The text
+                    // face has no windows, and says so
+                    // in plain words, as for 'face'.
+                    if pix == 1 {
+                        chirpyask = 1
+                    } else {
+                        ansrow = printline(ansrow, "This face has no windows to open.", pix, pixdesk)
+                    }
+                }
                 if kind == 22 {
                     // 'terminal': the terminal window is
                     // opened and brought forward (Stone
@@ -9066,8 +9197,12 @@ while true {
                                 // (Stone 64): the face
                                 // feather's standing is
                                 // cleared with it, as at the
-                                // close mark below.
+                                // close mark below — and
+                                // Chirpy's with it (Stone
+                                // 85), for the feathers
+                                // share the window.
                                 faceactive = 0
+                                chirpyactive = 0
                                 if pget(pixdesk, 172) == 1 {
                                     pset(pixdesk, 180, 1)
                                 } else {
@@ -9917,10 +10052,26 @@ while true {
                                 if faceactive == 1 {
                                     facewrite = 1
                                 }
+                                if chirpyactive == 1 {
+                                    facewrite = 1
+                                }
                             }
                         }
                         if facewrite == 1 {
-                            faceask = 2000 + textbyte(ch, 0)
+                            // The letter is carried to
+                            // whichever feather's face
+                            // stands forward (Stone 85:
+                            // the Chirpy feather shares
+                            // this diversion with the face
+                            // feather; the two standings
+                            // are never both set, for each
+                            // feather's opening clears the
+                            // other's).
+                            if chirpyactive == 1 {
+                                chirpyask = 2000 + textbyte(ch, 0)
+                            } else {
+                                faceask = 2000 + textbyte(ch, 0)
+                            }
                         } else {
                         if nmwrite == 1 {
                             let nmcap = 19
@@ -10793,6 +10944,7 @@ while true {
                                                     if cyp < (gy + 1) * cellpx {
                                                         pset(pixdesk, 176, 0)
                                                         faceactive = 0
+                                                        chirpyactive = 0
                                                         if pget(pixdesk, 180) == 2 {
                                                             if pget(pixdesk, 172) == 1 {
                                                                 pset(pixdesk, 180, 1)
@@ -13434,8 +13586,11 @@ while true {
             // standing is cleared, for the two feathers
             // share the window and its block, and the
             // typing's letters are the face's only while
-            // its own face stands there.
+            // its own face stands there. Chirpy's
+            // standing is cleared with it (Stone 85),
+            // for the same reason.
             faceactive = 0
+            chirpyactive = 0
             if pix == 1 {
                 // The visit stands in the feather's window
                 // now (Stone 14): the window's painting
@@ -13922,8 +14077,12 @@ while true {
                     // standing in the window: the typing's
                     // letters are its own from here, until
                     // the welcome feather visits or the
-                    // window closes.
+                    // window closes. Chirpy's standing is
+                    // cleared (Stone 85), for the two
+                    // feathers share the window and the
+                    // typing's diversion.
                     faceactive = 1
+                    chirpyactive = 0
                     // The opening visit (Stone 35's road,
                     // as the welcome feather's): the visit
                     // changed only the feather window's
@@ -14004,6 +14163,197 @@ while true {
                     ansrow = printline(ansrow, "The face feather visited. Press a letter and it will answer.", pix, pixdesk)
                 } else {
                     writeat(21, 2, "The face feather visited. Press a letter and it will answer.", 7)
+                }
+            }
+        }
+    }
+
+    // A Chirpy feather visit owed — the opening visit
+    // the word 'chirpy' asked for, a letter the typing's
+    // diversion carried in, or the fetch the Enter key
+    // asked for (Stone 85) — is received here, through
+    // the same door and the same reckoning as its
+    // sisters' visits: the Chirpy feather's own card is
+    // read and its bytes reckoned on EVERY visit, and
+    // only a whole feather is laid at the doorstep and
+    // called, with the gift the asking carries and the
+    // feather window's own cells named as its screen —
+    // the SAME block the welcome feather paints, for
+    // the feathers share the window, and each opening
+    // visit repaints its own rows whole. A visit that
+    // stands leaves the feather's painting in those
+    // cells. The opening visit opens the feather's
+    // window and brings it forward, as the welcome
+    // feather's receiving does, and sets Chirpy's
+    // standing, which the welcome feather's visit, the
+    // face feather's opening, and the window's closing
+    // clear. A refusal is sounded and said in plain
+    // words, exactly as its sisters' refusals are.
+    // (Letters are carried only once an opening visit
+    // has stood — the diversion's gate keeps that — so
+    // a disc whose Chirpy feather is refused hears the
+    // refusal once, at its asking, and not once a
+    // letter.)
+    if chirpyask != 0 {
+        let chgift = chirpyask
+        chirpyask = 0
+        let choldfwd = 0
+        if pix == 1 {
+            choldfwd = pget(pixdesk, 180)
+            if chgift == 1 {
+                pset(pixdesk, 176, 1)
+                pset(pixdesk, 180, 2)
+            }
+        }
+        let chpaintbase = 753664
+        if pix == 1 {
+            chpaintbase = blockaddr(cellblock)
+        }
+        let chhow = runfeather(chirpyimg, chirpygot, chpaintbase, chgift)
+        // The door's reckoning (Stone 42), as at the
+        // welcome feather's receiving.
+        if chhow == 3 {
+            shieldin = shieldin + 1
+        }
+        if chhow == 2 {
+            shieldout = shieldout + 1
+        }
+        if chhow == 4 {
+            shieldout = shieldout + 1
+        }
+        if chhow == 5 {
+            shieldout = shieldout + 1
+        }
+        if pix == 1 {
+            pset(pixdesk, 456, shieldin)
+            pset(pixdesk, 460, shieldout)
+        }
+        if chhow == 3 {
+            if pix == 1 {
+                // The visit stands in the feather's
+                // window now: the window's painting shows
+                // the cells the feather painted, and keeps
+                // showing them.
+                pset(pixdesk, 184, 1)
+                if chgift == 1 {
+                    // Chirpy's face is the one standing
+                    // in the window: the typing's letters
+                    // are its own from here, and the face
+                    // feather's standing is cleared, as
+                    // Chirpy's is cleared at the face
+                    // feather's opening below in its own
+                    // block's keeping.
+                    chirpyactive = 1
+                    faceactive = 0
+                    // The opening visit (Stone 35's road,
+                    // as the welcome feather's): the visit
+                    // changed only the feather window's
+                    // cells, and its coming forward changed
+                    // the window it took the forward place
+                    // from — the region road over the two
+                    // of them repaints exactly that, and
+                    // the bar's chips are painted again
+                    // (Stone 39), as at the welcome
+                    // feather's receiving.
+                    layroadwins(pixdesk, 2, choldfwd)
+                    paintregion(pixdesk, cellblock, notesblock)
+                    paintchips(pixdesk)
+                } else {
+                    // A letter or fetch visit (Stone 47's
+                    // road, as the calculator's presses):
+                    // the window is painted again
+                    // directly, by its own painter, when
+                    // it stands forward — such a visit is
+                    // received only in its window, and the
+                    // window's painting is opaque and
+                    // complete. A visit received while the
+                    // window does not stand forward keeps
+                    // the road.
+                    if pget(pixdesk, 180) == 2 {
+                        pset(pixdesk, 400, 2)
+                        callpainter(pixdesk, cellblock, notesblock)
+                    } else {
+                        layroadwins(pixdesk, 2, 0)
+                        paintregion(pixdesk, cellblock, notesblock)
+                    }
+                }
+            }
+        }
+        if chhow == 3 {
+            if chgift == 4000 {
+                // The fetch's carrying (Stone 85): the
+                // asking visit stands, so the host runs
+                // the feather's errand on the wire at
+                // once — the feather owns no wire, and
+                // the host is its courier, as it is for
+                // the typed letters — and carries ONE
+                // more visit back, its gift named by the
+                // wire's own truth alone: 4001 when the
+                // page came home whole, 4002 when the
+                // watch ended empty, 4003 when no
+                // network card stands in this machine.
+                // That visit passes the door's whole
+                // reckoning like every visit, in its own
+                // pass below. The asked name is read
+                // from the feather's own keeping in the
+                // shared cells — the name the keeper
+                // typed, laid there by the feather
+                // itself — and the page that comes home
+                // is laid into the cells' unshown rows
+                // before the answer visit, as the
+                // feathers' keepings have always crossed
+                // in the shared block: its length in
+                // row 1's first two cells, its bytes
+                // from row 2 on.
+                chirpyask = 4003
+                if netup == 1 {
+                    chirpyask = 4002
+                    let asklen = cellblock[0]
+                    let aski = 0
+                    while aski < asklen {
+                        netaskbyte(netdesk, aski, cellblock[(1 + aski) * 2])
+                        aski = aski + 1
+                    }
+                    netasklay(netdesk, asklen)
+                    if netfetchgo(netdesk) == 1 {
+                        let plen = netpagelen(netdesk)
+                        cellblock[(1 * 80 + 0) * 2] = plen - (plen / 256) * 256
+                        cellblock[(1 * 80 + 0) * 2 + 1] = 7
+                        cellblock[(1 * 80 + 1) * 2] = plen / 256
+                        cellblock[(1 * 80 + 1) * 2 + 1] = 7
+                        let pagei = 0
+                        while pagei < plen {
+                            cellblock[(2 * 80 + pagei) * 2] = netpagebyteat(netdesk, pagei)
+                            cellblock[(2 * 80 + pagei) * 2 + 1] = 7
+                            pagei = pagei + 1
+                        }
+                        chirpyask = 4001
+                    }
+                }
+            }
+        }
+        if chhow == 1 {
+            refusenote()
+            ansrow = printline(ansrow, "There is no Chirpy feather on this disc to visit.", pix, pixdesk)
+        }
+        if chhow == 2 {
+            refusenote()
+            ansrow = printline(ansrow, "The Chirpy feather on this disc is not whole, so it was not let in.", pix, pixdesk)
+        }
+        if chhow == 4 {
+            refusenote()
+            ansrow = printline(ansrow, "The Chirpy feather's maker's seal does not match, so it was not let in.", pix, pixdesk)
+        }
+        if chhow == 5 {
+            refusenote()
+            ansrow = printline(ansrow, "The Chirpy feather's maker's signature does not reckon true, so it was not let in.", pix, pixdesk)
+        }
+        if chhow == 3 {
+            if chgift == 1 {
+                if pix == 1 {
+                    ansrow = printline(ansrow, "The Chirpy feather visited. Type a page's name, then press Enter.", pix, pixdesk)
+                } else {
+                    writeat(21, 2, "The Chirpy feather visited. Type a page's name, then press Enter.", 7)
                 }
             }
         }

@@ -11,17 +11,19 @@
 #      disc services (int 13h, the extended read), walking
 #      the ISO9660 filesystem from the primary volume
 #      descriptor: root directory, then BOOT, then the
-#      seven files — CARDNULL.ELF, SETTINGS.BIN,
-#      FEATHER.FEA, PAINT.FEA, CALC.FEA, FACE.FEA, and
-#      DESKPIC.BIN, the desktop's picture (Stone 84) —
-#      each staged in low memory; the picture in windows
-#      of 32 KiB, each window carried up to its high
-#      home at once, for the low ground the system fills
-#      has no room to hold it whole.
+#      eight files — CARDNULL.ELF, SETTINGS.BIN,
+#      FEATHER.FEA, PAINT.FEA, CALC.FEA, FACE.FEA,
+#      DESKPIC.BIN, the desktop's picture (Stone 84),
+#      and CHIRPY.FEA, the first browser's feather
+#      (Stone 85) — each staged in low memory; the
+#      picture in windows of 32 KiB, each window
+#      carried up to its high home at once, for the
+#      low ground the system fills has no room to
+#      hold it whole.
 #   2. It asks the machine its memory map (int 15h, E820)
 #      and lays the multiboot information down: the map,
 #      the memory figures, and a module table for the
-#      five modules that ride with the system.
+#      modules that ride with the system.
 #   3. When the system's own header asks for a picture
 #      screen (the multiboot video request, Stone 9), it
 #      sets the matching VESA mode with its linear
@@ -96,6 +98,13 @@
 #           claim ending at 0x1A000 — in the free ground
 #           above the calculator's claim, below the
 #           stack's top, inside no other stage's claim
+#   0x1A000 the Chirpy feather, staged (Stone 85: the
+#           fifth feather, the first browser, its own
+#           card at its own head, received through the
+#           same door), its 20 KiB claim ending at
+#           0x1F000 — in the free ground above the face
+#           feather's claim, ending at the stack's top,
+#           inside no other stage's claim
 #   0x1F000 the protected-mode stack's top (Stone 43:
 #           tucked into the free ground between the
 #           module stages and the system stage — see the
@@ -356,8 +365,21 @@
 # the far side the picture is named in the module
 # table's sixth entry, already home; the system lifts
 # it in its first breath like the rest.
+#
+# Stone 85 (December 14, 2026) brought the first
+# browser's feather: CHIRPY.FEA rides as an eighth
+# file and a seventh module, staged at 0x1A000 in
+# the free ground above the face feather's stage —
+# the last of the low ground, its claim ending at
+# the stack's top — and laid in the modules' row
+# after the face feather, named in the table's
+# seventh entry. Nothing else in this loader
+# changed: the browser's wire is the system's own
+# road, and the feather is received through the
+# same door as its sisters.
 # and on the far side of the step into protected mode:
-#   0x300000 the five modules, laid in a row
+#   0x300000 the modules, laid in a row — the settings
+#           and the five feathers (Stone 85)
 #   0x340000 the desktop picture (Stone 84), carried
 #           up window by window before the step
 #
@@ -640,6 +662,15 @@ sys_win_done:
     mov eax, [found_len]
     mov [face_len], eax
 
+    mov si, offset name_chirpy
+    call find_in_dir
+    jc fail_files
+    mov edi, 0x1A000
+    call stage_file
+    jc fail_disc
+    mov eax, [found_len]
+    mov [chirpy_len], eax
+
     # ---- the memory map (int 15h, E820) ----
     # Each entry is laid in the multiboot shape: a size
     # word (20) first, then the BIOS's own twenty bytes.
@@ -794,17 +825,21 @@ info_flags_done:
     mov eax, 0
     mov ax, [mem_upper_kb]
     mov dword ptr [0x4008], eax
-    mov dword ptr [0x4014], 6          # mods_count (+20) — six since Stone 84
+    mov dword ptr [0x4014], 7          # mods_count (+20) — seven since Stone 85
     mov dword ptr [0x4018], 0x4400     # mods_addr (+24)
     mov eax, [mmap_count]
     imul eax, 24
     mov dword ptr [0x402C], eax        # mmap_length (+44)
     mov dword ptr [0x4030], 0x4800     # mmap_addr (+48)
-    # The module table: six entries of start, end, and
-    # two quiet words. The five modules are laid at
-    # 0x300000 on the far side; their lengths are known
-    # now. The sixth (Stone 84) is the desktop picture,
-    # already home at 0x340000.
+    # The module table: seven entries of start, end,
+    # and two quiet words. The modules are laid at
+    # 0x300000 on the far side, in a row; their
+    # lengths are known now. The sixth (Stone 84) is
+    # the desktop picture, already home at 0x340000;
+    # the seventh (Stone 85) is the Chirpy feather,
+    # laid in the row after the face feather — its
+    # start is the row's standing when the face
+    # feather's entry is laid, kept in eax below.
     mov eax, 0x300000
     mov dword ptr [0x4400], eax
     add eax, [settings_len]
@@ -831,6 +866,14 @@ info_flags_done:
     mov dword ptr [0x4444], eax
     mov dword ptr [0x4448], 0
     mov dword ptr [0x444C], 0
+    # The seventh entry (Stone 85): the Chirpy
+    # feather, laid in the row where eax now stands
+    # — the row's place just past the face feather.
+    mov dword ptr [0x4460], eax
+    add eax, [chirpy_len]
+    mov dword ptr [0x4464], eax
+    mov dword ptr [0x4468], 0
+    mov dword ptr [0x446C], 0
     # The sixth entry (Stone 84): the desktop picture,
     # already home at 0x340000 — it was carried up
     # window by window before this laying, and no copy
@@ -1403,6 +1446,9 @@ ph_done:
     mov esi, 0x18000
     mov ecx, [face_len]
     rep movsb
+    mov esi, 0x1A000
+    mov ecx, [chirpy_len]
+    rep movsb
 
     # Hand over.
     mov eax, dword ptr [0x400000 + 24]   # the entry, at the high home
@@ -1511,6 +1557,8 @@ calc_len:
     .long 0
 face_len:
     .long 0
+chirpy_len:
+    .long 0
 # The desktop picture's keeping (Stone 84): where it
 # stands on the disc, how long it is, and how much of
 # it has been carried up.
@@ -1598,6 +1646,8 @@ name_face:
     .asciz "FACE.FEA"
 name_deskpic:
     .asciz "DESKPIC.BIN"
+name_chirpy:
+    .asciz "CHIRPY.FEA"
 
 msg_services:
     .asciz "Cardnull could not start: this machine's disc services are not the extended kind it needs."

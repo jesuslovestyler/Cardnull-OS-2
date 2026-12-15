@@ -136,7 +136,25 @@
 //      answered, 2 the question kind answered —
 //      the kind-marked standing beside field 80,
 //      which still says only that the watch
-//      answered (1) or ended empty (2)
+//      answered (1) or ended empty (2). Stone 85
+//      added the third kind: 3 the page kind
+//      answered — a neighbour asked for a page
+//      by name, and this machine sent it.
+// 104  the page fetch's standing (Stone 85): 0
+//      never fetched, 1 fetched and a neighbour
+//      answered with the page, 2 fetched and no
+//      neighbour answered
+// 108  the fetched page's length in bytes
+//      (Stone 85): the whole answer carriage's
+//      words — the page's mark, its name, and
+//      its text — which stand in the desk's
+//      bytes at 49152
+// 112  the asked page's name's length (Stone
+//      85); the name itself stands in the
+//      desk's bytes at 49088. Both keepings
+//      stand high in the desk, clear of the
+//      estate and the scratch, in the desk's
+//      own room (it wants 65536 bytes)
 //
 // The page scratch itself stands from 512 on (the
 // place field 20 names): the desk wants 65536
@@ -1213,7 +1231,11 @@ make netsendgreet(desk: bytes, which: number, pay: number) {
 // named place below, and the first kind is the
 // greeting. A later stone adds a second kind —
 // a question — beside this one, at that place,
-// under the same watch.
+// under the same watch. (Stone 80 added the
+// question; Stone 85 added the third kind
+// beside them: a page asked for by name — the
+// first browser's errand, at the section after
+// this one.)
 //
 // Gives back 1 when the sought carriage stands
 // found, 0 when not yet.
@@ -1295,7 +1317,17 @@ make netpollgreet(desk: bytes, which: number) -> number {
                                             // greeter's is, and
                                             // whose kind is
                                             // marked at field
-                                            // 100.
+                                            // 100 — and beside
+                                            // that, Stone 85's
+                                            // third kind: the
+                                            // page asked for by
+                                            // name, known by
+                                            // its mark, whose
+                                            // asker is kept the
+                                            // same way and
+                                            // whose name is
+                                            // laid in the
+                                            // desk's keeping.
                                             let want = 1 - which
                                             let wlen = 18
                                             if which == 2 {
@@ -1309,6 +1341,45 @@ make netpollgreet(desk: bytes, which: number) -> number {
                                                     if netmatchwords(desk, buf, 2, 18) == 1 {
                                                         same = 1
                                                         kfound = 2
+                                                    }
+                                                }
+                                                if same == 0 {
+                                                    // Stone 85: the
+                                                    // third kind — a
+                                                    // page asked for
+                                                    // by name. The
+                                                    // ask is known by
+                                                    // its mark, the
+                                                    // five bytes
+                                                    // "page:" at the
+                                                    // words' head;
+                                                    // the name after
+                                                    // the mark is
+                                                    // laid in the
+                                                    // desk's keeping
+                                                    // (field 112 and
+                                                    // the bytes at
+                                                    // 49088), where
+                                                    // the answer's
+                                                    // building reads
+                                                    // it.
+                                                    if netmatchpageask(desk, buf) == 1 {
+                                                        same = 1
+                                                        kfound = 3
+                                                        let aplen = desk[buf + 16] * 256 + desk[buf + 17] - 28
+                                                        let anl = aplen - 5
+                                                        if anl > 16 {
+                                                            anl = 16
+                                                        }
+                                                        if anl < 0 {
+                                                            anl = 0
+                                                        }
+                                                        put32(desk, 112, anl)
+                                                        let aj = 0
+                                                        while aj < anl {
+                                                            desk[49088 + aj] = desk[buf + 47 + aj]
+                                                            aj = aj + 1
+                                                        }
                                                     }
                                                 }
                                             }
@@ -1390,26 +1461,49 @@ make netexchange(desk: bytes, which: number) -> number {
             put32(desk, 76, 2)
             netsendgreet(desk, 0, 0)
         } else {
-            // Stone 80: the errand — the question
-            // carriage broadcast, the answer watched
-            // for within the carriage's own bound,
-            // its standing at field 96.
-            put32(desk, 96, 2)
-            netsendgreet(desk, 0, 2)
+            if which == 2 {
+                // Stone 80: the errand — the question
+                // carriage broadcast, the answer watched
+                // for within the carriage's own bound,
+                // its standing at field 96.
+                put32(desk, 96, 2)
+                netsendgreet(desk, 0, 2)
+            } else {
+                // Stone 85: the fetch — the page-ask
+                // carriage broadcast (its words laid
+                // from the asked name in the desk's
+                // keeping), the page watched for
+                // within the carriage's own bound,
+                // its standing at field 104.
+                put32(desk, 104, 2)
+                netsendpage(desk, 0)
+            }
         }
     }
     let w = 0
     while w < bound {
-        if netpollgreet(desk, which) == 1 {
+        let found = 0
+        if which == 3 {
+            found = netpollpage(desk)
+        } else {
+            found = netpollgreet(desk, which)
+        }
+        if found == 1 {
             if which == 1 {
-                // The answer's words follow the kind
-                // heard (field 100): the greeting's
-                // answer, or the question's.
-                let apay = 1
-                if get32(desk, 100) == 2 {
-                    apay = 3
+                // The answer follows the kind heard
+                // (field 100): the greeting's answer
+                // words, the question's, or — Stone
+                // 85's third kind — the page itself,
+                // built by the page hand.
+                if get32(desk, 100) == 3 {
+                    netsendpage(desk, 1)
+                } else {
+                    let apay = 1
+                    if get32(desk, 100) == 2 {
+                        apay = 3
+                    }
+                    netsendgreet(desk, 1, apay)
                 }
-                netsendgreet(desk, 1, apay)
                 put32(desk, 80, 1)
             }
             give 1
@@ -1443,8 +1537,407 @@ make neterrand(desk: bytes) -> number {
 
 // The attending's kind (Stone 80): field 100 —
 // 1 when the watch last answered the greeting
-// kind, 2 when it answered the question kind.
+// kind, 2 when it answered the question kind,
+// 3 when it answered the page kind (Stone 85).
 make netattendkind(desk: bytes) -> number {
     give get32(desk, 100)
+}
+
+// ---- the page road (Stone 85) ----
+//
+// The first browser's wire. A page is asked for
+// by name and carried home whole, in one
+// carriage each way:
+//
+//   the ask — broadcast, doors 4000 to 4000,
+//     wearing the greeting carriages' own
+//     headings, its words the mark "page:" and
+//     the page's name after it, the name the
+//     keeper typed (at most sixteen letters,
+//     kept in the desk at field 112 and the
+//     bytes at 49088 before the asking).
+//   the answer — addressed to the asker as read
+//     from the ask's frame, its words the mark
+//     "PAGE:", the name asked for, a newline,
+//     and the page's own text: three lines from
+//     this machine's shelf, below.
+//
+// The shelf is this road's own keeping, four
+// pages, each three short lines — a first
+// shelf, honestly small: 'welcome', 'cardinal',
+// 'psalm', and 'help', whose text names the
+// shelf's pages. A name the shelf does not hold
+// is answered with the not-held page, whose
+// text says so and names the 'help' page — the
+// asking is answered either way, and the
+// fetcher cannot tell a held page from the
+// not-held one except by reading it, as a
+// browser's keeper reads what comes back.
+//
+// Stone 70's law stands over this road as over
+// every road here: the fetch speaks only at the
+// asking — the keeper's Enter, through the
+// browser feather — and the attend ear opens
+// only at its keeper's word, for its bound. The
+// fetch's watch is the carriage's own bound,
+// three hundred heartbeats.
+
+// 1 when the words standing at a frame's payload
+// open with the page-ask's mark, "page:" — the
+// five bytes 112, 97, 103, 101, 58.
+make netmatchpageask(desk: bytes, buf: number) -> number {
+    if desk[buf + 42] != 112 {
+        give 0
+    }
+    if desk[buf + 43] != 97 {
+        give 0
+    }
+    if desk[buf + 44] != 103 {
+        give 0
+    }
+    if desk[buf + 45] != 101 {
+        give 0
+    }
+    if desk[buf + 46] != 58 {
+        give 0
+    }
+    give 1
+}
+
+// Which shelf page the asked name (the desk's
+// keeping at field 112 and the bytes at 49088)
+// names: 0 'welcome', 1 'cardinal', 2 'psalm',
+// 3 'help' — or -1, no page by that name, whose
+// answer is the not-held page below.
+make netpagefind(desk: bytes) -> number {
+    let nl = get32(desk, 112)
+    let names = 4
+    let p = 0
+    while p < names {
+        let want = "welcome"
+        if p == 1 {
+            want = "cardinal"
+        }
+        if p == 2 {
+            want = "psalm"
+        }
+        if p == 3 {
+            want = "help"
+        }
+        if nl == length(want) {
+            let same = 1
+            let i = 0
+            while i < nl {
+                if desk[49088 + i] != textbyte(want, i) {
+                    same = 0
+                }
+                i = i + 1
+            }
+            if same == 1 {
+                give p
+            }
+        }
+        p = p + 1
+    }
+    give 0 - 1
+}
+
+// One byte of a shelf page's line: page names
+// the page (netpagefind's reckoning, with -1
+// the not-held page), line its line (0 to 2),
+// i the byte within the line.
+make netpagelinebyte(page: number, line: number, i: number) -> number {
+    if page == 0 {
+        if line == 0 {
+            give textbyte("You are welcome here.", i)
+        }
+        if line == 1 {
+            give textbyte("This page rode the wire home", i)
+        }
+        give textbyte("from a neighbour's shelf.", i)
+    }
+    if page == 1 {
+        if line == 0 {
+            give textbyte("The cardinal is a songbird", i)
+        }
+        if line == 1 {
+            give textbyte("with a crest and a red coat.", i)
+        }
+        give textbyte("This house is named for it.", i)
+    }
+    if page == 2 {
+        if line == 0 {
+            give textbyte("Unless Yahweh builds the", i)
+        }
+        if line == 1 {
+            give textbyte("house, they labor in vain", i)
+        }
+        give textbyte("who build it. Psalm 127:1", i)
+    }
+    if page == 3 {
+        if line == 0 {
+            give textbyte("Pages on this shelf:", i)
+        }
+        if line == 1 {
+            give textbyte("welcome  cardinal  psalm", i)
+        }
+        give textbyte("Ask for one by its name.", i)
+    }
+    if line == 0 {
+        give textbyte("There is no page by that", i)
+    }
+    if line == 1 {
+        give textbyte("name on this shelf. Ask", i)
+    }
+    give textbyte("for 'help' to see its pages.", i)
+}
+
+// The length of a shelf page's line, reckoned
+// from its first zero byte — the lines stand as
+// words in the building above, and their lengths
+// are counted, not carried.
+make netpagelinelen(page: number, line: number) -> number {
+    let n = 0
+    while netpagelinebyte(page, line, n) != 0 {
+        n = n + 1
+    }
+    give n
+}
+
+// Builds one of the page road's carriages in the
+// sending buffer and hands it to the card by the
+// shared hand: which names the carriage — 0 the
+// ask, broadcast, its words the mark and the
+// asked name from the desk's keeping; 1 the
+// answer, addressed to the asker as kept at
+// fields 84, 88 and the desk's bytes 92 to 95,
+// its words the answer's mark, the asked name, a
+// newline, and the shelf page's three lines with
+// newlines between them. The headings are the
+// greeting carriages' own, laid in whole words
+// as netsendgreet lays them, with the two length
+// reckonings — the number heading's whole length
+// and the carriage's length — set from the
+// words' true length before the heading's
+// reckoning is computed, as the question's
+// answer set its own.
+make netsendpage(desk: bytes, which: number) {
+    let b = get32(desk, 24)
+    let buf = b + 33280
+    let nl = get32(desk, 112)
+    let page = netpagefind(desk)
+    let plen = 5 + nl
+    if which == 1 {
+        plen = 5 + nl + 1 + netpagelinelen(page, 0) + 1 + netpagelinelen(page, 1) + 1 + netpagelinelen(page, 2)
+    }
+    xzero(desk, buf, 42 + plen)
+    let srclo = get32(desk, 12)
+    let srchi = get32(desk, 16)
+    if which == 0 {
+        put32(desk, buf, 4294967295)
+        put32(desk, buf + 4, 65535 + lobyte(srclo) * 65536 + hibyte(srclo) * 16777216)
+        put32(desk, buf + 28, 659202)
+        put32(desk, buf + 32, 2685402882)
+    } else {
+        put32(desk, buf, get32(desk, 84))
+        put32(desk, buf + 4, get32(desk, 88) + lobyte(srclo) * 65536 + hibyte(srclo) * 16777216)
+        put32(desk, buf + 28, 3842 + desk[92] * 65536 + desk[93] * 16777216)
+        put32(desk, buf + 32, desk[94] + desk[95] * 256 + 2685337600)
+    }
+    put32(desk, buf + 8, srclo / 65536 + lobyte(srchi) * 65536 + hibyte(srchi) * 16777216)
+    put32(desk, buf + 12, 4521992)
+    put32(desk, buf + 16, 11776)
+    put32(desk, buf + 20, 289406976)
+    put32(desk, buf + 24, 655360)
+    put32(desk, buf + 36, 436248591)
+    desk[buf + 16] = (28 + plen) / 256
+    desk[buf + 17] = (28 + plen) - ((28 + plen) / 256) * 256
+    desk[buf + 38] = (8 + plen) / 256
+    desk[buf + 39] = (8 + plen) - ((8 + plen) / 256) * 256
+    let ck = netipcheck(desk, buf + 14)
+    desk[buf + 24] = ck / 256
+    desk[buf + 25] = ck - (ck / 256) * 256
+    // The words: the mark — "page:" for the ask,
+    // "PAGE:" for the answer — then the name.
+    if which == 0 {
+        desk[buf + 42] = 112
+    } else {
+        desk[buf + 42] = 80
+    }
+    if which == 0 {
+        desk[buf + 43] = 97
+    } else {
+        desk[buf + 43] = 65
+    }
+    if which == 0 {
+        desk[buf + 44] = 103
+    } else {
+        desk[buf + 44] = 71
+    }
+    if which == 0 {
+        desk[buf + 45] = 101
+    } else {
+        desk[buf + 45] = 69
+    }
+    desk[buf + 46] = 58
+    let at = 47
+    let i = 0
+    while i < nl {
+        desk[buf + at] = desk[49088 + i]
+        at = at + 1
+        i = i + 1
+    }
+    if which == 1 {
+        desk[buf + at] = 10
+        at = at + 1
+        let ln = 0
+        while ln < 3 {
+            let ll = netpagelinelen(page, ln)
+            let j = 0
+            while j < ll {
+                desk[buf + at] = netpagelinebyte(page, ln, j)
+                at = at + 1
+                j = j + 1
+            }
+            if ln < 2 {
+                desk[buf + at] = 10
+                at = at + 1
+            }
+            ln = ln + 1
+        }
+    }
+    netlayrow(desk, 42 + plen)
+}
+
+// Looks over the receiving rows for the page
+// answer, in netpollgreet's discipline: each
+// whole packet not yet reckoned moves the heard
+// reckoning and is read for what it is. The
+// answer is known by the shared marks — the
+// number kind in the card heading, the carriage
+// kind in the number heading, the carriage
+// addressed to door 4000, the sender's card
+// address not our own — and by its own: the
+// words open with the answer's mark "PAGE:",
+// the name after the mark is the name this
+// machine asked for (the desk's keeping), and a
+// newline stands after the name. An answer
+// found is laid whole in the desk's keeping at
+// 49152, its length at field 108, and the
+// fetch's standing set to answered at field
+// 104. Gives back 1 when the answer stands
+// found, 0 when not yet.
+make netpollpage(desk: bytes) -> number {
+    let b = get32(desk, 24)
+    let seen = get32(desk, 60)
+    let i = 0
+    while i < 16 {
+        let bit = 1
+        let k = 0
+        while k < i {
+            bit = bit * 2
+            k = k + 1
+        }
+        if andmask(seen, bit) == 0 {
+            if andmask(desk[b + i * 16 + 12], 1) == 1 {
+                seen = seen + bit
+                put32(desk, 60, seen)
+                put32(desk, 44, get32(desk, 44) + 1)
+                let buf = b + 512 + i * 2048
+                if desk[buf + 12] == 8 {
+                    if desk[buf + 13] == 0 {
+                        if desk[buf + 23] == 17 {
+                            if desk[buf + 36] == 15 {
+                                if desk[buf + 37] == 160 {
+                                    if netnotours(desk, buf) == 1 {
+                                        let plen = desk[buf + 16] * 256 + desk[buf + 17] - 28
+                                        if plen >= 7 {
+                                            if desk[buf + 42] == 80 {
+                                                if desk[buf + 43] == 65 {
+                                                    if desk[buf + 44] == 71 {
+                                                        if desk[buf + 45] == 69 {
+                                                            if desk[buf + 46] == 58 {
+                                                                let nl = get32(desk, 112)
+                                                                let same = 1
+                                                                let j = 0
+                                                                while j < nl {
+                                                                    if desk[buf + 47 + j] != desk[49088 + j] {
+                                                                        same = 0
+                                                                    }
+                                                                    j = j + 1
+                                                                }
+                                                                if desk[buf + 47 + nl] != 10 {
+                                                                    same = 0
+                                                                }
+                                                                if same == 1 {
+                                                                    if plen > 1024 {
+                                                                        plen = 1024
+                                                                    }
+                                                                    let c = 0
+                                                                    while c < plen {
+                                                                        desk[49152 + c] = desk[buf + 42 + c]
+                                                                        c = c + 1
+                                                                    }
+                                                                    put32(desk, 108, plen)
+                                                                    put32(desk, 104, 1)
+                                                                    give 1
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        i = i + 1
+    }
+    give 0
+}
+
+// Lays one byte of the page name the keeper
+// asks for, in the desk's keeping — the host
+// reads the name from the browser feather's
+// own keeping and lays it here, byte by byte,
+// before the fetching.
+make netaskbyte(desk: bytes, i: number, b: number) {
+    desk[49088 + i] = b
+}
+
+// Lays the asked name's length, and clears the
+// fetched page's length — the fetching's
+// beginning, before netfetchgo is called.
+make netasklay(desk: bytes, n: number) {
+    put32(desk, 112, n)
+    put32(desk, 108, 0)
+}
+
+// The whole fetch (Stone 85): netexchange
+// walked from the fetcher's end — the page-ask
+// broadcast, the page watched for within the
+// carriage's own bound. The host carries this
+// fetch for the browser feather, which owns no
+// wire of its own. Gives back 1 when the page
+// came home, 0 when the watch ended empty.
+make netfetchgo(desk: bytes) -> number {
+    give netexchange(desk, 3)
+}
+
+// The fetched page's length in bytes, as it
+// stands in the desk's keeping.
+make netpagelen(desk: bytes) -> number {
+    give get32(desk, 108)
+}
+
+// One byte of the fetched page's words, as they
+// stand in the desk's keeping.
+make netpagebyteat(desk: bytes, i: number) -> number {
+    give desk[49152 + i]
 }
 

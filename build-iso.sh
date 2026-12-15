@@ -81,6 +81,7 @@ PAINT_FILE="${PAINT_FILE:-build/paint.feather}"
 CALC_FILE="${CALC_FILE:-build/calculator.feather}"
 FACE_FILE="${FACE_FILE:-build/face.feather}"
 DESKPIC_FILE="${DESKPIC_FILE:-deskpic.bin}"
+CHIRPY_FILE="${CHIRPY_FILE:-build/chirpy.feather}"
 
 # The stage check (Stone 41): the BIOS doorman stages the
 # system file at 0x20000 (Stone 43's laying; Stone 81:
@@ -132,6 +133,9 @@ CAL_BASE=81920;  CAL_SPAN=16384   # 0x14000, 16 KiB
 FAC_BASE=98304;  FAC_SPAN=8192    # 0x18000, 8 KiB (Stone 64: the free
                                   # ground above the calculator's
                                   # stage, below the stack's top)
+CHR_BASE=106496; CHR_SPAN=20480   # 0x1A000, 20 KiB (Stone 85: the free
+                                  # ground above the face feather's
+                                  # stage, ending at the stack's top)
 SYS_SIZE=$(wc -c < "$KERNEL_FILE")
 stage_fail() {
     echo "FAIL: the doorman's stage laying is broken — $1" >&2
@@ -202,6 +206,7 @@ check_stage "feather"         "$FEA_BASE" "$FEA_SPAN" "$FEATHER_FILE"
 check_stage "paint feather"   "$PNT_BASE" "$PNT_SPAN" "$PAINT_FILE"
 check_stage "calculator feather" "$CAL_BASE" "$CAL_SPAN" "$CALC_FILE"
 check_stage "face feather"    "$FAC_BASE" "$FAC_SPAN" "$FACE_FILE"
+check_stage "chirpy feather"  "$CHR_BASE" "$CHR_SPAN" "$CHIRPY_FILE"
 # The stages among themselves.
 stages_meet() {
     _ab="$1"; _ae=$(( $1 + $2 )); _bb="$3"; _be=$(( $3 + $4 ))
@@ -216,7 +221,12 @@ if stages_meet "$SET_BASE" "$SET_SPAN" "$FEA_BASE" "$FEA_SPAN" ||
    stages_meet "$SET_BASE" "$SET_SPAN" "$FAC_BASE" "$FAC_SPAN" ||
    stages_meet "$FEA_BASE" "$FEA_SPAN" "$FAC_BASE" "$FAC_SPAN" ||
    stages_meet "$PNT_BASE" "$PNT_SPAN" "$FAC_BASE" "$FAC_SPAN" ||
-   stages_meet "$CAL_BASE" "$CAL_SPAN" "$FAC_BASE" "$FAC_SPAN"; then
+   stages_meet "$CAL_BASE" "$CAL_SPAN" "$FAC_BASE" "$FAC_SPAN" ||
+   stages_meet "$SET_BASE" "$SET_SPAN" "$CHR_BASE" "$CHR_SPAN" ||
+   stages_meet "$FEA_BASE" "$FEA_SPAN" "$CHR_BASE" "$CHR_SPAN" ||
+   stages_meet "$PNT_BASE" "$PNT_SPAN" "$CHR_BASE" "$CHR_SPAN" ||
+   stages_meet "$CAL_BASE" "$CAL_SPAN" "$CHR_BASE" "$CHR_SPAN" ||
+   stages_meet "$FAC_BASE" "$FAC_SPAN" "$CHR_BASE" "$CHR_SPAN"; then
     stage_fail "two module stages stand inside one another's ground"
 fi
 
@@ -229,7 +239,7 @@ fi
 # sizes, laid in a row) and its end must stand inside
 # the block move's 24-bit reach (0x1000000).
 PIC_SIZE=$(wc -c < "$DESKPIC_FILE")
-MODS_END=$(( 3145728 + $(wc -c < "$SETTINGS_FILE") + $(wc -c < "$FEATHER_FILE") + $(wc -c < "$PAINT_FILE") + $(wc -c < "$CALC_FILE") + $(wc -c < "$FACE_FILE") ))
+MODS_END=$(( 3145728 + $(wc -c < "$SETTINGS_FILE") + $(wc -c < "$FEATHER_FILE") + $(wc -c < "$PAINT_FILE") + $(wc -c < "$CALC_FILE") + $(wc -c < "$FACE_FILE") + $(wc -c < "$CHIRPY_FILE") ))
 if [ "$MODS_END" -gt 3407872 ]; then
     stage_fail "the modules' row (ending $MODS_END) meets the desktop picture's home at 0x340000"
 fi
@@ -263,6 +273,7 @@ cp "$PAINT_FILE" "$WORK/root/boot/paint.fea"
 cp "$CALC_FILE" "$WORK/root/boot/calc.fea"
 cp "$FACE_FILE" "$WORK/root/boot/face.fea"
 cp "$DESKPIC_FILE" "$WORK/root/boot/deskpic.bin"
+cp "$CHIRPY_FILE" "$WORK/root/boot/chirpy.fea"
 
 # The BIOS door: Cardnull's own bootloader (Stone 11),
 # assembled from boot/cardnull-boot.asm and linked flat at
@@ -306,6 +317,7 @@ cp "$PAINT_FILE" "$WORK/esp/boot/paint.fea"
 cp "$CALC_FILE" "$WORK/esp/boot/calc.fea"
 cp "$FACE_FILE" "$WORK/esp/boot/face.fea"
 cp "$DESKPIC_FILE" "$WORK/esp/boot/deskpic.bin"
+cp "$CHIRPY_FILE" "$WORK/esp/boot/chirpy.fea"
 dd if=/dev/zero of="$WORK/root/boot/efi.img" bs=1M count=8 2>/dev/null
 mformat -i "$WORK/root/boot/efi.img" ::
 mcopy -i "$WORK/root/boot/efi.img" -s "$WORK/esp/EFI" ::
