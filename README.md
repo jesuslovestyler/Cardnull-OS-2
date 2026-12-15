@@ -10103,3 +10103,69 @@ the stream wire, against a server program
 standing at the near end's number and address,
 which is the road's own shape in either
 dressing.
+
+### Stone 90 — The Page Read Plainly
+
+Stone 85's browser painted a page as it
+arrived: its first three lines, raw, clipped at
+the panel's edge — a page with more to say was
+cut off mid-word, and a page wearing marks wore
+them in the window. This stone teaches Chirpy
+the plain reading.
+
+The feather now walks the fetched page's text
+as display lines (`pagewalk` in the feather):
+the text's own lines are wrapped at the
+window's width, forty-nine letters, breaking at
+the last space the width holds (a word longer
+than the width is broken at the width itself);
+a line beginning "# " stands as a heading — the
+mark is not painted, and its words stand in
+yellow on the green; an empty line of the text
+stands as one empty display line. The window
+still holds three lines at a time, and while
+more of the page stands below, "(more)" stands
+at the heading row's end in the heading color.
+While a page stands shown, Space is the
+reading key: each press passes the window three
+display lines further, and the last pass slides
+the window to the page's end and no further —
+the reading standing is kept in the feather's
+keeping (row 0, columns 18 and 19) and laid
+fresh with every page that comes home. A page
+of three plain lines or fewer — every page the
+neighbour's shelf keeps — reads exactly as it
+did before this stone: the same words on the
+same rows in the same color, and no "(more)".
+
+Proven by `prove-stone90.sh`, against the far
+server's marked 'river': a heading line, a line
+of seventy-nine letters, and four more lines —
+seven display lines in all. Boot 1: the heading
+stands without its mark and in the heading
+color (decoded against the palette's own
+yellow); the long line stands wrapped — "...to
+the mill" ending the second row, "pond, and
+turns the great wheel." the third; "(more)"
+stands. Boot 2: Space reads on to the fourth,
+fifth, and sixth lines with "(more)" still
+standing; Space again slides the window to the
+page's end — fifth, sixth, seventh lines,
+"(more)" gone — and a third Space changes
+nothing. On the Stone 89 tree the proof fails
+boot 1 in three checks: the page stands raw,
+its heading wearing its mark in white, its
+second line where the wrapped remainder
+belongs, and no "(more)". Spot checks pass: the
+far road whole (Stone 89), and the neighbour's
+pages rendering exactly as before (Stone 85,
+all four boots).
+
+Honest limits: the marks are two, and only
+two — the heading "# " and the newline. There
+is no emphasis, no list, no picture; a page is
+words. The reading passes forward only — there
+is no reading back but fetching the page anew.
+And links are not yet followed: a page may
+name another page, but Chirpy cannot yet walk
+to it. That is the next stone.

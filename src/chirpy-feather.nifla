@@ -51,7 +51,12 @@
 //                   a fetch has ended begins a new
 //                   name — the old one is done
 //                   with, as a browser's address
-//                   is written over.)
+//                   is written over.) One key is
+//                   excepted (Stone 90): while a
+//                   page stands shown, Space is
+//                   the reading key — it reads
+//                   the page on, and begins no
+//                   name.
 //   gift 4000–4003 — fetch visits: 4000 is the
 //                   asking (Enter, the fetch key,
 //                   while Chirpy's face stands
@@ -89,6 +94,10 @@
 //                   2 asking, 3 a page stands
 //                   shown, 4 no neighbour
 //                   answered, 5 no card stands
+//   columns 18–19   the reading standing (Stone
+//                   90): the count of the shown
+//                   page's display lines already
+//                   read past, low byte first
 //
 // The face Chirpy paints (the feather window's
 // shown region, rows 15 to 19, columns 14 to 65 —
@@ -107,6 +116,17 @@
 //                 page's second line
 //   row 19        "No page fetched yet." — or
 //                 the page's third line
+//
+// Stone 90 — The Page Read Plainly — teaches the
+// shown page its plain reading: the page's text
+// is walked as display lines (pagewalk below),
+// wrapped at the window's width and read on with
+// the Space key while a page stands, and a line
+// of the text that begins "# " stands as a
+// heading, its mark unpainted and its words in
+// yellow on the green. While more of the page
+// stands below the window, "(more)" stands at
+// the heading row's end in the heading color.
 //
 // The drawing tools are this feather's own, as
 // every feather's are.
@@ -234,12 +254,191 @@ make pagebyte(base: number, i: number) -> number {
     give cellletter(base, 2 + i / 80, i - (i / 80) * 80)
 }
 
+// Where the page's own text begins: the payload
+// is "PAGE:", the name, a newline, and then the
+// text — the text's first byte stands just past
+// the first newline, or nowhere (the payload's
+// end) when no newline stands.
+make pagetextstart(base: number, plen: number) -> number {
+    let at = 5
+    let hunting = 1
+    while hunting == 1 {
+        if at >= plen {
+            hunting = 0
+        } else {
+            if pagebyte(base, at) == 10 {
+                hunting = 0
+            } else {
+                at = at + 1
+            }
+        }
+    }
+    if at < plen {
+        give at + 1
+    }
+    give plen
+}
+
+// The page read plainly (Stone 90): walks the
+// page's text as DISPLAY lines and gives back
+// their whole count. With paint at 1 it also
+// paints the three display lines that stand in
+// the window — those whose place in the walk
+// runs from the reading standing kept at row 0,
+// columns 18 and 19 (the count of display lines
+// already read past) for three lines — onto
+// rows 17 to 19, from column 16, in the panel's
+// white on green, with heading lines in yellow
+// on green (color 46).
+//
+// The plain reading's rules, kept small and
+// kept whole:
+//   - the text's own lines (split at its
+//     newlines) are wrapped at the window's
+//     width, 49 letters: a wrapped line breaks
+//     at the last space it holds, and a word
+//     longer than the width is broken at the
+//     width itself;
+//   - a line beginning "# " is a heading: the
+//     mark is not painted, and the line's words
+//     are painted in the heading color;
+//   - an empty line of the text stands as one
+//     empty display line.
+make pagewalk(base: number, plen: number, paint: number) -> number {
+    let textat = pagetextstart(base, plen)
+    let scroll = cellletter(base, 0, 18) + cellletter(base, 0, 19) * 256
+    let total = 0
+    let i = textat
+    let walking = 1
+    while walking == 1 {
+        if i >= plen {
+            walking = 0
+        } else {
+            let j = i
+            let scanning = 1
+            while scanning == 1 {
+                if j >= plen {
+                    scanning = 0
+                } else {
+                    if pagebyte(base, j) == 10 {
+                        scanning = 0
+                    } else {
+                        j = j + 1
+                    }
+                }
+            }
+            let start = i
+            let color = 47
+            if j - i >= 2 {
+                if pagebyte(base, i) == 35 {
+                    if pagebyte(base, i + 1) == 32 {
+                        start = i + 2
+                        color = 46
+                    }
+                }
+            }
+            let pos = start
+            let wrapping = 1
+            while wrapping == 1 {
+                if pos >= j {
+                    if pos == start {
+                        total = total + 1
+                    }
+                    wrapping = 0
+                } else {
+                    let end = pos + 49
+                    if end > j {
+                        end = j
+                    }
+                    let next = end
+                    if end < j {
+                        let sp = end
+                        let hunting = 1
+                        while hunting == 1 {
+                            if sp <= pos {
+                                hunting = 0
+                            } else {
+                                if pagebyte(base, sp) == 32 {
+                                    hunting = 0
+                                } else {
+                                    sp = sp - 1
+                                }
+                            }
+                        }
+                        if sp > pos {
+                            end = sp
+                            next = sp + 1
+                        }
+                    }
+                    if paint == 1 {
+                        if total >= scroll {
+                            if total < scroll + 3 {
+                                let row = 17 + (total - scroll)
+                                let col = 16
+                                let k = pos
+                                while k < end {
+                                    setcell(base, row, col, pagebyte(base, k), color)
+                                    col = col + 1
+                                    k = k + 1
+                                }
+                            }
+                        }
+                    }
+                    total = total + 1
+                    pos = next
+                }
+            }
+            i = j + 1
+        }
+    }
+    give total
+}
+
+// The shown page's whole painting (Stone 90):
+// the panel wiped, the heading — "Page: " and
+// the name the answer carried — on row 16, the
+// window's three display lines painted by the
+// walk, and "(more)" standing at the heading
+// row's end, in the heading color, while more
+// of the page stands below the window.
+make paintpage(base: number) {
+    let plen = cellletter(base, 1, 0) + cellletter(base, 1, 1) * 256
+    paintrect(base, 16, 14, 52, 4, 47)
+    paintline(base, 16, 16, 47, "Page: ")
+    let at = 5
+    let col = 22
+    let naming = 1
+    while naming == 1 {
+        if at >= plen {
+            naming = 0
+        } else {
+            let ch = pagebyte(base, at)
+            at = at + 1
+            if ch == 10 {
+                naming = 0
+            } else {
+                if col < 65 {
+                    setcell(base, 16, col, ch, 47)
+                    col = col + 1
+                }
+            }
+        }
+    }
+    let total = pagewalk(base, plen, 1)
+    let scroll = cellletter(base, 0, 18) + cellletter(base, 0, 19) * 256
+    if scroll + 3 < total {
+        paintline(base, 16, 59, 46, "(more)")
+    }
+}
+
 // The opening visit's whole painting, and the
 // keeping laid fresh: no name typed, standing
 // fresh.
 make paintall(base: number) {
     setcell(base, 0, 0, 0, 7)
     setcell(base, 0, 17, 0, 7)
+    setcell(base, 0, 18, 0, 7)
+    setcell(base, 0, 19, 0, 7)
     paintrect(base, 15, 14, 52, 5, 47)
     paintline(base, 16, 16, 47, "I am Chirpy, the browser feather.")
     paintline(base, 17, 16, 47, "Type a page's name, then press Enter.")
@@ -261,20 +460,48 @@ if gift >= 2000 {
         // new name; the name then grows letter by
         // letter, to sixteen, and the address line
         // is painted again with it.
+        //
+        // Stone 90: one key is not a letter of a
+        // new name. While a page stands shown,
+        // Space is the reading key: it reads on —
+        // the window passes three display lines
+        // further into the page, never past the
+        // standing that shows the page's end.
         let letter = gift - 2000
-        if cellletter(base, 0, 17) >= 2 {
-            setcell(base, 0, 0, 0, 7)
-            setcell(base, 0, 17, 1, 7)
+        let reading = 0
+        if letter == 32 {
+            if cellletter(base, 0, 17) == 3 {
+                reading = 1
+            }
         }
-        if cellletter(base, 0, 17) == 0 {
-            setcell(base, 0, 17, 1, 7)
+        if reading == 1 {
+            let plen = cellletter(base, 1, 0) + cellletter(base, 1, 1) * 256
+            let total = pagewalk(base, plen, 0)
+            let sc = cellletter(base, 0, 18) + cellletter(base, 0, 19) * 256
+            if sc + 3 < total {
+                sc = sc + 3
+                if sc > total - 3 {
+                    sc = total - 3
+                }
+                setcell(base, 0, 18, sc - (sc / 256) * 256, 7)
+                setcell(base, 0, 19, sc / 256, 7)
+            }
+            paintpage(base)
+        } else {
+            if cellletter(base, 0, 17) >= 2 {
+                setcell(base, 0, 0, 0, 7)
+                setcell(base, 0, 17, 1, 7)
+            }
+            if cellletter(base, 0, 17) == 0 {
+                setcell(base, 0, 17, 1, 7)
+            }
+            let n = cellletter(base, 0, 0)
+            if n < 16 {
+                setcell(base, 0, 1 + n, letter, 7)
+                setcell(base, 0, 0, n + 1, 7)
+            }
+            paintaddr(base)
         }
-        let n = cellletter(base, 0, 0)
-        if n < 16 {
-            setcell(base, 0, 1 + n, letter, 7)
-            setcell(base, 0, 0, n + 1, 7)
-        }
-        paintaddr(base)
     }
 }
 if gift >= 4000 {
@@ -313,56 +540,15 @@ if gift >= 4000 {
             setcell(base, 0, 17, 2, 7)
         }
         if gift == 4001 {
-            let plen = cellletter(base, 1, 0) + cellletter(base, 1, 1) * 256
-            // The heading: "PAGE:", the name, a
-            // newline. The name is painted after
-            // "Page: " on row 16.
-            paintrect(base, 16, 14, 52, 4, 47)
-            paintline(base, 16, 16, 47, "Page: ")
-            let at = 5
-            let col = 22
-            let naming = 1
-            while naming == 1 {
-                if at >= plen {
-                    naming = 0
-                } else {
-                    let ch = pagebyte(base, at)
-                    at = at + 1
-                    if ch == 10 {
-                        naming = 0
-                    } else {
-                        if col < 65 {
-                            setcell(base, 16, col, ch, 47)
-                            col = col + 1
-                        }
-                    }
-                }
-            }
-            // The page's lines, one to a row,
-            // rows 17 to 19, each clipped at the
-            // panel's edge.
-            let row = 17
-            while row <= 19 {
-                let c = 16
-                let inLine = 1
-                while inLine == 1 {
-                    if at >= plen {
-                        inLine = 0
-                    } else {
-                        let ch = pagebyte(base, at)
-                        at = at + 1
-                        if ch == 10 {
-                            inLine = 0
-                        } else {
-                            if c < 65 {
-                                setcell(base, row, c, ch, 47)
-                                c = c + 1
-                            }
-                        }
-                    }
-                }
-                row = row + 1
-            }
+            // The page came home: the reading
+            // stands at its beginning (Stone 90),
+            // and the page is painted plainly by
+            // the walk — heading, three display
+            // lines, and "(more)" while more
+            // stands below.
+            setcell(base, 0, 18, 0, 7)
+            setcell(base, 0, 19, 0, 7)
+            paintpage(base)
             setcell(base, 0, 17, 3, 7)
         }
         if gift == 4002 {
