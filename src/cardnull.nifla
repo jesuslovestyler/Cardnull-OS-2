@@ -7004,6 +7004,15 @@ let faceask = 0
 let faceactive = 0
 let chirpyask = 0
 let chirpyactive = 0
+// Stone 91: the host's own standing for the
+// browser — 1 while a fetched page stands shown
+// in Chirpy's window, so a digit key can be
+// heard as one of the page's links. It is set
+// when a page is carried home, and cleared when
+// the empty watch or the no-card word is
+// carried home, when Chirpy is opened afresh,
+// and when a key begins a new name.
+let chirpypage = 0
 // The files window's owing (Stone 47): 1 when a paint
 // stroke's press visits have changed the kept
 // picture's standing — the files window's list's own
@@ -10068,7 +10077,62 @@ while true {
                             // feather's opening clears the
                             // other's).
                             if chirpyactive == 1 {
-                                chirpyask = 2000 + textbyte(ch, 0)
+                                let chbyte = textbyte(ch, 0)
+                                chirpyask = 2000 + chbyte
+                                if chirpypage == 1 {
+                                    // Stone 91: while a
+                                    // fetched page stands
+                                    // shown, a digit names
+                                    // one of its links.
+                                    // The host holds the
+                                    // page itself (in the
+                                    // wire desk's keeping),
+                                    // so it finds the
+                                    // digit's link there,
+                                    // lays the link's name
+                                    // into the feather's
+                                    // keeping in the shared
+                                    // cells, and asks the
+                                    // fetch visit — the
+                                    // whole fetch road then
+                                    // runs exactly as the
+                                    // Enter key's asking
+                                    // runs it. A digit
+                                    // whose link does not
+                                    // stand, and every
+                                    // other key but Space
+                                    // (the reading key,
+                                    // Stone 90), falls
+                                    // through to the
+                                    // feather as a letter
+                                    // of a new name, and
+                                    // the shown page's
+                                    // links no longer
+                                    // stand.
+                                    let followed = 0
+                                    if chbyte >= 49 {
+                                        if chbyte <= 57 {
+                                            let found = netlinkfind(netdesk, chbyte - 48)
+                                            if found > 0 {
+                                                let loff = found / 32
+                                                let llen = found - loff * 32
+                                                let lk = 0
+                                                while lk < llen {
+                                                    cellblock[(1 + lk) * 2] = netpagebyteat(netdesk, loff + lk)
+                                                    lk = lk + 1
+                                                }
+                                                cellblock[0] = llen
+                                                chirpyask = 4000
+                                                followed = 1
+                                            }
+                                        }
+                                    }
+                                    if followed == 0 {
+                                        if chbyte != 32 {
+                                            chirpypage = 0
+                                        }
+                                    }
+                                }
                             } else {
                                 faceask = 2000 + textbyte(ch, 0)
                             }
@@ -14244,6 +14308,7 @@ while true {
                     // feather's opening below in its own
                     // block's keeping.
                     chirpyactive = 1
+                    chirpypage = 0
                     faceactive = 0
                     // The opening visit (Stone 35's road,
                     // as the welcome feather's): the visit
@@ -14306,6 +14371,7 @@ while true {
                 // row 1's first two cells, its bytes
                 // from row 2 on.
                 chirpyask = 4003
+                chirpypage = 0
                 if netup == 1 {
                     chirpyask = 4002
                     let asklen = cellblock[0]
@@ -14340,6 +14406,7 @@ while true {
                             pagei = pagei + 1
                         }
                         chirpyask = 4001
+                        chirpypage = 1
                     }
                 }
             }

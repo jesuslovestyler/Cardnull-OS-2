@@ -128,6 +128,22 @@
 // stands below the window, "(more)" stands at
 // the heading row's end in the heading color.
 //
+// Stone 91 — Links Followed — adds the page's
+// links: a bracketed name in the text, [mill],
+// is a link to the page of that name (the one
+// link rule at pagewalk below, kept identically
+// by the host). In the window the link stands
+// as its name and its number badge, "[1]", in
+// cyan on the green, numbered in the order the
+// links stand in the page. The following itself
+// is the host's carrying, as the fetching is:
+// a digit pressed while a page stands is heard
+// by the host against the page it holds, and
+// the link's name is fetched by the feather's
+// own road — this feather only paints what a
+// link looks like, and keeps no new key of its
+// own.
+//
 // The drawing tools are this feather's own, as
 // every feather's are.
 
@@ -279,6 +295,64 @@ make pagetextstart(base: number, plen: number) -> number {
     give plen
 }
 
+// The link rule (Stone 91), kept identically by
+// the host that follows the links: in a page's
+// text, a '[', then one to sixteen small
+// letters, then a ']' is a link to the page of
+// that name. Links are numbered in the order
+// they stand in the text, one to nine; a
+// bracketed name beyond the ninth, and any
+// bracket that does not match the rule, is
+// plain text. linkat gives the name's length
+// when a link stands at the byte named and its
+// would-be number (the count of links before
+// it, plus one) is nine or fewer — else 0.
+make linkat(base: number, at: number, plen: number, number: number) -> number {
+    if number > 9 {
+        give 0
+    }
+    if at >= plen {
+        give 0
+    }
+    if pagebyte(base, at) != 91 {
+        give 0
+    }
+    let k = at + 1
+    let cnt = 0
+    let scanning = 1
+    while scanning == 1 {
+        if k >= plen {
+            scanning = 0
+        } else {
+            if cnt > 16 {
+                scanning = 0
+            } else {
+                let c = pagebyte(base, k)
+                if c >= 97 {
+                    if c <= 122 {
+                        cnt = cnt + 1
+                        k = k + 1
+                    } else {
+                        scanning = 0
+                    }
+                } else {
+                    scanning = 0
+                }
+            }
+        }
+    }
+    if cnt >= 1 {
+        if cnt <= 16 {
+            if k < plen {
+                if pagebyte(base, k) == 93 {
+                    give cnt
+                }
+            }
+        }
+    }
+    give 0
+}
+
 // The page read plainly (Stone 90): walks the
 // page's text as DISPLAY lines and gives back
 // their whole count. With paint at 1 it also
@@ -304,10 +378,23 @@ make pagetextstart(base: number, plen: number) -> number {
 //     are painted in the heading color;
 //   - an empty line of the text stands as one
 //     empty display line.
+//
+// Stone 91 adds the links to the walk: a link
+// is an atom of the flow — it is never split
+// across display lines (a line that would cut
+// one ends before it), its painted width is
+// its name and its badge ("[n]"), and it is
+// painted in the link color, cyan on the green
+// (color 43): the name's letters, then the
+// badge — '[', the link's number, ']'. A link
+// counts in the walk's width as its painted
+// width, so the wrapping reckons the page as
+// it will stand.
 make pagewalk(base: number, plen: number, paint: number) -> number {
     let textat = pagetextstart(base, plen)
     let scroll = cellletter(base, 0, 18) + cellletter(base, 0, 19) * 256
     let total = 0
+    let linkno = 0
     let i = textat
     let walking = 1
     while walking == 1 {
@@ -346,28 +433,77 @@ make pagewalk(base: number, plen: number, paint: number) -> number {
                     }
                     wrapping = 0
                 } else {
-                    let end = pos + 49
-                    if end > j {
-                        end = j
+                    // The display line's reach:
+                    // walk units from pos — a
+                    // link whole, else one byte —
+                    // while their painted widths
+                    // fill no more than 49.
+                    let e = pos
+                    let w = 0
+                    let linksin = 0
+                    let reaching = 1
+                    while reaching == 1 {
+                        if e >= j {
+                            reaching = 0
+                        } else {
+                            let ll = linkat(base, e, plen, linkno + linksin + 1)
+                            if ll > 0 {
+                                if w + ll + 3 > 49 {
+                                    reaching = 0
+                                } else {
+                                    w = w + ll + 3
+                                    e = e + ll + 2
+                                    linksin = linksin + 1
+                                }
+                            } else {
+                                if w + 1 > 49 {
+                                    reaching = 0
+                                } else {
+                                    w = w + 1
+                                    e = e + 1
+                                }
+                            }
+                        }
                     }
-                    let next = end
-                    if end < j {
-                        let sp = end
+                    // The break: at the last
+                    // space the reach holds, when
+                    // the reach did not take the
+                    // whole of the line.
+                    let lineEnd = e
+                    let next = e
+                    if e < j {
+                        let sp = e
                         let hunting = 1
+                        let found = 0
                         while hunting == 1 {
                             if sp <= pos {
                                 hunting = 0
                             } else {
                                 if pagebyte(base, sp) == 32 {
+                                    found = 1
                                     hunting = 0
                                 } else {
                                     sp = sp - 1
                                 }
                             }
                         }
-                        if sp > pos {
-                            end = sp
+                        if found == 1 {
+                            lineEnd = sp
                             next = sp + 1
+                        }
+                    }
+                    // The links the painted line
+                    // will carry, counted over
+                    // the line as it stands.
+                    let linlinks = 0
+                    let q = pos
+                    while q < lineEnd {
+                        let ll = linkat(base, q, plen, linkno + linlinks + 1)
+                        if ll > 0 {
+                            linlinks = linlinks + 1
+                            q = q + ll + 2
+                        } else {
+                            q = q + 1
                         }
                     }
                     if paint == 1 {
@@ -376,14 +512,34 @@ make pagewalk(base: number, plen: number, paint: number) -> number {
                                 let row = 17 + (total - scroll)
                                 let col = 16
                                 let k = pos
-                                while k < end {
-                                    setcell(base, row, col, pagebyte(base, k), color)
-                                    col = col + 1
-                                    k = k + 1
+                                let pnum = linkno
+                                while k < lineEnd {
+                                    let ll = linkat(base, k, plen, pnum + 1)
+                                    if ll > 0 {
+                                        pnum = pnum + 1
+                                        let t = 0
+                                        while t < ll {
+                                            setcell(base, row, col, pagebyte(base, k + 1 + t), 43)
+                                            col = col + 1
+                                            t = t + 1
+                                        }
+                                        setcell(base, row, col, 91, 43)
+                                        col = col + 1
+                                        setcell(base, row, col, 48 + pnum, 43)
+                                        col = col + 1
+                                        setcell(base, row, col, 93, 43)
+                                        col = col + 1
+                                        k = k + ll + 2
+                                    } else {
+                                        setcell(base, row, col, pagebyte(base, k), color)
+                                        col = col + 1
+                                        k = k + 1
+                                    }
                                 }
                             }
                         }
                     }
+                    linkno = linkno + linlinks
                     total = total + 1
                     pos = next
                 }

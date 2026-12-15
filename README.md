@@ -10169,3 +10169,86 @@ is no reading back but fetching the page anew.
 And links are not yet followed: a page may
 name another page, but Chirpy cannot yet walk
 to it. That is the next stone.
+
+### Stone 91 — Links Followed
+
+A page could name another page — [mill] in its
+text — but the name just stood there, painted
+as raw brackets, and the keeper who wanted the
+mill page typed its name letter by letter.
+This stone teaches the wandering its last
+step: the links are followed.
+
+One link rule stands on both sides of the
+wire, kept identically: in a page's text, a
+'[', then one to sixteen small letters, then a
+']' is a link to the page of that name; links
+are numbered in the order they stand in the
+text, one to nine — a bracketed name beyond
+the ninth, and any bracket that does not match
+the rule, is plain text. In the window
+(pagewalk, in the feather) a link is an atom
+of the reading's flow: never split across
+display lines, reckoned in the wrapping at its
+painted width, and painted in the link color,
+cyan on the green — its name's letters, then
+its badge, "[1]". The following itself is the
+host's carrying, as the fetching has always
+been: the feather cannot signal the host (the
+door's road gives its give-value no hearing),
+but the host holds the fetched page itself, in
+the wire desk's keeping — so while a page
+stands shown (the host's own standing,
+`chirpypage`, set when a page is carried home
+and cleared when the telling is empty, when
+Chirpy is opened afresh, and when a key begins
+a new name), a digit key is heard against the
+held page (`netlinkfind`): the digit's link is
+found, its name is laid into the feather's
+keeping in the shared cells, and the fetch
+visit is asked — the whole fetch road, the
+neighbour's shelf first and the far shelf by
+number after, then runs exactly as the Enter
+key's asking runs it. A digit whose link does
+not stand, and every other key but Space (the
+reading key), falls through to the feather as
+a letter of a new name, exactly as before.
+The links are numbered by the whole page, not
+by the window's slice of it: a link below the
+fold follows as surely as one in sight.
+
+Proven by `prove-stone91.sh`, against the far
+server's three linked pages. Boot 1: 'river'
+stands with "mill[1]" painted in the link
+color in its line's flow, the words around it
+in the page's white — and the digit 1 fetches
+the mill page into the window. Boot 2: the
+digit 2, pressed from the page's first window
+though the [ford] link stands below it under a
+standing "(more)", fetches the ford page.
+Boot 3: from 'mill', its own first link —
+"Back to the [river] you go." — is followed,
+and the river page stands again. On the Stone
+90 tree the proof fails boot 1 in five checks:
+the link stands raw in white, and the digit
+begins a new name ("Page: 1") in the address
+line. Spot checks pass: the plain reading
+whole (Stone 90), the far road (Stone 89), the
+neighbour's pages (Stone 85), and the keys'
+keeping the digit now shares (Stones 87 and
+38).
+
+Honest limits: there is no going back but
+fetching again — the wandering keeps no path
+behind it; a keeper who wants the river page
+from the mill follows the mill's own link, or
+types the name. The links a keeper can press
+are nine, as the numbering is nine. And the
+pages themselves are still the page road's
+pages: a name, a heading, and words — small,
+plain, and whole. With this stone the
+milestone's arc stands complete: Chirpy
+fetches a real page over the wire, from a
+server that is no neighbour of ours; reads it
+plainly, headings, wrapping, and reading on;
+and follows its links from page to page.

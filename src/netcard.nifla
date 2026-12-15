@@ -2020,3 +2020,87 @@ make netpagebyteat(desk: bytes, i: number) -> number {
     give desk[49152 + i]
 }
 
+// Finds the page's n-th link (Stone 91), by the
+// one link rule the feather's painting also
+// keeps: in the page's text (which begins past
+// the answer's first newline), a '[', then one
+// to sixteen small letters, then a ']' is a
+// link to the page of that name; links are
+// counted in the order they stand. Gives back
+// the link's place packed in one number — the
+// payload offset of the name's first letter,
+// times thirty-two, plus the name's length —
+// or 0 when the page holds no n-th link. The
+// host follows the link by laying that name
+// into the browser feather's keeping, so the
+// asking that runs is the feather's own.
+make netlinkfind(desk: bytes, n: number) -> number {
+    let len = get32(desk, 108)
+    let i = 5
+    let hunting = 1
+    while hunting == 1 {
+        if i >= len {
+            hunting = 0
+        } else {
+            if desk[49152 + i] == 10 {
+                hunting = 0
+            } else {
+                i = i + 1
+            }
+        }
+    }
+    if i >= len {
+        give 0
+    }
+    i = i + 1
+    let seen = 0
+    while i < len {
+        let adv = 1
+        if desk[49152 + i] == 91 {
+            let k = i + 1
+            let cnt = 0
+            let scanning = 1
+            while scanning == 1 {
+                if k >= len {
+                    scanning = 0
+                } else {
+                    if cnt > 16 {
+                        scanning = 0
+                    } else {
+                        let c = desk[49152 + k]
+                        if c >= 97 {
+                            if c <= 122 {
+                                cnt = cnt + 1
+                                k = k + 1
+                            } else {
+                                scanning = 0
+                            }
+                        } else {
+                            scanning = 0
+                        }
+                    }
+                }
+            }
+            let islink = 0
+            if cnt >= 1 {
+                if cnt <= 16 {
+                    if k < len {
+                        if desk[49152 + k] == 93 {
+                            islink = 1
+                        }
+                    }
+                }
+            }
+            if islink == 1 {
+                seen = seen + 1
+                if seen == n {
+                    give (i + 1) * 32 + cnt
+                }
+                adv = k + 1 - i
+            }
+        }
+        i = i + adv
+    }
+    give 0
+}
+
