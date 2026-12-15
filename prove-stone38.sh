@@ -17,8 +17,10 @@
 # a press on an icon opens its window, exactly as
 # the icon's typed word and the menu's choice open
 # it. The terminal closes by its close mark like any
-# window, and the first key of a typed line raises
-# it again.
+# window. (Stone 38's first covenant had the first
+# key of a typed line raise it again; Stone 87 ended
+# that — typing no longer summons the window — and
+# boot 4 below now proves the new covenant.)
 #
 # The shipped disc is booted at the BIOS door (the
 # face of light), no disk fitted, in four boots — on
@@ -31,8 +33,11 @@
 # opening visit runs. Boot 3: no press — a typed
 # word's answer stands inside the terminal window,
 # and 'files' typed there opens its window. Boot 4:
-# the terminal's close mark is pressed, and typing
-# raises the window again with its keeping whole
+# the terminal's close mark is pressed; typing does
+# not raise the window again (Stone 87), the typed
+# word is answered in the keeping while it stands
+# closed, and the word 'terminal' summons the window
+# with the keeping whole
 # (proofs/stone38-boot1.py to stone38-boot4.py).
 #
 # Prints PASS or FAIL.

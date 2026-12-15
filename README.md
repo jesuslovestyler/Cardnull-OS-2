@@ -9705,3 +9705,126 @@ in UTM is still to come — the
 glitches of December 14 stand
 answered here, and his machine is
 the judge.
+
+
+### Stone 87 — The Keys Belong to the Desktop
+
+Tyler's third word from the witness was about the
+keys: "can you make it so when you click the screen
+and type it doesnt go to terminal?" Until now the
+typing line stood open to every keystroke wherever
+the user stood — the face's prompt at the screen's
+foot took letters while a window was being painted
+in, dragged, or read, and Stone 38 even raised the
+terminal window itself whenever a letter was typed
+with another window forward, as if typing were
+always meant for the words. The words are the
+desktop's first language, but they are the
+TERMINAL's line, and a user who has clicked the
+desktop and started typing is not speaking to a
+window that happens to be listening behind
+everything else.
+
+The stone gives the keys a keeping of their own —
+one standing, `keyfocus`, in the main body's
+keeping: 10 while the keys stand with the terminal,
+0 while they stand with the desktop itself. The one
+gesture that takes the keys away is a press on the
+bare ground: the press chain's long-standing end,
+which already reckoned whether any window, panel,
+menu, icon, or button had claimed the press, now
+also keeps the focus — a claimed press leaves the
+keys where they were, and an unclaimed one, a press
+on the ground itself, gives them to the desktop.
+Working in a window does not take the keys:
+painting a stroke, pressing a calculator's key,
+picking a note, dragging a window by its bar — the
+words keep working behind the windows, exactly as
+they always have, and every older proof that paints
+or drags and then speaks a word stands unchanged.
+The keys come home two ways: a press that ends with
+the terminal forward (a press on the terminal
+itself, which chooses it), and Escape — the
+desktop's back-out key now also brings the keys
+home at its branch's head, so after any closing or
+putting-away the words are the user's again, the
+covenant the editor's and files' proofs have always
+walked (close a window, speak the next word) kept
+whole.
+
+The gates themselves are three, and narrow. In the
+letter road's last reach, a letter joins the line
+only while the keys stand with the terminal; the
+old Stone 38 block that raised the terminal on a
+letter is gone, its errand ended — the diversions
+above it (the face feather's gift of letters while
+it stands forward, the naming of a copy or a note,
+the editor's draft) are not gated at all, for each
+already stands behind its own forward gate, and a
+window's own typing was never the complaint.
+Backspace in its typing-line branch is gated the
+same way; the editor's and the naming's own erasing
+stands untouched. And Enter: where a line's Enter
+would be consumed with the keys away from the
+terminal and no window's own Enter standing open
+(no draft being kept, no naming being answered, no
+asking waiting), the line is held whole — not
+cleared, not drawn away, its kind read as nothing —
+so a word typed to the desktop waits in the line,
+unanswered, until the keys come home and Enter is
+pressed again; the windows' own Enters, which have
+always run on an empty line, are untouched, for an
+empty line's kind was always nothing. Nothing else
+changed: arrows, Tab, the windows' own key ways,
+and the text mode's line all stand exactly as they
+stood.
+
+The proof (`prove-stone87.sh`, one boot) walks the
+whole keeping in the standard shape. At the rising
+the keys stand with the terminal, and 'usb' is
+answered in it. A press on the bare ground at the
+desktop's right, then 'calculator' typed and
+Entered: nothing opens, and the terminal's keeping
+gains nothing — under the old road the calculator
+stood open by then, and the ground-typed word stood
+in the line besides. The terminal's body is pressed
+(the choosing press), 'calculator' is typed again,
+and the calculator opens: the words work when the
+terminal is genuinely in use. Its 7 key still
+reckons; then the ground is pressed again with the
+window open, 'usb' is typed and Entered, and once
+Escape has closed the calculator and revealed the
+terminal, its keeping holds the one answer from the
+rising alone. Last, 'usb' typed again with no click
+at all is answered again: Escape brought the keys
+home. On the Stone 86 tree the proof fails three of
+its checks (the ground-typed word opens the
+calculator, the ground-typed word stands in the
+terminal, and 'usb' typed after the ground press is
+answered); on this tree it passes whole. Spot
+checks across the typing and pointer family pass:
+the setup gate (Stone 8), the text roads (12), the
+files window (19), the editor (21), dragging (22,
+54), the askings (27), the calculator and Paint
+kept whole (30, 86), the windows' walk (34), the
+naming (40), the feathers (47, 49, 50, featherpaint,
+featherstart, mend49, pointertrail), and the
+terminal's own proof (38) — whose fourth boot was
+re-aimed at this stone's covenant, as Stone 84
+re-aimed the drag samples before it: where it once
+proved that typing raises a closed terminal, it now
+proves that typing leaves the closed terminal
+closed, that the word typed is answered in its
+keeping all the same, and that the word 'terminal'
+summons the window with the keeping whole. (Stone
+14's proof fails two closing checks on this bench —
+the feather window's Escape closing and the welcome
+window's close mark — and it fails the same two,
+unchanged, on the Stone 86 tree: the failure stands
+before this stone and outside its roads, and is
+recorded here so it is not mistaken for this
+stone's doing.) The bench cannot sit where Tyler
+sat — his own witness, that clicking the desktop
+and typing now leaves the terminal alone until he
+chooses it or presses Escape, is the stone's true
+closing proof, and it is his to give.

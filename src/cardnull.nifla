@@ -7017,6 +7017,28 @@ let keys = makebytes(48)
 // rewrite letters already typed.
 let keymod = makebytes(48)
 let klen = 0
+// The keys' focus (Stone 87): whether the keyboard
+// stands with the terminal (10) or with the desktop
+// itself (0). The typing line is the terminal's, and
+// letters reach it only while the keys stand with
+// the terminal — Tyler's word from his UTM witness:
+// clicking the screen and typing must not feed the
+// terminal. The one gesture that takes the keys
+// away is a press on the bare ground: the desktop
+// itself is clicked, and the keys are the desktop's,
+// where letters simply have no errand. Working in a
+// window — painting a stroke, pressing a
+// calculator's key, dragging a window by its bar —
+// does not take the keys: the face's words keep
+// working behind the windows, exactly as they
+// always have. The keys come home two ways: a press
+// on the terminal itself, which chooses it, and
+// Escape, the desktop's back-out key, after any
+// closing or putting-away. At the rising the keys
+// stand with the terminal, as they always have: the
+// face's words are the desktop's first language,
+// and they work until the ground is clicked.
+let keyfocus = 10
 let ansrow = 13
 if pix == 1 {
     ansrow = pget(pixdesk, 128)
@@ -8032,9 +8054,40 @@ while true {
                 if wlen < klen {
                     linerest = buildline(keys, keymod, wlen + 1, klen - wlen - 1)
                 }
-                klen = 0
-                drawtyping("", pix, pixdesk)
+                // The line is answered only while the
+                // keys stand with the terminal (Stone
+                // 87): a line typed at the terminal and
+                // left standing while a click has given
+                // the keys to another window or to the
+                // desktop is not answered from there —
+                // it waits in its window, whole, until
+                // the terminal holds the keys again.
+                // The windows' own Enters (their marks
+                // above) and the setup gate's waiting
+                // answer stand outside this gate, as
+                // they always have.
+                let lineheld = 0
+                if keyfocus != 10 {
+                    if edused == 0 {
+                        if fileused == 0 {
+                            if bibused == 0 {
+                                if faceused == 0 {
+                                    if awaiting == 0 {
+                                        lineheld = 1
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                if lineheld == 0 {
+                    klen = 0
+                    drawtyping("", pix, pixdesk)
+                }
                 let kind = wordkind(cmd)
+                if lineheld == 1 {
+                    kind = 0
+                }
                 if edused == 1 {
                     // The line was the editor window's own
                     // (Stone 21): no kind's doing fires.
@@ -8890,6 +8943,16 @@ while true {
                         // window at Stone 61),
                         // and another, if one stands open,
                         // comes forward in its place.
+                        // The keys come home (Stone 87):
+                        // whatever Escape does here —
+                        // closes the forward window, puts
+                        // a menu, panel, asking, naming,
+                        // or draft away — it is the
+                        // desktop's back-out key, and
+                        // after it the keys stand with
+                        // the terminal again, so the
+                        // face's words are the user's.
+                        keyfocus = 10
                         if pix == 1 {
                             // The bar's menu stands in
                             // Escape's way first (Stone
@@ -9750,10 +9813,18 @@ while true {
                             paintwindows(pixdesk, cellblock, notesblock)
                         }
                     } else {
-                        if klen > 0 {
-                            klen = klen - 1
+                        // The line's own backspace
+                        // (Stone 87): it forgets the
+                        // line's last key only while
+                        // the keys stand with the
+                        // terminal, as the letters
+                        // themselves do.
+                        if keyfocus == 10 {
+                            if klen > 0 {
+                                klen = klen - 1
+                            }
+                            drawtyping(buildline(keys, keymod, 0, klen), pix, pixdesk)
                         }
-                        drawtyping(buildline(keys, keymod, 0, klen), pix, pixdesk)
                     }
                     }
                 } else {
@@ -9871,24 +9942,43 @@ while true {
                                 paintwindows(pixdesk, cellblock, notesblock)
                             }
                         } else {
-                            // The first key of a line raises
-                            // the terminal (Stone 38): the
-                            // typing line lives in its
-                            // window now, and a letter never
-                            // lands in a closed console.
-                            if pix == 1 {
-                                if pget(pixdesk, 404) == 0 {
-                                    pset(pixdesk, 404, 1)
-                                    pset(pixdesk, 180, 10)
-                                    paintwindows(pixdesk, cellblock, notesblock)
+                            // The typing line is the
+                            // terminal's (Stone 87): a
+                            // letter joins it only while
+                            // the keys stand with the
+                            // terminal. Stone 38 raised
+                            // the terminal at the first
+                            // key of a line, wherever the
+                            // user stood; Tyler's word
+                            // from his UTM witness undoes
+                            // the raising — clicking the
+                            // screen and typing must not
+                            // feed the terminal — so now
+                            // the letter is simply not
+                            // taken while the keys stand
+                            // with another window or with
+                            // the desktop itself, and the
+                            // terminal takes letters when
+                            // it is the focused window,
+                            // as the focus reckoning
+                            // decides — the pointer's
+                            // keeping, and Escape's
+                            // homecoming. The
+                            // windows' own letter roads —
+                            // the editor's draft, the
+                            // files naming, the face
+                            // feather's visits — stand
+                            // above this one in the
+                            // reckoning, each behind its
+                            // own forward gate, untouched.
+                            if keyfocus == 10 {
+                                if klen < 48 {
+                                    keys[klen] = k
+                                    keymod[klen] = mod
+                                    klen = klen + 1
                                 }
+                                drawtyping(buildline(keys, keymod, 0, klen), pix, pixdesk)
                             }
-                            if klen < 48 {
-                                keys[klen] = k
-                                keymod[klen] = mod
-                                klen = klen + 1
-                            }
-                            drawtyping(buildline(keys, keymod, 0, klen), pix, pixdesk)
                         }
                         }
                         }
@@ -13234,6 +13324,33 @@ while true {
                                             }
                                         }
                                     }
+                                }
+                                if acted == 1 {
+                                    // A press a window, panel,
+                                    // menu, icon, or button has
+                                    // claimed (Stone 87):
+                                    // working in a window does
+                                    // not take the keys — the
+                                    // words keep working
+                                    // behind it, as they
+                                    // always have. The one
+                                    // press that chooses the
+                                    // terminal outright is a
+                                    // press ending with the
+                                    // terminal forward: the
+                                    // keys stand with it.
+                                    if pget(pixdesk, 180) == 10 {
+                                        keyfocus = 10
+                                    }
+                                } else {
+                                    // A press on the bare
+                                    // ground (Stone 87): the
+                                    // desktop itself takes the
+                                    // keys, and letters typed
+                                    // now have no errand — they
+                                    // no longer feed the
+                                    // terminal's line.
+                                    keyfocus = 0
                                 }
                             }
                         }

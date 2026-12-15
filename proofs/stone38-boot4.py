@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Stone 38, boot 4: the terminal closes by its close mark like any window, and the first key of a typed line raises it again with its keeping whole.
+# Stone 38, boot 4: the terminal closes by its close mark like any window. Typing once raised it again (Stone 38's first covenant); Stone 87 ended that — typing no longer summons the window — and this boot now proves the new covenant: the typed word is answered in the keeping while the window stays closed, and the word 'terminal' summons the window with the keeping whole.
 #
 # Bench discipline: this boot makes at most ONE
 # pointer press (see Stone 35's boot notes).
@@ -302,22 +302,23 @@ expect2(safedec(d, TETOP, TELEFT + 1, "Terminal", WHITE) != "Terminal"
         and safedec(d, 44, TELEFT + 1, ">", LIGHT) != ">",
         "a press on the terminal's close mark closes it — its title and prompt are gone")
 
-# Typing raises it again — the first key of a line
-# opens the window — and the answer lands inside it
-# with the keeping whole.
+# Typing no longer raises it (Stone 87): the word
+# is typed and Entered, and the window stays
+# closed — its title does not come back. The word
+# is answered in the keeping all the same, as the
+# next stage shows.
 typewrite("hello")
 enter()
-d = waitdump(lambda d: d is not None
-             and safedec(d, 33, TELEFT + 2, "Hello. It is good to see you.", LIGHT)
-             == "Hello. It is good to see you.", 20)
-expect2(d is not None
-        and safedec(d, 33, TELEFT + 2, "Hello. It is good to see you.", LIGHT)
-        == "Hello. It is good to see you.",
-        "typing raises the terminal again, and the word's answer stands inside it")
+time.sleep(1.0)
+d = dump()
+expect2(safedec(d, TETOP, TELEFT + 1, "Terminal", WHITE) != "Terminal",
+        "typing does not raise the closed terminal again (Stone 87)")
 
 # The window stands in the keyboard's reckoning
 # like every window: the word 'terminal' brings it
 # forward, and Escape closes it back to the desktop.
+# And the keeping is whole: the answer to the word
+# typed while the window was closed stands in it.
 typewrite("terminal")
 enter()
 d = waitdump(lambda d: d is not None
@@ -325,6 +326,10 @@ d = waitdump(lambda d: d is not None
 expect2(d is not None
         and safedec(d, TETOP, TELEFT + 1, "Terminal", WHITE) == "Terminal",
         "the word 'terminal' brings its window forward")
+expect2(d is not None
+        and safedec(d, 33, TELEFT + 2, "Hello. It is good to see you.", LIGHT)
+        == "Hello. It is good to see you.",
+        "the answer typed while it was closed stands in its keeping")
 cmd("sendkey esc")
 time.sleep(0.4)
 d = waitdump(lambda d: d is not None
