@@ -11451,3 +11451,138 @@ tree: the help window's own proof (Stone
 proof (Stone 53, mended as above), and
 the windows' roads (Stone 38) — all
 PASS.
+
+### Stone 101 — The Bible Names Its Verses
+
+Milestone 4 continues. Stone 41's Bible
+window painted each verse's words but
+never its number, so nothing in the
+window could be cited or found as a
+person names it — "Jonah 2:8" named a
+place the window itself never showed.
+This stone paints the numbers.
+
+In the reading pages, the first line of
+every verse carries the verse's number
+at its head — the number and a space,
+then the verse's words — where the
+number is the verse's true count within
+its chapter: each chapter's first verse
+is 1, and the count runs by the verses'
+own order in the kept text. The wrapped
+continuation lines of the same verse
+carry no number; they begin with the
+verse's next word, as they always have.
+The verse's WEB words themselves are
+untouched: the painter already reckoned
+each verse's place from the kept text's
+own parting mark, so no text data
+changed at all — `src/bibletext.nifla`
+stands byte for byte as Stone 41 left
+it, and the numbers are reckoned from
+the separation that was always there.
+
+The page reckoning stays honest. The
+number and its space take room on the
+verse's first line, so that line wraps
+narrower by the number's width — two
+cells for verses 1 to 9, three for the
+two-figure numbers — and the verses
+reflow within their chapters. The
+reckoning and the painting share the
+one narrowed measure, as they have
+always shared the one wrap measure, so
+the foot's "Page N of M" reckons the
+truth as it already does. As the book
+falls out, the chapters' page counts
+and the book's thirty pages stand as
+they stood — a reckoned outcome, not
+an assumed one: Jonah 3's lines grew
+from fifty-two to fifty-three and
+still fill six pages. A chapter still
+begins on a fresh page, the contents
+page is unchanged, and the head still
+names "Jonah N". No other window
+changes.
+
+What changed: `src/cardnull.nifla` —
+a new reckoning, `bibnumwidth`, of the
+room a verse's number takes; the
+verse-line reckoning (`bibverselines`)
+wraps a verse's first line narrower by
+that room; and the Bible window's
+painter (`onebible`) lays the number
+at the first line's head and the
+verse's words after it, by the same
+narrowed measure. One older proof was
+mended to the reflowed book, as Stones
+98 and 100 mended theirs: Stone 41's
+first boot held the reading pages
+written down line by line as Stone 41
+laid them, and the honest reflow broke
+that table. Its pages are now reckoned
+from the bundled text itself, read out
+of `src/bibletext.nifla` and wrapped as
+the window wraps them — numbers and
+all — and its feet reckon their count
+from that reckoning; the reckoning,
+run without the numbers, gives Stone
+41's old table back exactly. No check
+was weakened: every page that proof
+visits is still decoded whole, line by
+line. Stone 41's second boot needed no
+mend — it reads only the contents page,
+whose foot still names the true count.
+
+Proven by `prove-stone101.sh`, two
+boots at the BIOS door with no disk
+fitted (the bench's SeaBIOS wedges
+roughly half of boots; a wedged
+scenario leaves by exit 2 and the shell
+relaunches it, up to five tries). Boot
+1 (`proofs/stone101-boot1.py`): the
+word 'bible' opens the window and Enter
+reads Jonah 1 — verse 1's first line
+DECODED letter by letter standing as
+"1 Now the word of Yahweh came to",
+its continuation line beginning with
+the word "Jonah", not a number, and
+verse 2's first line standing as
+"2 " followed by "Arise, go to
+Nineveh". Boot 2
+(`proofs/stone101-boot2.py`): the
+contents page reads Jonah 2, its first
+verse numbered 1 with "Then Jonah
+prayed to Yahweh"; twelve turns of the
+up arrow return to the contents page,
+and Jonah 4 is read — its first verse
+numbered 1 with "But it displeased
+Jonah exceedingly", its second verse
+numbered 2 on the same page, and five
+turns on, verses 9 and 10 standing
+with their true numbers on the
+chapter's sixth page, the two-figure
+10 among them.
+
+Fail-before, executed, not supposed. A
+scratch `git worktree` of this repo at
+Stone 100 (`857e095`), with this
+stone's proof laid over it, was built
+and booted. The window opened and
+Jonah 1 read exactly as on this tree —
+and there the roads parted: on that
+tree no number stands at any verse's
+head; boot 1 FAILS there with three
+checks unmet, every one of them a
+check on the numbers this stone adds —
+verse 1's first line reading "Now the
+word of Yahweh came to J" with no
+number before it. The scratch worktree
+was removed when the run was done; the
+tree here stands as it was found.
+
+Spot checks, run sequentially on this
+tree: the Bible window's own proof
+(Stone 41, mended as above), the verse
+window's stepping (Stone 99), and the
+windows' roads (Stone 38) — all PASS.

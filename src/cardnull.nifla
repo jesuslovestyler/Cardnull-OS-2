@@ -3655,7 +3655,13 @@ make onehelp(desk) {
 // beginning on a fresh page, so every page stands
 // under one passage's name — and the passage is
 // named plainly at the window's head, in the words a
-// person names it with ("Jonah 1"). The pages turn
+// person names it with ("Jonah 1"). Each verse's
+// first line carries the verse's own number at its
+// head (Stone 101) — its count within its chapter,
+// then a space, then the verse's words — so a verse
+// can be named and found as a person names it
+// ("Jonah 2:8"); the wrapped lines after it carry
+// no number. The pages turn
 // forward and back — by the arrow keys, by presses
 // on the window's foot, and, on the contents page,
 // by the chapter pick (the main loop's doings). Its standing lives
@@ -3792,20 +3798,41 @@ make bibverselen(ch, vi) {
     give len
 }
 
+// The room a verse's number takes at the head of
+// its first line (Stone 101): the number's figures
+// and the one space after them. No chapter of this
+// book holds a hundred verses, so the number is
+// one figure or two.
+make bibnumwidth(vi) {
+    if vi + 1 < 10 {
+        give 2
+    }
+    give 3
+}
+
 // How many wrapped lines one verse takes, at the
-// reading's measure.
+// reading's measure. The verse's first line wraps
+// narrower by its number's room (Stone 101): the
+// number stands at that line's head, and the words
+// after it must end where every line ends.
 make bibverselines(ch, vi, w) {
     let text = biblechaptertext(ch)
     let start = bibverseoff(ch, vi)
     let limit = start + bibverselen(ch, vi)
     let lines = 0
     let going = 1
+    let vfirst = 1
     if start >= limit {
         going = 0
     }
     while going == 1 {
-        let end = bibspanend(text, start, limit, w)
+        let ew = w
+        if vfirst == 1 {
+            ew = w - bibnumwidth(vi)
+        }
+        let end = bibspanend(text, start, limit, ew)
         lines = lines + 1
+        vfirst = 0
         start = end
         if start < limit {
             if textbyte(text, start) == 32 {
@@ -3943,19 +3970,33 @@ make onebible(desk) {
                 let start = bibverseoff(ch, vi)
                 let limit = start + bibverselen(ch, vi)
                 let going = 1
+                let vfirst = 1
                 if start >= limit {
                     going = 0
                 }
                 while going == 1 {
-                    let end = bibspanend(text, start, limit, w)
+                    let ew = w
+                    if vfirst == 1 {
+                        ew = w - bibnumwidth(vi)
+                    }
+                    let end = bibspanend(text, start, limit, ew)
                     if line >= firstline {
                         if line < firstline + 9 {
                             pixpaper(desk, 7)
-                            pixspan(desk, start, end - start, 0)
-                            pixtext(desk, gy + 3 + (line - firstline), gx + 2, text)
+                            if vfirst == 1 {
+                                let vnum = "" + (vi + 1) + " "
+                                pixspan(desk, 0, length(vnum), 0)
+                                pixtext(desk, gy + 3 + (line - firstline), gx + 2, vnum)
+                                pixspan(desk, start, end - start, 0)
+                                pixtext(desk, gy + 3 + (line - firstline), gx + 2 + bibnumwidth(vi), text)
+                            } else {
+                                pixspan(desk, start, end - start, 0)
+                                pixtext(desk, gy + 3 + (line - firstline), gx + 2, text)
+                            }
                         }
                     }
                     line = line + 1
+                    vfirst = 0
                     start = end
                     if start < limit {
                         if textbyte(text, start) == 32 {

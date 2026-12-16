@@ -22,6 +22,18 @@
 # offers First page; a press on it returns to the
 # contents page, and Escape closes the window.
 #
+# Mended at Stone 101, the house way: Stone 101
+# paints each verse's number at its first line's
+# head, and the number's room reflows the verses,
+# so the reading pages no longer stand where this
+# scenario's written-down table laid them. The
+# pages are now reckoned from the bundled text
+# itself, below — wrapped as the window wraps
+# them, numbers and all — and every foot reckons
+# its count from that reckoning. No check was
+# weakened: every page this scenario visits is
+# still decoded whole, line by line, exactly.
+#
 # The window's place on this face (1024x768, sixty-four
 # cells across): left cell 5, top row 30 — centered, at
 # the layout's row 17, like the help window's —
@@ -93,308 +105,71 @@ CONTENTS = (
      'Jonah 3',
      'Jonah 4',
      '',)
-PAGES = (
-    (
-     'One whole book stands here:',
-     'Jonah, in the World English',
-     "Bible's own words.",
-     'Pick a chapter:',
-     'Jonah 1',
-     'Jonah 2',
-     'Jonah 3',
-     'Jonah 4',
-     '',),
-    (
-     'Now the word of Yahweh came to Jonah',
-     'the son of Amittai, saying,',
-     '',
-     '"Arise, go to Nineveh, that great',
-     'city, and preach against it, for',
-     'their wickedness has come up before',
-     'me."',
-     '',
-     'But Jonah rose up to flee to',),
-    (
-     'Tarshish from the presence of',
-     'Yahweh. He went down to Joppa, and',
-     'found a ship going to Tarshish; so',
-     'he paid its fare, and went down into',
-     'it, to go with them to Tarshish from',
-     'the presence of Yahweh.',
-     '',
-     'But Yahweh sent out a great wind on',
-     'the sea, and there was a mighty',),
-    (
-     'storm on the sea, so that the ship',
-     'was likely to break up.',
-     '',
-     'Then the mariners were afraid, and',
-     'every man cried to his god. They',
-     'threw the cargo that was in the ship',
-     'into the sea to lighten the ship.',
-     'But Jonah had gone down into the',
-     'innermost parts of the ship, and he',),
-    (
-     'was laying down, and was fast',
-     'asleep.',
-     '',
-     'So the shipmaster came to him, and',
-     'said to him, "What do you mean,',
-     'sleeper? Arise, call on your God!',
-     'Maybe your God will notice us, so',
-     'that we won\'t perish."',
-     '',),
-    (
-     'They all said to each other, "Come,',
-     'let us cast lots, that we may know',
-     'who is responsible for this evil',
-     'that is on us." So they cast lots,',
-     'and the lot fell on Jonah.',
-     '',
-     'Then they asked him, "Tell us,',
-     'please, for whose cause this evil is',
-     'on us. What is your occupation?',),
-    (
-     'Where do you come from? What is your',
-     'country? Of what people are you?"',
-     '',
-     'He said to them, "I am a Hebrew, and',
-     'I fear Yahweh, the God of heaven,',
-     'who has made the sea and the dry',
-     'land."',
-     '',
-     'Then were the men exceedingly',),
-    (
-     'afraid, and said to him, "What is',
-     'this that you have done?" For the',
-     'men knew that he was fleeing from',
-     'the presence of Yahweh, because he',
-     'had told them.',
-     '',
-     'Then they said to him, "What shall',
-     'we do to you, that the sea may be',
-     'calm to us?" For the sea grew more',),
-    (
-     'and more stormy.',
-     '',
-     'He said to them, "Take me up, and',
-     'throw me into the sea. Then the sea',
-     'will be calm for you; for I know',
-     'that because of me this great storm',
-     'is on you."',
-     '',
-     'Nevertheless the men rowed hard to',),
-    (
-     'get them back to the land; but they',
-     'could not, for the sea grew more and',
-     'more stormy against them.',
-     '',
-     'Therefore they cried to Yahweh, and',
-     'said, "We beg you, Yahweh, we beg',
-     "you, don't let us die for this man's",
-     "life, and don't lay on us innocent",
-     'blood; for you, Yahweh, have done as',),
-    (
-     'it pleased you."',
-     '',
-     'So they took up Jonah, and threw him',
-     'into the sea; and the sea ceased its',
-     'raging.',
-     '',
-     'Then the men feared Yahweh',
-     'exceedingly; and they offered a',
-     'sacrifice to Yahweh, and made vows.',),
-    (
-     '',
-     'Yahweh prepared a great fish to',
-     'swallow up Jonah, and Jonah was in',
-     'the belly of the fish three days and',
-     'three nights.',
-     '',
-     '',
-     '',
-     '',),
-    (
-     'Then Jonah prayed to Yahweh, his',
-     "God, out of the fish's belly.",
-     '',
-     'He said, "I called because of my',
-     'affliction to Yahweh. He answered',
-     'me. Out of the belly of Sheol I',
-     'cried. You heard my voice.',
-     '',
-     'For you threw me into the depths, in',),
-    (
-     'the heart of the seas. The flood was',
-     'all around me. All your waves and',
-     'your billows passed over me.',
-     '',
-     "I said, 'I have been banished from",
-     'your sight; yet I will look again',
-     "toward your holy temple.'",
-     '',
-     'The waters surrounded me, even to',),
-    (
-     'the soul. The deep was around me.',
-     'The weeds were wrapped around my',
-     'head.',
-     '',
-     'I went down to the bottoms of the',
-     'mountains. The earth barred me in',
-     'forever: yet have you brought up my',
-     'life from the pit, Yahweh my God.',
-     '',),
-    (
-     '"When my soul fainted within me, I',
-     'remembered Yahweh. My prayer came in',
-     'to you, into your holy temple.',
-     '',
-     'Those who regard lying vanities',
-     'forsake their own mercy.',
-     '',
-     'But I will sacrifice to you with the',
-     'voice of thanksgiving. I will pay',),
-    (
-     'that which I have vowed. Salvation',
-     'belongs to Yahweh."',
-     '',
-     'Yahweh spoke to the fish, and it',
-     'vomited out Jonah on the dry land.',
-     '',
-     '',
-     '',
-     '',),
-    (
-     'The word of Yahweh came to Jonah the',
-     'second time, saying,',
-     '',
-     '"Arise, go to Nineveh, that great',
-     'city, and preach to it the message',
-     'that I give you."',
-     '',
-     'So Jonah arose, and went to Nineveh,',
-     'according to the word of Yahweh. Now',),
-    (
-     'Nineveh was an exceedingly great',
-     "city, three days' journey across.",
-     '',
-     'Jonah began to enter into the city a',
-     "day's journey, and he cried out, and",
-     'said, "In forty days, Nineveh will',
-     'be overthrown!"',
-     '',
-     'The people of Nineveh believed God;',),
-    (
-     'and they proclaimed a fast, and put',
-     'on sackcloth, from the greatest of',
-     'them even to the least of them.',
-     '',
-     'The news reached the king of',
-     'Nineveh, and he arose from his',
-     'throne, and took off his royal robe,',
-     'covered himself with sackcloth, and',
-     'sat in ashes.',),
-    (
-     '',
-     'He made a proclamation and published',
-     'through Nineveh by the decree of the',
-     'king and his nobles, saying, "Let',
-     'neither man nor animal, herd nor',
-     'flock, taste anything; let them not',
-     'feed, nor drink water;',
-     '',
-     'but let them be covered with',),
-    (
-     'sackcloth, both man and animal, and',
-     'let them cry mightily to God. Yes,',
-     'let them turn everyone from his evil',
-     'way, and from the violence that is',
-     'in his hands.',
-     '',
-     'Who knows whether God will not turn',
-     'and relent, and turn away from his',
-     'fierce anger, so that we might not',),
-    (
-     'perish?"',
-     '',
-     'God saw their works, that they',
-     'turned from their evil way. God',
-     'relented of the disaster which he',
-     'said he would do to them, and he',
-     "didn't do it.",
-     '',
-     '',),
-    (
-     'But it displeased Jonah exceedingly,',
-     'and he was angry.',
-     '',
-     'He prayed to Yahweh, and said,',
-     '"Please, Yahweh, wasn\'t this what I',
-     'said when I was still in my own',
-     'country? Therefore I hurried to flee',
-     'to Tarshish, for I knew that you are',
-     'a gracious God, and merciful, slow',),
-    (
-     'to anger, and abundant in loving',
-     'kindness, and you relent of doing',
-     'harm.',
-     '',
-     'Therefore now, Yahweh, take, I beg',
-     'you, my life from me; for it is',
-     'better for me to die than to live."',
-     '',
-     'Yahweh said, "Is it right for you to',),
-    (
-     'be angry?"',
-     '',
-     'Then Jonah went out of the city, and',
-     'sat on the east side of the city,',
-     'and there made himself a booth, and',
-     'sat under it in the shade, until he',
-     'might see what would become of the',
-     'city.',
-     '',),
-    (
-     'Yahweh God prepared a vine, and made',
-     'it to come up over Jonah, that it',
-     'might be a shade over his head, to',
-     'deliver him from his discomfort. So',
-     'Jonah was exceedingly glad because',
-     'of the vine.',
-     '',
-     'But God prepared a worm at dawn the',
-     'next day, and it chewed on the vine,',),
-    (
-     'so that it withered.',
-     '',
-     'It happened, when the sun arose,',
-     'that God prepared a sultry east',
-     "wind; and the sun beat on Jonah's",
-     'head, so that he fainted, and',
-     'requested for himself that he might',
-     'die, and said, "It is better for me',
-     'to die than to live."',),
-    (
-     '',
-     'God said to Jonah, "Is it right for',
-     'you to be angry about the vine?" He',
-     'said, "I am right to be angry, even',
-     'to death."',
-     '',
-     'Yahweh said, "You have been',
-     'concerned for the vine, for which',
-     'you have not labored, neither made',),
-    (
-     'it grow; which came up in a night,',
-     'and perished in a night.',
-     '',
-     "Shouldn't I be concerned for",
-     'Nineveh, that great city, in which',
-     'are more than one hundred twenty',
-     "thousand persons who can't discern",
-     'between their right hand and their',
-     'left hand; and also much livestock?"',),
-)
+# The book's pages, reckoned from the bundled
+# text itself (mended at Stone 101, the house
+# way Stones 98 and 100 mended theirs): the
+# chapters' kept texts read out of
+# src/bibletext.nifla, their verses parted by
+# the upright bar, wrapped as the window wraps
+# them — thirty-six letters, a verse's first
+# line narrower by its number's room, for the
+# number and a space stand at that line's head
+# since Stone 101 — a blank line between
+# verses, nine lines to a page, each chapter
+# on a fresh page, the contents page first.
+# (Before this mend the pages stood written
+# down here line by line, as Stone 41 laid
+# them; the reckoning below, run without the
+# numbers, gives that table back exactly.)
+_CH = {}
+for _m in re.finditer(r'if chapter == (\d) \{ give "((?:[^"\\]|\\.)*)" \}',
+                      open("src/bibletext.nifla").read()):
+    _CH[int(_m.group(1))] = _m.group(2).encode().decode("unicode_escape")
+
+
+def _spanend(text, start, limit, w):
+    end = start + w
+    if end >= limit:
+        return limit
+    j = end
+    while j > start and text[j] != " ":
+        j -= 1
+    return j if j > start else end
+
+
+def _chapter_lines(ch):
+    lines = []
+    verses = _CH[ch].split("|")
+    for vi, v in enumerate(verses):
+        num = f"{vi + 1} "
+        start, limit, first = 0, len(v), True
+        while True:
+            w = 36 - (len(num) if first else 0)
+            end = _spanend(v, start, limit, w)
+            lines.append((num + v[start:end]) if first
+                         else v[start:end])
+            start = end
+            if start < limit and v[start] == " ":
+                start += 1
+            first = False
+            if start >= limit:
+                break
+        if vi < len(verses) - 1:
+            lines.append("")
+    return lines
+
+
+PAGES = [CONTENTS]
+for _ch in (1, 2, 3, 4):
+    _lines = _chapter_lines(_ch)
+    for _i in range(0, len(_lines), 9):
+        _page = _lines[_i:_i + 9]
+        _page += [""] * (9 - len(_page))
+        PAGES.append(tuple(_page))
+PAGES = tuple(PAGES)
+NPAGES = len(PAGES)
+CH4_FIRST = 1 + sum((len(_chapter_lines(_c)) + 8) // 9
+                    for _c in (1, 2, 3))
 
 BX, BY = 5, 30
 
@@ -428,7 +203,7 @@ def check_page(d, page, name):
         said = decode(d, BY + 3 + i, BX + 2, line, BLACK)
         expect(said == line,
                f"page {page + 1}'s line {i + 1} reads exactly (read: {said!r})")
-    foot = f"Page {page + 1} of 30"
+    foot = f"Page {page + 1} of {NPAGES}"
     said = decode(d, BY + 14, BX + 8, foot, BLACK)
     expect(said == foot,
            f"the foot names the standing page {foot!r} (read: {said!r})")
@@ -457,7 +232,7 @@ if d:
         said = decode(d, BY + 3 + i, BX + 2, line, ink)
         expect(said == line,
                f"the contents page's line {i + 1} reads exactly (read: {said!r})")
-    foot = "Page 1 of 30"
+    foot = f"Page 1 of {NPAGES}"
     said = decode(d, BY + 14, BX + 8, foot, BLACK)
     expect(said == foot,
            f"the foot names the contents page {foot!r} (read: {said!r})")
@@ -485,7 +260,7 @@ expect(d is not None, "the up arrow moved the pick back to Jonah 1")
 enter()
 d = waitdump(lambda d: d is not None
              and decode(d, BY + 1, BX + 2, "Jonah 1", BLACK) == "Jonah 1"
-             and decode(d, BY + 14, BX + 8, "Page 2 of 30", BLACK) == "Page 2 of 30", 15)
+             and decode(d, BY + 14, BX + 8, f"Page 2 of {NPAGES}", BLACK) == f"Page 2 of {NPAGES}", 15)
 expect(d is not None, "Enter read the picked chapter, Jonah 1")
 if d:
     check_page(d, 1, "Jonah 1")
@@ -500,7 +275,7 @@ if d:
 # passage's later words.
 sendkey("down")
 d = waitdump(lambda d: d is not None
-             and decode(d, BY + 14, BX + 8, "Page 3 of 30", BLACK) == "Page 3 of 30", 15)
+             and decode(d, BY + 14, BX + 8, f"Page 3 of {NPAGES}", BLACK) == f"Page 3 of {NPAGES}", 15)
 expect(d is not None, "the down arrow turned to Jonah 1's second page")
 if d:
     check_page(d, 2, "Jonah 1")
@@ -512,7 +287,7 @@ move_to(872, 712)
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None
-             and decode(d, BY + 14, BX + 8, "Page 4 of 30", BLACK) == "Page 4 of 30", 15)
+             and decode(d, BY + 14, BX + 8, f"Page 4 of {NPAGES}", BLACK) == f"Page 4 of {NPAGES}", 15)
 expect(d is not None, "a press on the foot's More word turned to Jonah 1's third page")
 if d:
     check_page(d, 3, "Jonah 1")
@@ -521,7 +296,7 @@ if d:
 # stand again, exactly.
 sendkey("up")
 d = waitdump(lambda d: d is not None
-             and decode(d, BY + 14, BX + 8, "Page 3 of 30", BLACK) == "Page 3 of 30", 15)
+             and decode(d, BY + 14, BX + 8, f"Page 3 of {NPAGES}", BLACK) == f"Page 3 of {NPAGES}", 15)
 expect(d is not None, "the up arrow turned back to Jonah 1's second page")
 if d:
     check_page(d, 2, "Jonah 1")
@@ -533,7 +308,7 @@ move_to(120, 712)
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None
-             and decode(d, BY + 14, BX + 8, "Page 2 of 30", BLACK) == "Page 2 of 30", 15)
+             and decode(d, BY + 14, BX + 8, f"Page 2 of {NPAGES}", BLACK) == f"Page 2 of {NPAGES}", 15)
 expect(d is not None, "a press on the foot's Back word turned back to Jonah 1's first page")
 if d:
     said = decode(d, BY + 3, BX + 2, PAGES[1][0], BLACK)
@@ -544,7 +319,7 @@ if d:
 # the contents page.
 sendkey("up")
 d = waitdump(lambda d: d is not None
-             and decode(d, BY + 14, BX + 8, "Page 1 of 30", BLACK) == "Page 1 of 30", 15)
+             and decode(d, BY + 14, BX + 8, f"Page 1 of {NPAGES}", BLACK) == f"Page 1 of {NPAGES}", 15)
 expect(d is not None, "the up arrow returned to the contents page")
 
 # The pick walks down to Jonah 4, and Enter reads it.
@@ -557,10 +332,10 @@ expect(d is not None, "the pick walked down to Jonah 4")
 enter()
 d = waitdump(lambda d: d is not None
              and decode(d, BY + 1, BX + 2, "Jonah 4", BLACK) == "Jonah 4"
-             and decode(d, BY + 14, BX + 8, "Page 24 of 30", BLACK) == "Page 24 of 30", 15)
+             and decode(d, BY + 14, BX + 8, f"Page {CH4_FIRST + 1} of {NPAGES}", BLACK) == f"Page {CH4_FIRST + 1} of {NPAGES}", 15)
 expect(d is not None, "Enter read Jonah 4")
 if d:
-    check_page(d, 23, "Jonah 4")
+    check_page(d, CH4_FIRST, "Jonah 4")
 
 # Six turns of the down arrow reach the book's last
 # page: Jonah 4's own last words, and First page at
@@ -568,10 +343,10 @@ if d:
 for _ in range(6):
     sendkey("down")
 d = waitdump(lambda d: d is not None
-             and decode(d, BY + 14, BX + 8, "Page 30 of 30", BLACK) == "Page 30 of 30", 15)
+             and decode(d, BY + 14, BX + 8, f"Page {NPAGES} of {NPAGES}", BLACK) == f"Page {NPAGES} of {NPAGES}", 15)
 expect(d is not None, "the down arrow turned to the book's last page")
 if d:
-    check_page(d, 29, "Jonah 4")
+    check_page(d, NPAGES - 1, "Jonah 4")
     # The arrow stands where the Back press left it —
     # clear of the foot's right end — so the turning
     # word is read as it stands.
@@ -586,7 +361,7 @@ move_to(872, 712)
 mousebutton(1)
 mousebutton(0)
 d = waitdump(lambda d: d is not None
-             and decode(d, BY + 14, BX + 8, "Page 1 of 30", BLACK) == "Page 1 of 30", 15)
+             and decode(d, BY + 14, BX + 8, f"Page 1 of {NPAGES}", BLACK) == f"Page 1 of {NPAGES}", 15)
 expect(d is not None, "a press on First page returned to the contents page")
 
 # Escape closes the window back to the desktop.
