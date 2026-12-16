@@ -10507,3 +10507,184 @@ saved context, not a wall: host and feather
 still share one privilege level and one
 memory, and a faulting feather still stops
 the whole machine.
+
+### Stone 94 — The House Takes Back a Spinning Feather
+
+Milestone 3, the Preemption Road, is
+completed here: hook, door, eviction — the
+three slices Stone 63 mapped. Stone 92 gave
+the house the timer's watch, which reckons a
+visit's span into the guest desk's +56 cell on
+every knock. Stone 93 adopted the context
+door beneath `callguest`. The compiler has
+also carried `takeback()` — a host word that,
+called from the watch, asks for the guest now
+inside to be taken back at that very knock:
+the timer stub spends the ask by rewriting
+the interrupted frame's saved return to the
+door's landing, and `callguest` gives back
+whatever the guest last gave (0 for one that
+gave nothing). The language gate
+(`run-bare-takeback.sh`) proved the mechanism;
+this stone spends it as house policy.
+
+The policy stands in `tickwatch`, in the
+gate's proven shape: the watch's floor block
+keeps its zero-input discipline and its
+span-writing exactly, and after the span is
+reckoned and stored at +56, the block's gift
+is 1 (due) when the span stands over 500
+knocks, else 0; after the block, `if due == 1
+{ let asked = takeback() }`. The budget is
+five seconds, and its reckoning stands in the
+watch's own header: every honest visit in
+this house is a reckoning of milliseconds —
+Stone 93's 450-deep dive read 0 knocks, and
+Stone 92's deliberately slow feather (400
+million dependent adds) read 94 — so five
+seconds stands roughly fifty times beyond
+the slowest honest visit ever measured here.
+And no honest visit ever waits on the world:
+the waiting (the network's, in Chirpy's case)
+is the host's work, done between visits,
+never the feather's. A feather still inside
+at 500 knocks is not working; it is hung, and
+the house takes it back.
+
+The door's sixth answer. Immediately after
+each of the five `runfeather` receivings
+(welcome, paint, calculator, face, Chirpy —
+each already calling `markvisit()` before),
+the site overrides in its own variable: `if
+visitspan() > 500 { how = 6 }`. The boundary
+is exact, and the comments at the welcome
+receiving say why: the watch writes the span
+on every knock while the door stands open,
+so a feather that came home on its own leaves
+a span of at most 500 standing; a span over
+500 can only stand where the watch asked at
+that knock and the timer took the feather
+back. (Refusals never open the door:
+`markvisit` cleared +56, and it stays 0.) The
+door itself still gives 3 for such a visit —
+it stood, and something came back — so the
+span is what names it.
+
+The reckoning: code 6 counts as a turning
+away in the Shield, beside each site's
+existing 2/4/5 branches, with each site's own
+desk copies laid as they already are. At the
+welcome receiving the telling stands in both
+faces, in the house's plain voice — "The
+feather stopped answering, so the house took
+it back." No refusal note is sounded: it was
+not refused; it was let in and then removed.
+And the `how == 3` standing work does not run
+for a 6 — the window's visit painting
+(`pset(pixdesk, 184, 1)`) is not laid, so the
+feather window keeps what stood there
+before. At the paint receiving the keeping
+discipline is the point: the `phow == 3`
+keeping work (Stone 26's write-through of
+the painted region to the keeping disk) does
+NOT run for a 6 — a taken-back visit writes
+nothing through; the keeping keeps the last
+whole picture, and the window's cells keep
+whatever the feather painted before it hung,
+until the next opening visit repaints. At the
+calculator, face, and Chirpy receivings the
+Shield's counts are the telling, as with
+refusals there today; no new words stand at
+the desktop sites.
+
+Proven by `prove-stone94.sh`: a spinner
+(`proofs/stone94-spinner-feather.nifla` — the
+welcome feather's shape, painting its lines
+FIRST — "A spinning feather is visiting" /
+"I am going round and round." — then spinning
+forever in a floor block: a dependent-add
+loop with an unconditional jump back, no
+calls, so the call guard is never troubled,
+and never a `guestgive`) is built, sealed,
+and signed as the shipped feathers are, and
+laid on a variant disc in the welcome
+module's place. Booted at the BIOS door, the
+word `feather` is typed; the spinner's
+painted lines stand decoded in the feather
+window; the taking-back answer stands whole
+in the terminal — after 6.7 seconds of bench
+time, the five seconds of knocks and the
+bench's own reading of them — and the
+went-home answer does not stand for the
+visit; and the house stands after: `time` is
+answered anew in the terminal, and, the
+terminal left, the desktop's face stands, its
+icon names and the bottom bar's clock. One
+preparation stands in the scenario, with its
+reason written at its head: the feather
+window shows a feather's cells only once a
+visit has stood in it (the 184 standing a
+stood visit sets and a taken-back one does
+not), so the shipped face feather is visited
+first — its opening visit stands in the same
+shared window and sets the standing — and the
+spinner's lines then stand in the window to
+be read, the window having kept its standing
+through the taking-back.
+
+Fail-before, executed, not supposed. A
+scratch `git worktree` of this repo at Stone
+93 (`fcc1c56`), with this stone's proof laid
+over it, was built and booted. The desktop
+stood; the machine's ears opened; the face
+feather's preparation visit stood whole. Then
+the spinner's visit began, and nothing ever
+came back: the watch on that tree reckons the
+span but holds no budget and never asks, and
+the door alone takes no one back. The proof's
+bounded thirty-second wait expired and it
+FAILS on the answer check — the terminal's
+answers still ended at the face visit's. The
+feather window still showed the face
+feather's own lines — the last frame the
+house ever painted: the spinner had painted
+the shared cells, but no repaint ever showed
+them, the host never returning from the
+visit. A `time` typed afterward stood
+unanswered when the scenario read the screen;
+the desktop's icon names and bar clock stood
+readable on the frozen frame, and nothing
+was answered again. The scratch worktree was
+removed when the run was done; the tree here
+stands exactly as it was found, and the
+Nifla repo was never modified.
+
+Spot checks pass whole, run sequentially on
+this tree: the watch in the house (Stone 92),
+the door in the house (Stone 93), the first
+browser (Stone 85), links followed (Stone
+91), the feather's startup reading
+(prove-featherstart), and the desktop (Stone
+38).
+
+Honest limits, stated plainly. (i) This road
+covers the HUNG feather, not the fallen: a
+faulting feather still stops the whole
+machine, as the door's honesty has always
+said — the door is a stack and a saved
+context, not a wall. (ii) A feather whose
+floor blocks shut the machine's ears — a
+`cli` in floor assembly — is beyond the
+knock's reach: preemption reaches feathers
+that leave the timer able to knock, and the
+door's seal and signature are the guard over
+what gets in at all. (iii) A taken-back
+feather's window keeps its last painting
+until the next opening visit: the taking-back
+restores the house, not the picture. With
+this stone, Milestone 3's road stands whole
+as Stone 63 mapped it — the hook (the watch),
+the door (the guest's own stack and the saved
+context), and the eviction (the budget and
+the taking-back, spent here as the house's
+own policy).

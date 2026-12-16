@@ -1128,7 +1128,7 @@
 // the honest count since waking, as it did before.
 
 
-// ---- the watch (Stone 92) ----
+// ---- the watch (Stone 92; the budget, Stone 94) ----
 //
 // The timer's watch: a body function the runtime's
 // timer stub calls on every knock (a hundred a
@@ -1137,15 +1137,38 @@
 // context, in the middle of whatever the house was
 // doing, so it must be short, never wait, and never
 // allocate — no saying, no joining of words, no
-// making of bytes stands inside it. All it does is
-// reckon: while a guest stands inside (the runtime's
+// making of bytes stands inside it. It reckons:
+// while a guest stands inside (the runtime's
 // __door_open flag), it lays the visit's span so far
 // — the present knock less the knock the visit was
 // marked at, kept on the guest desk's spare cell at
 // +48 — onto the desk's other spare cell, at +56.
-// It asks for no taking-back in this stone; it only
-// reckons, and the house reads the reckoning when
-// the visit has gone home.
+// And since Stone 94 the reckoning carries the
+// house's budget: when the span stands over 500
+// knocks — five seconds — the block's gift is 1
+// (the visit is due), and the body below the block
+// asks for the taking-back with takeback(), in the
+// language gate's proven shape: the ask is spent by
+// the timer stub at that very knock, which rewrites
+// the interrupted frame's saved return to the door's
+// landing, and the visit comes home at once with
+// whatever the guest last gave (0 for one that gave
+// nothing). The house reads the reckoning when the
+// visit has gone home, and names what happened by
+// the span that stands (see the receivings below).
+//
+// The budget's reckoning, plainly: every honest
+// visit in this house is a reckoning of
+// milliseconds. Stone 93's 450-deep dive read 0
+// knocks; Stone 92's deliberately slow feather —
+// 400 million dependent adds — read 94. Five
+// seconds stands roughly fifty times beyond the
+// slowest honest visit ever measured here. And no
+// honest visit ever waits on the world: the waiting
+// (the network's, in Chirpy's case) is the host's
+// work, done between visits, never the feather's —
+// so a feather still inside at 500 knocks is not
+// working; it is hung, and the house takes it back.
 //
 // The reckoning's floor block takes NO inputs, and
 // that is load-bearing, not style: a floor block's
@@ -1164,14 +1187,20 @@
 // design — and it writes only the desk's +56 cell,
 // and only while a visit stands open.
 make tickwatch(tick: number) {
-    let span = floor() {
+    let due = floor() {
         mov rax, 0
         cmp qword ptr [__door_open], 0
         je tw_done
-        mov rax, [__ticks]
-        sub rax, [__guest_desk + 48]
-        mov [__guest_desk + 56], rax
+        mov rcx, [__ticks]
+        sub rcx, [__guest_desk + 48]
+        mov [__guest_desk + 56], rcx
+        cmp rcx, 500
+        jbe tw_done
+        mov rax, 1
     tw_done:
+    }
+    if due == 1 {
+        let asked = takeback()
     }
 }
 
@@ -13699,11 +13728,34 @@ while true {
         }
         markvisit()
         let how = runfeather(featherimg, feathergot, paintbase, 7)
+        // The door's sixth answer (Stone 94): the
+        // visit was taken back. The boundary is exact,
+        // and here is why: the watch writes the span
+        // on every knock while the door stands open,
+        // so a feather that came home on its own
+        // leaves a span of at most 500 standing — the
+        // watch's budget is never crossed by a visit
+        // that ended before the knock that would
+        // cross it — while a span over 500 can only
+        // stand where the watch asked at that knock
+        // and the timer took the feather back. (A
+        // refusal never opens the door: markvisit
+        // cleared +56, and it stays 0.) The door
+        // itself still gives 3 for such a visit — it
+        // stood, and something came back — so the
+        // span is what names it, here and at every
+        // receiving below.
+        if visitspan() > 500 {
+            how = 6
+        }
         // The door's reckoning (Stone 42): the visit
         // that stood is a letting in; the feather turned
         // away for a card that did not reckon true is a
         // turning away — the Shield window's counts,
-        // copied into the desk at the change.
+        // copied into the desk at the change. A
+        // taken-back visit (6) counts as a turning
+        // away beside its fellows (Stone 94): it was
+        // let in, and then it was removed.
         if how == 3 {
             shieldin = shieldin + 1
         }
@@ -13714,6 +13766,9 @@ while true {
             shieldout = shieldout + 1
         }
         if how == 5 {
+            shieldout = shieldout + 1
+        }
+        if how == 6 {
             shieldout = shieldout + 1
         }
         if pix == 1 {
@@ -13772,6 +13827,21 @@ while true {
         if how == 5 {
             refusenote()
             ansrow = printline(ansrow, "The feather's maker's signature does not reckon true, so it was not let in.", pix, pixdesk)
+        }
+        if how == 6 {
+            // Stone 94: the taken-back visit's telling,
+            // in both faces, in the house's plain voice.
+            // No refusal note is sounded — it was not
+            // refused; it was let in and then removed —
+            // and the how == 3 standing work above (the
+            // window's visit painting) did not run for
+            // it: the feather window keeps what stood
+            // there before.
+            if pix == 1 {
+                ansrow = printline(ansrow, "The feather stopped answering, so the house took it back.", pix, pixdesk)
+            } else {
+                writeat(21, 2, "The feather stopped answering, so the house took it back.", 7)
+            }
         }
         if how == 3 {
             if pix == 1 {
@@ -13837,8 +13907,25 @@ while true {
             let picstood = pget(pixdesk, 296)
             markvisit()
             let phow = runfeather(paintimg, paintgot, blockaddr(paintblock), pgift)
+            // The door's sixth answer (Stone 94), as
+            // at the welcome feather's receiving: a
+            // span over 500 can only stand where the
+            // watch asked and the timer took the
+            // feather back.
+            if visitspan() > 500 {
+                phow = 6
+            }
             // The door's reckoning (Stone 42), as at
-            // the welcome feather's receiving.
+            // the welcome feather's receiving. A
+            // taken-back visit (6) counts as a turning
+            // away beside its fellows — and the
+            // phow == 3 keeping work below does NOT
+            // run for it: a taken-back visit writes
+            // nothing through to the keeping disk, the
+            // keeping keeps the last whole picture,
+            // and the window's cells keep whatever the
+            // feather painted before it hung, until
+            // the next opening visit repaints.
             if phow == 3 {
                 shieldin = shieldin + 1
                 pset(pixdesk, 456, shieldin)
@@ -13852,6 +13939,10 @@ while true {
                 pset(pixdesk, 460, shieldout)
             }
             if phow == 5 {
+                shieldout = shieldout + 1
+                pset(pixdesk, 460, shieldout)
+            }
+            if phow == 6 {
                 shieldout = shieldout + 1
                 pset(pixdesk, 460, shieldout)
             }
@@ -14076,8 +14167,21 @@ while true {
         if pix == 1 {
             markvisit()
             let chow = runfeather(calcimg, calcgot, blockaddr(calcblock), cgift)
+            // The door's sixth answer (Stone 94), as
+            // at the welcome feather's receiving: a
+            // span over 500 can only stand where the
+            // watch asked and the timer took the
+            // feather back.
+            if visitspan() > 500 {
+                chow = 6
+            }
             // The door's reckoning (Stone 42), as at
-            // the welcome feather's receiving.
+            // the welcome feather's receiving. A
+            // taken-back visit (6) counts as a turning
+            // away beside its fellows; no new telling
+            // stands at this site — the Shield's
+            // counts are its telling, as with the
+            // refusals here.
             if chow == 3 {
                 shieldin = shieldin + 1
                 pset(pixdesk, 456, shieldin)
@@ -14091,6 +14195,10 @@ while true {
                 pset(pixdesk, 460, shieldout)
             }
             if chow == 5 {
+                shieldout = shieldout + 1
+                pset(pixdesk, 460, shieldout)
+            }
+            if chow == 6 {
                 shieldout = shieldout + 1
                 pset(pixdesk, 460, shieldout)
             }
@@ -14190,8 +14298,19 @@ while true {
         }
         markvisit()
         let fhow = runfeather(faceimg, facegot, fpaintbase, fgift)
+        // The door's sixth answer (Stone 94), as at
+        // the welcome feather's receiving: a span
+        // over 500 can only stand where the watch
+        // asked and the timer took the feather back.
+        if visitspan() > 500 {
+            fhow = 6
+        }
         // The door's reckoning (Stone 42), as at the
-        // welcome feather's receiving.
+        // welcome feather's receiving. A taken-back
+        // visit (6) counts as a turning away beside
+        // its fellows; no new telling stands at this
+        // site — the Shield's counts are its telling,
+        // as with the refusals here.
         if fhow == 3 {
             shieldin = shieldin + 1
         }
@@ -14202,6 +14321,9 @@ while true {
             shieldout = shieldout + 1
         }
         if fhow == 5 {
+            shieldout = shieldout + 1
+        }
+        if fhow == 6 {
             shieldout = shieldout + 1
         }
         if pix == 1 {
@@ -14354,8 +14476,23 @@ while true {
         }
         markvisit()
         let chhow = runfeather(chirpyimg, chirpygot, chpaintbase, chgift)
+        // The door's sixth answer (Stone 94), as at
+        // the welcome feather's receiving: a span
+        // over 500 can only stand where the watch
+        // asked and the timer took the feather back.
+        if visitspan() > 500 {
+            chhow = 6
+        }
         // The door's reckoning (Stone 42), as at the
-        // welcome feather's receiving.
+        // welcome feather's receiving. A taken-back
+        // visit (6) counts as a turning away beside
+        // its fellows; no new telling stands at this
+        // site — the Shield's counts are its telling,
+        // as with the refusals here. (No honest visit
+        // of Chirpy's ever waits on the wire inside
+        // the door: the waiting is the host's work,
+        // between visits, as the watch's own header
+        // says.)
         if chhow == 3 {
             shieldin = shieldin + 1
         }
@@ -14366,6 +14503,9 @@ while true {
             shieldout = shieldout + 1
         }
         if chhow == 5 {
+            shieldout = shieldout + 1
+        }
+        if chhow == 6 {
             shieldout = shieldout + 1
         }
         if pix == 1 {
