@@ -1,12 +1,12 @@
 # Stone 53 proof, boot 1: the First Day. The word
 # 'help' opens the help window with its first page
 # standing in it — "Your first day" — and every one
-# of the eight pages' eleven lines is DECODED letter
+# of the pages' eleven lines is DECODED letter
 # by letter against the system's own letter shapes
 # and compared against the kept help words read out
 # of src/helpwords.nifla itself, page by page. The
 # pages are turned by the down arrow; the foot names
-# each standing page ("Page 1 of 8" to "Page 8 of
+# each standing page (PAGE1 to "Page 8 of
 # 8"); the first page's foot offers More, the last
 # page's offers First page, and a press on First
 # page returns to the first page. The up arrow on
@@ -80,6 +80,7 @@ LINES = [t for _i, t in sorted(
     (int(i), t) for i, t in re.findall(
         r"idx == (\d+) \{ give \"([^\"]*)\" \}", _src))]
 NPAGES = len(LINES) // 11
+PAGE1 = f"Page 1 of {NPAGES}"
 PAGES = [LINES[p * 11:(p + 1) * 11] for p in range(NPAGES)]
 
 HX, HY = 5, 30
@@ -121,8 +122,8 @@ def check_page(d, page):
            f"the foot names the standing page {foot!r} (read: {said!r})")
 
 
-expect(NPAGES == 8,
-       f"the library keeps eight pages of help words (read: {NPAGES})")
+expect(NPAGES == 14,
+       f"the library keeps fourteen pages of help words (read: {NPAGES})")
 
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count(d, BLUE) > 5000, 150)
@@ -177,8 +178,8 @@ expect(said == "First page",
 # A press on First page returns to the first page.
 click(760, 712)
 d = waitdump(lambda d: d is not None and d[0] == 1024
-             and decode(d, HY + 14, HX + 2, "Page 1 of 8", BLACK)
-             == "Page 1 of 8", 15)
+             and decode(d, HY + 14, HX + 2, PAGE1, BLACK)
+             == PAGE1, 15)
 expect(d is not None, "a press on First page returned to the first page")
 if d:
     said = decode(d, HY + 2, HX + 2, PAGES[0][0], BLACK)
@@ -191,8 +192,8 @@ sendkey("up")
 time.sleep(0.6)
 d = dump()
 if d:
-    said = decode(d, HY + 14, HX + 2, "Page 1 of 8", BLACK)
-    expect(said == "Page 1 of 8",
+    said = decode(d, HY + 14, HX + 2, PAGE1, BLACK)
+    expect(said == PAGE1,
            f"the up arrow on the first page turned nothing (read: {said!r})")
 
 # Escape closes the window back to the desktop.

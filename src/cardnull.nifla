@@ -3571,8 +3571,10 @@ make onecalc(desk) {
 // place. The window is fifty-four cells wide, like the
 // files window's, and sixteen high: its title row, a
 // breathing row, the page's eleven lines, a breathing
-// row, its foot — the page's own standing ("Page 1 of
-// 5") at its left and the turning word at its right,
+// row, its foot — the page's own standing ("Page N of
+// M": the standing page's number and the whole count,
+// as the words library reckons them) at its left and
+// the turning word at its right,
 // More, or First page on the last page, standing white
 // on blue as a choice stands — and one row below.
 

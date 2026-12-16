@@ -8,8 +8,8 @@
 # pages turned by the down arrow key and by presses
 # on the window's foot (its More word, and First page
 # on the last page, which returns to the first page)
-# — with the foot's own standing ("Page 1 of 8" and
-# its turning word) decoded on the pages where it
+# — with the foot's own standing ("Page 1 of M"
+# and its turning word) decoded on the pages where it
 # changes. The up arrow on the first page turns
 # nothing. Tab then brings the terminal window
 # forward and the welcome window after it, the word
@@ -27,7 +27,11 @@
 # them; the tunes window, Stone 51, never joined
 # it.) This proof was mended at Stone 53 to the
 # grown words and the desktop's present places, no
-# check weakened.)
+# check weakened. Stone 100 grew the words to
+# fourteen pages; the foot's reckoning here now
+# reads the count from the library itself, as the
+# page checks always did, so the count cannot rot
+# in this proof again.)
 #
 # The window's place on this face (1024x768, sixty-four
 # cells across): left cell 5, top row 30 — fifty-four
@@ -99,6 +103,7 @@ LINES = [t for _i, t in sorted(
     (int(i), t) for i, t in re.findall(
         r"idx == (\d+) \{ give \"([^\"]*)\" \}", _src))]
 NPAGES = len(LINES) // 11
+PAGE1 = f"Page 1 of {NPAGES}"
 PAGES = [LINES[p * 11:(p + 1) * 11] for p in range(NPAGES)]
 
 HX, HY = 5, 30
@@ -189,7 +194,15 @@ turn_expect(5, "the down arrow")
 click(856, 712)
 turn_expect(6, "a press on the foot's More word")
 sendkey("down")
-d = turn_expect(7, "the down arrow")
+turn_expect(7, "the down arrow")
+# (Stone 100: the book stands at fourteen pages
+# now; the down arrow walks the six pages the
+# grown book added beyond the old last page, to
+# the true last page, where the foot's word is
+# read as it always was.)
+for _p in range(8, NPAGES):
+    sendkey("down")
+    d = turn_expect(_p, "the down arrow")
 if d:
     # The arrow stands where the More press left it —
     # on the foot's own right end, over the turning
@@ -205,8 +218,8 @@ if d:
 # A press on First page returns to the first page.
 click(760, 712)
 d = waitdump(lambda d: d is not None and d[0] == 1024
-             and decode(d, HY + 14, HX + 2, "Page 1 of 8", BLACK)
-             == "Page 1 of 8", 15)
+             and decode(d, HY + 14, HX + 2, PAGE1, BLACK)
+             == PAGE1, 15)
 expect(d is not None, "a press on First page returned to the first page")
 if d:
     said = decode(d, HY + 2, HX + 2, PAGES[0][0], BLACK)
@@ -218,8 +231,8 @@ sendkey("up")
 time.sleep(0.6)
 d = dump()
 if d:
-    said = decode(d, HY + 14, HX + 2, "Page 1 of 8", BLACK)
-    expect(said == "Page 1 of 8",
+    said = decode(d, HY + 14, HX + 2, PAGE1, BLACK)
+    expect(said == PAGE1,
            f"the up arrow on the first page turned nothing (read: {said!r})")
 
 # Tab brings the next open window in the cycle
@@ -246,8 +259,8 @@ typewrite("help")
 enter()
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and pixel(d, 200, HY * 16 + 8) == BLUE
-             and decode(d, HY + 14, HX + 2, "Page 1 of 8", BLACK)
-             == "Page 1 of 8", 25)
+             and decode(d, HY + 14, HX + 2, PAGE1, BLACK)
+             == PAGE1, 25)
 expect(d is not None, "the word 'help' brought the window forward again, its first page standing")
 
 # Escape closes it back to the desktop.

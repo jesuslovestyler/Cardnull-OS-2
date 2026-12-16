@@ -61,12 +61,16 @@ def decode(d, prow, pcol, text, ink, sc):
 
 # The kept help words' first two pages, read out of
 # src/helpwords.nifla itself (boot 1 decodes all
-# eight pages at the usual size).
+# the pages at the usual size — fourteen since
+# Stone 100; the count is reckoned from the
+# library here, not written down, so it cannot rot).
 _src = open("src/helpwords.nifla").read()
 _LINES = [t for _i, t in sorted(
     (int(i), t) for i, t in re.findall(
         r"idx == (\d+) \{ give \"([^\"]*)\" \}", _src))]
 PAGES = (_LINES[0:11], _LINES[11:22])
+NPAGES = len(_LINES) // 11
+PAGE2 = f"Page 2 of {NPAGES}"
 
 PX, PY = 506, 378
 
@@ -95,7 +99,7 @@ def check_page(d, page):
         said = decode(d, HY + 2 + i, HX + 2, line, BLACK, 3)
         expect(said == line,
                f"page {page + 1}'s large line {i + 1} reads exactly (read: {said!r})")
-    foot = f"Page {page + 1} of 8"
+    foot = f"Page {page + 1} of {NPAGES}"
     said = decode(d, HY + 14, HX + 2, foot, BLACK, 3)
     expect(said == foot,
            f"the foot names the standing page {foot!r}, large (read: {said!r})")
@@ -152,7 +156,7 @@ if d:
 # The down arrow turns to the second page, whole too.
 sendkey("down")
 d = waitdump(lambda d: d is not None
-             and decode(d, HY + 14, HX + 2, "Page 2 of 8", BLACK, 3) == "Page 2 of 8", 15)
+             and decode(d, HY + 14, HX + 2, PAGE2, BLACK, 3) == PAGE2, 15)
 expect(d is not None, "the down arrow turned to the second page at the large size")
 if d:
     check_page(d, 1)

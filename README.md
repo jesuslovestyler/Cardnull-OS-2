@@ -11282,3 +11282,172 @@ size, stands unmet there and here alike,
 twice on the unmodified tree and once here;
 it is not this stone's doing, and it is
 recorded here rather than mended in passing.
+
+### Stone 100 — The Help Words Catch Up
+
+Milestone 4 continues, and pays a debt on
+the record since Stone 31: "a future stone
+that changes a window or a word must change
+these words with it." Stone 53 grew the
+help words to teach that day's desktop, and
+the machine has gained much since that the
+book never mentioned: the wire words
+(Stones 68, 69, and 77), the face feather
+and its errand to the neighbour (Stones 64
+and 80), Chirpy the browser feather and
+its wandering (Stones 85, 89, 90, and 91),
+the stepping back (Stone 96), the door's
+guard grown — the maker's seal standing
+under the word 'signature:' (Stone 95) and
+the house taking back a feather that stops
+answering (Stone 94) — and the small graces
+of Stones 97, 98, and 99. This stone
+teaches all of it in the book.
+
+Six new pages stand in the book, in its
+topical order, in its plain-words voice —
+short sentences for a first-day reader, no
+stone numbers on the pages, every line at
+most thirty-six letters, eleven lines to a
+page, as the book has always kept. Page 5,
+"Small kindnesses": the Calculator's Back
+key, which takes back the last figure
+typed and nothing more; the Editor asking
+before it lets unkept words go — keep
+them, let them go, or stay and write; and
+the Verse window's left and right arrows
+stepping to the verse before or after.
+Page 6, "The face feather": the feather
+that wears a face, asked in by the word
+'face', painting its own words in the
+feather window, answering a pressed
+letter, and on Enter asking the neighbour
+its name over the wire and showing the
+answer. Pages 7 and 8, "Chirpy the
+browser" and "Chirpy wanders on": typing
+a page's name and pressing Enter to fetch
+it, Space to read on a few lines at a
+time; a page's links standing numbered,
+followed by pressing their number; B
+stepping back to the page behind; and the
+asking's road — a neighbour's shelf
+first, and if no neighbour answers, the
+far shelf asked by number. Page 9, "The
+door's guard": every feather checked at
+the door before it may visit — its card
+naming it and its maker, the door trying
+the card, the maker's seal, and the
+maker's true signature, the seal and the
+signature both standing under the word
+'signature:' on the card, and a stuck
+feather taken back by the house. Page
+13, "Words for the wire", stands in the
+typed-words family where it belongs: net
+telling whether a card stands and its
+link stands; carry carrying a short
+message to the road's far end and back;
+greet sending a greeting to a neighbour
+and listening for the answer; attend
+watching, and answering.
+
+Every standing page's words stand
+unchanged: all eighty-eight old lines
+stand word for word, in their order —
+checked line by line against the book as
+Stone 99 left it — the new pages laid
+among them, so the old pages keep their
+order and only their places move. No old
+line needed correcting: none was plainly
+false of the machine as it now stands.
+The book stands at fourteen pages now:
+`helppages()` in `src/helpwords.nifla`
+gives 14, and the painter needed no
+change — it has always painted the foot
+from the words' own reckoning, "Page N
+of M" with the true M. One piece of rot
+outside the pages is fixed: the help
+window's heading comment in
+`src/cardnull.nifla` still named the
+foot's standing ("Page 1 of 5"), five
+pages and two growths out of date; it
+now reads "Page N of M" — the standing
+page's number and the whole count, as
+the words library reckons them — words
+that cannot rot. The words library's own
+heading is brought up to date with it.
+
+What changed: `src/helpwords.nifla` —
+the six new pages and the count;
+`src/cardnull.nifla` — the one comment.
+Two older proofs were mended to the
+grown book, as Stone 53 mended Stone
+31's: Stone 31's first boot reckoned the
+foot's count in fixed words ("Page 1 of
+8") and turned a fixed seven turns to
+the old last page — its feet now reckon
+the count from the library itself, and
+its walk turns on to the true last page
+before reading the foot's First page
+there; its second boot's feet reckon
+from the library the same way. Stone
+53's first boot keeps its count check,
+now fourteen, and its fixed feet reckon
+from the library too. No check was
+weakened: every page of the grown book
+is still decoded whole by both proofs,
+exactly as before.
+
+Proven by `prove-stone100.sh`, two boots
+at the BIOS door with no disk fitted (the
+bench's SeaBIOS wedges roughly half of
+boots; a wedged scenario leaves by exit
+2 and the shell relaunches it, up to five
+tries). Boot 1: the word 'help' opens the
+window; the pages are turned page by page
+— the down arrow and presses on the
+foot's More word — every NEW page
+DECODED letter by letter against the
+system's own letter shapes
+(`proofs/stone100-boot1.py`) and compared
+against the kept words in
+`src/helpwords.nifla`, the foot's
+standing decoded on every page with the
+true new count, and on the Chirpy pages
+the lines teaching Enter to fetch, Space
+to read on, and B to step back named and
+decoded on their own. Boot 2
+(`proofs/stone100-boot2.py`): the first
+page is decoded against its words as they
+stood before this stone, written down in
+the scenario itself — word for word as
+before — under the new count at its foot,
+"Page 1 of 14"; the down arrow turns to
+the very last page, whose foot is decoded
+standing at the book's end, "Page 14 of
+14", its turning word offering First
+page, the page itself the old resting
+page.
+
+Fail-before, executed, not supposed. A
+scratch `git worktree` of this repo at
+Stone 99 (`fddfa46`), with this stone's
+proof laid over it, was built and booted.
+The window opened and its pages turned
+exactly as on this tree — and there the
+roads parted: on that tree the book holds
+eight pages and the new pages do not
+stand; boot 1 FAILS there with four
+checks unmet — the count reading 8, not
+14, and the three named Chirpy lines
+landing on old pages' words, every one
+of them a check on what this stone adds.
+The scratch worktree was removed when
+the run was done; the tree here stands
+as it was found.
+
+Spot checks, run sequentially on this
+tree: the help window's own proof (Stone
+31, mended as above), the First Day's
+proof (Stone 53, mended as above), and
+the windows' roads (Stone 38) — all
+PASS.

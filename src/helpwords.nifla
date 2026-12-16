@@ -1,6 +1,12 @@
 // Cardnull OS 2's help-words library — the plain words
 // the help window shows (Stone 31; grown to teach the
-// whole desktop at Stone 53, "The First Day").
+// whole desktop at Stone 53, "The First Day"; grown
+// again at Stone 100, "The Help Words Catch Up", to
+// teach what the machine has gained since: the wire
+// words, the face feather and its errand, Chirpy the
+// browser feather, the feather door's guard, and the
+// small new graces of the calculator, the editor,
+// and the verse window).
 //
 // Like the other libraries, this file joins the system as
 // a prelude when it is built (build.sh names it); a prelude
@@ -15,19 +21,20 @@
 // word does, how to move windows, open the menu, rest the
 // machine, and what a second screen shows — shortened for
 // a window from the README's own telling, and every claim
-// in them true of the shipped system. They stand as eight
-// short pages of eleven lines each, turned in the window
-// (see the help window's painting in the main body). Every
-// line is at most thirty-six letters, the help window's
-// inner width at the large print size (Stone 28), so no
-// line is cut at either print size: the window is
-// fifty-four cells wide at the usual size and forty at
-// large, and its words stand at its left + 2 with four
-// cells of frame and breathing room taken from the width.
+// in them true of the shipped system. They stand as
+// fourteen short pages of eleven lines each, turned in
+// the window (see the help window's painting in the main
+// body). Every line is at most thirty-six letters, the
+// help window's inner width at the large print size
+// (Stone 28), so no line is cut at either print size: the
+// window is fifty-four cells wide at the usual size and
+// forty at large, and its words stand at its left + 2
+// with four cells of frame and breathing room taken
+// from the width.
 
 // How many pages of help words stand kept.
 make helppages() -> number {
-    give 8
+    give 14
 }
 
 // How many lines stand on one page.
@@ -36,7 +43,7 @@ make helplines() -> number {
 }
 
 // One kept line's words, by its place in the whole set
-// (0 to 87: the page's place times eleven, plus the
+// (0 to 153: the page's place times eleven, plus the
 // line's place on its page). A place outside the set
 // gives an empty line, so a painter is never handed
 // nothing it cannot show.
@@ -85,49 +92,115 @@ make helptext(idx: number) -> text {
     if idx == 41 { give "large, so you can look at it." }
     if idx == 42 { give "Tunes sings three hymns. Press" }
     if idx == 43 { give "a tune's name, and it will sing." }
-    if idx == 44 { give "Words you can type" }
-    if idx == 45 { give "In the Terminal, type a word," }
-    if idx == 46 { give "then press Enter to ask." }
-    if idx == 47 { give "hello says hello back." }
-    if idx == 48 { give "time tells the time and date." }
-    if idx == 49 { give "memory tells the memory size." }
-    if idx == 50 { give "usb tells if a USB keyboard" }
-    if idx == 51 { give "is plugged in and ready." }
-    if idx == 52 { give "clear clears the Terminal." }
-    if idx == 53 { give "note, then words, keeps a note." }
-    if idx == 54 { give "notes shows the kept notes." }
-    if idx == 55 { give "Words that open windows" }
-    if idx == 56 { give "welcome opens Welcome." }
-    if idx == 57 { give "files opens Files." }
-    if idx == 58 { give "settings opens Settings." }
-    if idx == 59 { give "editor opens Editor." }
-    if idx == 60 { give "paint asks the paint feather in." }
-    if idx == 61 { give "calculator asks its feather in." }
-    if idx == 62 { give "verse opens Verse." }
-    if idx == 63 { give "help opens this Help window." }
-    if idx == 64 { give "terminal opens Terminal." }
-    if idx == 65 { give "bible opens the Bible window." }
-    if idx == 66 { give "More words you can type" }
-    if idx == 67 { give "shield opens Shield." }
-    if idx == 68 { give "picture opens Picture." }
-    if idx == 69 { give "tunes opens Tunes." }
-    if idx == 70 { give "feather asks the feather in." }
-    if idx == 71 { give "chime sounds the welcome again." }
-    if idx == 72 { give "eastern sets Eastern time." }
-    if idx == 73 { give "utc sets the standard time." }
-    if idx == 74 { give "setup lets a disk remember" }
-    if idx == 75 { give "your notes, picture, and choices," }
-    if idx == 76 { give "kept when the machine is off." }
-    if idx == 77 { give "Moving and resting" }
-    if idx == 78 { give "Drag a title bar to move a" }
-    if idx == 79 { give "window. The small x closes it." }
-    if idx == 80 { give "Tab brings the next window up." }
-    if idx == 81 { give "Escape closes the front window." }
-    if idx == 82 { give "rest offers Shut down, Restart," }
-    if idx == 83 { give "and Stay, in plain words." }
-    if idx == 84 { give "shutdown and restart name" }
-    if idx == 85 { give "those two choices at once." }
-    if idx == 86 { give "A second screen shows the day's" }
-    if idx == 87 { give "verse or your kept picture." }
+    if idx == 44 { give "Small kindnesses" }
+    if idx == 45 { give "The Calculator has a Back key." }
+    if idx == 46 { give "It takes back the last figure" }
+    if idx == 47 { give "you typed, and nothing more." }
+    if idx == 48 { give "The Editor asks before it lets" }
+    if idx == 49 { give "unkept words go: keep them," }
+    if idx == 50 { give "let them go, or stay and write." }
+    if idx == 51 { give "The Verse window steps through" }
+    if idx == 52 { give "its verses: the left and right" }
+    if idx == 53 { give "arrow keys move to the verse" }
+    if idx == 54 { give "before, or the verse after." }
+    if idx == 55 { give "The face feather" }
+    if idx == 56 { give "One feather wears a face of its" }
+    if idx == 57 { give "own. Type face in the Terminal" }
+    if idx == 58 { give "and press Enter to ask it in." }
+    if idx == 59 { give "It paints its own words in the" }
+    if idx == 60 { give "feather window: its name, and" }
+    if idx == 61 { give "an invitation to press a letter." }
+    if idx == 62 { give "Press a letter, and it answers." }
+    if idx == 63 { give "Press Enter, and it asks the" }
+    if idx == 64 { give "neighbour its name over the wire," }
+    if idx == 65 { give "and shows the answer it gives." }
+    if idx == 66 { give "Chirpy the browser" }
+    if idx == 67 { give "Chirpy is a feather that reads" }
+    if idx == 68 { give "pages from other machines. Type" }
+    if idx == 69 { give "chirpy in the Terminal to ask" }
+    if idx == 70 { give "it in, like any feather." }
+    if idx == 71 { give "Type a page's name, then press" }
+    if idx == 72 { give "Enter, and Chirpy fetches it:" }
+    if idx == 73 { give "the page is asked for, and what" }
+    if idx == 74 { give "comes back is shown in its" }
+    if idx == 75 { give "window, a few lines at a time." }
+    if idx == 76 { give "Press Space to read on." }
+    if idx == 77 { give "Chirpy wanders on" }
+    if idx == 78 { give "A page may name another page." }
+    if idx == 79 { give "Such a name is a link, and it" }
+    if idx == 80 { give "stands numbered in the page." }
+    if idx == 81 { give "Press a link's number, and" }
+    if idx == 82 { give "Chirpy fetches that page." }
+    if idx == 83 { give "Press B to step back to the" }
+    if idx == 84 { give "page behind the one you read." }
+    if idx == 85 { give "Chirpy asks a neighbour's shelf" }
+    if idx == 86 { give "first. If no neighbour answers," }
+    if idx == 87 { give "it asks the far shelf by number." }
+    if idx == 88 { give "The door's guard" }
+    if idx == 89 { give "Every feather is checked at" }
+    if idx == 90 { give "the door before it may visit." }
+    if idx == 91 { give "Each feather carries a card" }
+    if idx == 92 { give "that names it and its maker." }
+    if idx == 93 { give "The door tries the card, the" }
+    if idx == 94 { give "maker's seal, and the maker's" }
+    if idx == 95 { give "true signature. The seal and" }
+    if idx == 96 { give "the signature both stand under" }
+    if idx == 97 { give "the word signature: on the card." }
+    if idx == 98 { give "A stuck feather is taken back." }
+    if idx == 99 { give "Words you can type" }
+    if idx == 100 { give "In the Terminal, type a word," }
+    if idx == 101 { give "then press Enter to ask." }
+    if idx == 102 { give "hello says hello back." }
+    if idx == 103 { give "time tells the time and date." }
+    if idx == 104 { give "memory tells the memory size." }
+    if idx == 105 { give "usb tells if a USB keyboard" }
+    if idx == 106 { give "is plugged in and ready." }
+    if idx == 107 { give "clear clears the Terminal." }
+    if idx == 108 { give "note, then words, keeps a note." }
+    if idx == 109 { give "notes shows the kept notes." }
+    if idx == 110 { give "Words that open windows" }
+    if idx == 111 { give "welcome opens Welcome." }
+    if idx == 112 { give "files opens Files." }
+    if idx == 113 { give "settings opens Settings." }
+    if idx == 114 { give "editor opens Editor." }
+    if idx == 115 { give "paint asks the paint feather in." }
+    if idx == 116 { give "calculator asks its feather in." }
+    if idx == 117 { give "verse opens Verse." }
+    if idx == 118 { give "help opens this Help window." }
+    if idx == 119 { give "terminal opens Terminal." }
+    if idx == 120 { give "bible opens the Bible window." }
+    if idx == 121 { give "More words you can type" }
+    if idx == 122 { give "shield opens Shield." }
+    if idx == 123 { give "picture opens Picture." }
+    if idx == 124 { give "tunes opens Tunes." }
+    if idx == 125 { give "feather asks the feather in." }
+    if idx == 126 { give "chime sounds the welcome again." }
+    if idx == 127 { give "eastern sets Eastern time." }
+    if idx == 128 { give "utc sets the standard time." }
+    if idx == 129 { give "setup lets a disk remember" }
+    if idx == 130 { give "your notes, picture, and choices," }
+    if idx == 131 { give "kept when the machine is off." }
+    if idx == 132 { give "Words for the wire" }
+    if idx == 133 { give "Four typed words speak on the" }
+    if idx == 134 { give "wire to other machines." }
+    if idx == 135 { give "net tells if a network card" }
+    if idx == 136 { give "stands here, and if its link" }
+    if idx == 137 { give "stands. carry carries a short" }
+    if idx == 138 { give "message to the road's far end" }
+    if idx == 139 { give "and back. greet sends a" }
+    if idx == 140 { give "greeting to a neighbour, and" }
+    if idx == 141 { give "listens for the answer." }
+    if idx == 142 { give "attend watches, and answers." }
+    if idx == 143 { give "Moving and resting" }
+    if idx == 144 { give "Drag a title bar to move a" }
+    if idx == 145 { give "window. The small x closes it." }
+    if idx == 146 { give "Tab brings the next window up." }
+    if idx == 147 { give "Escape closes the front window." }
+    if idx == 148 { give "rest offers Shut down, Restart," }
+    if idx == 149 { give "and Stay, in plain words." }
+    if idx == 150 { give "shutdown and restart name" }
+    if idx == 151 { give "those two choices at once." }
+    if idx == 152 { give "A second screen shows the day's" }
+    if idx == 153 { give "verse or your kept picture." }
     give ""
 }
