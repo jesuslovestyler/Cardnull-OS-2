@@ -4882,7 +4882,8 @@ make chipwin(slot) {
     if slot == 8 { give 11 }
     if slot == 9 { give 12 }
     if slot == 10 { give 13 }
-    give 14
+    if slot == 11 { give 14 }
+    give 15
 }
 
 // The name the chip at 'slot' carries: the window's
@@ -4900,7 +4901,8 @@ make chipname(slot) {
     if slot == 8 { give "Bible" }
     if slot == 9 { give "Shield" }
     if slot == 10 { give "Picture" }
-    give "Tunes"
+    if slot == 11 { give "Tunes" }
+    give "Pictures"
 }
 
 // The last column a chip on 'row' may reach (the
@@ -4971,7 +4973,7 @@ make chipplace(desk, slot) {
 make paintchips(desk) {
     pixchipground(desk)
     let s = 0
-    while s < 12 {
+    while s < 13 {
         let place = chipplace(desk, s)
         if place >= 0 {
             let row = place / 256
@@ -9838,11 +9840,12 @@ while true {
                     // to ten, at Stone 41 to eleven, at
                     // Stone 42 to twelve, and at Stone 48
                     // to thirteen, and at Stone 56 to
-                    // fourteen:
+                    // fourteen, and at Stone 107 to
+                    // fifteen:
                     // welcome, feather, files, settings,
                     // editor, paint, verse, calculator,
                     // help, terminal, bible, shield,
-                    // picture, tunes, and
+                    // picture, tunes, pictures, and
                     // round again). Stone 53 mended the
                     // search itself: on a find it formerly
                     // set its count to twelve of thirteen,
@@ -9866,9 +9869,9 @@ while true {
                         let nxt = 0
                         let cand = cur
                         let tries = 0
-                        while tries < 14 {
+                        while tries < 15 {
                             cand = cand + 1
-                            if cand > 14 {
+                            if cand > 15 {
                                 cand = 1
                             }
                             let open = 0
@@ -9914,9 +9917,12 @@ while true {
                             if cand == 14 {
                                 open = pget(pixdesk, 516)
                             }
+                            if cand == 15 {
+                                open = pget(pixdesk, 552)
+                            }
                             if open == 1 {
                                 nxt = cand
-                                tries = 14
+                                tries = 15
                             } else {
                                 tries = tries + 1
                             }
@@ -9934,8 +9940,9 @@ while true {
                         // back to the desktop (Stone 14, the
                         // files window joining at Stone 19,
                         // the settings at Stone 20, the
-                        // editor at Stone 21, and the tunes
-                        // window at Stone 61),
+                        // editor at Stone 21, the tunes
+                        // window at Stone 61, and the
+                        // pictures window at Stone 107),
                         // and another, if one stands open,
                         // comes forward in its place.
                         // The keys come home (Stone 87):
@@ -10771,6 +10778,84 @@ while true {
                                     }
                                 }
                                 if pget(pixdesk, 180) == 0 {
+                                    if pget(pixdesk, 476) == 1 {
+                                        pset(pixdesk, 180, 13)
+                                    }
+                                    if pget(pixdesk, 444) == 1 {
+                                        pset(pixdesk, 180, 12)
+                                    }
+                                    if pget(pixdesk, 424) == 1 {
+                                        pset(pixdesk, 180, 11)
+                                    }
+                                    if pget(pixdesk, 404) == 1 {
+                                        pset(pixdesk, 180, 10)
+                                    }
+                                    if pget(pixdesk, 360) == 1 {
+                                        pset(pixdesk, 180, 9)
+                                    }
+                                    if pget(pixdesk, 340) == 1 {
+                                        pset(pixdesk, 180, 8)
+                                    }
+                                    if pget(pixdesk, 324) == 1 {
+                                        pset(pixdesk, 180, 7)
+                                    }
+                                    if pget(pixdesk, 272) == 1 {
+                                        pset(pixdesk, 180, 6)
+                                    }
+                                    if pget(pixdesk, 220) == 1 {
+                                        pset(pixdesk, 180, 5)
+                                    }
+                                }
+                                paintwindows(pixdesk, cellblock, notesblock)
+                            }
+                            if fr == 15 {
+                                // The pictures window closes
+                                // (Stone 107): another window,
+                                // if one stands open, comes
+                                // forward in its place — the
+                                // welcome first, then the
+                                // feather, the files, and the
+                                // settings, as the first
+                                // windows' closings reckon;
+                                // when none of those stands
+                                // open the reckoning below
+                                // finds the tunes, the
+                                // picture, the Shield, the
+                                // Bible, the terminal, the
+                                // help window, the
+                                // calculator, the verse
+                                // window, the paint window,
+                                // or the editor in its turn.
+                                // Nothing else of the
+                                // window's estate is touched:
+                                // the feather's cells stand
+                                // in their block, as the
+                                // close-mark road leaves
+                                // them, and the word
+                                // 'pictures' opens the
+                                // window on them again.
+                                pset(pixdesk, 552, 0)
+                                if pget(pixdesk, 172) == 1 {
+                                    pset(pixdesk, 180, 1)
+                                } else {
+                                    if pget(pixdesk, 176) == 1 {
+                                        pset(pixdesk, 180, 2)
+                                    } else {
+                                        if pget(pixdesk, 188) == 1 {
+                                            pset(pixdesk, 180, 3)
+                                        } else {
+                                            if pget(pixdesk, 208) == 1 {
+                                                pset(pixdesk, 180, 4)
+                                            } else {
+                                                pset(pixdesk, 180, 0)
+                                            }
+                                        }
+                                    }
+                                }
+                                if pget(pixdesk, 180) == 0 {
+                                    if pget(pixdesk, 516) == 1 {
+                                        pset(pixdesk, 180, 14)
+                                    }
                                     if pget(pixdesk, 476) == 1 {
                                         pset(pixdesk, 180, 13)
                                     }
@@ -11982,7 +12067,7 @@ while true {
                                     let chipc = cxp / cellpx
                                     let chipr = cyp / cellpx
                                     let chips = 0
-                                    while chips < 12 {
+                                    while chips < 13 {
                                         let chplace = chipplace(pixdesk, chips)
                                         if chplace >= 0 {
                                             let chrow = chplace / 256

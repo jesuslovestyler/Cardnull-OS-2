@@ -12361,3 +12361,168 @@ exact; mended, it passes whole), the
 help window's own proof (Stone 31),
 and the First Day (Stone 53, mended as
 above) — all PASS.
+
+### Stone 107 — The Pictures Window Joins the Round
+
+The pictures feather's window takes its
+place in the rounds of the desktop. Since
+Stone 104 the window stood fifteenth on
+the face but outside them all: the Tab
+round's reckoning still counted fourteen,
+so Tab passed it by forever; the Escape
+road's chain of closings ended at the
+tunes window, so Escape — the key that
+closes every other window — passed it by
+too; and the bar's chips stopped at the
+tunes window's slot, so the bar never
+spoke its name. Stones 56 and 61 brought
+the host tunes window into the same three
+places, and this stone follows their road
+exactly, in `src/cardnull.nifla` alone.
+
+The round now counts fifteen: the search
+runs while its count stands under
+fifteen, the candidate wraps past fifteen
+back to one, the fifteenth place reads
+the pictures window's standing at desk
+552, and the success exit is the bound
+itself, fifteen — counted as Stone 54's
+lesson taught. The comment above the
+round grows its line: grown at Stone 107
+to fifteen, the pictures window named
+last before the round again.
+
+The Escape chain carries one new block,
+standing immediately after the tunes
+window's, in that block's own shape: it
+clears the pictures window's open flag
+(desk 552) and nothing else of the
+window's estate — the feather's cells
+stand in their block exactly as the
+close-mark road leaves them, so the word
+'pictures' opens the window on them
+again, asking the feather's visits
+afresh. The first reckoning is the first
+windows' own: the welcome comes forward
+if it stands open, else the feather, else
+the files, else the settings, else
+nothing. When none of those stands open,
+the fallback reckoning settles the
+forward place in its turn — the tunes
+window first (the new name in the list,
+standing where the tunes' own closing
+could not name the pictures'), then the
+picture window, the Shield, the Bible,
+the terminal, the help window, the
+calculator, the verse window, the paint
+window, and the editor — each settling in
+sequence, so the last-named open window
+of the list is the one that stands
+forward. One painting of the windows ends
+the block, as in every closing of the
+chain. The chain's header comment now
+names the pictures window among Escape's
+closings.
+
+The bar gains its thirteenth chip: slot
+12 of `chipwin`/`chipname` speaks for the
+fifteenth window and carries its own
+plain name, "Pictures" — eight letters,
+fitting as its sisters' names fit — and
+the two reckonings that walk the slots,
+the chips' painting and the pointer's
+pressing on a chip, now walk thirteen, so
+a press on its chip raises the window
+like any other. The tunes feather gains
+nothing here and needs nothing: she
+shares the feather window, which has
+stood in the round since the round began,
+and she is not a window of her own. The
+pictures feather herself, her gifts, and
+her paintings stand exactly as Stone 104
+left them; her drag and her close mark
+already followed the generic window
+reckonings and are proven, not assumed,
+by her own stone's proof standing whole
+below.
+
+One sibling gap was found on this stone's
+road and is recorded here for the stones
+ahead, in Stone 61's own spirit:
+succession INTO the pictures window is
+incomplete in the Escape chain. The
+closings of the other windows carry
+fallbacks of their own that never test
+the pictures window's flag (desk 552), so
+closing one of those windows with only
+the pictures also open leaves no window
+forward, instead of bringing the pictures
+forward in its place — the same gap the
+tunes window stood in between Stones 61
+and 62. It is named here as a known gap,
+and not mended in this stone.
+
+Proof (prove-stone107.sh, two boots off
+the shipped disc, the bench's SeaBIOS
+wedge relaunched up to five tries as the
+house's proofs now do): boot 1 opens the
+pictures window by its word — its chip
+decoded on the bar — then the tunes and
+help windows, and Tab alone walks the
+round: the terminal forward, the tunes
+forward, then the pictures window forward
+(the step this stone adds, witnessed by
+its title and by its title bar's own blue,
+for a behind window's white letters on
+their gray bar are no witness), Tab on to
+the welcome, and once more to the feather
+— the round whole at fifteen, ten checks.
+Boot 2 closes the window by Escape eight
+ways and seven more: the word opens it,
+its chip on the bar; Escape puts it away,
+chip and all, and the welcome stands
+forward again in its place; the word
+opens it a second time and Escape puts it
+away a second time; then the fallback
+reckoning is exercised the way Stone 61's
+second boot exercised the tunes' — the
+welcome and the feather closed by Escape
+in turn, the help window and the pictures
+window opened by their words, and Escape
+on the pictures leaving the help window
+forward, the fallback settling the
+terminal first and the help window after
+it, the later settling standing. Fifteen
+checks there, and the proof passes whole.
+
+Fail-before, executed, not supposed. A
+scratch `git worktree` of this repo at
+Stone 106 (`7b82195`), with this stone's
+proof laid over it, was built and run. It
+fails at its first boot: no "Pictures"
+chip stands on the bar there, Tab steps
+from the tunes window straight past the
+pictures window (its title bar never
+stands blue), and the round's later steps
+land one window early. The scratch
+worktree was removed when the run was
+done; the tree here stands as it was
+found.
+
+Spot checks, run sequentially on this
+tree: the help words' catch-up (Stone
+106), the tunes feather (Stone 105), the
+pictures feather (Stone 104, passing
+whole on its first run here), the tunes
+window's joining of the cycle (Stone 56),
+and its Escape close (Stone 61) — all
+PASS. No predecessor proof needed a mend:
+none of them pins the round's count, the
+chain's length, or the chips' number in a
+way this stone changes.
+
+Bench-proved only, as every stone:
+Tyler's witness in UTM — the pictures
+window coming forward at his own Tab key
+and closing at his own Escape — is still
+to come.
