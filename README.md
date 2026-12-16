@@ -11047,3 +11047,135 @@ once on a startup painting read — the feather
 window's title and body not yet painted when
 first read — and passed whole on its rerun;
 the calculator is not on that road.)
+
+### Stone 98 — The Editor Asks Before Letting Go
+
+Milestone 4 continues. The editor window was
+the roughest daily-life window in the house:
+Escape or its close mark threw away an unkept
+draft with no asking — Stone 21's own recorded
+caveat, "a draft not yet kept is thrown away
+with the window" — while deleting a kept note
+has asked carefully since Stone 27. This
+stone ends the silent discard.
+
+Now, while the editor stands in its writing
+way holding words that are not kept yet,
+Escape and the close mark do not close the
+window. The close asking stands in the window
+instead, in Stone 27's asking manner: the
+plain word of the standing — "These words are
+not kept yet." — the draft's own words under
+it, and three choices, the picked one white
+on blue: "Keep it", "Let it go", and "Stay".
+The asking opens with "Stay" picked, as Stone
+27's asking opens with "Keep it" picked, so
+Enter alone loses nothing and closes nothing.
+The choices are taken by press on their rows
+or by key — the arrows move the pick, Enter
+does the picked choice, and Escape while the
+asking stands puts it away, as "Stay" does.
+"Keep it" keeps the draft through the very
+notesave road Enter keeps by, and then the
+window closes, as the Escape that raised the
+asking meant it to. "Let it go" throws the
+draft away and the window closes. "Stay"
+lifts the asking and the writing resumes with
+the draft whole.
+
+Unkept words are reckoned honestly: for a new
+note, a non-empty draft; for an opened note, a
+draft that differs from the kept words it was
+opened from — letter by letter, so a draft
+typed and backspaced back to the very same
+words is no difference and asks nothing. When
+there are no unkept words — an empty new
+draft, an opened note's draft unchanged —
+Escape and the close mark close the window at
+once, as they always have, with no asking.
+The picking way has no draft and closes as it
+always has. The guard is the editor's alone:
+it stands in the shared close machinery only
+where the forward window is the editor, in
+its writing way, with unkept words — every
+other window's close road is untouched. "Let
+this note go" inside the editor keeps its
+Stone 27 behavior exactly; it already asked,
+and it still does. One honest edge: a kept
+note's draft rubbed out to nothing cannot be
+kept, as Enter itself refuses an empty note —
+"Keep it" then speaks Enter's own plain word,
+"Write the words of your note first.", lifts
+the asking, and leaves the writing standing;
+"Let it go" and "Stay" stand ready for it.
+
+What changed: `src/cardnull.nifla` — the
+`edunkept` reckoning beside the editor's
+painter; the close asking painted in
+`oneeditor` in Stone 27's shape; the guard at
+the two close seams (the Escape chain, where
+the editor's asking already stood in Escape's
+way, and a guard block ahead of the editor's
+close-mark reckoning in the pointer's chain);
+the asking's own Enter and its arrow keys,
+beside Stone 27's; its three rows in the
+pointer's chain; and the typing and Backspace
+roads, which no longer reach the draft while
+the asking stands. The desk grows by the
+asking's standing and pick at 544 and 548
+(`src/pixface.nifla`'s ledger tells it; the
+desk stands 552 bytes now). Stone 21's proof
+was mended at the one step its scenario spent
+the old silence — the over-long draft's
+discard: Escape now raises the asking there,
+and the scenario lets the draft go in the
+asking, by key, before reading the discard as
+it always did.
+
+Proven by `prove-stone98.sh`, three boots at
+the BIOS door with no disk fitted, the
+asking's words and choices DECODED letter by
+letter against the system's own letter shapes
+(`proofs/stone98-boot1.py`,
+`proofs/stone98-boot2.py`,
+`proofs/stone98-boot3.py`). Boot 1: a new note
+"abc" is written; Escape raises the asking —
+its heading, the draft's words, and the three
+choices decoded, "Stay" standing picked; a
+press on "Stay" lifts it and the draft "abc"
+stands whole; Escape raises it again; a press
+on "Keep it" closes the window, and the
+editor's picking list holds the kept "abc".
+Boot 2: a new note "xyz" is written; Escape
+raises the asking; a press on "Let it go"
+closes the window, and the picking holds no
+"xyz" — the window says no notes are kept
+yet. Boot 3: a new note with nothing typed
+closes at once on Escape, no asking; then a
+note kept by the word 'note' is opened, one
+letter appended, and Escape raises the asking
+over the changed draft; "Let it go" by key
+closes the window, and the note reopened
+reads exactly as it was kept; a letter typed
+and backspaced away leaves the draft
+identical to the kept words, and Escape
+closes the window at once, no asking.
+
+Fail-before, executed, not supposed. A
+scratch `git worktree` of this repo at Stone
+97 (`5b64fe2`), with this stone's proof laid
+over it, was built and booted. The editor
+opened and wrote exactly as on this tree —
+and there the roads parted: on that tree
+Escape closed the window in silence over the
+"abc" draft, no asking ever stood, and boot 1
+FAILS there with five checks unmet, every one
+of them a check on the asking or a choice it
+offers. The scratch worktree was removed when
+the run was done; the tree here stands as it
+was found.
+
+Spot checks, run sequentially on this tree:
+the editor whole (Stone 21, with the mend
+told above), letting a note go (Stone 27),
+and the windows' roads (Stone 38) — all PASS.

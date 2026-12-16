@@ -15,7 +15,9 @@
 #     new note is typed with the desktop's own typing and
 #     kept by Enter; forty-six letters typed at a fresh
 #     note stop at the measure of forty-three the window
-#     names, and that draft is thrown away by Escape.
+#     names, and that draft is thrown away — since
+#     Stone 98, by the close asking Escape raises over
+#     it, choosing "Let it go" there.
 #     The kept note is then changed in the window — its
 #     last word rubbed out, another typed — and kept
 #     back to the same place; the files window, opened

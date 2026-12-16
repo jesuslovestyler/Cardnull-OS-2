@@ -15,8 +15,10 @@
 # desktop's own typing, kept by Enter, and stands in the
 # list; the forty-three-letter measure is typed past and
 # the draft stops at it, the window naming the measure
-# in plain words; the over-long draft is thrown away by
-# Escape and never reaches the page. The kept note is
+# in plain words; the over-long draft is thrown away —
+# since Stone 98, Escape raises the close asking over
+# it and the draft is let go there — and never reaches
+# the page. The kept note is
 # then changed in the window — its last word rubbed out
 # and another typed — and kept back to the same place.
 # The files window, opened between, shows the same notes
@@ -191,9 +193,19 @@ d = waitdump(lambda d: d is not None
              and decode(d, GY + 3, GX + 2, "a" * 43, WHITE) == "a" * 43, 25)
 expect(d is not None, "the draft stops at the note's measure of forty-three letters")
 sendkey("esc")
+# Stone 98: Escape no longer throws a draft away in
+# silence — the close asking stands over it first.
+# The draft is let go there, by key: the up arrow
+# picks "Let it go" from "Stay", and Enter does it.
+d = waitdump(lambda d: d is not None
+             and decode(d, GY + 2, GX + 2, "These words are not kept yet.", GRAY)
+             == "These words are not kept yet.", 15)
+expect(d is not None, "Escape asked before letting the over-long draft go (Stone 98)")
+sendkey("up")
+enter()
 d = waitdump(lambda d: d is not None
              and decode(d, GY + 3, GX + 2, "a" * 43, WHITE) != "a" * 43, 15)
-expect(d is not None, "Escape threw the over-long draft away with the window")
+expect(d is not None, "the asking's 'Let it go' threw the over-long draft away with the window")
 
 # The page still holds exactly the two notes: the
 # thrown-away draft never reached the store.

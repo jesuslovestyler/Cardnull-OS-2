@@ -2902,6 +2902,20 @@ make onesettings(desk) {
 // the files window's copies at 196, 200 and 204, the
 // same facts, so what it says of where notes live is
 // what the files window says.
+//
+// Since Stone 98 the window asks before letting go of
+// unkept words: while it stands in its writing way
+// holding a draft that is not kept — a new note's
+// non-empty draft, or an opened note's draft changed
+// from the kept words — Escape and the close mark do
+// not close it; the close asking stands in the window
+// instead (its standing at the desk's 544, its pick at
+// 548), with "Keep it", "Let it go", and "Stay" for
+// its choices. With no unkept words the window closes
+// at once, as it always has, and the picking way has
+// no draft and closes as it always has. Stone 21's
+// caveat — a draft not yet kept thrown away with the
+// window, in silence — stands answered.
 
 make edwide(desk) {
     if pget(desk, 28) >= 56 {
@@ -2920,6 +2934,37 @@ make edtop(desk) {
 
 make edhigh(desk) {
     give 14
+}
+
+// Whether the editor's draft holds words that are not
+// kept yet (Stone 98): for a new note (the desk's 232
+// standing at 8), any words at all; for an opened note,
+// a draft that differs from the kept words it was
+// opened from — typed-and-backspaced back to the very
+// same words is no difference, and asks nothing. The
+// draft lives in the notes block's ninth slot, as the
+// heading above tells it.
+make edunkept(desk, notes) -> number {
+    let dn = cellbyte(notes, 512)
+    let slot = pget(desk, 232)
+    if slot == 8 {
+        if dn > 0 {
+            give 1
+        }
+        give 0
+    }
+    let kn = cellbyte(notes, slot * 64)
+    if dn != kn {
+        give 1
+    }
+    let i = 0
+    while i < dn {
+        if cellbyte(notes, 512 + 1 + i) != cellbyte(notes, slot * 64 + 1 + i) {
+            give 1
+        }
+        i = i + 1
+    }
+    give 0
 }
 
 // Paints the editor window from the desk's standing:
@@ -2972,6 +3017,47 @@ make oneeditor(desk, notes) {
                 pixfill(desk, gx * cs + 2, (gy + 6) * cs, gw * cs - 4, cs)
                 pixline(desk, (gy + 6) * 256 + (gx + 2), ">", 31)
                 pixline(desk, (gy + 6) * 256 + (gx + 4), "Keep it", 31)
+            }
+        } else {
+        if pget(desk, 544) == 1 {
+            // The close asking (Stone 98): Escape or
+            // the close mark pressed while unkept words
+            // stand in the draft — the window asks
+            // before letting go, in Stone 27's asking
+            // manner: the plain word of the standing,
+            // the draft's own words, and the choices,
+            // the picked one white on blue. Three
+            // choices stand here where Stone 27's
+            // asking has two: "Keep it" keeps the draft
+            // and closes, "Let it go" throws the draft
+            // away and closes, and "Stay" lifts the
+            // asking and leaves the writing whole. The
+            // asking opens with "Stay" picked, so Enter
+            // alone loses nothing and closes nothing.
+            pixline(desk, (gy + 2) * 256 + (gx + 2), "These words are not kept yet.", 7)
+            filenotetext(desk, notes, 8 * 65536 + (gy + 3) * 256 + (gx + 2), 15)
+            if pget(desk, 548) == 0 {
+                pixink(desk, 1)
+                pixfill(desk, gx * cs + 2, (gy + 5) * cs, gw * cs - 4, cs)
+                pixline(desk, (gy + 5) * 256 + (gx + 2), ">", 31)
+                pixline(desk, (gy + 5) * 256 + (gx + 4), "Keep it", 31)
+                pixline(desk, (gy + 6) * 256 + (gx + 4), "Let it go", 7)
+                pixline(desk, (gy + 7) * 256 + (gx + 4), "Stay", 7)
+            } else {
+                pixline(desk, (gy + 5) * 256 + (gx + 4), "Keep it", 7)
+                if pget(desk, 548) == 1 {
+                    pixink(desk, 1)
+                    pixfill(desk, gx * cs + 2, (gy + 6) * cs, gw * cs - 4, cs)
+                    pixline(desk, (gy + 6) * 256 + (gx + 2), ">", 31)
+                    pixline(desk, (gy + 6) * 256 + (gx + 4), "Let it go", 31)
+                    pixline(desk, (gy + 7) * 256 + (gx + 4), "Stay", 7)
+                } else {
+                    pixline(desk, (gy + 6) * 256 + (gx + 4), "Let it go", 7)
+                    pixink(desk, 1)
+                    pixfill(desk, gx * cs + 2, (gy + 7) * cs, gw * cs - 4, cs)
+                    pixline(desk, (gy + 7) * 256 + (gx + 2), ">", 31)
+                    pixline(desk, (gy + 7) * 256 + (gx + 4), "Stay", 31)
+                }
             }
         } else {
         if pget(desk, 224) == 1 {
@@ -3046,6 +3132,7 @@ make oneeditor(desk, notes) {
                     pixline(desk, (gy + 12) * 256 + (gx + 36), "Let this note go", 15)
                 }
             }
+        }
         }
         }
     }
@@ -6695,8 +6782,10 @@ if pix == 1 {
     // Stone 51, and the second screen's choice at
     // 532 to 535, since Stone 52, and the desktop
     // picture's standing and its decoded block's
-    // address at 536 to 543, since Stone 84).
-    pixdesk = makebytes(544)
+    // address at 536 to 543, since Stone 84, and the
+    // editor's close asking and its pick at 544 to
+    // 551, since Stone 98).
+    pixdesk = makebytes(552)
     fontblock = makebytes(1024)
     fontload(fontblock)
     // The pointer's shapes and its save block (Stone 13):
@@ -7495,6 +7584,16 @@ while true {
                     // which the window honestly holds when
                     // no disk is keeping them.
                     if pget(pixdesk, 180) == 5 {
+                        if pget(pixdesk, 544) == 1 {
+                            // The editor's close asking
+                            // (Stone 98): the arrows move
+                            // its pick the same way — up
+                            // toward "Keep it".
+                            if pget(pixdesk, 548) > 0 {
+                                pset(pixdesk, 548, pget(pixdesk, 548) - 1)
+                                paintwindows(pixdesk, cellblock, notesblock)
+                            }
+                        } else {
                         if pget(pixdesk, 308) == 1 {
                             // The editor window's asking
                             // (Stone 27): the arrows move
@@ -7511,6 +7610,7 @@ while true {
                                     paintwindows(pixdesk, cellblock, notesblock)
                                 }
                             }
+                        }
                         }
                     }
                     // The help window's pages (Stone 31):
@@ -7591,6 +7691,15 @@ while true {
                     // (Stone 21): the pick runs from the
                     // new-note entry to the last kept note.
                     if pget(pixdesk, 180) == 5 {
+                        if pget(pixdesk, 544) == 1 {
+                            // The editor's close asking
+                            // (Stone 98): down toward
+                            // "Stay".
+                            if pget(pixdesk, 548) < 2 {
+                                pset(pixdesk, 548, pget(pixdesk, 548) + 1)
+                                paintwindows(pixdesk, cellblock, notesblock)
+                            }
+                        } else {
                         if pget(pixdesk, 308) == 1 {
                             // The editor window's asking
                             // (Stone 27): down to "Keep it".
@@ -7606,6 +7715,7 @@ while true {
                                     paintwindows(pixdesk, cellblock, notesblock)
                                 }
                             }
+                        }
                         }
                     }
                     // The help window's pages (Stone 31):
@@ -8141,6 +8251,113 @@ while true {
                     if pix == 1 {
                         if pget(pixdesk, 180) == 5 {
                             if pget(pixdesk, 220) == 1 {
+                                if pget(pixdesk, 544) == 1 {
+                                    // The close asking's own
+                                    // Enter (Stone 98): the
+                                    // picked choice is done —
+                                    // "Stay" puts the asking
+                                    // away and the writing
+                                    // stands whole; "Keep it"
+                                    // keeps the draft through
+                                    // the same notesave road
+                                    // Enter keeps by, and then
+                                    // the window closes, as
+                                    // the Escape that raised
+                                    // the asking meant it to;
+                                    // "Let it go" throws the
+                                    // draft away and the
+                                    // window closes. A draft
+                                    // rubbed out to nothing
+                                    // cannot be kept, as
+                                    // Enter itself refuses it:
+                                    // the asking lifts and the
+                                    // plain word is spoken.
+                                    edused = 1
+                                    if pget(pixdesk, 548) == 2 {
+                                        pset(pixdesk, 544, 0)
+                                        paintwindows(pixdesk, cellblock, notesblock)
+                                    } else {
+                                        if pget(pixdesk, 548) == 0 {
+                                            if notesblock[512] == 0 {
+                                                pset(pixdesk, 544, 0)
+                                                paintwindows(pixdesk, cellblock, notesblock)
+                                                ansrow = printline(ansrow, "Write the words of your note first.", pix, pixdesk)
+                                            } else {
+                                                let cslot = pget(pixdesk, 232)
+                                                let cisnew = 0
+                                                if cslot == 8 {
+                                                    cslot = notecount
+                                                    cisnew = 1
+                                                }
+                                                let cdn = notesblock[512]
+                                                let cdi = 0
+                                                while cdi < cdn {
+                                                    notesblock[cslot * 64 + 1 + cdi] = notesblock[512 + 1 + cdi]
+                                                    cdi = cdi + 1
+                                                }
+                                                notesblock[cslot * 64] = cdn
+                                                if cisnew == 1 {
+                                                    notecount = notecount + 1
+                                                    pset(pixdesk, 196, notecount)
+                                                }
+                                                pset(pixdesk, 228, cslot + 1)
+                                                pset(pixdesk, 544, 0)
+                                                pset(pixdesk, 220, 0)
+                                                pset(pixdesk, 224, 0)
+                                                if pget(pixdesk, 172) == 1 {
+                                                    pset(pixdesk, 180, 1)
+                                                } else {
+                                                    if pget(pixdesk, 176) == 1 {
+                                                        pset(pixdesk, 180, 2)
+                                                    } else {
+                                                        if pget(pixdesk, 188) == 1 {
+                                                            pset(pixdesk, 180, 3)
+                                                        } else {
+                                                            if pget(pixdesk, 208) == 1 {
+                                                                pset(pixdesk, 180, 4)
+                                                            } else {
+                                                                pset(pixdesk, 180, 0)
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                                paintwindows(pixdesk, cellblock, notesblock)
+                                                if diskset == 1 {
+                                                    if knotesave(xdesk, keepusb, notesblock, notecount) == 1 {
+                                                        ansrow = printline(ansrow, "Your note is kept on the disk.", pix, pixdesk)
+                                                    } else {
+                                                        ansrow = printline(ansrow, "The disk would not take the note, so it is kept only for now.", pix, pixdesk)
+                                                    }
+                                                } else {
+                                                    ansrow = printline(ansrow, "Your note is kept until the machine is turned off.", pix, pixdesk)
+                                                }
+                                            }
+                                        } else {
+                                            pset(pixdesk, 544, 0)
+                                            pset(pixdesk, 220, 0)
+                                            pset(pixdesk, 224, 0)
+                                            if pget(pixdesk, 172) == 1 {
+                                                pset(pixdesk, 180, 1)
+                                            } else {
+                                                if pget(pixdesk, 176) == 1 {
+                                                    pset(pixdesk, 180, 2)
+                                                } else {
+                                                    if pget(pixdesk, 188) == 1 {
+                                                        pset(pixdesk, 180, 3)
+                                                    } else {
+                                                        if pget(pixdesk, 208) == 1 {
+                                                            pset(pixdesk, 180, 4)
+                                                        } else {
+                                                            pset(pixdesk, 180, 0)
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            paintwindows(pixdesk, cellblock, notesblock)
+                                            ansrow = printline(ansrow, "Your words are let go.", pix, pixdesk)
+                                        }
+                                    }
+                                } else {
                                 if pget(pixdesk, 308) == 1 {
                                     // The asking's own Enter
                                     // (Stone 27): the picked
@@ -8272,6 +8489,7 @@ while true {
                                         pset(pixdesk, 224, 1)
                                         paintwindows(pixdesk, cellblock, notesblock)
                                     }
+                                }
                                 }
                                 }
                             }
@@ -9317,6 +9535,40 @@ while true {
                                     fr = 0 - 1
                                 }
                             }
+                            // The editor's close asking
+                            // stands in Escape's way the
+                            // same way (Stone 98): while it
+                            // stands, Escape puts it away
+                            // and closes no window — the
+                            // draft stands whole, as
+                            // "Stay" leaves it. And the
+                            // guard itself: while the
+                            // editor stands forward in its
+                            // writing way holding unkept
+                            // words, Escape does not close
+                            // the window at all — the close
+                            // asking stands in its place,
+                            // and the closing below passes
+                            // by. With no unkept words the
+                            // window closes at once, as it
+                            // always has.
+                            if fr == 5 {
+                                if pget(pixdesk, 544) == 1 {
+                                    pset(pixdesk, 544, 0)
+                                    paintwindows(pixdesk, cellblock, notesblock)
+                                    fr = 0 - 1
+                                }
+                            }
+                            if fr == 5 {
+                                if pget(pixdesk, 224) == 1 {
+                                    if edunkept(pixdesk, notesblock) == 1 {
+                                        pset(pixdesk, 548, 2)
+                                        pset(pixdesk, 544, 1)
+                                        paintwindows(pixdesk, cellblock, notesblock)
+                                        fr = 0 - 1
+                                    }
+                                }
+                            }
                             if fr == 1 {
                                 pset(pixdesk, 172, 0)
                                 if pget(pixdesk, 176) == 1 {
@@ -9517,6 +9769,7 @@ while true {
                                 pset(pixdesk, 220, 0)
                                 pset(pixdesk, 224, 0)
                                 pset(pixdesk, 308, 0)
+                                pset(pixdesk, 544, 0)
                                 if pget(pixdesk, 172) == 1 {
                                     pset(pixdesk, 180, 1)
                                 } else {
@@ -10058,7 +10311,9 @@ while true {
                         if pget(pixdesk, 180) == 5 {
                             if pget(pixdesk, 224) == 1 {
                                 if pget(pixdesk, 308) == 0 {
-                                    edwrite = 1
+                                    if pget(pixdesk, 544) == 0 {
+                                        edwrite = 1
+                                    }
                                 }
                             }
                         }
@@ -10141,7 +10396,9 @@ while true {
                             if pget(pixdesk, 180) == 5 {
                                 if pget(pixdesk, 224) == 1 {
                                     if pget(pixdesk, 308) == 0 {
-                                        edwrite = 1
+                                        if pget(pixdesk, 544) == 0 {
+                                            edwrite = 1
+                                        }
                                     }
                                 }
                             }
@@ -11341,6 +11598,48 @@ while true {
                                     }
                                 }
                                 if acted == 0 {
+                                    // The editor's close mark,
+                                    // guarded (Stone 98): a
+                                    // press on it while the
+                                    // window stands in its
+                                    // writing way holding
+                                    // unkept words does not
+                                    // close the window — the
+                                    // close asking stands
+                                    // instead, and the close
+                                    // reckoning below passes
+                                    // by. While the asking
+                                    // itself stands, the press
+                                    // is swallowed: the asking
+                                    // is answered in its own
+                                    // rows, or by its keys.
+                                    if pget(pixdesk, 220) == 1 {
+                                        if cxp >= (ex + ew - 2) * cellpx {
+                                            if cxp < (ex + ew - 1) * cellpx {
+                                                if cyp >= ey * cellpx {
+                                                    if cyp < (ey + 1) * cellpx {
+                                                        if pget(pixdesk, 544) == 1 {
+                                                            acted = 1
+                                                        } else {
+                                                            if pget(pixdesk, 224) == 1 {
+                                                                if pget(pixdesk, 308) == 0 {
+                                                                    if edunkept(pixdesk, notesblock) == 1 {
+                                                                        pset(pixdesk, 548, 2)
+                                                                        pset(pixdesk, 544, 1)
+                                                                        pset(pixdesk, 180, 5)
+                                                                        paintwindows(pixdesk, cellblock, notesblock)
+                                                                        acted = 1
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                if acted == 0 {
                                     if pget(pixdesk, 220) == 1 {
                                         if cxp >= (ex + ew - 2) * cellpx {
                                             if cxp < (ex + ew - 1) * cellpx {
@@ -11349,6 +11648,7 @@ while true {
                                                         pset(pixdesk, 220, 0)
                                                         pset(pixdesk, 224, 0)
                                                         pset(pixdesk, 308, 0)
+                                                        pset(pixdesk, 544, 0)
                                                         if pget(pixdesk, 180) == 5 {
                                                             if pget(pixdesk, 172) == 1 {
                                                                 pset(pixdesk, 180, 1)
@@ -12349,6 +12649,122 @@ while true {
                                     }
                                 }
                                 if acted == 0 {
+                                    // The editor window's close
+                                    // asking rows (Stone 98):
+                                    // the three rows in the
+                                    // editor window, while its
+                                    // close asking stands and
+                                    // it stands forward — "Keep
+                                    // it" keeps the draft
+                                    // through the store's own
+                                    // path and closes the
+                                    // window; "Let it go"
+                                    // throws the draft away
+                                    // and closes it; "Stay"
+                                    // puts the asking away and
+                                    // leaves the writing whole.
+                                    if pget(pixdesk, 220) == 1 {
+                                        if pget(pixdesk, 544) == 1 {
+                                            if pget(pixdesk, 180) == 5 {
+                                                if cxp >= ex * cellpx {
+                                                    if cxp < (ex + ew) * cellpx {
+                                                        let crow = cyp / cellpx
+                                                        if crow == ey + 7 {
+                                                            pset(pixdesk, 544, 0)
+                                                            pset(pixdesk, 180, 5)
+                                                            paintwindows(pixdesk, cellblock, notesblock)
+                                                            acted = 1
+                                                        }
+                                                        if crow == ey + 6 {
+                                                            pset(pixdesk, 544, 0)
+                                                            pset(pixdesk, 220, 0)
+                                                            pset(pixdesk, 224, 0)
+                                                            if pget(pixdesk, 172) == 1 {
+                                                                pset(pixdesk, 180, 1)
+                                                            } else {
+                                                                if pget(pixdesk, 176) == 1 {
+                                                                    pset(pixdesk, 180, 2)
+                                                                } else {
+                                                                    if pget(pixdesk, 188) == 1 {
+                                                                        pset(pixdesk, 180, 3)
+                                                                    } else {
+                                                                        if pget(pixdesk, 208) == 1 {
+                                                                            pset(pixdesk, 180, 4)
+                                                                        } else {
+                                                                            pset(pixdesk, 180, 0)
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                            paintwindows(pixdesk, cellblock, notesblock)
+                                                            ansrow = printline(ansrow, "Your words are let go.", pix, pixdesk)
+                                                            acted = 1
+                                                        }
+                                                        if crow == ey + 5 {
+                                                            if notesblock[512] == 0 {
+                                                                pset(pixdesk, 544, 0)
+                                                                pset(pixdesk, 180, 5)
+                                                                paintwindows(pixdesk, cellblock, notesblock)
+                                                                ansrow = printline(ansrow, "Write the words of your note first.", pix, pixdesk)
+                                                            } else {
+                                                                let pslot = pget(pixdesk, 232)
+                                                                let pisnew = 0
+                                                                if pslot == 8 {
+                                                                    pslot = notecount
+                                                                    pisnew = 1
+                                                                }
+                                                                let pdn = notesblock[512]
+                                                                let pdi = 0
+                                                                while pdi < pdn {
+                                                                    notesblock[pslot * 64 + 1 + pdi] = notesblock[512 + 1 + pdi]
+                                                                    pdi = pdi + 1
+                                                                }
+                                                                notesblock[pslot * 64] = pdn
+                                                                if pisnew == 1 {
+                                                                    notecount = notecount + 1
+                                                                    pset(pixdesk, 196, notecount)
+                                                                }
+                                                                pset(pixdesk, 228, pslot + 1)
+                                                                pset(pixdesk, 544, 0)
+                                                                pset(pixdesk, 220, 0)
+                                                                pset(pixdesk, 224, 0)
+                                                                if pget(pixdesk, 172) == 1 {
+                                                                    pset(pixdesk, 180, 1)
+                                                                } else {
+                                                                    if pget(pixdesk, 176) == 1 {
+                                                                        pset(pixdesk, 180, 2)
+                                                                    } else {
+                                                                        if pget(pixdesk, 188) == 1 {
+                                                                            pset(pixdesk, 180, 3)
+                                                                        } else {
+                                                                            if pget(pixdesk, 208) == 1 {
+                                                                                pset(pixdesk, 180, 4)
+                                                                            } else {
+                                                                                pset(pixdesk, 180, 0)
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                                paintwindows(pixdesk, cellblock, notesblock)
+                                                                if diskset == 1 {
+                                                                    if knotesave(xdesk, keepusb, notesblock, notecount) == 1 {
+                                                                        ansrow = printline(ansrow, "Your note is kept on the disk.", pix, pixdesk)
+                                                                    } else {
+                                                                        ansrow = printline(ansrow, "The disk would not take the note, so it is kept only for now.", pix, pixdesk)
+                                                                    }
+                                                                } else {
+                                                                    ansrow = printline(ansrow, "Your note is kept until the machine is turned off.", pix, pixdesk)
+                                                                }
+                                                            }
+                                                            acted = 1
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                if acted == 0 {
                                     // A press on one of the
                                     // files window's list rows
                                     // picks that note (Stone
@@ -13103,7 +13519,7 @@ while true {
                                     // nothing is let go by this
                                     // press.
                                     if pget(pixdesk, 220) == 1 {
-                                        if pget(pixdesk, 308) == 0 {
+                                        if pget(pixdesk, 308) + pget(pixdesk, 544) == 0 {
                                             if pget(pixdesk, 180) == 5 {
                                                 if pget(pixdesk, 224) == 0 {
                                                     let epick2 = pget(pixdesk, 228)
@@ -13159,7 +13575,7 @@ while true {
                                     // by. Either way the window
                                     // comes forward.
                                     if pget(pixdesk, 220) == 1 {
-                                        if pget(pixdesk, 308) == 0 {
+                                        if pget(pixdesk, 308) + pget(pixdesk, 544) == 0 {
                                         if cxp >= ex * cellpx {
                                             if cxp < (ex + ew) * cellpx {
                                                 let erow = cyp / cellpx

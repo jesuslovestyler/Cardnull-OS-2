@@ -350,7 +350,16 @@
 //       palette number for each of the picture's
 //       512 by 384 pixels — laid by the main body at
 //       the rising, where the ground painter reads it.
-//       The desk stands 544 bytes now.
+//       The desk stood 544 bytes then.
+//  544  the editor window's close asking (Stone 98):
+//       whether the asking that guards an unkept draft
+//       stands open (544: 1) or not (0), and which of
+//       its three choices stands picked (548: 0 "Keep
+//       it", 1 "Let it go", 2 "Stay" — the asking opens
+//       with "Stay" picked, so Enter alone loses
+//       nothing and closes nothing, as Stone 27's
+//       asking opens with "Keep it" picked). The desk
+//       stands 552 bytes now.
 //  320  the letter cell's size in pixels (Stone 28):
 //       sixteen at the words' usual size — the font's
 //       eight by eight drawn at twice size — and
