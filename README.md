@@ -11586,3 +11586,168 @@ tree: the Bible window's own proof
 (Stone 41, mended as above), the verse
 window's stepping (Stone 99), and the
 windows' roads (Stone 38) — all PASS.
+
+### Stone 102 — Paint Learns to Erase
+
+Milestone 4 continues. Since Stone 24 the
+paint feather has painted one cell per
+press in the chosen color, and the only
+way back was the Clear word, which empties
+the whole canvas — a single wrong cell
+cost the whole picture its mending. This
+stone gives Paint an Erase choice: one
+cell at a time back to the ground.
+
+Erase stands on the swatch row, beside
+the six colors, in the four cells the row
+has left — columns 62 to 65, the Black
+swatch ending at 61 and the window's
+region ending at 65. It is no seventh
+color: its block is painted in the
+canvas's own ground color (the light
+gray an unpainted cell stands on) and
+carries the letter E in black, so it
+reads as a tool standing among colors,
+not as one of them. Choosing it works
+exactly as choosing a color works: a
+press on its block rewrites the feather's
+keeping — the figure at the cells' first
+cell takes one more value, '6' — the
+chosen star moves onto Erase's block,
+where the E stood, and the words below
+read "Color: Erase", in the standing
+"Color: X" pattern. Choosing a color
+again lays the E back and moves the star
+home.
+
+While Erase stands chosen, a press on a
+canvas cell sets that one cell back to
+the ground — the letter a space, the
+color byte the canvas's own 119, exactly
+the cell as it stood unpainted — instead
+of painting it. A held drag erases along
+its path the same way: the host has
+always carried a drag as a road of press
+visits, and each visit reckons the press
+by the standing choice, so no new road
+was needed. A press on a never-painted
+cell leaves it ground and harms nothing.
+And Erase is not an undo, said plainly:
+there is no step back to a cell's former
+color — a cell Erase touches is ground,
+whatever it held, and only painting it
+again brings a color back. Clear still
+empties the whole canvas, exactly as it
+always has.
+
+The kept picture carries its erasures.
+The host has kept the picture since
+Stone 26 by persisting the feather's
+painted region whole — every cell's
+letter and color byte, written through
+at each press visit — and an erased cell
+is simply a ground cell in that region,
+byte for byte the cell an untouched one
+is, so a kept picture stands with its
+erasures in it and reopens with them.
+Verified in the code, not supposed: the
+write-through copies rows 10 to 20 of
+the cells entire, with no reckoning of
+what any cell means. One honest wrinkle
+was found and mended on the way: the
+host's three reckonings of the kept
+chosen-color figure — the press
+write-through's in the main body, the
+hard disk's `picload`, and the stick's
+`upicload` — each held the figure to
+'0' to '5' and would have laid '0' back
+for a '6', so a picture kept while Erase
+stood chosen would have reopened with
+Red as the feather's keeping while its
+own painted words still said Erase. All
+three now let '6' stand, so the kept
+choice round-trips whole, as the colors'
+always have.
+
+What changed: `src/paint-feather.nifla`
+— Erase painted on the swatch row by
+`paintpalette`, its name in
+`paintcolorname`, its choosing on the
+swatch row's presses, and the canvas
+press erasing under it, with the
+feather's header telling the new road;
+`src/cardnull.nifla`, `src/diskkeep.nifla`,
+and `src/usbstick.nifla` — the one
+figure apiece in the kept-picture
+reckonings, widened from '5' to '6' as
+above (the disk library's telling
+updated with it). Nothing else moves:
+the six colors and their places, the
+Clear word, the canvas's size and place
+stand exactly as Stone 24 left them.
+
+Proven by `prove-stone102.sh`, two boots
+at the BIOS door (the bench's SeaBIOS
+wedges roughly half of boots; a wedged
+scenario leaves by exit 2 and the shell
+relaunches it, up to five tries). Boot 1
+(`proofs/stone102-boot1.py`), no disk
+fitted: the window opens and Erase
+stands beside the colors — its block
+DECODED on the canvas's ground color,
+its letter E DECODED against the
+system's own letter shapes; Red is
+chosen and a canvas cell pressed stands
+Red; Erase is pressed — the words read
+"Color: Erase", DECODED, and the chosen
+star stands on Erase's block, DECODED
+where the E stood; the Red cell pressed
+stands ground again; a never-painted
+cell pressed stays ground; Blue is
+chosen — the E standing on Erase's block
+again — and the erased cell pressed
+stands Blue, painting unharmed after
+erasing. Boot 2 (`proofs/stone102-boot2.py`),
+on a keeping disk laid as Stone 26's
+harness lays it: two cells painted Red,
+Clear pressed — the whole canvas ground,
+Clear unharmed; one cell repainted and a
+second painted beside it; Erase chosen
+and the first cell erased; then the kept
+picture opened again from the files
+window within the same sitting — the
+erased cell stands ground, the
+still-painted cell stands Red, and the
+words still read "Color: Erase". The
+shell then reads the disk's own bytes:
+the picture store's region carries the
+erased cell on the canvas ground (119)
+and the painted cell in Red (68), its
+header carries the chosen figure '6',
+and the settings card and the notes page
+stand unharmed beside it.
+
+Fail-before, executed, not supposed. A
+scratch `git worktree` of this repo at
+Stone 101 (`97d0a90`), with this stone's
+proof laid over it, was built and
+booted. The window opened and Red
+painted exactly as on this tree — and
+there the roads parted: on that tree
+there is no Erase choice and the
+swatch-row spot stands bare panel;
+boot 1 FAILS there with seven checks
+unmet, every one of them a check on
+what this stone adds — no ground-colored
+block, no letter E, no "Color: Erase",
+and the cell pressed under what should
+have been Erase standing painted instead
+of ground. The scratch worktree was
+removed when the run was done; the tree
+here stands as it was found.
+
+Spot checks, run sequentially on this
+tree: the paint feather's own proof
+(Stone 24), the kept picture's proof
+(Stone 26), and the doorstep's proof
+(Stone 86) — all PASS.

@@ -75,7 +75,8 @@
 // whether a picture stands kept (1) or none does (0),
 // and one byte holding the paint feather's chosen-color
 // figure (the letter at the painted cells' own keeping
-// cell, '0' to '5') — and the picture itself on sectors
+// cell, '0' to '5' — and '6' for Erase since Stone
+// 102) — and the picture itself on sectors
 // 81 to 83: the paint feather's painted region exactly
 // as the feather left it in the host's cells (the text
 // reckoning's rows 10 to 20, columns 14 to 65 — eleven
@@ -326,9 +327,10 @@ make notesave(block: bytes, count: number) -> number {
 // block (the painted region's 1144 bytes, as picsave
 // lays them): the header first, then the three picture
 // sectors, each laid into its place in the block. Gives
-// back the kept chosen-color figure ('0' to '5', the
+// back the kept chosen-color figure ('0' to '6', the
 // letter the paint feather keeps at its cells' first
-// cell) when a picture stands kept — 0 when there is no
+// cell — '6' is Erase, Stone 102) when a picture stands
+// kept — 0 when there is no
 // disk, or the disk carries no kept picture. (A figure
 // is never 0, so the two answers never meet.)
 make picload(block: bytes) -> number {
@@ -358,7 +360,7 @@ make picload(block: bytes) -> number {
                         if sel < 48 {
                             sel = 48
                         }
-                        if sel > 53 {
+                        if sel > 54 {
                             sel = 48
                         }
                         give sel

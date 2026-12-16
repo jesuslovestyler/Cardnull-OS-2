@@ -52,6 +52,23 @@
 //                   press anywhere else in the window is
 //                   simply let go.
 //
+//   Stone 102 adds one more choice on the swatch row:
+//   Erase. It stands beside the six colors in the four
+//   cells the row has left (columns 62 to 65), painted
+//   in the canvas's own ground color and carrying the
+//   letter E — no color's block, so no one mistakes it
+//   for a seventh color. Choosing it works exactly as
+//   choosing a color does: the star moves to it and the
+//   words read "Color: Erase". While Erase stands
+//   chosen, a press on a canvas cell sets that one cell
+//   back to the canvas's ground instead of painting it
+//   — and a held drag erases along its path the same
+//   way, each step of it arriving as its own press
+//   visit. Erase is not an undo: a cell it touches is
+//   ground, whatever color it held before, and there
+//   is no road back to that color but painting it
+//   again. Clear still empties the whole canvas.
+//
 // The chosen color is the feather's own keeping, and it
 // must live somewhere that stands between visits — a
 // feather's own heap is fresh each call, as the door's
@@ -59,7 +76,8 @@
 // letter byte of the cell at row 0, column 0 of the
 // painted block, a cell the paint window never shows,
 // holds the chosen color's number as a figure ('0' to
-// '5'). The canvas likewise stands in the cells between
+// '5', and '6' for Erase since Stone 102). The canvas
+// likewise stands in the cells between
 // visits — which is the truth of this shape, stated
 // plainly: the host holds the painted cells and shows
 // them; every mark in them was laid by this feather, in
@@ -75,6 +93,12 @@
 //                 colors a cell's ground can honestly
 //                 be: the first eight of the sixteen).
 //                 The chosen swatch carries a star.
+//                 Beside them, in the row's last four
+//                 cells (columns 62 to 65), stands
+//                 Erase (Stone 102): a block in the
+//                 canvas's ground color carrying the
+//                 letter E, or the star when it stands
+//                 chosen.
 //   row 12        the chosen color named in words, and
 //                 the Clear word at columns 57 to 61 on
 //                 a red ground (its ground stands at
@@ -205,6 +229,14 @@ make colorbg(idx: number) -> number {
 // Paints the swatch row (row 11): six blocks of color
 // from column 16, each six cells wide with two cells
 // between, the chosen one carrying a star at its middle.
+// Beside them stands Erase (Stone 102), in the row's
+// last four cells: a block in the canvas's own ground
+// color (119, as the canvas stands empty), carrying
+// the letter E in black — or the star in black when
+// Erase stands chosen, as a chosen swatch carries its
+// star. It is painted here, with the swatches, so every
+// repaint of the row lays it whole: choosing a color
+// lays the E back, and choosing Erase lays the star.
 make paintpalette(base: number, sel: number) {
     let k = 0
     while k < 6 {
@@ -214,6 +246,12 @@ make paintpalette(base: number, sel: number) {
             setcell(base, 11, 16 + k * 8 + 2, 42, bg * 16 + 15)
         }
         k = k + 1
+    }
+    paintrect(base, 11, 62, 4, 1, 119)
+    if sel == 6 {
+        setcell(base, 11, 63, 42, 112)
+    } else {
+        setcell(base, 11, 63, 69, 112)
     }
 }
 
@@ -229,6 +267,7 @@ make paintcolorname(base: number, sel: number) {
     if sel == 3 { paintline(base, 12, 23, 15, "Purple") }
     if sel == 4 { paintline(base, 12, 23, 15, "Orange") }
     if sel == 5 { paintline(base, 12, 23, 15, "Black") }
+    if sel == 6 { paintline(base, 12, 23, 15, "Erase") }
 }
 
 // The opening visit's whole painting: the panel's
@@ -262,7 +301,7 @@ if gift >= 1000 {
     let col = v - row * 100
     let sel = cellletter(base, 0, 0) - 48
     if sel < 0 { sel = 0 }
-    if sel > 5 { sel = 0 }
+    if sel > 6 { sel = 0 }
     if row == 11 {
         // The swatch row: a press on a swatch chooses
         // its color — the keeping is rewritten, the
@@ -277,6 +316,18 @@ if gift >= 1000 {
                 }
             }
             k = k + 1
+        }
+        // Erase's own cells (Stone 102): a press on
+        // them chooses Erase exactly as a press on a
+        // swatch chooses its color — the keeping takes
+        // '6', the star moves onto Erase's block, and
+        // the name follows.
+        if col >= 62 {
+            if col <= 65 {
+                setcell(base, 0, 0, 54, 7)
+                paintpalette(base, 6)
+                paintcolorname(base, 6)
+            }
         }
     }
     if row == 12 {
@@ -293,10 +344,20 @@ if gift >= 1000 {
         if row <= 20 {
             if col >= 16 {
                 if col <= 63 {
-                    // The canvas: this cell takes the
-                    // chosen color, whole.
-                    let bg = colorbg(sel)
-                    setcell(base, row, col, 32, bg * 16 + bg)
+                    if sel == 6 {
+                        // Erase stands chosen (Stone
+                        // 102): this cell goes back to
+                        // the canvas's ground, exactly
+                        // as it stood unpainted — a
+                        // never-painted cell simply
+                        // stands so again, unharmed.
+                        setcell(base, row, col, 32, 119)
+                    } else {
+                        // The canvas: this cell takes
+                        // the chosen color, whole.
+                        let bg = colorbg(sel)
+                        setcell(base, row, col, 32, bg * 16 + bg)
+                    }
                 }
             }
         }

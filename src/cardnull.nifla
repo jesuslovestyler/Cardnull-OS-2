@@ -14686,7 +14686,7 @@ while true {
                         if sl < 48 {
                             sl = 48
                         }
-                        if sl > 53 {
+                        if sl > 54 {
                             sl = 48
                         }
                         // A canvas cleared clear through

@@ -1100,7 +1100,7 @@ make upicload(desk: bytes, block: bytes) -> number {
                                 if sel < 48 {
                                     sel = 48
                                 }
-                                if sel > 53 {
+                                if sel > 54 {
                                     sel = 48
                                 }
                                 give sel
