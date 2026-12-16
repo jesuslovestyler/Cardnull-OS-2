@@ -3278,7 +3278,20 @@ make onepaint(desk) {
 // The window is fifty-four cells wide, like the files
 // window's, and twelve high: its title row, a breathing
 // row, up to seven wrapped rows of the verse, a
-// breathing row, the reference's row, and one row below.
+// breathing row, the reference's row, and its foot —
+// the standing verse's own place in the set, "Verse N
+// of 12" (Stone 99) — on the row below it.
+//
+// Stone 99: while the window stands forward, the left
+// and right arrow keys step the standing at 336 to the
+// verse before / the verse after among the twelve,
+// wrapping at the ends (the main loop's doing). The
+// stepping is a sitting-only standing: it lives only
+// at 336, which every opening of the window lays
+// afresh from the day, exactly as Stone 29 laid it —
+// closing and reopening lands on the day's verse
+// again, and nothing is kept anywhere about which
+// verse was seen, as Stone 29's honesty stands.
 
 make vwide(desk) {
     if pget(desk, 28) >= 56 {
@@ -3304,8 +3317,10 @@ make vhigh(desk) {
 // bar, the day's verse wrapped word by word at the
 // window's width — the answers printer's own wrapping
 // reckoning (pixprintline in pixface.nifla), laid in
-// the window's light ground — and the verse's
-// reference under it, named plainly.
+// the window's light ground — the verse's reference
+// under it, named plainly, and its foot: the standing
+// verse's place in the kept set, in the help window's
+// page foot's own manner (Stone 99).
 make oneverse(desk) {
     let cs = pget(desk, 320)
     let gx = vleft(desk)
@@ -3375,6 +3390,7 @@ make oneverse(desk) {
             }
         }
         pixline(desk, (gy + 10) * 256 + (gx + 2), verseref(idx), 112)
+        pixline(desk, (gy + 11) * 256 + (gx + 2), "Verse " + (idx + 1) + " of " + versecount(), 112)
     }
 }
 
@@ -7758,6 +7774,56 @@ while true {
                             pset(pixdesk, 428, bp2)
                             paintwindows(pixdesk, cellblock, notesblock)
                         }
+                    }
+                }
+            }
+            if k == 75 {
+                if pix == 1 {
+                    // The verse window's stepping (Stone
+                    // 99): the left and right arrows arrive
+                    // as the numbers 75 and 77, the second
+                    // byte of their two-byte make codes, the
+                    // same way the up and down arrows arrive
+                    // as 72 and 80. No other window claims
+                    // them — the files, editor, help, and
+                    // Bible windows move by the up and down
+                    // arrows alone — so while the verse
+                    // window stands forward, the left arrow
+                    // steps the standing verse at 336 to
+                    // the verse before it among the twelve,
+                    // wrapping at the set's start: before
+                    // the first verse comes the twelfth.
+                    // The stepping is a sitting-only
+                    // standing: 336 is all it touches, and
+                    // every opening of the window lays 336
+                    // afresh from the day, so nothing of
+                    // the stepping is kept.
+                    if pget(pixdesk, 180) == 7 {
+                        let vidx = pget(pixdesk, 336) - 1
+                        if vidx < 0 {
+                            vidx = versecount() - 1
+                        }
+                        pset(pixdesk, 336, vidx)
+                        paintwindows(pixdesk, cellblock, notesblock)
+                    }
+                }
+            }
+            if k == 77 {
+                if pix == 1 {
+                    // The verse window's stepping (Stone
+                    // 99): the right arrow steps the
+                    // standing verse to the verse after it
+                    // among the twelve, wrapping at the
+                    // set's end: after the twelfth verse
+                    // comes the first. See the left arrow's
+                    // telling above.
+                    if pget(pixdesk, 180) == 7 {
+                        let vidx = pget(pixdesk, 336) + 1
+                        if vidx >= versecount() {
+                            vidx = 0
+                        }
+                        pset(pixdesk, 336, vidx)
+                        paintwindows(pixdesk, cellblock, notesblock)
                     }
                 }
             }

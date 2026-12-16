@@ -11179,3 +11179,106 @@ Spot checks, run sequentially on this tree:
 the editor whole (Stone 21, with the mend
 told above), letting a note go (Stone 27),
 and the windows' roads (Stone 38) — all PASS.
+
+### Stone 99 — Stepping Through the Verses
+
+Milestone 4 continues. Stone 29's verse
+window showed one of its twelve kept verses,
+chosen by the day: miss a day and that verse
+was gone for twelve days, and the window
+offered no road to any other. This stone lets
+the reader step through the twelve.
+
+Opening the Verse window still lands on
+today's verse, reckoned from the day exactly
+as Stone 29 reckoned it. While the window
+stands forward, the left and right arrow keys
+step to the verse before / the verse after
+among the twelve, wrapping at the ends:
+before the first verse comes the twelfth, and
+after the twelfth, the first. The reference
+under the verse names the standing verse, as
+it always has. The window's foot gains a
+standing line in the manner of the Help
+window's page foot — "Verse N of 12", N the
+standing verse's number in verses.nifla's
+order — on the window's last row, so the
+reader can see where they stand and that
+there is more. The window keeps its twelve
+rows and every other measure.
+
+The stepping is a sitting-only standing:
+closing and reopening the window lands on
+today's verse again, because every opening
+lays the standing afresh from the day, as it
+always has. Stone 29's honesty stands —
+nothing is kept about which verse was seen;
+no mark is made on any disk. No other
+window's arrow roads change: the left and
+right arrows were unclaimed in the house —
+the files, editor, help, and Bible windows
+move by the up and down arrows alone — and
+the new road claims them only while the
+verse window stands forward.
+
+What changed: `src/cardnull.nifla` alone —
+the verse window's painter (`oneverse`) lays
+the foot's line under the reference, and the
+main loop's key roads gain the left and right
+arrows (75 and 77, arriving the same way the
+up and down arrows arrive as 72 and 80),
+guarded to the verse window standing forward,
+stepping the standing at desk 336 around the
+kept set by `versecount()`. No new keeping,
+no desk growth: the standing the stepping
+moves is the one Stone 29 already laid.
+
+Proven by `prove-stone99.sh`, two boots at
+the BIOS door with no disk fitted, the bench
+clock pinned at 2026-11-15 — with the disc's
+Eastern choice the desktop shows November 14,
+2026, whose day count around the twelve
+stands at the twelfth verse — the standing
+verse's reference and foot DECODED letter by
+letter against the system's own letter shapes
+(`proofs/stone99-boot1.py`,
+`proofs/stone99-boot2.py`). Boot 1: the word
+'verse' opens the window on today's verse,
+1 John 5:13, "Verse 12 of 12"; Right steps
+past the set's end to Genesis 1:1, "Verse 1
+of 12"; Right again to Psalm 23:1, "Verse 2
+of 12"; Left steps back to Genesis 1:1. Boot
+2: the window opens on today's verse; Left
+steps to the verse before it, Hebrews 11:1,
+"Verse 11 of 12"; Escape closes the window
+and the word opens it again on today's verse
+once more — nothing of the stepping was kept.
+
+Fail-before, executed, not supposed. A
+scratch `git worktree` of this repo at Stone
+98 (`3bf15e1`), with this stone's proof laid
+over it, was built and booted. The window
+opened on the day's verse exactly as on this
+tree — and there the roads parted: on that
+tree no "of 12" foot stands in the window and
+the arrow keys do nothing, today's verse
+standing throughout; boot 1 FAILS there with
+four checks unmet, every one of them a check
+on the foot or the stepping this stone adds.
+The scratch worktree was removed when the run
+was done; the tree here stands as it was
+found.
+
+Spot checks, run sequentially on this tree:
+the companion (Stone 52) and the windows'
+roads (Stone 38) — all PASS. The verse
+window's own proof (Stone 29) stands exactly
+where it stands on a pristine Stone 98 tree
+in this bench: every verse check passes —
+the window at both word sizes, whole, its
+reference plain — and one older check, the
+settings window's closing read at the large
+size, stands unmet there and here alike,
+twice on the unmodified tree and once here;
+it is not this stone's doing, and it is
+recorded here rather than mended in passing.
