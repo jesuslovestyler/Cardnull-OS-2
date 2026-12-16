@@ -10933,3 +10933,117 @@ name beginning with B can be typed only when
 no page stands shown — from Chirpy's fresh
 face, or after a fetch has ended in one of
 its tellings.
+
+### Stone 97 — The Calculator's Back Key
+
+Milestone 4 continues. Stone 30's calculator
+reckons chained sums from pointer presses, but
+a mistyped figure could only be undone by
+Clear, which restarts the whole sum. This
+stone gives the calculator a Back key.
+
+The key stands on the panel's last row, row
+17, beside Clear, at columns 34 to 47 — the
+workings' keys' own columns, on the one row
+they leave free — painted purple like the
+workings, an editing working of its own kind,
+and named in plain letters: "Back". No
+existing key moved: every Stone 30 key keeps
+its place and its meaning, and Stone 30's
+press coordinates land as true as they ever
+did.
+
+What Back undoes is one thing only: the last
+figure of the number being typed. Pressed
+while a number is being typed, it drops that
+number's last figure — the entry's size
+divided by ten, its length one less — and the
+sum's line is repainted with the shortened
+entry, exactly as if that figure had never
+been pressed. When the dropped figure was the
+entry's only figure, the entry is empty and
+the display returns to the standing reckoning
+as it stood before typing began — the sum and
+its working, or the plain standing sum.
+
+What Back does not do, stated plainly: it
+does not un-speak a spoken sum — pressed after
+Equals has answered, with nothing being
+typed, it does nothing at all. It does not
+clear a standing trouble: "Cannot share out
+by 0." and "That sum is too big." still wait
+for Clear, exactly as Stone 30 left them. And
+it never touches the standing sum or a
+working taken up: Back pressed before any
+figure, or with only a sum and its working
+standing, changes nothing. Nothing else about
+the reckoning changes: the six-figure entry
+cap, the result cap, chained reckoning,
+division's remainder words, and sums below
+nothing all stand as Stone 30 left them.
+
+What changed: the calculator feather alone
+(`src/calculator-feather.nifla`) — the Back
+key painted in `paintkeys` beside Clear, the
+press at row 17, columns 34 to 47 read as
+Back among the press's reckonings, and the
+one new reckoning it carries: while no
+trouble stands and a number is being typed,
+the entry divided by ten and its length one
+less, the entry empty when its last figure
+falls. No host change, no new keeping: the
+entry and its length already lived in row 0's
+cells, and Back simply reckons them down.
+
+Proven by `prove-stone97.sh`, two boots, each
+typing 'calculator' and driving the bench's
+PS/2 mouse on the real pointer road, the
+sum's line decoded off the feather's own
+painted cells after each stage
+(`proofs/stone97-boot1.py`,
+`proofs/stone97-boot2.py`). Boot 1: the Back
+key stands decoded on the panel — purple,
+named "Back", beside Clear — with Stone 30's
+keys in their places; presses 1, 2, 3 build
+the entry "123"; Back drops the last figure
+— "12"; Back again — "1"; a press on 5 makes
+"15", as if the dropped figures had never
+been pressed; Add, 5, Equals speaks the sum
+the edited entry truly makes: "15 add 5 is
+20". Boot 2: a press on 7 types the entry,
+Back drops its only figure, and the line
+stands as it stood before the 7 — "0", the
+standing reckoning untouched; Back again,
+with no entry being typed, changes nothing
+at all, the line read again after the press
+has had its full chance to speak; then 4,
+Times, 6, Equals speaks "4 times 6 is 24".
+
+Fail-before, executed, not supposed. A
+scratch `git worktree` of this repo at Stone
+96 (`63f8e04`), with this stone's proof laid
+over it, was built and booted. The calculator
+opened and reckoned exactly as on this tree —
+the entry "123" built figure by figure — and
+there the roads parted: on that tree the
+panel spot beside Clear is bare panel, no key
+stands there and its name reads as spaces,
+and the presses at Back's place fell on
+nothing: the entry stood at "123" through
+both presses and the reckoning that followed
+never spoke. Boot 1 FAILS there with eight
+checks unmet, every one of them a check on
+the key or the behavior this stone adds. The
+scratch worktree was removed when the run
+was done; the tree here stands as it was
+found.
+
+Spot checks, run sequentially on this tree:
+the calculator reckoning whole (Stone 30),
+the windows' standing (Stone 38), and the
+feather door at startup (prove-featherstart)
+— all PASS. (The featherstart run failed
+once on a startup painting read — the feather
+window's title and body not yet painted when
+first read — and passed whole on its rerun;
+the calculator is not on that road.)

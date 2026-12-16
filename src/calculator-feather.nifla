@@ -52,9 +52,11 @@
 //                   number being typed, a press on a
 //                   working's key takes that working up,
 //                   a press on Equals reckons the sum, a
-//                   press on Clear starts again, and a
-//                   press anywhere else in the window is
-//                   simply let go.
+//                   press on Clear starts again, a press
+//                   on Back (Stone 97) drops the last
+//                   figure of the number being typed,
+//                   and a press anywhere else in the
+//                   window is simply let go.
 //
 // The reckoning's standing must live somewhere that
 // stands between visits — a feather's own heap is fresh
@@ -98,7 +100,22 @@
 //                 47, named in plain words: Add, Take
 //                 away, Times, Share out
 //   row 16        Equals too, at columns 22 to 32
-//   row 17        Clear, at columns 16 to 32
+//   row 17        Clear, at columns 16 to 32, and Back
+//                 beside it at columns 34 to 47 — the
+//                 workings' keys' own columns, on the
+//                 one row they leave free (Stone 97).
+//                 Back undoes only the number being
+//                 typed, figure by figure: pressed
+//                 while a number is being typed, it
+//                 drops that number's last figure, and
+//                 dropping its only figure leaves the
+//                 entry empty, the display standing as
+//                 it stood before typing began. Pressed
+//                 at any other time it does nothing at
+//                 all: a spoken sum is not unspoken, a
+//                 standing trouble still waits for
+//                 Clear, and the standing sum is never
+//                 Back's to touch.
 //
 // The honest scope, stated plainly: a number being
 // typed holds six figures at most (further figure
@@ -351,8 +368,10 @@ make paintdisplay(base: number, acc: number, entry: number, pending: number, ent
 // Paints the keys: the figure keys in blue (white on
 // blue, color 31), the workings' keys in purple (white
 // on purple, color 95), Equals in green (color 47),
-// and Clear in red (color 79) — the paint feather's
-// Clear ground. Each key's name stands on its ground.
+// Clear in red (color 79) — the paint feather's
+// Clear ground — and Back in purple beside Clear, an
+// editing working of its own kind. Each key's name
+// stands on its ground.
 make paintkeys(base: number) {
     // Row 13: 7, 8, 9, and Add.
     paintrect(base, 13, 16, 5, 1, 31)
@@ -388,9 +407,11 @@ make paintkeys(base: number) {
     paintline(base, 16, 24, 47, "Equals")
     paintrect(base, 16, 34, 14, 1, 95)
     paintline(base, 16, 36, 95, "Share out")
-    // Row 17: Clear.
+    // Row 17: Clear, and Back beside it.
     paintrect(base, 17, 16, 17, 1, 79)
     paintline(base, 17, 22, 79, "Clear")
+    paintrect(base, 17, 34, 14, 1, 95)
+    paintline(base, 17, 39, 95, "Back")
 }
 
 // Whether reckoning 'acc' by the working 'op' against
@@ -486,12 +507,14 @@ if gift >= 1000 {
     let elen = cellletter(base, 0, 20)
     // Which key the press fell on, if any: a figure
     // (dval 0 to 9), a working (oval 1 to 4), Equals
-    // (iseq), or Clear (isclear). The key rows and
-    // columns are the painted keys' own places above.
+    // (iseq), Clear (isclear), or Back (isback). The
+    // key rows and columns are the painted keys' own
+    // places above.
     let dval = 0 - 1
     let oval = 0
     let iseq = 0
     let isclear = 0
+    let isback = 0
     if row >= 13 {
         if row <= 15 {
             if col >= 16 {
@@ -523,12 +546,16 @@ if gift >= 1000 {
         if col >= 16 {
             if col <= 32 { isclear = 1 }
         }
+        if col >= 34 {
+            if col <= 47 { isback = 1 }
+        }
     }
     let found = 0
     if dval >= 0 { found = 1 }
     if oval != 0 { found = 1 }
     if iseq == 1 { found = 1 }
     if isclear == 1 { found = 1 }
+    if isback == 1 { found = 1 }
     if found == 1 {
         // The press is reckoned. 'painted' stands when
         // Equals has painted its own fuller line, so
@@ -541,6 +568,31 @@ if gift >= 1000 {
             entering = 0
             err = 0
             elen = 0
+        }
+        if isback == 1 {
+            // Back (Stone 97): only a number being
+            // typed is Back's to undo, and only while
+            // no trouble stands — a trouble still
+            // waits for Clear, a spoken sum (nothing
+            // being typed) is not unspoken, and the
+            // standing sum is never touched. The last
+            // figure falls: the entry's size divided
+            // by ten, its length one less — exactly as
+            // if that figure had never been pressed.
+            // When the falling figure was the entry's
+            // only one, the entry is empty and the
+            // standing reckoning shows again, as it
+            // stood before typing began.
+            if err == 0 {
+                if entering == 1 {
+                    entry = entry / 10
+                    elen = elen - 1
+                    if elen == 0 {
+                        entry = 0
+                        entering = 0
+                    }
+                }
+            }
         }
         if dval >= 0 {
             if err != 0 {
