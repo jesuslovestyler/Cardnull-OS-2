@@ -10363,3 +10363,147 @@ the context door — `callguest` running a
 guest on its own stack, the door's keeping,
 and `takeback()` to ask for a guest to be
 taken back — whose own stone is next.
+
+### Stone 93 — The Door Stands in the House
+
+Milestone 3, the Preemption Road, continues.
+Beneath Stone 92's watch, the compiler already
+carried Stone 63's second slice — the context
+door — and this stone adopts it in the house.
+Adoption here means no change to `src/` at all:
+the house's `runfeather` has called `callguest`
+since the door's first shape, and what the
+compiler now writes under that call is the
+door. The stone is the proof that the house
+stands on it, and the census that nothing else
+moved. (House precedent: Stones 63 and 83 were
+census and proof stones in the same way.)
+
+The door, plainly. Before the guest is called,
+the host's context is laid by in the door's
+keeping: the callee-saved registers (rbx, rbp,
+r12–r15) in `__door_frame`, the host's stack
+pointer in `__door_host_rsp`, and this call
+site's own continuation in
+`__door_land_target` — all of it laid before
+the open flag is set, so in the small windows
+at the door's edges a taking-back knock still
+lands on a whole, valid context. The ask is
+cleared, the door is opened, and the stack is
+switched to the guest's own stack — 64KB of
+the host's BSS, its top at `__guest_stack_top`
+— and the guest is called there, on a stack of
+its own. The guest's own return lands on the
+line after the call, still on the guest stack;
+the host's stack and frame are restored inline
+there, and both roads — the plain return, and
+a taking-back landing at the saved
+continuation — meet at the continuation, which
+closes the door and takes the cursor back. A
+guest may now spend stack the host never had:
+the host's whole stack is 16KB, and it is no
+longer the guest's ceiling.
+
+Proven by `prove-stone93.sh`: a deep feather
+(`proofs/stone93-deep-feather.nifla` — the
+welcome feather's shape, gift in, paint, give
+back) whose visit dives before it paints.
+`dive(n)` calls itself down to `dive(0)` and
+gives back n, one plus the dive below it, and
+every frame is fat: eight number locals, each
+genuinely spent in the frame's reckoning (each
+feeds the next in a chain that walks out to
+n + 100 and back, and the chain's last link is
+added into the frame's giving). The compiler's
+own assembly for dive reads `sub rsp, 80` —
+with the saved frame pointer and the return
+address, 96 bytes a call. The visit calls
+dive(450): 450 nested calls stand under the
+guest's own 500-deep call guard, and some 43KB
+of stack stands at the dive's bottom — more
+than two and a half times the host's whole
+stack, well inside the door's 64KB. After the
+dive returns, the feather paints its lines,
+one carrying the reckoning as composed text —
+"I dove 450 deep, and came back whole." — the
+painted number being the dive's true result,
+so a corrupted run would paint a wrong number
+or no line at all. Booted at the BIOS door,
+the proof reads the painted reckoning true,
+and the terminal's answer whole — "The
+feather visited, and has gone home again. The
+visit ran N knocks." — N read as 0 on both
+visits: for all its depth the dive is quicker
+than one knock, and the watch's sentence
+stands whole with it. Then the same visit is
+run a second time and checked again, whole:
+the door and its stack are reset cleanly
+between visits, and nothing the dive touched
+stayed broken.
+
+Fail-before, executed, not supposed. A scratch
+worktree of this repo at Stone 91 (`53a4e74`),
+with this stone's proof laid over it, was
+built with a scratch worktree of the Nifla
+repo at its HEAD (`2ec1d13`, Stone 72 — no
+watch, no door: there `callguest` calls the
+guest on the host's own stack), its `niflac`
+built in the worktree and passed by
+`NIFLA_REPO`. The disc built and booted; the
+desktop stood; the machine's ears opened and
+answered 'time'. At 'feather' the visit began
+— and the green panel never stood, through
+the proof's whole sixty-second wait, and no
+answer ever came: the proof fails on the
+visit's first check. A diagnostic boot of the
+same disc, watched by hand, gives the shape
+precisely: the machine did not reset — the
+screen stood at 1024x768 throughout, never
+falling back to the BIOS text mode — and it
+did not freeze solid either: the screen's
+pixel counts kept shifting by tens from
+sample to sample, the desktop clock's
+repainting still going on the knocks. But a
+second 'time', typed twenty-four seconds
+after the visit began, stood unanswered when
+the screen was read three seconds on — the
+only 'The time is' in the terminal's keeping
+is still the first knock's. The dive ate the
+host's 16KB stack and marched down through
+the keepings below it, and the house is left
+standing on its feet and deaf: the face still
+paints, and the visit never comes home, and
+nothing is answered again. Both scratch
+worktrees were removed when the runs were
+done; both repos stand exactly as they were
+found, and the Nifla repo itself was never
+modified.
+
+The census, run whole and sequentially on
+this tree with the current compiler, passes
+whole: the feather's startup reading
+(prove-featherstart), the feather's painting
+(prove-featherpaint), the desktop (Stone 38),
+the neighbour's road (Stone 77), the first
+browser (Stone 85), Chirpy kept between
+visits (Stone 86), the page fetched whole
+(Stone 87), the fetch's honest edges (Stone
+88 — passing after two wedged boots, which
+are no verdicts, were relaunched), the far
+shelf asked by number (Stone 89), the page
+read plainly (Stone 90), links followed
+(Stone 91), and the watch in the house (Stone
+92). No check failed anywhere in the census.
+
+Honest limits: the door gives a hung feather
+a stack of its own, and the host a way back —
+but only the first half of that stands here.
+The landing point is saved and the plain
+return is proven; the taking-back itself,
+landing a hung visit on the saved context, is
+Stone 94's work, and no visit is taken back
+in this stone. And the door is a stack and a
+saved context, not a wall: host and feather
+still share one privilege level and one
+memory, and a faulting feather still stops
+the whole machine.

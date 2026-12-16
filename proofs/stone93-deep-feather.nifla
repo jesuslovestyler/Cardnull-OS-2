@@ -1,0 +1,156 @@
+// The deep feather — Stone 93's proof fixture. It is
+// the welcome feather (src/welcome-feather.nifla) in
+// its shape — the same paintbase / paintrect /
+// paintline helpers, the same gift in, paint, and
+// give back — with one change of substance: before
+// it paints, its visit dives. The function dive()
+// below calls itself 450 deep, and every frame of
+// the dive is fat: dive keeps eight number locals,
+// each one genuinely spent in the frame's reckoning
+// (each feeds the next, and the last is the frame's
+// own contribution carried into the sum), so a call
+// stands at the return address, the saved frame
+// pointer, and an 80-byte frame (the compiler's own
+// assembly for dive below reads `sub rsp, 80`) —
+// 96 bytes a call, and 450 calls some 43KB of
+// stack. That is more than two and a half times
+// the host's whole 16KB stack: on a house with no
+// door, the dive eats the host's stack and marches
+// down through the keepings laid below it, and the
+// visit never comes home (the fail-before, recorded
+// in the README). On this house the visit runs
+// through the context door (the compiler's Stone
+// 63, second slice, adopted by this stone): the
+// guest runs on its own 64KB stack, and 43KB of
+// dive stands inside it with room to spare.
+//
+// The dive's depth is chosen against two walls:
+// the guest's own call guard halts a program nested
+// 500 calls deep, so 450 nested calls stand under
+// it; and the door's 64KB stack holds the dive's
+// 43KB, as reckoned above.
+//
+// After the dive comes back, the feather paints
+// its lines, and one of them carries the reckoning
+// as composed text — "I dove 450 deep, and came
+// back whole." — the number painted being the
+// dive's own true result. A run the dive corrupted
+// paints a wrong number, or no line at all: the
+// painted reckoning is the proof's check that the
+// deep stack was real and the way back was whole.
+// The feather gives back gift + the reckoning.
+//
+// Which screen the feather paints stands in a word at the
+// top of the feather's own doorstep (address 0x27FFF8), laid
+// there by the host before the call (Stone 9): on a machine
+// showing the text screen it is that screen's own address,
+// 0xB8000, and the feather paints the screen itself; on a
+// machine showing the face of light it is a block of the
+// host's own memory holding a text screen's worth of
+// letter-and-color cells, which the host then shows as
+// light. A missing word (an older host) means the text
+// screen, as before. The panel stands at rows 15-19,
+// columns 14-65; the lines begin at column 16 of rows 16,
+// 17, and 18, in this feather's color — 0x2F, white on green.
+
+// The screen this feather is to paint: the doorstep word,
+// or the text screen's address when no word was laid.
+make paintbase() -> number {
+    give floor() {
+        mov rax, qword ptr [0x27FFF8]
+        test rax, rax
+        jnz pb_done
+        mov rax, 0xB8000
+    pb_done:
+    }
+}
+
+// Paints a filled rectangle of spaces in one color — the
+// panel's ground.
+make paintrect(base: number, row: number, col: number, wide: number, high: number, color: number) {
+    floor(base, row, col, wide, high, color) {
+        mov rax, [r10]
+        mov rcx, [r10 + 8]
+        imul rcx, 160
+        add rax, rcx
+        mov rcx, [r10 + 16]
+        shl rcx, 1
+        add rax, rcx
+        mov rdi, rax
+        mov r8, [r10 + 32]
+        mov rdx, [r10 + 40]
+        shl rdx, 8
+        or rdx, 32
+        mov eax, edx
+    pr_row:
+        mov rcx, [r10 + 24]
+        rep stosw
+        mov rcx, [r10 + 24]
+        shl rcx, 1
+        mov rdx, 160
+        sub rdx, rcx
+        add rdi, rdx
+        dec r8
+        jnz pr_row
+    }
+}
+
+// Writes one line of text at (row, col) in one color, from
+// the words it is handed.
+make paintline(base: number, row: number, col: number, color: number, text: text) {
+    floor(text, base, row, col, color) {
+        mov rax, [r10]
+        mov rcx, [r10 + 8]
+        imul rcx, 160
+        add rax, rcx
+        mov rcx, [r10 + 16]
+        shl rcx, 1
+        add rax, rcx
+        mov rdi, rax
+        mov rdx, [r10 + 24]
+        shl rdx, 8
+        mov rcx, 0
+    pl_loop:
+        cmp rcx, r12
+        jae pl_done
+        movzx eax, byte ptr [rbx + rcx]
+        or rax, rdx
+        mov word ptr [rdi + rcx * 2], ax
+        inc rcx
+        jmp pl_loop
+    pl_done:
+    }
+}
+
+// The dive: dive(n) gives back n, reckoned the deep
+// way — one plus the dive below it, all the way down
+// to dive(0), which gives back 0. Eight number locals
+// stand in every frame and every one is spent: each
+// feeds the next in a chain that walks out to n + 100
+// and back, and the chain's last link — always 0 — is
+// added into the frame's giving, so the reckoning
+// cannot be read as whole unless every local in
+// every frame stood where it was laid.
+make dive(n: number) -> number {
+    let a = n + 1
+    let b = a + 1
+    let c = b + 1
+    let d = c + 97
+    let e = d - 97
+    let f = e - 1
+    let g = f - 1
+    let h = g - a
+    if n <= 0 {
+        give h
+    }
+    give 1 + dive(n - 1) + h
+}
+
+let gift = guestvalue()
+let base = paintbase()
+let deep = dive(450)
+paintrect(base, 15, 14, 52, 5, 47)
+paintline(base, 16, 16, 47, "A deep feather is visiting")
+paintline(base, 17, 16, 47, "I dove " + deep + " deep, and came back whole.")
+paintline(base, 18, 16, 47, "I was checked first, and I am whole.")
+guestgive(gift + deep)
