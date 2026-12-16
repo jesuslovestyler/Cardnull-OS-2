@@ -142,6 +142,19 @@
 //       are carried to it as further visits, and
 //       Enter is its fetch key, as Enter is the
 //       face feather's errand key)
+//  33 — the pictures feather is asked for
+//       ('pictures'; the receiving through the
+//       door is the main body's, Stone 104 — the
+//       word opens the pictures window, the
+//       feather's own, and asks for the feather's
+//       opening visit; the host then couriers the
+//       one kept picture into the feather's
+//       keeping, or the word that none stands
+//       kept, and the feather paints what it was
+//       handed. Not the word 'picture' (kind 25),
+//       which opens the host's own picture
+//       window: the two stand side by side, as
+//       the paint feather and its window do)
 make wordkind(word) {
     if word == "" {
         give 0
@@ -229,6 +242,9 @@ make wordkind(word) {
     }
     if word == "chirpy" {
         give 32
+    }
+    if word == "pictures" {
+        give 33
     }
     if word == "net" {
         give 28

@@ -3549,6 +3549,150 @@ make onecalc(desk) {
     }
 }
 
+// ---- the pictures window (Stone 104) ----
+//
+// A fifteenth window, the pictures feather's own,
+// standing where the calculator window stands. Its
+// body is not the system's drawing at all: it is
+// the pictures feather's own cells, shown 1:1
+// exactly as the calculator window shows its
+// feather's (the feather-paint fix's discipline:
+// carried, never scaled). The feather paints the
+// cells of its window's region — the text
+// reckoning's rows 10 to 20, columns 14 to 65 —
+// and this painter lays the region's first cell at
+// the window's second column and third row and
+// counts on from there, one for one. Before the
+// feather's first visit the body says so in plain
+// words, as the calculator window's does. The
+// window's measures are reckoned here, like every
+// window's, so its painter and the pointer's
+// pressing can never disagree: fifty-four cells
+// wide (the region's fifty-two, with a cell to
+// spare at each side) and fourteen high (its title
+// row, a breathing row, the region's eleven rows,
+// and one row below). Its standing lives in the
+// desk at 552 to 568 (pixface.nifla's ledger):
+// open, whether the pictures feather has visited,
+// its place, and the address of the feather's cell
+// block at 560.
+//
+// The window is the feather's, not the host's: the
+// host's own picture window (Stone 48, the
+// thirteenth) stands beside it unchanged, showing
+// the same one kept picture in the host's own
+// painting, large. This one shows the feather's
+// painting of it, in the feather's own cells —
+// the guest doing the looking, as the paint
+// window is the paint feather's and not the
+// house's.
+
+make pfwide(desk) {
+    if pget(desk, 320) > 16 {
+        // Large print (Stone 28): the calculator
+        // window's own reckoning (cawide) — the
+        // frame grows with the words, the carried
+        // cells inside it do not.
+        if pget(desk, 28) >= 38 {
+            give 36
+        }
+        give pget(desk, 28) - 2
+    }
+    if pget(desk, 28) >= 56 {
+        give 54
+    }
+    give pget(desk, 28) - 2
+}
+
+make pfleft(desk) {
+    give pget(desk, 564)
+}
+
+make pftop(desk) {
+    give pget(desk, 568)
+}
+
+make pfhigh(desk) {
+    give 14
+}
+
+// One byte of the pictures feather's cell block,
+// read by its address: the block's address stands
+// in the desk at 560 (pixface.nifla's ledger), laid
+// there at the face's rising — the shape the
+// calculator cells' block takes at 356, for the
+// same reason (paintwindows' hands are full). The
+// address is read by its dword alone, not by the
+// qword its sisters read: the window's place pair
+// stands immediately after it at 564, so a qword
+// read would take the place's left column for the
+// address's upper half and read wild ground — the
+// calculator's slot at 356 is followed by a
+// standing that rests at 0, and this one is not.
+make pfcellbyte(desk: bytes, off: number) -> number {
+    give floor(desk, off) {
+        mov rax, [r10]
+        mov ecx, dword ptr [rbx + 560]
+        movzx eax, byte ptr [rcx + rax]
+    }
+}
+
+// Paints the pictures window from the desk's
+// standing: closed, the plain desktop; open, its
+// frame and title bar and — after the pictures
+// feather has visited — the feather's own cells,
+// carried 1:1: its name, the kept picture's name
+// or the plain telling, and the picture itself
+// standing on the feather's canvas.
+make onepics(desk) {
+    let cs = pget(desk, 320)
+    let gx = pfleft(desk)
+    let gy = pftop(desk)
+    let gw = pfwide(desk)
+    let gh = pfhigh(desk)
+    if pget(desk, 552) == 0 {
+        pixwashwin(desk, gx, gy, gw, gh)
+    } else {
+        let front = 0
+        if pget(desk, 180) == 15 {
+            front = 1
+        }
+        winframe(desk, gy * 256 + gx, gh * 256 + gw, front)
+        pixspan(desk, 0, 8, 15)
+        pixtext(desk, gy, gx + 1, "Pictures")
+        pixink(desk, 0)
+        pixfill(desk, gx * cs + 2, gy * cs + cs + 2, gw * cs - 4, gh * cs - cs - 4)
+        if pget(desk, 556) == 1 {
+            // The feather's cells, carried 1:1 at
+            // sixteen pixels at either word size,
+            // as the calculator window's are (see
+            // onecalc, Stone 30).
+            let gr = 10
+            while gr < 21 {
+                let gc = 14
+                while gc < 66 {
+                    let ch = pfcellbyte(desk, (gr * 80 + gc) * 2)
+                    let at = pfcellbyte(desk, (gr * 80 + gc) * 2 + 1)
+                    let fg = at - (at / 16) * 16
+                    let bgv = (at / 16) - (at / 128) * 8
+                    let ly = gy * cs + 2 * cs + (gr - 10) * 16
+                    let lx = gx * cs + cs + (gc - 14) * 16
+                    pset(desk, 56, pget(desk, 64 + bgv * 4))
+                    pixfill(desk, lx, ly, 16, 16)
+                    if ch != 32 {
+                        pset(desk, 56, pget(desk, 64 + fg * 4))
+                        pixglyph(desk, lx, ly, ch, 2)
+                    }
+                    gc = gc + 1
+                }
+                gr = gr + 1
+            }
+        } else {
+            pixline(desk, (gy + 2) * 256 + (gx + 2), "No pictures feather has visited yet.", 7)
+        }
+    }
+}
+
 // ---- the help window (Stone 31) ----
 //
 // A ninth window, standing where the files, settings,
@@ -5114,6 +5258,9 @@ make paintwindows(desk, block, notes) {
     if pget(desk, 516) == 0 {
         onetunes(desk)
     }
+    if pget(desk, 552) == 0 {
+        onepics(desk)
+    }
     // The desktop's invitation (Stone 47): the
     // ground's own lines are laid again here, after
     // the closed windows' washes — a closed window
@@ -5202,6 +5349,11 @@ make paintwindows(desk, block, notes) {
             onetunes(desk)
         }
     }
+    if f != 15 {
+        if pget(desk, 552) == 1 {
+            onepics(desk)
+        }
+    }
     if f == 1 {
         if pget(desk, 172) == 1 {
             onewelcome(desk)
@@ -5270,6 +5422,11 @@ make paintwindows(desk, block, notes) {
     if f == 14 {
         if pget(desk, 516) == 1 {
             onetunes(desk)
+        }
+    }
+    if f == 15 {
+        if pget(desk, 552) == 1 {
+            onepics(desk)
         }
     }
     // The bar's menu stands over everything (Stone 23):
@@ -5379,6 +5536,9 @@ make callpainter(desk, block, notes) {
     }
     if win == 14 {
         onetunes(desk)
+    }
+    if win == 15 {
+        onepics(desk)
     }
 }
 
@@ -5520,7 +5680,7 @@ make paintregion(desk, block, notes) {
     } else {
         let set = 0
         let win = 1
-        while win <= 14 {
+        while win <= 15 {
             let wl = winleft(desk, win)
             let wt = wintop(desk, win)
             let ww = winwide(desk, win)
@@ -5538,7 +5698,7 @@ make paintregion(desk, block, notes) {
         // fellow's wash will fall joins the set, or the
         // wash would rub a hole in it.
         win = 1
-        while win <= 14 {
+        while win <= 15 {
             if inset(set, win) == 1 {
                 if winopen(desk, win) == 0 {
                     let cl = winleft(desk, win)
@@ -5546,7 +5706,7 @@ make paintregion(desk, block, notes) {
                     let cw = winwide(desk, win)
                     let ch = winhigh(desk, win)
                     let other = 1
-                    while other <= 14 {
+                    while other <= 15 {
                         if winopen(desk, other) == 1 {
                             if inset(set, other) == 0 {
                                 let ql = winleft(desk, other)
@@ -5627,7 +5787,7 @@ make paintregion(desk, block, notes) {
                 if rectstouchx(1, 13, rx, rw) == 1 {
                     if rectstouchy(ctop, 3, ry, rh) == 1 {
                         win = 1
-                        while win <= 14 {
+                        while win <= 15 {
                             if inset(set, win) == 0 {
                                 if rectstouchx(winleft(desk, win), winwide(desk, win), 1, 13) == 1 {
                                     if rectstouchy(wintop(desk, win), winhigh(desk, win), ctop, 3) == 1 {
@@ -5656,7 +5816,7 @@ make paintregion(desk, block, notes) {
                 }
                 if gtouch == 1 {
                     win = 1
-                    while win <= 14 {
+                    while win <= 15 {
                         if inset(set, win) == 0 {
                             if rectstouchx(winleft(desk, win), winwide(desk, win), 2, groundwide(desk, gline)) == 1 {
                                 if rectstouchy(wintop(desk, win), winhigh(desk, win), groundrow(desk, gline), 1) == 1 {
@@ -5671,14 +5831,14 @@ make paintregion(desk, block, notes) {
                 gline = gline + 1
             }
             let member = 1
-            while member <= 14 {
+            while member <= 15 {
                 if inset(set, member) == 1 {
                     let el = winleft(desk, member)
                     let et = wintop(desk, member)
                     let ew = winwide(desk, member)
                     let eh = winhigh(desk, member)
                     win = 1
-                    while win <= 14 {
+                    while win <= 15 {
                         if win != member {
                             if inset(set, win) == 0 {
                                 if rectstouchx(winleft(desk, win), winwide(desk, win), el, ew + 1) == 1 {
@@ -5724,7 +5884,7 @@ make paintregion(desk, block, notes) {
             ii = ii + 1
         }
         win = 1
-        while win <= 14 {
+        while win <= 15 {
             if inset(set, win) == 1 {
                 if winopen(desk, win) == 0 {
                     pset(desk, 400, win)
@@ -5734,7 +5894,7 @@ make paintregion(desk, block, notes) {
             win = win + 1
         }
         win = 1
-        while win <= 14 {
+        while win <= 15 {
             if inset(set, win) == 1 {
                 if winopen(desk, win) == 1 {
                     if win != pget(desk, 180) {
@@ -5747,7 +5907,7 @@ make paintregion(desk, block, notes) {
         }
         let fwd = pget(desk, 180)
         if fwd >= 1 {
-            if fwd <= 14 {
+            if fwd <= 15 {
                 if inset(set, fwd) == 1 {
                     if winopen(desk, fwd) == 1 {
                         pset(desk, 400, fwd)
@@ -5872,6 +6032,7 @@ make winopen(desk, win) {
     if win == 12 { give pget(desk, 444) }
     if win == 13 { give pget(desk, 476) }
     if win == 14 { give pget(desk, 516) }
+    if win == 15 { give pget(desk, 552) }
     give 0
 }
 
@@ -5893,6 +6054,7 @@ make winleft(desk, win) {
     if win == 12 { give shleft(desk) }
     if win == 13 { give puleft(desk) }
     if win == 14 { give tuleft(desk) }
+    if win == 15 { give pfleft(desk) }
     give 0
 }
 
@@ -5911,6 +6073,7 @@ make wintop(desk, win) {
     if win == 12 { give shtop(desk) }
     if win == 13 { give putop(desk) }
     if win == 14 { give tutop(desk) }
+    if win == 15 { give pftop(desk) }
     give 0
 }
 
@@ -5929,6 +6092,7 @@ make winwide(desk, win) {
     if win == 12 { give shwide(desk) }
     if win == 13 { give puwide(desk) }
     if win == 14 { give tuwide(desk) }
+    if win == 15 { give pfwide(desk) }
     give 0
 }
 
@@ -5947,6 +6111,7 @@ make winhigh(desk, win) {
     if win == 12 { give shhigh(desk) }
     if win == 13 { give puhigh(desk) }
     if win == 14 { give tuhigh(desk) }
+    if win == 15 { give pfhigh(desk) }
     give 0
 }
 
@@ -6032,6 +6197,10 @@ make winmove(desk, win, newleft, newtop) {
     if win == 14 {
         pset(desk, 524, newleft)
         pset(desk, 528, newtop)
+    }
+    if win == 15 {
+        pset(desk, 564, newleft)
+        pset(desk, 568, newtop)
     }
 }
 
@@ -6169,6 +6338,18 @@ make layplaces(desk) {
         nt2 = 0
     }
     pset(desk, 528, nt2)
+    // The pictures window's place (Stone 104), laid
+    // like the tunes window's — centered, at the
+    // layout's row 17, clamped whole onto the grid.
+    pset(desk, 564, (pget(desk, 28) - pfwide(desk)) / 2)
+    let gt2 = layrow(desk, 17)
+    if gt2 + pfhigh(desk) > pget(desk, 32) - 2 {
+        gt2 = pget(desk, 32) - 2 - pfhigh(desk)
+    }
+    if gt2 < 0 {
+        gt2 = 0
+    }
+    pset(desk, 568, gt2)
     // The terminal window's place (Stone 38), and the
     // console's rows laid inside it: the answers' first
     // row (128) just under its title, their last row
@@ -6204,12 +6385,13 @@ make layplaces(desk) {
 // (the desktop's picture), a seventh since Stone 85
 // (Chirpy), and since Stone 103 the table carries nine:
 // the eighth and ninth are berths for the pictures and
-// tunes feathers still to come, read here like their
-// sisters so the places stand in the system's keeping
-// from the first breath — empty (a start and an end
-// together, no length between) until their feathers
-// ride, and not yet routed to any feather's keeping
-// below, for no card names them yet.
+// tunes feathers, read here like their sisters so the
+// places stand in the system's keeping from the first
+// breath — empty (a start and an end together, no
+// length between) until their feathers ride. Since
+// Stone 104 the eighth berth's rider is routed to the
+// pictures feather's keeping below, for its card names
+// it now; the ninth still waits for its own stone.
 let nmods = modcount()
 let s0 = 0
 let l0 = 0
@@ -6369,6 +6551,8 @@ let faceimg = makebytes(0)
 let facegot = 0
 let chirpyimg = makebytes(0)
 let chirpygot = 0
+let picsimg = makebytes(0)
+let picsgot = 0
 let mi2 = 0
 while mi2 < nmods {
     let s = 0
@@ -6379,30 +6563,34 @@ while mi2 < nmods {
     if mi2 == 3 { s = s3  l = l3 }
     if mi2 == 4 { s = s4  l = l4 }
     if mi2 == 6 { s = s6  l = l6 }
+    if mi2 == 7 { s = s7  l = l7 }
     if l > 19 {
         if l <= 525312 {
             let blk = makebytes(l)
             let c = modcopyfrom(s, l, blk)
             if feathermark(blk, c) {
-                // Five feathers ride the disc since
-                // Stone 85, told apart by the name on
+                // Six feathers ride the disc since
+                // Stone 104, told apart by the name on
                 // the card: the paint feather (its card
                 // names it — paintmark), the calculator
                 // feather (calcmark), the face feather
-                // (facemark), and the Chirpy feather
-                // (chirpymark) are kept apart, and every
-                // other carded feather is the welcome
-                // feather the word 'feather' receives,
-                // as it always has been. The named
-                // branches MUST stand here, before the
-                // welcome else: an unrecognized carded
-                // feather falls through to the welcome
-                // feather, and a named module routed
-                // there would be received as its sister
-                // and paint the wrong face. The name
-                // only routes the module; each feather
-                // is still let in by its own card's
-                // reckoning at the door, or not at all.
+                // (facemark), the Chirpy feather
+                // (chirpymark), and the pictures
+                // feather (picturesmark, in the eighth
+                // berth Stone 103 laid) are kept apart,
+                // and every other carded feather is the
+                // welcome feather the word 'feather'
+                // receives, as it always has been. The
+                // named branches MUST stand here, before
+                // the welcome else: an unrecognized
+                // carded feather falls through to the
+                // welcome feather, and a named module
+                // routed there would be received as its
+                // sister and paint the wrong face. The
+                // name only routes the module; each
+                // feather is still let in by its own
+                // card's reckoning at the door, or not
+                // at all.
                 if paintmark(blk, c) {
                     paintimg = blk
                     paintgot = c
@@ -6419,8 +6607,13 @@ while mi2 < nmods {
                                 chirpyimg = blk
                                 chirpygot = c
                             } else {
-                                featherimg = blk
-                                feathergot = c
+                                if picturesmark(blk, c) {
+                                    picsimg = blk
+                                    picsgot = c
+                                } else {
+                                    featherimg = blk
+                                    feathergot = c
+                                }
                             }
                         }
                     }
@@ -6824,6 +7017,7 @@ let pixdesk = makebytes(0)
 let cellblock = makebytes(0)
 let paintblock = makebytes(0)
 let calcblock = makebytes(0)
+let picsblock = makebytes(0)
 let termblock = makebytes(0)
 if fbflags - (fbflags / 8192) * 8192 >= 4096 {
     if fbtype == 1 {
@@ -6863,8 +7057,11 @@ if pix == 1 {
     // picture's standing and its decoded block's
     // address at 536 to 543, since Stone 84, and the
     // editor's close asking and its pick at 544 to
-    // 551, since Stone 98).
-    pixdesk = makebytes(552)
+    // 551, since Stone 98, and the pictures window's
+    // standing, its visited word, the pictures
+    // feather's cell block's address, and its place
+    // at 552 to 571, since Stone 104).
+    pixdesk = makebytes(572)
     fontblock = makebytes(1024)
     fontload(fontblock)
     // The pointer's shapes and its save block (Stone 13):
@@ -7128,6 +7325,39 @@ if pix == 1 {
     // at 356, where the calculator window's painter
     // reads it (ccellbyte above).
     pset(pixdesk, 356, blockaddr(calcblock))
+    // The pictures window's standing (Stone 104), at
+    // 552 to 568: it starts closed — the word
+    // 'pictures' opens it — and no pictures feather
+    // has visited yet. Its place is laid with the
+    // other windows' places by layplaces above.
+    pset(pixdesk, 552, 0)
+    pset(pixdesk, 556, 0)
+    // The pictures feather's canvas on this face
+    // (Stone 104): a fourth text screen's worth of
+    // cells, the pictures window's own, filled with
+    // the same resting cell. The pictures feather
+    // paints here — its name, the kept picture's
+    // name or the plain telling, and the picture
+    // itself — and the window shows the cells 1:1,
+    // as the calculator window shows its feather's.
+    // What stands in these cells between visits IS
+    // the looking, the feather's keeping held by
+    // the host, as its sisters' cells have always
+    // been held. The kept picture itself is
+    // couriered into the block's unshown rows by
+    // the host at the opening, the Chirpy payload
+    // way, and the feather paints it onto the
+    // canvas from there.
+    picsblock = makebytes(4000)
+    let ci3 = 0
+    while ci3 < 1000 {
+        pset(picsblock, ci3 * 4, 119539488)
+        ci3 = ci3 + 1
+    }
+    // The pictures cells' address stands in the desk
+    // at 560, where the pictures window's painter
+    // reads it (pfcellbyte above).
+    pset(pixdesk, 560, blockaddr(picsblock))
     // The help window's standing (Stone 31), at 360 to
     // 372: it starts closed — the word 'help' opens it —
     // with its first page standing in it. Its place is
@@ -7254,6 +7484,18 @@ let paintask = 0
 // asking below carries in. The one receiving below
 // serves every asking, as the paint feather's does.
 let calcask = 0
+// The pictures feather's asking (Stone 104): 0 when no
+// visit is owed; otherwise the gift the next visit
+// carries across the desk — 1 for the opening visit
+// the word 'pictures' asks for, and then, in the same
+// breath of the opening, 5000 when no picture stands
+// kept (the feather paints the plain telling) or 5001
+// when one does (the host has laid the kept picture
+// into the feather's block's unshown rows, and the
+// feather paints it onto its canvas). The one
+// receiving below serves every asking, as the
+// calculator feather's does.
+let picsask = 0
 // The face feather's asking (Stone 64): 0 when no visit
 // is owed; otherwise the gift the next visit carries
 // across the desk — 1 for the opening visit the word
@@ -9423,6 +9665,34 @@ while true {
                         ansrow = printline(ansrow, "This face has no windows to open.", pix, pixdesk)
                     }
                 }
+                if kind == 33 {
+                    // 'pictures': the pictures window
+                    // is opened and brought forward, and
+                    // the pictures feather is asked for
+                    // — its opening visit, gift 1 —
+                    // through the door below, where the
+                    // answering visits (5000 and 5001)
+                    // meet the same receiving (Stone
+                    // 104). The word is its own, not the
+                    // host picture window's 'picture':
+                    // the two windows stand side by
+                    // side, as the paint feather and its
+                    // window do, and the start menu's
+                    // Picture row still opens the host's
+                    // window — this feather is reached
+                    // by its word alone, as the face and
+                    // Chirpy feathers are. The text face
+                    // has no windows, and says so in
+                    // plain words, as for 'calculator'.
+                    if pix == 1 {
+                        pset(pixdesk, 552, 1)
+                        pset(pixdesk, 180, 15)
+                        picsask = 1
+                        paintwindows(pixdesk, cellblock, notesblock)
+                    } else {
+                        ansrow = printline(ansrow, "This face has no windows to open.", pix, pixdesk)
+                    }
+                }
                 if kind == 22 {
                     // 'terminal': the terminal window is
                     // opened and brought forward (Stone
@@ -11227,6 +11497,10 @@ while true {
                                 let wny = tutop(pixdesk)
                                 let wnw = tuwide(pixdesk)
                                 let wnh = tuhigh(pixdesk)
+                                let ix = pfleft(pixdesk)
+                                let iy = pftop(pixdesk)
+                                let iw = pfwide(pixdesk)
+                                let ih = pfhigh(pixdesk)
                                 let acted = 0
                                 if acted == 0 {
                                     // The rest panel (Stone
@@ -12074,6 +12348,51 @@ while true {
                                                     if cyp < (wny + 1) * cellpx {
                                                         pset(pixdesk, 516, 0)
                                                         if pget(pixdesk, 180) == 14 {
+                                                            if pget(pixdesk, 172) == 1 {
+                                                                pset(pixdesk, 180, 1)
+                                                            } else {
+                                                                if pget(pixdesk, 176) == 1 {
+                                                                    pset(pixdesk, 180, 2)
+                                                                } else {
+                                                                    if pget(pixdesk, 188) == 1 {
+                                                                        pset(pixdesk, 180, 3)
+                                                                    } else {
+                                                                        if pget(pixdesk, 208) == 1 {
+                                                                            pset(pixdesk, 180, 4)
+                                                                        } else {
+                                                                            pset(pixdesk, 180, 0)
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                        paintwindows(pixdesk, cellblock, notesblock)
+                                                        acted = 1
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                                if acted == 0 {
+                                    // The pictures window's close
+                                    // mark (Stone 104): the window
+                                    // closes like any other; the
+                                    // feather's painting does not
+                                    // close with it — the cells
+                                    // stand in their block, and
+                                    // the word 'pictures' opens
+                                    // the window on them again,
+                                    // asking the feather's visits
+                                    // afresh, as its sisters'
+                                    // words do.
+                                    if pget(pixdesk, 552) == 1 {
+                                        if cxp >= (ix + iw - 2) * cellpx {
+                                            if cxp < (ix + iw - 1) * cellpx {
+                                                if cyp >= iy * cellpx {
+                                                    if cyp < (iy + 1) * cellpx {
+                                                        pset(pixdesk, 552, 0)
+                                                        if pget(pixdesk, 180) == 15 {
                                                             if pget(pixdesk, 172) == 1 {
                                                                 pset(pixdesk, 180, 1)
                                                             } else {
@@ -13963,10 +14282,10 @@ while true {
                                     let fwd = pget(pixdesk, 180)
                                     let cand = fwd
                                     let tries = 0
-                                    while tries < 15 {
+                                    while tries < 16 {
                                         let took = 0
                                         if cand >= 1 {
-                                            if cand <= 14 {
+                                            if cand <= 15 {
                                                 if winopen(pixdesk, cand) == 1 {
                                                     let wl = winleft(pixdesk, cand)
                                                     let wt = wintop(pixdesk, cand)
@@ -14932,6 +15251,161 @@ while true {
             if chow == 3 {
                 if cgift == 1 {
                     ansrow = printline(ansrow, "The calculator feather visited. Press its keys to reckon.", pix, pixdesk)
+                }
+            }
+        }
+    }
+
+    // A pictures feather visit owed — the opening visit
+    // the word 'pictures' asked for, and the answering
+    // visit the opening itself asks for (Stone 104) —
+    // is received here, through the same door and the
+    // same reckoning as its sisters' visits: the
+    // pictures feather's own card is read and its bytes
+    // reckoned on EVERY visit, and only a whole feather
+    // is laid at the doorstep and called, with the gift
+    // the asking carries and the pictures window's own
+    // cells named as its screen. The opening is a
+    // conversation of two visits in one breath, as
+    // Chirpy's fetching is: the opening visit (gift 1)
+    // paints the feather's name and its empty canvas,
+    // and the host then answers — for the feather
+    // cannot read the disk, as no feather can — by
+    // laying the one kept picture into the block's
+    // unshown rows (its length in row 1, the picture's
+    // name beside it, its bytes from row 2, the Chirpy
+    // payload way) and asking the 5001 visit, in which
+    // the feather paints the picture onto its canvas
+    // itself; or, when no picture stands kept, by
+    // asking the 5000 visit, in which the feather
+    // paints the plain telling. A visit that stands
+    // leaves the feather's painting in those cells, and
+    // the window is painted again from them; a refusal
+    // is sounded and said in plain words, exactly as
+    // its sisters' refusals are. (The answering visit
+    // is asked only when the opening visit stood, so a
+    // disc whose pictures feather is refused hears the
+    // refusal once, at its asking.)
+    if picsask != 0 {
+        let igift = picsask
+        picsask = 0
+        if pix == 1 {
+            markvisit()
+            let ihow = runfeather(picsimg, picsgot, blockaddr(picsblock), igift)
+            // The door's sixth answer (Stone 94), as
+            // at the calculator feather's receiving: a
+            // span over 500 can only stand where the
+            // watch asked and the timer took the
+            // feather back.
+            if visitspan() > 500 {
+                ihow = 6
+            }
+            // The door's reckoning (Stone 42), as at
+            // the calculator feather's receiving.
+            if ihow == 3 {
+                shieldin = shieldin + 1
+                pset(pixdesk, 456, shieldin)
+            }
+            if ihow == 2 {
+                shieldout = shieldout + 1
+                pset(pixdesk, 460, shieldout)
+            }
+            if ihow == 4 {
+                shieldout = shieldout + 1
+                pset(pixdesk, 460, shieldout)
+            }
+            if ihow == 5 {
+                shieldout = shieldout + 1
+                pset(pixdesk, 460, shieldout)
+            }
+            if ihow == 6 {
+                shieldout = shieldout + 1
+                pset(pixdesk, 460, shieldout)
+            }
+            if ihow == 3 {
+                pset(pixdesk, 556, 1)
+                // The visit changed only the pictures
+                // window's cells — the region road
+                // over that window repaints it, as at
+                // the calculator feather's opening.
+                layroadwins(pixdesk, 15, 0)
+                paintregion(pixdesk, cellblock, notesblock)
+                if igift == 1 {
+                    // The opening stood: the host now
+                    // couriers what the feather cannot
+                    // fetch for itself. With a picture
+                    // kept, the picture is laid in the
+                    // block's unshown rows — its
+                    // length (1,144, Paint's painted
+                    // region whole) in row 1, low byte
+                    // first; the picture's name beside
+                    // it, its length in row 1 column 2
+                    // and its letters from column 3,
+                    // read from the name's one keeping
+                    // place in the notes block (its
+                    // eleventh slot, at 640); and the
+                    // picture's bytes from row 2 on,
+                    // pair by pair in the region's own
+                    // order, each pair's letter in a
+                    // cell's letter byte and its color
+                    // in the cell's color byte — and
+                    // the 5001 visit is asked, in which
+                    // the feather paints it. With no
+                    // picture kept, the 5000 visit is
+                    // asked instead, and the feather
+                    // paints the plain telling. The
+                    // laying touches no shown row and
+                    // no keeping cell: rows 1 to 9 are
+                    // the block's unshown ground, as
+                    // Chirpy's payload rows are its
+                    // block's.
+                    if pichas == 1 {
+                        picsblock[(1 * 80 + 0) * 2] = 1144 - (1144 / 256) * 256
+                        picsblock[(1 * 80 + 0) * 2 + 1] = 7
+                        picsblock[(1 * 80 + 1) * 2] = 1144 / 256
+                        picsblock[(1 * 80 + 1) * 2 + 1] = 7
+                        let nmlen = notesblock[640]
+                        if nmlen > 43 {
+                            nmlen = 43
+                        }
+                        picsblock[(1 * 80 + 2) * 2] = nmlen
+                        picsblock[(1 * 80 + 2) * 2 + 1] = 7
+                        let nmk = 0
+                        while nmk < nmlen {
+                            picsblock[(1 * 80 + 3 + nmk) * 2] = notesblock[641 + nmk]
+                            picsblock[(1 * 80 + 3 + nmk) * 2 + 1] = 7
+                            nmk = nmk + 1
+                        }
+                        let pbi = 0
+                        while pbi < 1144 {
+                            picsblock[320 + pbi] = picblock[pbi]
+                            pbi = pbi + 1
+                        }
+                        picsask = 5001
+                    } else {
+                        picsask = 5000
+                    }
+                }
+            }
+            if ihow == 1 {
+                refusenote()
+                ansrow = printline(ansrow, "There is no pictures feather on this disc to visit.", pix, pixdesk)
+            }
+            if ihow == 2 {
+                refusenote()
+                ansrow = printline(ansrow, "The pictures feather on this disc is not whole, so it was not let in.", pix, pixdesk)
+            }
+            if ihow == 4 {
+                refusenote()
+                ansrow = printline(ansrow, "The pictures feather's maker's seal does not match, so it was not let in.", pix, pixdesk)
+            }
+            if ihow == 5 {
+                refusenote()
+                ansrow = printline(ansrow, "The pictures feather's maker's signature does not reckon true, so it was not let in.", pix, pixdesk)
+            }
+            if ihow == 3 {
+                if igift == 1 {
+                    ansrow = printline(ansrow, "The pictures feather visited. It shows the kept picture.", pix, pixdesk)
                 }
             }
         }

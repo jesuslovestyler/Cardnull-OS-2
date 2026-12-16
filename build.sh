@@ -17,6 +17,10 @@
 #   build/face.feather — the face feather (Stone 64),
 #                        built the same way again, riding
 #                        as its own module beside them.
+#   build/pictures.feather — the pictures feather
+#                        (Stone 104), built the same way
+#                        again, riding in the eighth
+#                        berth (Stone 103) beside them.
 #
 # Every feather is sealed the moment it is built
 # (Stone 66): tools/seal-feather.py writes the card's
@@ -160,6 +164,15 @@ if [ -f src/welcome-feather.nifla ]; then
     python3 tools/seal-feather.py build/chirpy.feather
     python3 tools/sign-feather.py build/chirpy.feather
     echo "Built build/chirpy.feather (the Chirpy feather, with its card)"
+    # The pictures feather (Stone 104): a sixth feather,
+    # which looks at the one kept picture, built the
+    # same way — its own source, its own card, laid on
+    # the disc in the eighth berth (pictures.fea) and
+    # received through the same door.
+    "$NIFLA_REPO/niflac" --bare --guest --feather src/pictures-feather.nifla -o build/pictures.feather
+    python3 tools/seal-feather.py build/pictures.feather
+    python3 tools/sign-feather.py build/pictures.feather
+    echo "Built build/pictures.feather (the pictures feather, with its card)"
     # The one small module that still rides beside it on the
     # disc: the settings (Stone 4). The feather's card is no
     # longer a module of its own — it stands at the feather's

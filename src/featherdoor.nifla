@@ -50,7 +50,13 @@
 // Since Stone 85 a fifth feather rides the disc —
 // the Chirpy feather, the first browser — its own
 // module with its own card, received the same way
-// again, told apart by chirpymark, below.
+// again, told apart by chirpymark, below. Since
+// Stone 104 a sixth feather rides the disc — the
+// pictures feather, which looks at the one kept
+// picture — its own module with its own card, in
+// the eighth berth Stone 103 laid, received the
+// same way again, told apart by picturesmark,
+// below.
 //
 // A feather whose bytes do not match its card — or whose
 // card is damaged — is refused, in plain words, and never
@@ -326,6 +332,45 @@ make chirpymark(img, got) {
     if img[37] != 101 { give false }
     if img[38] != 114 { give false }
     if img[39] != 10 { give false }
+    give true
+}
+
+// Whether a feather-marked module is the PICTURES
+// feather (Stone 104): its card's name line, standing
+// just after the card's first line (which feathermark
+// has already proven), spells "name: pictures-feather"
+// — the letters at 19 to 40, and the line's newline at
+// 41. The door now carries six feathers on the disc,
+// told apart by the name on the card, and each is
+// checked against its own card exactly as the one
+// feather always was: the name only says WHICH feather
+// a module claims to be; the reckoning in runfeather is
+// what lets it in, unchanged.
+make picturesmark(img, got) {
+    if got < 43 { give false }
+    if img[19] != 110 { give false }
+    if img[20] != 97 { give false }
+    if img[21] != 109 { give false }
+    if img[22] != 101 { give false }
+    if img[23] != 58 { give false }
+    if img[24] != 32 { give false }
+    if img[25] != 112 { give false }
+    if img[26] != 105 { give false }
+    if img[27] != 99 { give false }
+    if img[28] != 116 { give false }
+    if img[29] != 117 { give false }
+    if img[30] != 114 { give false }
+    if img[31] != 101 { give false }
+    if img[32] != 115 { give false }
+    if img[33] != 45 { give false }
+    if img[34] != 102 { give false }
+    if img[35] != 101 { give false }
+    if img[36] != 97 { give false }
+    if img[37] != 116 { give false }
+    if img[38] != 104 { give false }
+    if img[39] != 101 { give false }
+    if img[40] != 114 { give false }
+    if img[41] != 10 { give false }
     give true
 }
 

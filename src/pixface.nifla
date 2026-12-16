@@ -359,7 +359,25 @@
 //       with "Stay" picked, so Enter alone loses
 //       nothing and closes nothing, as Stone 27's
 //       asking opens with "Keep it" picked). The desk
-//       stands 552 bytes now.
+//       stood 552 bytes then.
+//  552  the pictures window's standing (Stone 104):
+//       whether the pictures feather's own window
+//       stands open (552: 1) or not (0), whether the
+//       pictures feather has visited (556: 1 once a
+//       visit has stood), the address of the
+//       feather's own cell block at 560 — a text
+//       screen's worth of cells, the block the
+//       feather paints and this window shows 1:1,
+//       as the calculator window's block stands at
+//       356 (its address is read by its dword
+//       alone, the place pair standing immediately
+//       after it) — and the window's place at 564 and 568
+//       (its left column and its top row, in letter
+//       cells), reckoned like every window's, so
+//       the healed drag roads move it as they move
+//       the others. (180's forward reckoning grows
+//       again: 15 is the pictures window.) The desk
+//       stands 572 bytes now.
 //  320  the letter cell's size in pixels (Stone 28):
 //       sixteen at the words' usual size — the font's
 //       eight by eight drawn at twice size — and

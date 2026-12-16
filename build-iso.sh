@@ -17,12 +17,12 @@
 #   /boot/face.fea        the face feather (Stone 64),
 #                         its own module with its own card,
 #                         received through the same door
-#   /boot/pictures.fea    the pictures berth's file,
-#                         when one rides (Stone 103: the
-#                         berth stands in both doormen's
-#                         tables whether or not a file
-#                         rides yet; no pictures feather
-#                         exists until a later stone)
+#   /boot/pictures.fea    the pictures feather
+#                         (Stone 104), its own module
+#                         with its own card, riding in
+#                         the eighth berth Stone 103
+#                         laid, received through the
+#                         same door
 #   /boot/tunes.fea       the tunes berth's file, the
 #                         same (Stone 103)
 #   /boot/boot.img        the BIOS boot image: Cardnull's
@@ -75,11 +75,14 @@
 # Overrides (used by prove-iso.sh to lay variant discs):
 #   ISO_OUT, KERNEL_FILE, SETTINGS_FILE, FEATHER_FILE,
 #   PAINT_FILE, CALC_FILE, FACE_FILE
-#   PICTURES_FILE, TUNES_FILE (Stone 103: the two
-#   berths' files — empty by default, for no pictures
-#   or tunes feather rides yet; a variant disc may lay
-#   a file into either berth, and both doormen carry
-#   it into the modules' row and name it in the table)
+#   PICTURES_FILE (Stone 104: the pictures feather's
+#   file, riding by default; a variant disc may lay
+#   another file — or none — into the berth instead)
+#   TUNES_FILE (Stone 103: the tunes berth's file —
+#   empty by default, for no tunes feather rides yet;
+#   a variant disc may lay a file into the berth, and
+#   both doormen carry it into the modules' row and
+#   name it in the table)
 
 set -e
 cd "$(dirname "$0")"
@@ -95,7 +98,7 @@ CALC_FILE="${CALC_FILE:-build/calculator.feather}"
 FACE_FILE="${FACE_FILE:-build/face.feather}"
 DESKPIC_FILE="${DESKPIC_FILE:-deskpic.bin}"
 CHIRPY_FILE="${CHIRPY_FILE:-build/chirpy.feather}"
-PICTURES_FILE="${PICTURES_FILE:-}"
+PICTURES_FILE="${PICTURES_FILE:-build/pictures.feather}"
 TUNES_FILE="${TUNES_FILE:-}"
 
 # The stage check (Stone 41): the BIOS doorman stages the

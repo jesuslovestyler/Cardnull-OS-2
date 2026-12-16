@@ -11932,3 +11932,159 @@ Help words (Stone 100), Chirpy's first
 fetch (Stone 85), the EFI door's own
 proof (prove-efi.sh), and the disc's
 proof (prove-iso.sh) — all PASS.
+
+### Stone 104 — The Pictures Feather
+
+The pictures berth Stone 103 laid stands
+filled. A sixth feather rides the disc
+now — the pictures feather, a guest like
+her sisters, reached by her word alone:
+'pictures' (a word of her own, not the
+host picture window's 'picture'; the two
+stand side by side, as the paint feather
+and its window do). She has a window of
+her own — the fifteenth — because the
+shared feather window's five rows cannot
+hold what she shows: Paint's kept
+picture is eleven rows of cells, and her
+canvas carries seven of them whole. The
+start menu gains no row for her: its
+Picture row opens the host's window, as
+it always has, and one name honestly
+opens one window. Her help pages are
+not this stone's (they come with the
+milestone's help stone), and she does
+not join the Tab round yet.
+
+What she shows is the one kept picture —
+the picture Paint keeps, and no other.
+No gallery stands in Cardnull to show:
+one picture is kept, and she shows that
+one, honestly, or says plainly that none
+stands kept. The fare cannot be fetched
+by the feather herself: no feather reads
+the disc or the stick, and she does not
+pretend to. The host couriers it, the
+Chirpy payload way. The word asks her
+opening visit (gift 1), in which she
+paints her name and her empty canvas;
+the host then lays the kept picture into
+her cell block's unshown rows — its
+length (1,144 bytes of cell pairs,
+Paint's painted region whole), the
+picture's name beside it, and the
+picture's pairs from row 2 on, each pair
+in the region's own order — and asks the
+answering visit: gift 5001, in which she
+paints the picture onto her canvas
+herself under its name, or gift 5000,
+in which she paints the plain telling —
+"No picture stands kept yet." — with two
+more lines saying how a picture comes to
+stand kept. The desktop picture cannot
+ride this road: it is no kept picture,
+it stands in no store a courier can
+carry from, and nothing here reaches
+for it.
+
+One fault the bench found before the
+proof could pass, said plainly. The
+window paints the feather's cells
+through the block's address kept in the
+desk at 560, and the first build read
+that address by the qword its sisters
+read at theirs — but this window's place
+pair stands immediately after the
+address at 564, so the qword's upper
+half was the window's own left column,
+and the first visit's repaint read wild
+ground and the machine reset on the
+spot, back to its rising, with every
+trace wiped. The calculator's slot is
+followed by a standing that rests at 0,
+and this one is not. The address is read
+by its dword alone now, and the ledger
+says why beside it.
+
+What changed: `src/pictures-feather.nifla`
+— the feather herself: her card (the name
+'pictures-feather'), her own drawing
+tools, her keeping in her block's first
+cell, the payload's reckoning in its
+unshown rows, and her three paintings —
+the opening's name and empty canvas, the
+plain telling, and the kept picture
+under its name. `src/featherdoor.nifla`
+— `picturesmark()`, her door, byte-exact
+as her sisters'. `src/commands.nifla` —
+the word 'pictures' is kind 33.
+`src/cardnull.nifla` — the fifteenth
+window: her standing in the desk
+(552–571, and the desk stands 572 bytes
+now), her place laid like the tunes
+window's, her painter carrying the
+feather's cells 1:1 as the calculator
+window's does, the word's dispatch, her
+close mark, and her receiving — the
+opening visit, the courier's laying,
+and the answering visit, through the
+same door and the same Shield reckoning
+as her sisters'. The lift knows her
+card's name now, and routes her module
+— the eighth, from Stone 103's berth —
+to her own hands. `src/pixface.nifla` —
+her ledger entry in the desk.
+`build.sh` — she is compiled, sealed,
+and signed like her sisters.
+`build-iso.sh` — her file rides by
+default now (PICTURES_FILE names
+`build/pictures.feather`), at both
+doors, through the berth Stone 103
+laid. Nothing else moves: no other
+feather, no other window, no other word.
+
+Proven by `prove-stone104.sh`, at the
+BIOS door. Boot 1 (`proofs/
+stone104-boot1.py`), no disk fitted:
+the word 'pictures' opens her window —
+the fifteenth, her own title DECODED —
+the feather visits, her name stands in
+her own painting, DECODED, and with no
+picture kept anywhere the plain telling
+stands where the picture would, its
+lines DECODED whole; the close mark
+closes her window, and the Shield
+reckons the opening's whole
+conversation: 2 let in (the opening
+visit and the no-picture answering
+visit), 0 turned away. Boot 2
+(`proofs/stone104-boot2.py`), one
+keeping disk prepared with the settings
+card and one known kept picture named
+"garden": the word opens the window,
+the host couriers the picture, and the
+feather paints it — the picture's name
+stands on its line, DECODED ("Picture:
+garden"), and the canvas stands cell
+for cell as the disk's picture store
+holds it, every letter DECODED and
+every empty cell's ground read off the
+glass against the store's own bytes.
+
+Fail-before, executed, not supposed. A
+scratch `git worktree` of this repo at
+Stone 103 (`b828839`), with this stone's
+proof laid over it, was built and run.
+It fails at its first boot: the word
+'pictures' is not known there, no window
+opens, no feather visits, and the Shield
+there reads "Feathers let in since this
+rising: 0". The scratch worktree was
+removed when the run was done; the tree
+here stands as it was found.
+
+Spot checks, run sequentially on this
+tree: the berth laying and the EFI
+mend (Stone 103), Paint's erasing
+(Stone 102), and Chirpy's first fetch
+(Stone 85) — all PASS.
