@@ -122,8 +122,8 @@ def check_page(d, page):
            f"the foot names the standing page {foot!r} (read: {said!r})")
 
 
-expect(NPAGES == 14,
-       f"the library keeps fourteen pages of help words (read: {NPAGES})")
+expect(NPAGES == 16,
+       f"the library keeps sixteen pages of help words (read: {NPAGES})")
 
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count(d, BLUE) > 5000, 150)

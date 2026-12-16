@@ -6,7 +6,7 @@
 #
 #   Boot 1 (no disk): the word 'help' opens the
 #     help window on its first page — "Your first
-#     day" — and all fourteen pages of the grown help
+#     day" — and all sixteen pages of the grown help
 #     words are decoded line by line against the
 #     words read out of src/helpwords.nifla itself:
 #     the whole desktop taught in plain words, the
@@ -82,7 +82,7 @@ boot() {
     return $RC
 }
 
-echo "--- boot 1 (the First Day: all fourteen pages of the grown help words, decoded whole) ---"
+echo "--- boot 1 (the First Day: all sixteen pages of the grown help words, decoded whole) ---"
 boot proofs/stone53-boot1.py one || exit 1
 
 echo "--- boot 2 (the completeness walk: the menu's fifteen choices, every window by its word) ---"

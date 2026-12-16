@@ -6,7 +6,10 @@
 // words, the face feather and its errand, Chirpy the
 // browser feather, the feather door's guard, and the
 // small new graces of the calculator, the editor,
-// and the verse window).
+// and the verse window; and again at Stone 106,
+// "Help Words Catch Up Again", two pages appended at
+// the book's end to teach the pictures feather and
+// the tunes feather, Stones 104 and 105).
 //
 // Like the other libraries, this file joins the system as
 // a prelude when it is built (build.sh names it); a prelude
@@ -17,12 +20,12 @@
 //
 // The words are plain and short, the way you would explain
 // the machine to a neighbor on their first day with it:
-// what each of the fourteen windows is, what each typed
+// what each window is, what each typed
 // word does, how to move windows, open the menu, rest the
 // machine, and what a second screen shows — shortened for
 // a window from the README's own telling, and every claim
 // in them true of the shipped system. They stand as
-// fourteen short pages of eleven lines each, turned in
+// sixteen short pages of eleven lines each, turned in
 // the window (see the help window's painting in the main
 // body). Every line is at most thirty-six letters, the
 // help window's inner width at the large print size
@@ -34,7 +37,7 @@
 
 // How many pages of help words stand kept.
 make helppages() -> number {
-    give 14
+    give 16
 }
 
 // How many lines stand on one page.
@@ -43,7 +46,7 @@ make helplines() -> number {
 }
 
 // One kept line's words, by its place in the whole set
-// (0 to 153: the page's place times eleven, plus the
+// (0 to 175: the page's place times eleven, plus the
 // line's place on its page). A place outside the set
 // gives an empty line, so a painter is never handed
 // nothing it cannot show.
@@ -202,5 +205,27 @@ make helptext(idx: number) -> text {
     if idx == 151 { give "those two choices at once." }
     if idx == 152 { give "A second screen shows the day's" }
     if idx == 153 { give "verse or your kept picture." }
+    if idx == 154 { give "The pictures feather" }
+    if idx == 155 { give "Type pictures in the Terminal" }
+    if idx == 156 { give "and press Enter to ask her in." }
+    if idx == 157 { give "She is checked at the door," }
+    if idx == 158 { give "like every feather. She has" }
+    if idx == 159 { give "her own window, and no row" }
+    if idx == 160 { give "in the menu." }
+    if idx == 161 { give "She shows the one picture" }
+    if idx == 162 { give "Paint keeps. The house carries" }
+    if idx == 163 { give "it to her, and she paints it." }
+    if idx == 164 { give "If none is kept, she says so." }
+    if idx == 165 { give "The tunes feather" }
+    if idx == 166 { give "Type hymns in the Terminal and" }
+    if idx == 167 { give "press Enter to ask her in." }
+    if idx == 168 { give "She stands in the feather" }
+    if idx == 169 { give "window with her sisters, and" }
+    if idx == 170 { give "names three hymns: Amazing" }
+    if idx == 171 { give "Grace, Jesus Loves Me, and" }
+    if idx == 172 { give "Joy to the World." }
+    if idx == 173 { give "Press 1, 2, or 3 to move the" }
+    if idx == 174 { give "pick. Press Enter to ask: the" }
+    if idx == 175 { give "house sings; she holds no notes." }
     give ""
 }

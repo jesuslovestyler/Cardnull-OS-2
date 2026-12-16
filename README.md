@@ -12223,3 +12223,141 @@ run showed the opening's two visits let
 in; the re-run passed whole. The flake
 is in that proof's immediate reading,
 not in either feather.)
+
+### Stone 106 — Help Words Catch Up Again
+
+Milestone 5 continues, and pays the
+help book's debt a second time. Stones
+104 and 105 gave the machine two new
+feathers — the pictures feather and the
+tunes feather — and the book that
+teaches the whole desktop in plain
+words never mentioned either. This
+stone teaches both, the Stone 100 way:
+two new pages appended at the book's
+END, so no standing page moves or is
+reworded. The book stands at sixteen
+pages now: `helppages()` in
+`src/helpwords.nifla` gives 16, and the
+painter needed no change — it has
+always painted the foot from the words'
+own reckoning, "Page N of M" with the
+true M, and its turning bounds follow
+the same count.
+
+Page 15, "The pictures feather": the
+word 'pictures', typed in the Terminal
+and asked in with Enter; she is
+checked at the door like every feather;
+she has her own window, and no row in
+the menu; she shows the one picture
+Paint keeps — the house carries it to
+her, and she paints it there — and if
+none is kept, she says so. Page 16,
+"The tunes feather": the word 'hymns',
+typed and asked in the same way; she
+stands in the feather window with her
+sisters, and names three hymns —
+Amazing Grace, Jesus Loves Me, and Joy
+to the World; the figure keys 1, 2,
+and 3 move her pick; and on Enter she
+asks, in the book's own honest
+sentence: the house sings; she holds
+no notes. Every line stands at most
+thirty-six letters, eleven lines to a
+page, as the book has always kept, and
+every one of the old book's 154 lines
+stands byte for byte as it stood — the
+new lines are places 154 to 175, laid
+after them, checked line by line
+against the book as Stone 105 left it.
+
+Two stale comments the milestone's
+survey flagged are made true:
+`build.sh`'s library list and the help
+window's heading comment in
+`src/cardnull.nifla` both still
+described the help words as "eight
+short pages"; both now say sixteen.
+The words library's own heading is
+brought up to date with them.
+
+Two older proofs were mended to the
+grown book, as Stone 100 mended Stones
+31 and 53 before it, no check weakened.
+Stone 53's first boot keeps its count
+check, now sixteen (its pages were
+always read from the library itself).
+Stone 100's proof pinned its own
+stone's count: its first boot's count
+check now names sixteen, and its
+second boot reckons the count from the
+library, walks on to the true last
+page, and decodes the old resting page
+standing at its own place, page 14, as
+the walk passes it — its first page
+still pinned word for word in the
+scenario itself. Stone 31's proof
+needed no mend: Stone 100 already
+taught it to reckon the count from the
+library, and it walks the grown book
+whole.
+
+Proven by `prove-stone106.sh`, two
+boots at the BIOS door with no disk
+fitted (the bench's SeaBIOS wedges
+roughly half of boots; a wedged
+scenario leaves by exit 2 and the shell
+relaunches it, up to five tries). Boot
+1 (`proofs/stone106-boot1.py`): the
+word 'help' opens the window; the pages
+turn page by page — the down arrow and
+presses on the foot's More word — and
+both NEW pages are DECODED letter by
+letter against the system's own letter
+shapes and compared against the kept
+words in `src/helpwords.nifla`, the
+foot's standing decoded on every page
+with the true new count; on the
+pictures page the lines teaching her
+word and the door check, and on the
+tunes page the lines teaching the
+figure keys and the house singing, are
+named and decoded on their own. Boot 2
+(`proofs/stone106-boot2.py`): the first
+page is decoded against its words as
+they stood before this stone, written
+down in the scenario itself — word for
+word as before — under the new count
+at its foot, "Page 1 of 16"; the down
+arrow turns to the very last page,
+whose foot is decoded standing at the
+book's end, "Page 16 of 16", its
+turning word offering First page, the
+page itself the new tunes page.
+
+Fail-before, executed, not supposed. A
+scratch `git worktree` of this repo at
+Stone 105 (`2c672de`), with this
+stone's proof laid over it, was built
+and booted. It fails at its first
+boot: the book there holds fourteen
+pages, and the proof's first check
+reads it so — "the library keeps
+sixteen pages of help words (read:
+14)" — the two new pages not standing.
+The scratch worktree was removed when
+the run was done; the tree here stands
+as it was found.
+
+Spot checks, run sequentially on this
+tree: the tunes feather (Stone 105),
+the pictures feather (Stone 104), the
+help words' own catch-up (Stone 100,
+mended as above — its first run here
+failed on that one pinned count check
+alone, every page it decodes standing
+exact; mended, it passes whole), the
+help window's own proof (Stone 31),
+and the First Day (Stone 53, mended as
+above) — all PASS.

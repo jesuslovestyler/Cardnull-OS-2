@@ -4,7 +4,7 @@
 # twice, with no disk fitted:
 #
 #   Boot 1 (the usual size): the word 'help' opens
-#     the window; every one of its fourteen pages is
+#     the window; every one of its sixteen pages is
 #     DECODED letter by letter against the system's
 #     own letter shapes (proofs/stone31-boot1.py,
 #     through tools/pixels.py) and compared against

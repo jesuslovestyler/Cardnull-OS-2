@@ -12,6 +12,17 @@
 # at the book's end: "Page 14 of 14", with the
 # turning word there offering First page.
 #
+# (Mended at Stone 106, as Stone 100 mended the
+# proofs before it: the book grew by two pages
+# appended at its end, so the count is now
+# reckoned from the library itself, the walk
+# turns on to the true last page, and the old
+# last page — "Moving and resting" — is decoded
+# standing at its own place, page 14, as the walk
+# passes it. No check was weakened: the first
+# page is still pinned word for word below, and
+# the foot at the book's end is still read.)
+#
 # A boot the bench's SeaBIOS wedged (its screen
 # still the 720x400 text mode) is no verdict:
 # exit 2, and prove-stone100.sh relaunches the
@@ -96,7 +107,12 @@ FIRST = (
 )
 
 HX, HY = 5, 30
-NPAGES = 14
+
+# The book's count, reckoned from the library
+# itself (Stone 106's mend), so it cannot rot in
+# this proof as the book grows.
+_src = open("src/helpwords.nifla").read()
+NPAGES = len(re.findall(r"idx == \d+ \{ give ", _src)) // 11
 
 CUR = [506, 378]
 
@@ -139,33 +155,39 @@ if d:
         said = decode(d, HY + 2 + i, HX + 2, line, BLACK)
         expect(said == line,
                f"the first page's line {i + 1} stands as it stood before the stone (read: {said!r})")
-    said = decode(d, HY + 14, HX + 2, "Page 1 of 14", BLACK)
-    expect(said == "Page 1 of 14",
+    foot1 = f"Page 1 of {NPAGES}"
+    said = decode(d, HY + 14, HX + 2, foot1, BLACK)
+    expect(said == foot1,
            f"the first page's foot names the new count (read: {said!r})")
 
 # The down arrow turns page by page to the very
 # last page; the foot is watched at every turn.
+# As the walk passes page 14 — the book's end
+# when this proof was written — its title is
+# decoded standing at its own place.
 for p in range(1, NPAGES):
     foot = f"Page {p + 1} of {NPAGES}"
     sendkey("down")
     d = waitdump(lambda d, foot=foot: d is not None and d[0] == 1024
                  and decode(d, HY + 14, HX + 2, foot, BLACK) == foot, 15)
     expect(d is not None, f"the down arrow turned to page {p + 1}")
+    if d and p + 1 == 14:
+        said = decode(d, HY + 2, HX + 2, "Moving and resting", BLACK)
+        expect(said == "Moving and resting",
+               f"the old resting page stands at its own place (read: {said!r})")
 
-# At the book's end: the foot reads "Page 14 of
-# 14", the last page is the old resting page, and
-# the turning word offers First page. The point is
-# parked at the desktop's corner first, off the
-# foot's own letters, before the word is read.
+# At the book's end: the foot reads "Page N of
+# N" with the true count, and the turning word
+# offers First page. The point is parked at the
+# desktop's corner first, off the foot's own
+# letters, before the word is read.
 move_to(60, 60)
 d = dump()
 if d:
-    said = decode(d, HY + 14, HX + 2, "Page 14 of 14", BLACK)
-    expect(said == "Page 14 of 14",
-           f"the last page's foot reads 'Page 14 of 14' (read: {said!r})")
-    said = decode(d, HY + 2, HX + 2, "Moving and resting", BLACK)
-    expect(said == "Moving and resting",
-           f"the last page is the old resting page (read: {said!r})")
+    lastfoot = f"Page {NPAGES} of {NPAGES}"
+    said = decode(d, HY + 14, HX + 2, lastfoot, BLACK)
+    expect(said == lastfoot,
+           f"the last page's foot reads {lastfoot!r} (read: {said!r})")
     said = decode(d, HY + 14, HX + 42, "First page", WHITE)
     expect(said == "First page",
            f"the last page's foot offers 'First page' (read: {said!r})")

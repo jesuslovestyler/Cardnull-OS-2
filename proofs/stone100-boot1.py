@@ -6,7 +6,7 @@
 # the system's own letter shapes and compared
 # against the kept help words read out of
 # src/helpwords.nifla itself, with the foot's
-# standing decoded on every page: "Page N of 14",
+# standing decoded on every page: "Page N of 16",
 # the true new count, reckoned here from the library
 # itself. The new pages, in the book's order: page
 # 5, "Small kindnesses"; page 6, "The face feather";
@@ -16,6 +16,15 @@
 # lines that teach the fetching (Enter), the
 # reading on (Space), and the stepping back (B)
 # are named and decoded on their own as well.
+#
+# (Mended at Stone 106, as Stone 100 mended the
+# proofs before it: the book grew by two appended
+# pages, so the count check below now names
+# sixteen, and the walk — which always reckoned
+# its feet from the library itself — turns on to
+# the true last page. No check was weakened:
+# every page this proof ever decoded is decoded
+# exactly as before.)
 #
 # A boot the bench's SeaBIOS wedged (its screen
 # still the 720x400 text mode) is no verdict:
@@ -142,8 +151,8 @@ def turn_expect(page, how):
     return d
 
 
-expect(NPAGES == 14,
-       f"the library keeps fourteen pages of help words (read: {NPAGES})")
+expect(NPAGES == 16,
+       f"the library keeps sixteen pages of help words (read: {NPAGES})")
 
 d = waitdump(lambda d: d is not None and d[0] == 1024
              and count(d, BLUE) > 5000, 150)

@@ -25,6 +25,10 @@
 #     whose foot is decoded standing at the book's
 #     end: "Page 14 of 14", the turning word there
 #     offering First page (proofs/stone100-boot2.py).
+#     (Mended at Stone 106: the book stands at
+#     sixteen pages now; the scenarios reckon the
+#     count from the library, as this stone's own
+#     mend of Stones 31 and 53 taught.)
 #
 # The bench's SeaBIOS wedges roughly half of
 # boots: a wedged boot is no verdict, so a

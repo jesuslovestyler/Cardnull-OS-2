@@ -3700,7 +3700,7 @@ make onepics(desk) {
 // in plain words — what each window is, what each typed
 // word does, how to move windows, open the menu, and
 // rest the machine — in the kept words of
-// helpwords.nifla: eight short pages of eleven lines,
+// helpwords.nifla: sixteen short pages of eleven lines,
 // each line at most thirty-six letters, the window's
 // inner width at the large print size, so every word
 // stands whole at both print sizes (Stone 28's measure,
