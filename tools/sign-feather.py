@@ -5,9 +5,16 @@
 # (Ed25519, RFC 8032, by tools/makerkey.py), and
 # writes the card's new line —
 # 'signature: <128 hex digits>' — into the card,
-# after the 'seal:' line and before the blank line
+# after the seal line and before the blank line
 # that ends the card. The feather file is rewritten
-# in place.
+# in place. Since Stone 95 the seal line itself is
+# written under the word 'signature:' (its value
+# exactly 64 hex digits), so this tool finds the
+# seal line under either word — 'seal:', or a
+# 'signature:' line whose value is exactly 64 hex
+# digits — and a card already carries a signature
+# only when a 'signature:' line's value is exactly
+# 128 hex digits.
 #
 # The signed bytes are the maker line's value and
 # then the program bytes — the same stream the
@@ -61,11 +68,31 @@ def main():
     program = data[blank + 2:]
     lines = card.split(b"\n")
     names = [ln.split(b":", 1)[0] for ln in lines]
-    if b"signature" in names:
+
+    def value(ln):
+        return ln.split(b": ", 1)[1] if b": " in ln else b""
+
+    # The seal line stands under either word (Stone
+    # 95): a line named 'seal', or a line named
+    # 'signature' whose value is exactly 64 hex
+    # digits. A true signature already carried is a
+    # 'signature' line whose value is exactly 128
+    # hex digits.
+    seal_idx = None
+    has_signature = False
+    for i, ln in enumerate(lines):
+        if names[i] == b"seal":
+            seal_idx = i
+        elif names[i] == b"signature":
+            if len(value(ln)) == 64:
+                seal_idx = i
+            elif len(value(ln)) == 128:
+                has_signature = True
+    if has_signature:
         print(f"sign-feather: {path} already carries a signature",
               file=sys.stderr)
         return 1
-    if b"maker" not in names or b"seal" not in names:
+    if b"maker" not in names or seal_idx is None:
         print(f"sign-feather: {path} carries no maker's seal yet; "
               "seal it first", file=sys.stderr)
         return 1
@@ -77,13 +104,16 @@ def main():
               "reckon true; refusing to write it", file=sys.stderr)
         return 1
     insert = b"signature: " + sig.hex().encode() + b"\n"
-    seal_at = card.index(b"seal:")
-    # The seal line is the card's last line: its ending
-    # newline is the first byte of the blank line's
-    # pair, so it is sought in the whole feather, and
-    # the signature line is laid between the seal line
-    # and the blank line.
-    seal_end = data.index(b"\n", seal_at) + 1
+    # Walk the card's lines to the seal line's end:
+    # the seal line is the card's last line, its
+    # ending newline the first byte of the blank
+    # line's pair, and the signature line is laid
+    # between the seal line and the blank line.
+    seal_end = 0
+    for i, ln in enumerate(lines):
+        seal_end += len(ln) + 1
+        if i == seal_idx:
+            break
     out = data[:seal_end] + insert + data[seal_end:]
     open(path, "wb").write(out)
     print(f"Signed {path} (maker's signature: {sig.hex()})")

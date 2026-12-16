@@ -131,6 +131,23 @@
 // closed. The seal above remains, exactly as Stone
 // 66 left it, speaking before the signature in its
 // place.
+//
+// Since Stone 95 the seal is written under a new
+// word: at Tyler's call the card's seal line now
+// reads 'signature:' — the same sixty-four hex
+// letters, the same reckoning — and the card
+// carries two 'signature:' lines, told apart by
+// their values' lengths: sixty-four hex letters is
+// the seal, one hundred twenty-eight is the true
+// signature, and the build writes the seal first.
+// This door honors the old word too: a card whose
+// seal line still reads 'seal:' is reckoned exactly
+// as before, and its reckoning stands — neither the
+// seal nor the signature covers the card word
+// itself; both cover the maker value and then the
+// program bytes, so the word's change moves no
+// reckoning. The sealok and sigok reckonings below
+// are unchanged.
 
 // Whether the first bytes of a lifted module spell the
 // card's first line — "CARDNULL FEATHER 1" and a newline,
@@ -329,7 +346,10 @@ make cardlineend(img, p, got) {
 // Which of the card's known lines starts at 'p': 1 for
 // 'name:', 2 for 'needs:', 3 for 'bytes:', 4 for
 // 'checksum:', 5 for 'maker:' and 6 for 'seal:' (Stone
-// 66), and 7 for 'signature:' (Stone 74), 0 for any
+// 66), and 7 for 'signature:' (Stone 74 — and since
+// Stone 95 the seal is written under this word too,
+// the two 'signature:' lines told apart in cardparse
+// by their values' lengths), 0 for any
 // other. Told by the line's first two letters folded
 // into one number ('n' is 110 and 'a' is 97, so 'na'
 // folds to 28257; 'ma' folds to 28001, 'se' to 29541
@@ -422,8 +442,12 @@ make cardhex(img, p, e) {
 // Stone 66 the 'maker:' and 'seal:' lines are needed
 // lines too: a card without them, or with a seal that
 // is not exactly sixty-four hex letters, is a damaged
-// card. Since Stone 74 the 'signature:' line is a
-// needed line as well, of exactly one hundred
+// card. Since Stone 95 the seal is written under the
+// word 'signature:' — a 'signature:' line of exactly
+// sixty-four hex letters is the seal — while a card
+// whose seal line still reads 'seal:' is reckoned
+// exactly as before. Since Stone 74 the 'signature:'
+// line is a needed line as well, of exactly one hundred
 // twenty-eight hex letters; the signature is kept as
 // hex TEXT at its recorded offset, as the seal is —
 // and since Stone 75 it is reckoned by this door,
@@ -489,13 +513,22 @@ make cardparse(img, got, which) {
             }
             if key == 7 {
                 // 'signature:' — the whole word, its
-                // space, and one hundred twenty-eight
-                // hex letters, no more.
-                if e - 1 - p < 139 { give -1 }
+                // space, and then a value told by its
+                // length (Stone 95): exactly sixty-four
+                // hex letters is the maker's seal, now
+                // written under this word; exactly one
+                // hundred twenty-eight is the maker's
+                // true signature. Anything else is a
+                // damaged card.
+                if e - 1 - p < 75 { give -1 }
                 if img[p + 9] != 58 { give -1 }
                 if img[p + 10] != 32 { give -1 }
-                if cardhexok(img, p + 11, e - 1, 128) == false { give -1 }
-                sigpos = p + 11
+                if cardhexok(img, p + 11, e - 1, 64) {
+                    sealpos = p + 11
+                } else {
+                    if cardhexok(img, p + 11, e - 1, 128) == false { give -1 }
+                    sigpos = p + 11
+                }
             }
             p = e
         }

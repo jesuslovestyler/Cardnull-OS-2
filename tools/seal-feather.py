@@ -2,10 +2,15 @@
 # Seals a built feather (Stone 66): reads the feather's
 # card at its head, computes the maker's seal over the
 # program bytes, and writes the card's two new lines —
-# 'maker: Cardnull' and 'seal: <64 hex digits>' — into
+# 'maker: Cardnull' and the seal line — into
 # the card, after the 'checksum:' line and before the
 # blank line that ends the card. The feather file is
-# rewritten in place.
+# rewritten in place. Since Stone 95 the seal line is
+# written under the word 'signature:' —
+# 'signature: <64 hex digits>' — the value and its
+# reckoning unchanged; the door tells the card's two
+# 'signature:' lines apart by their values' lengths,
+# and still honors the old word 'seal:' on older cards.
 #
 # The seal is a KEYED SHA-256 seal (secret-prefix):
 #
@@ -46,11 +51,11 @@ def main():
     program = data[blank + 2:]
     lines = card.split(b"\n")
     names = [ln.split(b":", 1)[0] for ln in lines]
-    if b"maker" in names or b"seal" in names:
+    if b"maker" in names or b"seal" in names or b"signature" in names:
         print(f"seal-feather: {path} already carries a seal", file=sys.stderr)
         return 1
     seal = hashlib.sha256(KEYPHRASE + MAKER + program).hexdigest()
-    insert = b"maker: " + MAKER + b"\nseal: " + seal.encode() + b"\n"
+    insert = b"maker: " + MAKER + b"\nsignature: " + seal.encode() + b"\n"
     out = data[:blank + 1] + insert + data[blank + 1:]
     open(path, "wb").write(out)
     print(f"Sealed {path} (maker: Cardnull, seal: {seal})")

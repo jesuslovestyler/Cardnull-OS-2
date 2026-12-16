@@ -10688,3 +10688,91 @@ the door (the guest's own stack and the saved
 context), and the eviction (the budget and
 the taking-back, spent here as the house's
 own policy).
+
+### Stone 95 — The Seal Takes the Name Signature
+
+Milestone 4 opens with a word, at Tyler's
+standing call: the feather card's seal line is
+renamed. Where Stone 66 wrote `seal:` and
+Stone 74 wrote `signature:` beneath it, the
+card now carries two `signature:` lines:
+
+```
+CARDNULL FEATHER 1
+name: …
+needs: …
+bytes: …
+checksum: <16 hex>
+maker: Cardnull
+signature: <64 hex — the maker's seal>
+signature: <128 hex — the maker's true signature>
+```
+
+The two lines are told apart by their values'
+lengths — sixty-four hex letters is the seal,
+one hundred twenty-eight is the true
+signature — and the build writes the seal
+first, where the seal has always stood. The
+values are unchanged, and so are their
+reckonings: the seal over keyphrase ‖ maker ‖
+program, the signature over maker ‖ program,
+reckoned by the door in the same order as
+before, checksum, seal, signature.
+
+The door honors the old word. In `cardparse`
+the `signature:` branch now reckons by length:
+a 64-hex value sets the seal's place, a
+128-hex value the signature's, anything else
+is a damaged card; and the `seal:` branch
+stands exactly as Stone 66 left it, so a card
+whose seal line still reads `seal:` is
+reckoned exactly as before. Its reckonings
+stand because neither the seal nor the
+signature covers the card word itself — both
+cover the maker line's value and then the
+program bytes — so changing the word moves
+no reckoning, and every older card in the
+world keeps the verdict it always had.
+
+What changed: the door (`src/featherdoor.nifla`,
+the `cardparse` branch and its comments);
+`tools/seal-feather.py`, which writes the seal
+under the new word and refuses a card already
+carrying `maker`, `seal`, or `signature`;
+`tools/sign-feather.py`, which finds the seal
+line under either word (a `signature:` line
+of exactly 64 hex is the seal; one of exactly
+128 is a signature already carried) and lays
+the true signature immediately after it;
+`build.sh`'s comment, which names the new
+word; and `prove-stone75.sh`'s fixtures,
+which find their lines under the current
+word: the re-sealed forgery rewrites the seal
+line (the 75-long `signature:` line,
+accepting `seal:` too), and the swapped
+signature is laid into the 139-long
+`signature:` line, not the seal's.
+The historical sections above stand as
+history: Stones 66, 74, and 75 wrote `seal:`
+because that was the word of their day.
+
+Proven by `prove-stone95.sh`, four boots.
+Boot 1: the shipped disc as built — welcome,
+paint, calculator, and face all visit under
+their new-word cards, and the Shield shows
+four let in, none turned away. Boot 2: the
+shipped welcome feather with its seal line's
+word rewritten back to `seal:`, value
+untouched, on a variant disc — let in, its
+panel stands, the Shield shows one let in and
+none turned away: the old word reckons as
+before. Boot 3: the new-word forgery — one
+program byte flipped, the checksum honestly
+recomputed, the seal line under its new word
+left stale — refused in the seal's own plain
+words, no panel, one turned away. Boot 4:
+the shipped welcome feather with its seal
+line dropped entirely — `bytes:` and
+`checksum:` still true, for they cover the
+program only — refused as a damaged card, in
+the "not whole" words, no panel.

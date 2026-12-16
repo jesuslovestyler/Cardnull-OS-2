@@ -20,8 +20,9 @@
 #
 # Every feather is sealed the moment it is built
 # (Stone 66): tools/seal-feather.py writes the card's
-# maker: and seal: lines, so a shipped feather carries
-# its maker's seal and the door can reckon it.
+# maker: line and the seal — since Stone 95 written
+# under the word signature: — so a shipped feather
+# carries its maker's seal and the door can reckon it.
 #
 # And signed the moment after it is sealed (Stone 74):
 # tools/sign-feather.py writes the card's signature:

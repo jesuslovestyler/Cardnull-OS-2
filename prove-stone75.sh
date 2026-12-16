@@ -219,10 +219,22 @@ import sys
 work = sys.argv[1]
 welcome = bytearray(open("build/welcome.feather", "rb").read())
 paint = open("build/paint.feather", "rb").read()
+# The true signature line under its word (Stone 95):
+# a 'signature: ' line 139 long in all (11 + 128);
+# the 64-hex seal line under the same word is 75.
 def sigof(data):
-    at = data.index(b"signature: ") + len(b"signature: ")
-    return bytes(data[at:at + 128])
-at = welcome.index(b"signature: ") + len(b"signature: ")
+    for ln in data.split(b"\n"):
+        if ln.startswith(b"signature: ") and len(ln) == 139:
+            return ln[len(b"signature: "):]
+    raise AssertionError("no signature line stood in the feather")
+def sigat(data):
+    pos = 0
+    for ln in bytes(data).split(b"\n"):
+        if ln.startswith(b"signature: ") and len(ln) == 139:
+            return pos + len(b"signature: ")
+        pos += len(ln) + 1
+    raise AssertionError("no signature line stood in the feather")
+at = sigat(welcome)
 welcome[at:at + 128] = sigof(paint)
 open(work + "/feather-swappedsig.feather", "wb").write(welcome)
 print("Swapped signature: the welcome feather now carries the paint feather's signature.")
@@ -257,6 +269,12 @@ lines = bytes(feather[:start]).split(b"\n")
 for i, ln in enumerate(lines):
     if ln.startswith(b"checksum: "):
         lines[i] = b"checksum: " + ("%016x" % h).encode()
+    # The seal line under its current word (Stone 95):
+    # a 'signature: ' line 75 long in all (11 + 64) is
+    # the seal; the 128-hex signature line is 139 long.
+    # The old word is accepted too, for robustness.
+    if ln.startswith(b"signature: ") and len(ln) == 75:
+        lines[i] = b"signature: " + seal.encode()
     if ln.startswith(b"seal: "):
         lines[i] = b"seal: " + seal.encode()
 feather = bytearray(b"\n".join(lines) + bytes(feather[start:]))
