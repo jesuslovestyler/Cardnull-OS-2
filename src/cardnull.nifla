@@ -1128,6 +1128,81 @@
 // the honest count since waking, as it did before.
 
 
+// ---- the watch (Stone 92) ----
+//
+// The timer's watch: a body function the runtime's
+// timer stub calls on every knock (a hundred a
+// second), with every register preserved and the
+// call-guard count set aside. It runs in interrupt
+// context, in the middle of whatever the house was
+// doing, so it must be short, never wait, and never
+// allocate — no saying, no joining of words, no
+// making of bytes stands inside it. All it does is
+// reckon: while a guest stands inside (the runtime's
+// __door_open flag), it lays the visit's span so far
+// — the present knock less the knock the visit was
+// marked at, kept on the guest desk's spare cell at
+// +48 — onto the desk's other spare cell, at +56.
+// It asks for no taking-back in this stone; it only
+// reckons, and the house reads the reckoning when
+// the visit has gone home.
+//
+// The reckoning's floor block takes NO inputs, and
+// that is load-bearing, not style: a floor block's
+// number inputs are written into the shared
+// __floor_inputs keeping before the call, and the
+// watch runs on the knock inside whatever the house
+// was doing — including inside the house's own floor
+// blocks, whose keeping a handed input would
+// overwrite. A zero-input block writes none of that
+// keeping, and the timer stub preserves every
+// register, so the watch leaves the interrupted
+// code exactly as it found it. The block reads the
+// knock count itself, from [__ticks] — the same
+// count the stub handed over as the watch's 'tick',
+// which therefore stands unused in the body by
+// design — and it writes only the desk's +56 cell,
+// and only while a visit stands open.
+make tickwatch(tick: number) {
+    let span = floor() {
+        mov rax, 0
+        cmp qword ptr [__door_open], 0
+        je tw_done
+        mov rax, [__ticks]
+        sub rax, [__guest_desk + 48]
+        mov [__guest_desk + 56], rax
+    tw_done:
+    }
+}
+
+// Marks a visit's opening: lays the present knock on
+// the guest desk's spare cell at +48, for the watch's
+// reckoning, and clears the span cell at +56, so a
+// visit that has not yet been reckoned reads as no
+// span at all. Called in ordinary context, just
+// before a feather is received through the door, so
+// handing the knock to its floor block is safe here
+// — the gate's markdoor is the proven shape.
+make markvisit() {
+    let t = ticks()
+    floor(t) {
+        mov rax, [r10]
+        mov [__guest_desk + 48], rax
+        mov qword ptr [__guest_desk + 56], 0
+    }
+}
+
+// The span the watch last reckoned for the visit
+// standing at the desk: the number at the desk's
+// +56 cell, given back through the floor, whose
+// last rax is its gift — the gate's cardnum shape.
+make visitspan() {
+    give floor() {
+        mov rax, [__guest_desk + 56]
+    }
+}
+
+
 // ---- the keyboard's letters (Stone 2, grown at Stone 12) ----
 //
 // A key number (the make code of the first key set — both
@@ -13622,6 +13697,7 @@ while true {
         if pix == 1 {
             paintbase = blockaddr(cellblock)
         }
+        markvisit()
         let how = runfeather(featherimg, feathergot, paintbase, 7)
         // The door's reckoning (Stone 42): the visit
         // that stood is a letting in; the feather turned
@@ -13715,9 +13791,9 @@ while true {
                 // text face keeps its own standing
                 // place for the word, below the panel,
                 // as it always has.)
-                ansrow = printline(ansrow, "The feather visited, and has gone home again.", pix, pixdesk)
+                ansrow = printline(ansrow, "The feather visited, and has gone home again. The visit ran " + visitspan() + " knocks.", pix, pixdesk)
             } else {
-                writeat(21, 2, "The feather visited, and has gone home again.", 7)
+                writeat(21, 2, "The feather visited, and has gone home again. The visit ran " + visitspan() + " knocks.", 7)
             }
         }
     }
@@ -13759,6 +13835,7 @@ while true {
             // repaint at the stroke's end, reckoned
             // below against the standing as it was.
             let picstood = pget(pixdesk, 296)
+            markvisit()
             let phow = runfeather(paintimg, paintgot, blockaddr(paintblock), pgift)
             // The door's reckoning (Stone 42), as at
             // the welcome feather's receiving.
@@ -13997,6 +14074,7 @@ while true {
         let cgift = calcask
         calcask = 0
         if pix == 1 {
+            markvisit()
             let chow = runfeather(calcimg, calcgot, blockaddr(calcblock), cgift)
             // The door's reckoning (Stone 42), as at
             // the welcome feather's receiving.
@@ -14110,6 +14188,7 @@ while true {
         if pix == 1 {
             fpaintbase = blockaddr(cellblock)
         }
+        markvisit()
         let fhow = runfeather(faceimg, facegot, fpaintbase, fgift)
         // The door's reckoning (Stone 42), as at the
         // welcome feather's receiving.
@@ -14273,6 +14352,7 @@ while true {
         if pix == 1 {
             chpaintbase = blockaddr(cellblock)
         }
+        markvisit()
         let chhow = runfeather(chirpyimg, chirpygot, chpaintbase, chgift)
         // The door's reckoning (Stone 42), as at the
         // welcome feather's receiving.

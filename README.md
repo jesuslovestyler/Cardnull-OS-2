@@ -10252,3 +10252,114 @@ fetches a real page over the wire, from a
 server that is no neighbour of ours; reads it
 plainly, headings, wrapping, and reading on;
 and follows its links from page to page.
+
+### Stone 92 — The Watch Wakes in the House
+
+Milestone 3, the Preemption Road, opens here.
+The language beneath this house has grown a
+watch: a host may make a body function named
+`tickwatch`, and the runtime's timer stub calls
+it on every knock — a hundred a second — with
+every register preserved and the call-guard
+count set aside. The watch runs in interrupt
+context, in the middle of whatever the house
+was doing, so it must be short, never wait, and
+never allocate. This stone adopts the watch in
+the house, and spends it on one plain reckoning:
+how long a feather's visit stood open, in
+knocks.
+
+The reckoning rides on two spare cells of the
+guest desk that no word used before, at +48 and
++56 — the pattern the language gate's takeback
+host proved. Just before each of the house's
+five `runfeather` receivings (the welcome
+feather, paint, calculator, face, and Chirpy),
+`markvisit` lays the present knock on the +48
+cell and clears +56. On every knock while a
+visit stands open (the runtime's `__door_open`
+flag), the watch lays the span so far — the
+present knock less the mark — onto +56
+(`visitspan` reads it back). The watch asks
+for no taking-back in this stone; it only
+reckons.
+
+The watch's reckoning is a floor block that
+takes NO inputs, and that is load-bearing, not
+style: a floor block's number inputs are
+written into the shared `__floor_inputs`
+keeping before the call, and the watch runs on
+the knock inside whatever the house was doing
+— including inside the house's own floor
+blocks, whose keeping a handed input would
+overwrite. A zero-input block writes none of
+that keeping, and the timer stub preserves
+every register, so the watch leaves the
+interrupted code exactly as it found it. The
+block reads the knock count itself, from
+`[__ticks]` — the same count the stub handed
+over as the watch's `tick`, which therefore
+stands unused in the body by design — and it
+writes only the desk's +56 cell, and only
+while a visit stands open. (The shipped
+welcome feather's `paintbase` already proved
+the zero-input floor's shape in this house.)
+
+The telling: at the welcome visit only, when
+the visit stands, the answer now carries the
+span in both faces — "The feather visited, and
+has gone home again. The visit ran N knocks."
+— the first sentence word for word as it
+always stood, the span as its own sentence,
+composed the house's way from `visitspan()`.
+
+Proven by `prove-stone92.sh`: a slow feather
+(`proofs/stone92-slow-feather.nifla` — the
+welcome feather's exact shape, its lines
+saying it is slow, and a dependent-add burn in
+a floor block between painting and going home)
+is built, sealed, and signed as the shipped
+feathers are, and laid on a variant disc in
+the welcome module's place. Booted at the BIOS
+door, the visit stands — its own painted lines
+decoded in the feather window — and the
+answer's span stands within the band of 40 to
+900 knocks: the proof read 94. The burn's
+calibration stands in the fixture's own
+header: a first burn of 40,000,000 iterations
+read back as 11 knocks, so the count stands at
+400,000,000.
+
+Fail-before, recorded honestly, in two shapes.
+Against the pre-tickwatch compiler — a scratch
+worktree of the Nifla repo at its HEAD, Stone
+72, its `niflac` built there, the OS built
+with it by `NIFLA_REPO` — the build itself
+fails: the linker names `__door_open`
+undefined, for the old runtime has no door flag
+for the watch to read; the proof fails before
+any boot. And at scenario level, on the Stone
+91 tree with this stone's proof laid over it,
+the same disc boots and the same slow visit
+stands and goes home — but the answer carries
+no span sentence at all, and the proof fails
+on the span check alone. The scratch worktrees
+were removed when the runs were done; the
+Nifla repo itself was never modified. Spot
+checks pass whole: the feather's startup
+reading (prove-featherstart), the desktop
+(Stone 38), the neighbour's road (Stone 77),
+the first browser (Stone 85), and links
+followed (Stone 91).
+
+Honest limits: the watch reckons and tells;
+it does not yet act — no visit is taken back
+in this stone, however long it stands. The
+span is told only at the welcome visit,
+though every receiving is marked and
+reckoned. And the compiler beneath this stone
+also carries, riding along unclaimed here,
+the context door — `callguest` running a
+guest on its own stack, the door's keeping,
+and `takeback()` to ask for a guest to be
+taken back — whose own stone is next.

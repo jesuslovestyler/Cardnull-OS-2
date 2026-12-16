@@ -1,0 +1,129 @@
+// The slow feather — Stone 92's proof fixture. It is
+// the welcome feather (src/welcome-feather.nifla) in
+// its exact shape — the same paintbase / paintrect /
+// paintline helpers, the same gift, paint, and give —
+// with two changes: its lines say it is the slow
+// feather, and between painting and guestgive it
+// burns time in a floor block, so the visit stands
+// open long enough for the house's watch (Stone 92)
+// to reckon a span of knocks the proof can read in
+// the answer.
+//
+// The burn is a floor block, not a Nifla loop: a
+// long Nifla loop is the wrong instrument here, and
+// the language gate's spinner sets the precedent.
+// The loop is a short dependent-add chain over a
+// count calibrated on this bench: a first burn of
+// 40,000,000 iterations read back as a span of 11
+// knocks in prove-stone92.sh's own readout, so the
+// count stands at 400,000,000 — ten times that
+// burn, for a span in the proof's band of 40-900
+// knocks, aimed at roughly 100-300 (see the Stone
+// 92 README entry for the span the proof actually
+// read).
+//
+// Which screen the feather paints stands in a word at the
+// top of the feather's own doorstep (address 0x27FFF8), laid
+// there by the host before the call (Stone 9): on a machine
+// showing the text screen it is that screen's own address,
+// 0xB8000, and the feather paints the screen itself; on a
+// machine showing the face of light it is a block of the
+// host's own memory holding a text screen's worth of
+// letter-and-color cells, which the host then shows as
+// light. A missing word (an older host) means the text
+// screen, as before. The panel stands at rows 15-19,
+// columns 14-65; the lines begin at column 16 of rows 16,
+// 17, and 18, in this feather's color — 0x2F, white on green.
+
+// The screen this feather is to paint: the doorstep word,
+// or the text screen's address when no word was laid.
+make paintbase() -> number {
+    give floor() {
+        mov rax, qword ptr [0x27FFF8]
+        test rax, rax
+        jnz pb_done
+        mov rax, 0xB8000
+    pb_done:
+    }
+}
+
+// Paints a filled rectangle of spaces in one color — the
+// panel's ground.
+make paintrect(base: number, row: number, col: number, wide: number, high: number, color: number) {
+    floor(base, row, col, wide, high, color) {
+        mov rax, [r10]
+        mov rcx, [r10 + 8]
+        imul rcx, 160
+        add rax, rcx
+        mov rcx, [r10 + 16]
+        shl rcx, 1
+        add rax, rcx
+        mov rdi, rax
+        mov r8, [r10 + 32]
+        mov rdx, [r10 + 40]
+        shl rdx, 8
+        or rdx, 32
+        mov eax, edx
+    pr_row:
+        mov rcx, [r10 + 24]
+        rep stosw
+        mov rcx, [r10 + 24]
+        shl rcx, 1
+        mov rdx, 160
+        sub rdx, rcx
+        add rdi, rdx
+        dec r8
+        jnz pr_row
+    }
+}
+
+// Writes one line of text at (row, col) in one color, from
+// the words it is handed.
+make paintline(base: number, row: number, col: number, color: number, text: text) {
+    floor(text, base, row, col, color) {
+        mov rax, [r10]
+        mov rcx, [r10 + 8]
+        imul rcx, 160
+        add rax, rcx
+        mov rcx, [r10 + 16]
+        shl rcx, 1
+        add rax, rcx
+        mov rdi, rax
+        mov rdx, [r10 + 24]
+        shl rdx, 8
+        mov rcx, 0
+    pl_loop:
+        cmp rcx, r12
+        jae pl_done
+        movzx eax, byte ptr [rbx + rcx]
+        or rax, rdx
+        mov word ptr [rdi + rcx * 2], ax
+        inc rcx
+        jmp pl_loop
+    pl_done:
+    }
+}
+
+// Burns time: a dependent-add chain, looped over the
+// calibrated count. Nothing is kept of the reckoning;
+// the passing of the knocks is the whole point.
+make burn() {
+    floor() {
+        mov rax, 0
+        mov rcx, 400000000
+    burn_loop:
+        add rax, rcx
+        add rax, 1
+        dec rcx
+        jnz burn_loop
+    }
+}
+
+let gift = guestvalue()
+let base = paintbase()
+paintrect(base, 15, 14, 52, 5, 47)
+paintline(base, 16, 16, 47, "A slow feather is visiting")
+paintline(base, 17, 16, 47, "I take my time, and then I go home.")
+paintline(base, 18, 16, 47, "I was checked first, and I am whole.")
+burn()
+guestgive(gift + gift)
