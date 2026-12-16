@@ -56,7 +56,12 @@
 // picture — its own module with its own card, in
 // the eighth berth Stone 103 laid, received the
 // same way again, told apart by picturesmark,
-// below.
+// below. Since Stone 105 a seventh feather rides
+// the disc — the tunes feather, which holds the
+// hymns' names and the pick and asks the house to
+// sing — its own module with its own card, in the
+// ninth berth Stone 103 laid, received the same
+// way again, told apart by tunesmark, below.
 //
 // A feather whose bytes do not match its card — or whose
 // card is damaged — is refused, in plain words, and never
@@ -371,6 +376,42 @@ make picturesmark(img, got) {
     if img[39] != 101 { give false }
     if img[40] != 114 { give false }
     if img[41] != 10 { give false }
+    give true
+}
+
+// Whether a feather-marked module is the TUNES
+// feather (Stone 105): its card's name line, standing
+// just after the card's first line (which feathermark
+// has already proven), spells "name: tunes-feather"
+// — the letters at 19 to 37, and the line's newline at
+// 38. The door now carries seven feathers on the disc,
+// told apart by the name on the card, and each is
+// checked against its own card exactly as the one
+// feather always was: the name only says WHICH feather
+// a module claims to be; the reckoning in runfeather is
+// what lets it in, unchanged.
+make tunesmark(img, got) {
+    if got < 40 { give false }
+    if img[19] != 110 { give false }
+    if img[20] != 97 { give false }
+    if img[21] != 109 { give false }
+    if img[22] != 101 { give false }
+    if img[23] != 58 { give false }
+    if img[24] != 32 { give false }
+    if img[25] != 116 { give false }
+    if img[26] != 117 { give false }
+    if img[27] != 110 { give false }
+    if img[28] != 101 { give false }
+    if img[29] != 115 { give false }
+    if img[30] != 45 { give false }
+    if img[31] != 102 { give false }
+    if img[32] != 101 { give false }
+    if img[33] != 97 { give false }
+    if img[34] != 116 { give false }
+    if img[35] != 104 { give false }
+    if img[36] != 101 { give false }
+    if img[37] != 114 { give false }
+    if img[38] != 10 { give false }
     give true
 }
 

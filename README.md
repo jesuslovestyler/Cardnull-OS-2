@@ -12088,3 +12088,138 @@ tree: the berth laying and the EFI
 mend (Stone 103), Paint's erasing
 (Stone 102), and Chirpy's first fetch
 (Stone 85) — all PASS.
+
+### Stone 105 — The Tunes Feather
+
+The tunes berth Stone 103 laid stands
+filled. A seventh feather rides the disc
+now — the tunes feather, a guest like
+her sisters, reached by her word alone:
+'hymns' (a word of her own, not the host
+tunes window's 'tunes'; the two stand
+side by side, as the pictures feather
+and the host's picture window do). She
+has no window of her own: she shares the
+feather window with the welcome, face,
+and Chirpy feathers, whose five rows fit
+her exactly — the panel's ground, her
+name's line, and the three hymns' rows.
+The start menu gains no row for her:
+its Tunes row opens the host's window,
+as it always has, and this feather is
+reached by its word alone, as Face and
+Chirpy are. Her help pages are not this
+stone's (they come with the milestone's
+help stone).
+
+What she holds is names and the pick
+only — and that is said plainly, because
+it is the stone's whole honesty. There
+is no door call for sound: a feather
+cannot sound a note, and this one does
+not pretend to. All note data stays
+host-side, where it already lives —
+tunename, tunelen, tunenote, and
+playtune in the main body; the feather
+carries no pitch, no length, no divisor.
+Her opening visit (gift 1) paints her
+name — "I am the tunes feather." — and
+the three hymns by name on rows 17 to
+19: Amazing Grace, Jesus Loves Me, Joy
+to the World, the pick (the first hymn
+until one is chosen) marked with a '>'
+before its name, and kept in her block's
+row 0. While her face stands forward,
+the figures '1', '2', and '3' are
+carried to her as key visits (gift 2000
+plus the figure's byte, the Face/Chirpy
+key-courier road; only the three figures
+are carried — every other key is the
+typing's own), and the pick and its mark
+move; the host, which couriered each
+figure itself, mirrors the pick in its
+own standing. Enter is her singing key,
+claimed by the host as Face's errand key
+and Chirpy's fetch key are claimed: it
+asks the singing visit — gift 6000, in
+which she paints "Singing: " and the
+picked hymn's name — and then the HOST
+sings, its own playtune of the mirrored
+pick, the desktop waiting as it waits
+for every singing in this house; and
+when the singing ends the host asks the
+sang visit — gift 6001, in which she
+paints "Sang: " and the name again. (The
+survey proposed 5000 and 5001 for this
+bracket; those are the pictures
+feather's gifts now, so the bracket
+stands at 6000 and 6001 — the one place
+this stone's numbers differ from the
+survey's, and the shape is otherwise
+hers.) If a name here and the host's
+table ever drifted, the pick is a number
+across the desk, so the worst case is a
+mislabeled name; the notes stand in one
+place only.
+
+Proven by `prove-stone105.sh`, at the
+BIOS door. Boot 1 (`proofs/
+stone105-boot1.py`): the word 'hymns'
+opens the feather window with her own
+painting — her name and the three
+hymns' names DECODED, the pick's mark on
+the first hymn; the figure '2' moves
+the mark to the second hymn's row,
+DECODED; Enter sings: "Singing: Jesus
+Loves Me" stands DECODED, the host
+sings, and "Sang: Jesus Loves Me" stands
+DECODED after it — the bracket's two
+visits in their order, and the span
+between them measured by the clock at
+10.0 seconds, against the tune's
+reckoned length (about ten and a half).
+The bench cannot hear, and this proof
+does not claim to: it measures the
+singing by its honest measurable
+shadow — the bracket visits in order,
+and the duration the singing holds
+between them (Stone 55's standing
+truth). The Shield reckons the whole
+conversation: 4 let in (the opening, the
+figure's, the singing, and the sang
+visits), 0 turned away. Boot 2
+(`proofs/stone105-boot2.py`): 'hymns'
+and 'tunes' open their different
+standings in turn, each whole — the
+feather in the feather window, the
+host's window at its own place — and
+the host window still sings by press,
+Amazing Grace held for its reckoned
+length, measured by the clock the same
+way.
+
+Fail-before, executed, not supposed. A
+scratch `git worktree` of this repo at
+Stone 104 (`f7d873b`), with this stone's
+proof laid over it, was built and run.
+It fails at its first boot: the word
+'hymns' is not known there, no feather
+visits, and the Shield there reads
+"Feathers let in since this rising: 0".
+The scratch worktree was removed when
+the run was done; the tree here stands
+as it was found.
+
+Spot checks, run sequentially on this
+tree: the pictures feather (Stone 104),
+the berths (Stone 103), and Chirpy's
+first fetch (Stone 85) — all PASS.
+(Stone 104's proof wanted one re-run:
+its first run read the pictures window's
+body blank in the breath before the
+answering visit's painting stood, while
+its own Shield reckoning in that same
+run showed the opening's two visits let
+in; the re-run passed whole. The flake
+is in that proof's immediate reading,
+not in either feather.)

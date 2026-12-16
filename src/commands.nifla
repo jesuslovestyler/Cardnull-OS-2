@@ -155,6 +155,23 @@
 //       which opens the host's own picture
 //       window: the two stand side by side, as
 //       the paint feather and its window do)
+//  34 — the tunes feather is asked for
+//       ('hymns'; the receiving through the
+//       door is the main body's, Stone 105 — the
+//       word asks for the feather's opening
+//       visit in the feather window it shares
+//       with its sisters, and while its face
+//       stands forward the figures '1', '2',
+//       and '3' are carried to it as key visits
+//       that move its pick, and Enter is its
+//       singing key: the host brackets its own
+//       playtune of the pick with the feather's
+//       singing and sang visits, for the
+//       feather itself makes no sound. Not the
+//       word 'tunes' (kind 26), which opens the
+//       host's own tunes window: the two stand
+//       side by side, as the pictures feather
+//       and the host's picture window do)
 make wordkind(word) {
     if word == "" {
         give 0
@@ -245,6 +262,9 @@ make wordkind(word) {
     }
     if word == "pictures" {
         give 33
+    }
+    if word == "hymns" {
+        give 34
     }
     if word == "net" {
         give 28

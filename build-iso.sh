@@ -23,8 +23,12 @@
 #                         the eighth berth Stone 103
 #                         laid, received through the
 #                         same door
-#   /boot/tunes.fea       the tunes berth's file, the
-#                         same (Stone 103)
+#   /boot/tunes.fea       the tunes feather
+#                         (Stone 105), its own module
+#                         with its own card, riding in
+#                         the ninth berth Stone 103
+#                         laid, received through the
+#                         same door
 #   /boot/boot.img        the BIOS boot image: Cardnull's
 #                         own bootloader (Stone 11 —
 #                         boot/cardnull-boot.asm)
@@ -78,11 +82,9 @@
 #   PICTURES_FILE (Stone 104: the pictures feather's
 #   file, riding by default; a variant disc may lay
 #   another file — or none — into the berth instead)
-#   TUNES_FILE (Stone 103: the tunes berth's file —
-#   empty by default, for no tunes feather rides yet;
-#   a variant disc may lay a file into the berth, and
-#   both doormen carry it into the modules' row and
-#   name it in the table)
+#   TUNES_FILE (Stone 105: the tunes feather's
+#   file, riding by default; a variant disc may lay
+#   another file — or none — into the berth instead)
 
 set -e
 cd "$(dirname "$0")"
@@ -99,7 +101,7 @@ FACE_FILE="${FACE_FILE:-build/face.feather}"
 DESKPIC_FILE="${DESKPIC_FILE:-deskpic.bin}"
 CHIRPY_FILE="${CHIRPY_FILE:-build/chirpy.feather}"
 PICTURES_FILE="${PICTURES_FILE:-build/pictures.feather}"
-TUNES_FILE="${TUNES_FILE:-}"
+TUNES_FILE="${TUNES_FILE:-build/tunes.feather}"
 
 # The stage check (Stone 41): the BIOS doorman stages the
 # system file at 0x20000 (Stone 43's laying; Stone 81:

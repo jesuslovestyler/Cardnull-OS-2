@@ -6391,7 +6391,8 @@ make layplaces(desk) {
 // length between) until their feathers ride. Since
 // Stone 104 the eighth berth's rider is routed to the
 // pictures feather's keeping below, for its card names
-// it now; the ninth still waits for its own stone.
+// it now; since Stone 105 the ninth berth's rider is
+// routed to the tunes feather's keeping the same way.
 let nmods = modcount()
 let s0 = 0
 let l0 = 0
@@ -6553,6 +6554,8 @@ let chirpyimg = makebytes(0)
 let chirpygot = 0
 let picsimg = makebytes(0)
 let picsgot = 0
+let tunesimg = makebytes(0)
+let tunesgot = 0
 let mi2 = 0
 while mi2 < nmods {
     let s = 0
@@ -6564,19 +6567,22 @@ while mi2 < nmods {
     if mi2 == 4 { s = s4  l = l4 }
     if mi2 == 6 { s = s6  l = l6 }
     if mi2 == 7 { s = s7  l = l7 }
+    if mi2 == 8 { s = s8  l = l8 }
     if l > 19 {
         if l <= 525312 {
             let blk = makebytes(l)
             let c = modcopyfrom(s, l, blk)
             if feathermark(blk, c) {
-                // Six feathers ride the disc since
-                // Stone 104, told apart by the name on
+                // Seven feathers ride the disc since
+                // Stone 105, told apart by the name on
                 // the card: the paint feather (its card
                 // names it — paintmark), the calculator
                 // feather (calcmark), the face feather
                 // (facemark), the Chirpy feather
-                // (chirpymark), and the pictures
+                // (chirpymark), the pictures
                 // feather (picturesmark, in the eighth
+                // berth Stone 103 laid), and the tunes
+                // feather (tunesmark, in the ninth
                 // berth Stone 103 laid) are kept apart,
                 // and every other carded feather is the
                 // welcome feather the word 'feather'
@@ -6611,8 +6617,13 @@ while mi2 < nmods {
                                     picsimg = blk
                                     picsgot = c
                                 } else {
-                                    featherimg = blk
-                                    feathergot = c
+                                    if tunesmark(blk, c) {
+                                        tunesimg = blk
+                                        tunesgot = c
+                                    } else {
+                                        featherimg = blk
+                                        feathergot = c
+                                    }
                                 }
                             }
                         }
@@ -7518,6 +7529,34 @@ let faceask = 0
 let faceactive = 0
 let chirpyask = 0
 let chirpyactive = 0
+// The tunes feather's asking (Stone 105): 0 when no
+// visit is owed; otherwise the gift the next visit
+// carries across the desk — 1 for the opening visit
+// the word 'hymns' asks for, 2000 plus a figure's
+// byte ('1', '2', or '3') for a figure the typing's
+// diversion below carries in while the feather's
+// face stands forward, 6000 for the singing visit
+// Enter asks for while its face stands forward, and
+// 6001 for the sang visit the host carries back
+// after its own singing. The one receiving below
+// serves every asking, as its sisters' receivings
+// do. 'tunesactive' is the tunes feather's standing:
+// 1 while its face is the one standing in the feather
+// window — set when its opening visit stands,
+// cleared when a sister feather's opening visit
+// stands or the feather window closes, for the
+// feathers share the window and its block.
+// 'tunespick' is the host's own mirror of the pick
+// the keeper has chosen by figure — the host itself
+// couriered each figure, so it keeps the number
+// here, and its own playtune sings that number when
+// Enter comes: the feather holds the pick in its
+// cells for its painting, and the host holds it
+// here for its singing, and the two are the one
+// pick, carried by the one courier road.
+let tunesask = 0
+let tunesactive = 0
+let tunespick = 0
 // Stone 91: the host's own standing for the
 // browser — 1 while a fetched page stands shown
 // in Chirpy's window, so a digit key can be
@@ -8616,6 +8655,31 @@ while true {
                         }
                     }
                 }
+                // The tunes feather's Enter (Stone
+                // 105): while the tunes feather's face
+                // stands forward in the feather window,
+                // Enter on an empty typing line is the
+                // feather's own key, as the face
+                // feather's Enter is its errand key —
+                // it asks for the singing visit, gift
+                // 6000, through the door below; the
+                // host then sings its own playtune of
+                // the pick and carries the sang visit,
+                // gift 6001, back. 'tunesused' marks
+                // the line as the feather's, so no
+                // command kind fires for it.
+                let tunesused = 0
+                if awaiting == 0 {
+                    if klen == 0 {
+                        if pix == 1 {
+                            if pget(pixdesk, 180) == 2 {
+                                if tunesactive == 1 {
+                                    tunesused = 1
+                                }
+                            }
+                        }
+                    }
+                }
                 let edused = 0
                 if awaiting == 0 {
                     if klen == 0 {
@@ -8959,6 +9023,18 @@ while true {
                     // door below; no kind's doing fires.
                     kind = 0
                     chirpyask = 4000
+                }
+                if tunesused == 1 {
+                    // The line was the tunes feather's
+                    // own (Stone 105): Enter while its
+                    // face stands forward asks for the
+                    // singing visit, gift 6000, through
+                    // the door below; the host's own
+                    // singing and the sang visit follow
+                    // at that receiving; no kind's doing
+                    // fires.
+                    kind = 0
+                    tunesask = 6000
                 }
                 if awaiting == 1 {
                     // The setup gate's answer (Stone 8):
@@ -9693,6 +9769,34 @@ while true {
                         ansrow = printline(ansrow, "This face has no windows to open.", pix, pixdesk)
                     }
                 }
+                if kind == 34 {
+                    // 'hymns': the tunes feather is
+                    // asked for — its opening visit,
+                    // gift 1 — through the door below,
+                    // where the figures typed while its
+                    // face stands forward meet the same
+                    // receiving, and Enter is its
+                    // singing key (Stone 105). The
+                    // feather paints in the feather
+                    // window it shares with its sisters;
+                    // the receiving opens that window
+                    // and brings it forward, as theirs
+                    // do. The word is its own, not the
+                    // host tunes window's 'tunes': the
+                    // two stand side by side, and the
+                    // start menu's Tunes row still opens
+                    // the host's window — this feather
+                    // is reached by its word alone, as
+                    // the face and Chirpy feathers are.
+                    // The text face has no windows, and
+                    // says so in plain words, as for
+                    // 'face'.
+                    if pix == 1 {
+                        tunesask = 1
+                    } else {
+                        ansrow = printline(ansrow, "This face has no windows to open.", pix, pixdesk)
+                    }
+                }
                 if kind == 22 {
                     // 'terminal': the terminal window is
                     // opened and brought forward (Stone
@@ -9997,6 +10101,7 @@ while true {
                                 // share the window.
                                 faceactive = 0
                                 chirpyactive = 0
+                                tunesactive = 0
                                 if pget(pixdesk, 172) == 1 {
                                     pset(pixdesk, 180, 1)
                                 } else {
@@ -10854,6 +10959,23 @@ while true {
                                 if chirpyactive == 1 {
                                     facewrite = 1
                                 }
+                                if tunesactive == 1 {
+                                    // The tunes feather's
+                                    // figures (Stone 105):
+                                    // only '1', '2', and
+                                    // '3' are carried to
+                                    // it — its pick's keys
+                                    // — and every other
+                                    // key is the typing's
+                                    // own, exactly as it
+                                    // always has been.
+                                    let tbyte = textbyte(ch, 0)
+                                    if tbyte >= 49 {
+                                        if tbyte <= 51 {
+                                            facewrite = 1
+                                        }
+                                    }
+                                }
                             }
                         }
                         if facewrite == 1 {
@@ -10866,6 +10988,18 @@ while true {
                             // are never both set, for each
                             // feather's opening clears the
                             // other's).
+                            if tunesactive == 1 {
+                                // The figure is carried to
+                                // the tunes feather (Stone
+                                // 105), and the host keeps
+                                // its own mirror of the
+                                // pick here — the number
+                                // its own playtune will
+                                // sing when Enter comes.
+                                let tbyte2 = textbyte(ch, 0)
+                                tunesask = 2000 + tbyte2
+                                tunespick = tbyte2 - 49
+                            } else {
                             if chirpyactive == 1 {
                                 let chbyte = textbyte(ch, 0)
                                 chirpyask = 2000 + chbyte
@@ -11032,6 +11166,7 @@ while true {
                                 }
                             } else {
                                 faceask = 2000 + textbyte(ch, 0)
+                            }
                             }
                         } else {
                         if nmwrite == 1 {
@@ -11910,6 +12045,7 @@ while true {
                                                         pset(pixdesk, 176, 0)
                                                         faceactive = 0
                                                         chirpyactive = 0
+                                                        tunesactive = 0
                                                         if pget(pixdesk, 180) == 2 {
                                                             if pget(pixdesk, 172) == 1 {
                                                                 pset(pixdesk, 180, 1)
@@ -14787,6 +14923,7 @@ while true {
             // for the same reason.
             faceactive = 0
             chirpyactive = 0
+            tunesactive = 0
             if pix == 1 {
                 // The visit stands in the feather's window
                 // now (Stone 14): the window's painting
@@ -15504,6 +15641,7 @@ while true {
                     // typing's diversion.
                     faceactive = 1
                     chirpyactive = 0
+                    tunesactive = 0
                     // The opening visit (Stone 35's road,
                     // as the welcome feather's): the visit
                     // changed only the feather window's
@@ -15692,6 +15830,7 @@ while true {
                     chpathn = 0
                     chcur = 0
                     faceactive = 0
+                    tunesactive = 0
                     // The opening visit (Stone 35's road,
                     // as the welcome feather's): the visit
                     // changed only the feather window's
@@ -15878,6 +16017,165 @@ while true {
                     ansrow = printline(ansrow, "The Chirpy feather visited. Type a page's name, then press Enter.", pix, pixdesk)
                 } else {
                     writeat(21, 2, "The Chirpy feather visited. Type a page's name, then press Enter.", 7)
+                }
+            }
+        }
+    }
+
+    // A tunes feather visit owed — the opening visit
+    // the word 'hymns' asked for, a figure the typing's
+    // diversion carried in, or the singing the Enter
+    // key asked for (Stone 105) — is received here,
+    // through the same door and the same reckoning as
+    // its sisters' visits: the tunes feather's own
+    // card is read and its bytes reckoned on EVERY
+    // visit, and only a whole feather is laid at the
+    // doorstep and called, with the gift the asking
+    // carries and the feather window's own cells named
+    // as its screen — the SAME block its sisters paint,
+    // for the feathers share the window, and each
+    // opening visit repaints its own rows whole. The
+    // opening visit opens the feather's window and
+    // brings it forward, as the welcome feather's
+    // receiving does, and sets the tunes feather's
+    // standing, which a sister's opening visit and the
+    // window's closing clear. The singing is the
+    // host's own, honestly: when the singing visit
+    // (gift 6000) stands, the host sings its own
+    // playtune of the pick it itself couriered — the
+    // feather holds no notes and makes no sound — and
+    // then asks the sang visit (gift 6001), which
+    // passes the door's whole reckoning like every
+    // visit, in its own pass below. A refusal is
+    // sounded and said in plain words, exactly as its
+    // sisters' refusals are. (Figures are carried only
+    // once an opening visit has stood — the diversion's
+    // gate keeps that — so a disc whose tunes feather
+    // is refused hears the refusal once, at its asking,
+    // and not once a figure.)
+    if tunesask != 0 {
+        let tgift = tunesask
+        tunesask = 0
+        let toldfwd = 0
+        if pix == 1 {
+            toldfwd = pget(pixdesk, 180)
+            if tgift == 1 {
+                pset(pixdesk, 176, 1)
+                pset(pixdesk, 180, 2)
+            }
+        }
+        let tpaintbase = 753664
+        if pix == 1 {
+            tpaintbase = blockaddr(cellblock)
+        }
+        markvisit()
+        let thow = runfeather(tunesimg, tunesgot, tpaintbase, tgift)
+        // The door's sixth answer (Stone 94), as at
+        // the face feather's receiving: a span over
+        // 500 can only stand where the watch asked
+        // and the timer took the feather back.
+        if visitspan() > 500 {
+            thow = 6
+        }
+        // The door's reckoning (Stone 42), as at the
+        // face feather's receiving.
+        if thow == 3 {
+            shieldin = shieldin + 1
+        }
+        if thow == 2 {
+            shieldout = shieldout + 1
+        }
+        if thow == 4 {
+            shieldout = shieldout + 1
+        }
+        if thow == 5 {
+            shieldout = shieldout + 1
+        }
+        if thow == 6 {
+            shieldout = shieldout + 1
+        }
+        if pix == 1 {
+            pset(pixdesk, 456, shieldin)
+            pset(pixdesk, 460, shieldout)
+        }
+        if thow == 3 {
+            if pix == 1 {
+                // The visit stands in the feather's
+                // window now: the window's painting shows
+                // the cells the feather painted, and keeps
+                // showing them.
+                pset(pixdesk, 184, 1)
+                if tgift == 1 {
+                    // The tunes feather's face is the one
+                    // standing in the window: the typing's
+                    // figures are its own from here, until
+                    // a sister feather visits or the
+                    // window closes. Its sisters'
+                    // standings are cleared, and the pick
+                    // stands at the first hymn, as the
+                    // feather's own keeping stands.
+                    tunesactive = 1
+                    tunespick = 0
+                    faceactive = 0
+                    chirpyactive = 0
+                    layroadwins(pixdesk, 2, toldfwd)
+                    paintregion(pixdesk, cellblock, notesblock)
+                    paintchips(pixdesk)
+                } else {
+                    // A figure, singing, or sang visit
+                    // (Stone 47's road, as the face
+                    // feather's key visits): the window is
+                    // painted again directly, by its own
+                    // painter, when it stands forward.
+                    if pget(pixdesk, 180) == 2 {
+                        pset(pixdesk, 400, 2)
+                        callpainter(pixdesk, cellblock, notesblock)
+                    } else {
+                        layroadwins(pixdesk, 2, 0)
+                        paintregion(pixdesk, cellblock, notesblock)
+                    }
+                }
+            }
+        }
+        if thow == 3 {
+            if tgift == 6000 {
+                // The singing's carrying (Stone 105):
+                // the singing visit stands — the feather
+                // has painted "Singing:" and the pick's
+                // name — so the host now sings, itself:
+                // its own playtune of the pick the host
+                // itself couriered by figure, held in
+                // 'tunespick'. The singing blocks, as
+                // every singing in this house blocks;
+                // the desktop waits. When it ends, the
+                // sang visit is asked, and the feather
+                // paints "Sang:" in its own pass below.
+                playtune(tunespick)
+                tunesask = 6001
+            }
+        }
+        if thow == 1 {
+            refusenote()
+            ansrow = printline(ansrow, "There is no tunes feather on this disc to visit.", pix, pixdesk)
+        }
+        if thow == 2 {
+            refusenote()
+            ansrow = printline(ansrow, "The tunes feather on this disc is not whole, so it was not let in.", pix, pixdesk)
+        }
+        if thow == 4 {
+            refusenote()
+            ansrow = printline(ansrow, "The tunes feather's maker's seal does not match, so it was not let in.", pix, pixdesk)
+        }
+        if thow == 5 {
+            refusenote()
+            ansrow = printline(ansrow, "The tunes feather's maker's signature does not reckon true, so it was not let in.", pix, pixdesk)
+        }
+        if thow == 3 {
+            if tgift == 1 {
+                if pix == 1 {
+                    ansrow = printline(ansrow, "The tunes feather visited. Press 1, 2 or 3 to choose, then Enter, and the house will sing.", pix, pixdesk)
+                } else {
+                    writeat(21, 2, "The tunes feather visited. Press 1, 2 or 3 to choose, then Enter, and the house will sing.", 7)
                 }
             }
         }
