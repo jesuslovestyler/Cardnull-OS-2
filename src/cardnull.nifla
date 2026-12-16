@@ -7117,6 +7117,36 @@ let chirpyactive = 0
 // carried home, when Chirpy is opened afresh,
 // and when a key begins a new name.
 let chirpypage = 0
+// Stone 96: the path behind the standing page.
+// The host keeps the pages Chirpy has stepped
+// away from, in its own keeping here — at most
+// FOUR pages behind the standing one; when a
+// fifth would be laid down, the oldest falls
+// off the back. Each page is kept whole, as it
+// was laid in the feather's keeping: its
+// payload's length in the slot's first two
+// cells and its payload's bytes after them
+// (the payload itself carries the page's name,
+// "PAGE:", the name, a newline, the text — so
+// the name is kept with it, and read back from
+// it when the page is laid again). A slot is
+// 1032 cells: two of length and up to 1024 of
+// payload, with a little ground to spare.
+// 'chpathn' counts the pages held (0 to 4);
+// the nearest page behind stands in the last
+// held slot. 'chcur' is 1 while a fetched page
+// stands as the current one — the page a fetch
+// homecoming would leave, and so would lay on
+// the path. 'chstash' holds that page across
+// one fetch's wire work: the page being left is
+// copied there before the wire is asked, and
+// laid on the path only when the new page
+// truly comes home (a 4001 outcome) — an empty
+// watch or a missing card lays nothing down.
+let chpath = makebytes(4128)
+let chpathn = 0
+let chcur = 0
+let chstash = makebytes(1032)
 // The files window's owing (Stone 47): 1 when a paint
 // stroke's press visits have changed the kept
 // picture's standing — the files window's list's own
@@ -10231,9 +10261,116 @@ while true {
                                             }
                                         }
                                     }
+                                    // Stone 96: while a page
+                                    // stands shown, the
+                                    // letter B is the
+                                    // stepping-back key,
+                                    // heard here as the
+                                    // digits are. (While a
+                                    // name is being typed
+                                    // no page stands in
+                                    // this standing, and B
+                                    // stays an ordinary
+                                    // name letter, carried
+                                    // to the feather as
+                                    // every letter is.)
+                                    let backed = 0
                                     if followed == 0 {
-                                        if chbyte != 32 {
-                                            chirpypage = 0
+                                        if chbyte == 98 {
+                                            backed = 1
+                                        }
+                                        if chbyte == 66 {
+                                            backed = 1
+                                        }
+                                        if backed == 1 {
+                                            if chpathn == 0 {
+                                                // No page behind:
+                                                // the feather is
+                                                // asked the 4004
+                                                // visit, and the
+                                                // standing page
+                                                // is left
+                                                // untouched.
+                                                chirpyask = 4004
+                                            } else {
+                                                // The nearest
+                                                // page behind is
+                                                // popped and laid
+                                                // into the
+                                                // feather's
+                                                // keeping exactly
+                                                // as a fresh
+                                                // fetch homecoming
+                                                // lays it — its
+                                                // name in the
+                                                // name keeping,
+                                                // its length in
+                                                // row 1, its
+                                                // bytes from
+                                                // row 2 — and
+                                                // into the wire
+                                                // desk's keeping
+                                                // too, so the
+                                                // page stands
+                                                // whole again:
+                                                // its links are
+                                                // counted from
+                                                // it, as from any
+                                                // page come home.
+                                                // The page
+                                                // stepped away
+                                                // from is NOT
+                                                // kept: there is
+                                                // no forward
+                                                // road.
+                                                chpathn = chpathn - 1
+                                                let bslot = chpathn * 1032
+                                                let blen = chpath[bslot] + chpath[bslot + 1] * 256
+                                                let bnlen = 0
+                                                let bscan = 5
+                                                let bfound = 0
+                                                while bfound == 0 {
+                                                    if bscan >= blen {
+                                                        bfound = 1
+                                                    } else {
+                                                        if chpath[bslot + 2 + bscan] == 10 {
+                                                            bfound = 1
+                                                        } else {
+                                                            bscan = bscan + 1
+                                                        }
+                                                    }
+                                                }
+                                                bnlen = bscan - 5
+                                                if bnlen > 16 {
+                                                    bnlen = 16
+                                                }
+                                                let bk = 0
+                                                while bk < bnlen {
+                                                    cellblock[(1 + bk) * 2] = chpath[bslot + 2 + 5 + bk]
+                                                    bk = bk + 1
+                                                }
+                                                cellblock[0] = bnlen
+                                                cellblock[(1 * 80 + 0) * 2] = blen - (blen / 256) * 256
+                                                cellblock[(1 * 80 + 0) * 2 + 1] = 7
+                                                cellblock[(1 * 80 + 1) * 2] = blen / 256
+                                                cellblock[(1 * 80 + 1) * 2 + 1] = 7
+                                                let bpi = 0
+                                                while bpi < blen {
+                                                    cellblock[(2 * 80 + bpi) * 2] = chpath[bslot + 2 + bpi]
+                                                    cellblock[(2 * 80 + bpi) * 2 + 1] = 7
+                                                    netdesk[49152 + bpi] = chpath[bslot + 2 + bpi]
+                                                    bpi = bpi + 1
+                                                }
+                                                put32(netdesk, 108, blen)
+                                                chirpyask = 4001
+                                            }
+                                        }
+                                    }
+                                    if followed == 0 {
+                                        if backed == 0 {
+                                            if chbyte != 32 {
+                                                chirpypage = 0
+                                            }
                                         }
                                     }
                                 }
@@ -14529,6 +14666,12 @@ while true {
                     // block's keeping.
                     chirpyactive = 1
                     chirpypage = 0
+                    // Stone 96: Chirpy opened afresh
+                    // keeps no path behind it and no
+                    // current page: the wandering
+                    // begins again from no page.
+                    chpathn = 0
+                    chcur = 0
                     faceactive = 0
                     // The opening visit (Stone 35's road,
                     // as the welcome feather's): the visit
@@ -14590,6 +14733,32 @@ while true {
                 // in the shared block: its length in
                 // row 1's first two cells, its bytes
                 // from row 2 on.
+                //
+                // Stone 96: before the wire is asked,
+                // the page being left — the current
+                // page, whole, as it stands in the
+                // wire desk's keeping, which is
+                // exactly as it was laid in the
+                // feather's keeping — is copied into
+                // the stash. It is laid on the path
+                // only if the new page comes home
+                // (below, at the 4001 outcome); the
+                // current page's standing ends here
+                // either way, for the asking has
+                // already repainted the window.
+                let chstashed = 0
+                if chcur == 1 {
+                    let chslen = netpagelen(netdesk)
+                    chstash[0] = chslen - (chslen / 256) * 256
+                    chstash[1] = chslen / 256
+                    let chsi = 0
+                    while chsi < chslen {
+                        chstash[2 + chsi] = netpagebyteat(netdesk, chsi)
+                        chsi = chsi + 1
+                    }
+                    chstashed = 1
+                    chcur = 0
+                }
                 chirpyask = 4003
                 chirpypage = 0
                 if netup == 1 {
@@ -14625,6 +14794,43 @@ while true {
                             cellblock[(2 * 80 + pagei) * 2 + 1] = 7
                             pagei = pagei + 1
                         }
+                        // Stone 96: the page came home,
+                        // so the page that was left is
+                        // laid on the path behind the
+                        // new one. The path holds at
+                        // most four pages behind: when
+                        // a fifth would be laid down,
+                        // the oldest falls off the
+                        // back — the held slots are
+                        // walked one place toward the
+                        // back to make room.
+                        if chstashed == 1 {
+                            if chpathn == 4 {
+                                let chshi = 0
+                                while chshi < 3 {
+                                    let chfrom = (chshi + 1) * 1032
+                                    let chto = chshi * 1032
+                                    let chsk = 0
+                                    while chsk < 1032 {
+                                        chpath[chto + chsk] = chpath[chfrom + chsk]
+                                        chsk = chsk + 1
+                                    }
+                                    chshi = chshi + 1
+                                }
+                                chpathn = 3
+                            }
+                            let chslot = chpathn * 1032
+                            let chslen2 = chstash[0] + chstash[1] * 256
+                            chpath[chslot] = chstash[0]
+                            chpath[chslot + 1] = chstash[1]
+                            let chpi = 0
+                            while chpi < chslen2 {
+                                chpath[chslot + 2 + chpi] = chstash[2 + chpi]
+                                chpi = chpi + 1
+                            }
+                            chpathn = chpathn + 1
+                        }
+                        chcur = 1
                         chirpyask = 4001
                         chirpypage = 1
                     }

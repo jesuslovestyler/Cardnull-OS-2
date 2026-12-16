@@ -10776,3 +10776,160 @@ line dropped entirely — `bytes:` and
 `checksum:` still true, for they cover the
 program only — refused as a damaged card, in
 the "not whole" words, no panel.
+
+### Stone 96 — Chirpy Steps Back
+
+Milestone 4 continues. Stone 91's honest
+limits recorded the wandering's want: "there
+is no going back but fetching again — the
+wandering keeps no path behind it." This
+stone gives Chirpy a path behind it.
+
+The path is the host's keeping, as the
+fetching and the following have always been
+the host's carrying. Whenever a fetch brings
+a page home — a 4001 outcome, whether the
+asking was Enter's or a digit's link-follow —
+the page being left is first copied whole
+into the host's path-keeping: its name and
+its full payload, exactly as they were laid
+in the feather's keeping (the payload itself
+carries the name, "PAGE:", the name, a
+newline, the text, so the name is kept with
+it). The copy is made into a stash before the
+wire is asked, and laid on the path only when
+the new page truly comes home: an empty watch
+or a missing card lays nothing down, and a
+page is never left on the path by a fetch
+that failed. The path holds at most FOUR
+pages behind the standing one; when a fifth
+would be laid down, the oldest falls off the
+back. Chirpy opened afresh keeps no path and
+no current page: the wandering begins again
+from no page.
+
+The new key is B. While a page stands shown,
+the host hears the letter B as it hears the
+digits — in the same typing diversion, under
+the same gate — and the feather never
+receives it as a letter. While a name is
+being typed no page stands in that standing,
+and B stays an ordinary name letter, carried
+to the feather as every letter is. On B: if
+the path is empty, the host asks a new visit,
+4004, and the feather paints the plain
+telling "There is no page behind this one."
+in the page area, in the manner of the 4002
+and 4003 tellings — Chirpy's name on the
+heading row, the telling under it, the
+address line still naming the standing page —
+leaving the standing page untouched: its
+keeping, its laid payload, and its reading
+standing all stand exactly as they stood, so
+its links are still counted from it and can
+still be followed. If the path holds a page,
+the host pops the nearest page behind, lays
+its name and payload into the feather's
+keeping exactly as a fresh fetch homecoming
+lays them — the name in the name keeping, the
+length in row 1, the bytes from row 2 — and
+into the wire desk's keeping too, so the page
+stands whole again, and asks the 4001 visit:
+the feather paints it from the top, the
+reading standing reset, as on any homecoming,
+and the address shows the stepped-back page's
+name, as it does after any fetch. The feather
+cannot tell a stepped-back page from a
+fetched one, and needs no new painting for
+one.
+
+There is no forward road, stated plainly: the
+page stepped away from is NOT kept. Stepping
+back spends the path behind; the page that
+stood in front is gone from the keeping, and
+can be reached again only by fetching it
+again — by name, or by a link from a page
+that stands. Nothing else about fetching
+changes: the neighbour is asked first and the
+far shelf after (Stone 89), links are counted
+from the laid page (Stone 91), and the page
+is read on by Space (Stone 90).
+
+What changed: the host (`src/cardnull.nifla`)
+— the path-keeping, the stash, and the
+current page's standing beside Chirpy's other
+standings; the B hearing and the step-back
+laying in the typing's diversion, beside the
+digits' following; the stash and the laying
+down in the fetch's carrying, at the 4001
+outcome; and the path cleared where Chirpy's
+opening visit stands — and the feather
+(`src/chirpy-feather.nifla`), which learns
+one visit only: 4004, the no-page-behind
+telling, painted without moving the standing
+page's standing cell from 3.
+
+Proven by `prove-stone96.sh`, two boots, each
+joined by the stream wire to the far page
+server (`proofs/stone96-server.py`) keeping
+the linked pages 'river', 'mill', and 'ford'.
+Boot 1: 'river' is fetched, its first link
+followed to 'mill'; B steps back and the
+river page stands again whole — heading,
+lines, and its first link painted as a link;
+B again finds the path empty — the telling
+stands in the page area, the address still
+names 'river' — and the river page is still
+the standing page, for its second link is
+followed to 'ford'; B once more steps back to
+the river page, which that following had laid
+behind the ford page. Boot 2: 'river' is
+fetched and B is pressed with an empty path —
+the telling stands in the page area in the
+fetch tellings' manner, the address still
+names 'river', and the river page still
+stands whole: its first link is followed
+afterwards and the mill page comes home by
+it.
+
+Fail-before, executed, not supposed. A
+scratch `git worktree` of this repo at Stone
+95 (`ac1f13e`), with this stone's proof laid
+over it, was built and booted. The river page
+was fetched and its first link followed to
+the mill page, exactly as on this tree — and
+there the roads parted: on that tree B is
+only a letter, so the stepping-back presses
+began a new name in the window ("Page: b",
+then "Page: bb" standing on the address
+line), the mill page never left the window,
+no telling ever stood, and the second link
+fetched nothing. Boot 1 FAILS there with
+eleven checks unmet, every one of them a
+check on behavior this stone adds. The
+scratch worktree was removed when the run
+was done; the tree here stands as it was
+found.
+
+Spot checks pass whole, run sequentially on
+this tree: links followed (Stone 91), the
+page read plainly (Stone 90), the far shelf
+asked by number (Stone 89), and the first
+browser (Stone 85).
+
+Honest limits, stated plainly. (i) The path
+holds four pages behind, no more: a longer
+wandering forgets its beginning, oldest
+first, and no telling marks the falling off.
+(ii) There is no forward road, as written
+above: stepping back is spending, not
+browsing two ways. (iii) The path is the
+host's keeping in memory only: it is not
+written to any disk, and a resting or a fresh
+opening of Chirpy leaves it behind. (iv) B is
+a reading key only while a page stands shown,
+and there it always steps back or tells: a
+name beginning with B can be typed only when
+no page stands shown — from Chirpy's fresh
+face, or after a fetch has ended in one of
+its tellings.

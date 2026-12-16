@@ -57,7 +57,7 @@
 //                   the reading key — it reads
 //                   the page on, and begins no
 //                   name.
-//   gift 4000–4003 — fetch visits: 4000 is the
+//   gift 4000–4004 — fetch visits: 4000 is the
 //                   asking (Enter, the fetch key,
 //                   while Chirpy's face stands
 //                   forward — the host claims that
@@ -65,9 +65,11 @@
 //                   feather's errand key), 4001 the
 //                   page carried home, 4002 the
 //                   empty watch, 4003 no card in
-//                   the machine. The painting for
-//                   each stands at the fetch block
-//                   below.
+//                   the machine, 4004 the word that
+//                   there is no page behind this
+//                   one (Stone 96). The painting
+//                   for each stands at the fetch
+//                   block below.
 //
 // The page itself crosses the desk in the cells,
 // as the keeping does: before the 4001 visit the
@@ -143,6 +145,30 @@
 // own road — this feather only paints what a
 // link looks like, and keeps no new key of its
 // own.
+//
+// Stone 96 — Chirpy Steps Back — answers Stone
+// 91's recorded limit ("no going back but
+// fetching again — the wandering keeps no path
+// behind it"): the host now keeps a path of the
+// pages behind the standing one, and the letter
+// B, pressed while a page stands, is a reading
+// key the host hears as it hears the digits.
+// Stepping back is the host's carrying, as the
+// fetching and the following are: the host pops
+// the nearest page behind, lays its name and
+// payload into this feather's keeping exactly
+// as a fresh fetch homecoming, and asks the
+// 4001 visit — this feather paints it from the
+// top, as it paints any homecoming, and cannot
+// tell a stepped-back page from a fetched one.
+// When the path stands empty, the host asks
+// the 4004 visit instead, and this feather
+// paints the plain telling in the page area,
+// leaving the standing page — its keeping, its
+// payload, its reading standing — untouched.
+// There is no forward road: the page stepped
+// away from is not kept, and this feather
+// paints no key for returning to it.
 //
 // The drawing tools are this feather's own, as
 // every feather's are.
@@ -661,7 +687,7 @@ if gift >= 2000 {
     }
 }
 if gift >= 4000 {
-    if gift <= 4003 {
+    if gift <= 4004 {
         // A fetch visit (Stone 85): this feather
         // owns no wire, so the host couriers its
         // fetching over the wire, exactly as the
@@ -688,6 +714,19 @@ if gift >= 4000 {
         //               18 say so, in the system's
         //               own no-card words, and the
         //               address stands on row 19.
+        //   gift 4004 — no page stands behind
+        //               this one (Stone 96): the
+        //               plain telling stands on
+        //               row 17 and the address on
+        //               row 18, in the 4002
+        //               telling's manner — but the
+        //               standing page is left
+        //               untouched: its keeping,
+        //               its laid payload, and its
+        //               reading standing all stand
+        //               exactly as they stood, and
+        //               the standing cell is not
+        //               moved from 3.
         if gift == 4000 {
             paintrect(base, 16, 14, 52, 4, 47)
             paintline(base, 16, 16, 47, "I am Chirpy, the browser feather.")
@@ -728,6 +767,12 @@ if gift >= 4000 {
                 i = i + 1
             }
             setcell(base, 0, 17, 5, 7)
+        }
+        if gift == 4004 {
+            paintrect(base, 16, 14, 52, 4, 47)
+            paintline(base, 16, 16, 47, "I am Chirpy, the browser feather.")
+            paintline(base, 17, 16, 47, "There is no page behind this one.")
+            paintaddr(base)
         }
     }
 }
