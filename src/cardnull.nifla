@@ -6200,8 +6200,16 @@ make layplaces(desk) {
 // (the discipline bootmods.nifla's note tells in full).
 // First the module
 // table's addresses, into plain numbers — the disc carries
-// five modules since Stone 64, and a sixth since Stone 84
-// (the desktop's picture); up to six are read.
+// five modules since Stone 64, a sixth since Stone 84
+// (the desktop's picture), a seventh since Stone 85
+// (Chirpy), and since Stone 103 the table carries nine:
+// the eighth and ninth are berths for the pictures and
+// tunes feathers still to come, read here like their
+// sisters so the places stand in the system's keeping
+// from the first breath — empty (a start and an end
+// together, no length between) until their feathers
+// ride, and not yet routed to any feather's keeping
+// below, for no card names them yet.
 let nmods = modcount()
 let s0 = 0
 let l0 = 0
@@ -6217,6 +6225,10 @@ let s5 = 0
 let l5 = 0
 let s6 = 0
 let l6 = 0
+let s7 = 0
+let l7 = 0
+let s8 = 0
+let l8 = 0
 if nmods > 0 {
     s0 = modstart(0)
     l0 = modend(0) - s0
@@ -6244,6 +6256,14 @@ if nmods > 5 {
 if nmods > 6 {
     s6 = modstart(6)
     l6 = modend(6) - s6
+}
+if nmods > 7 {
+    s7 = modstart(7)
+    l7 = modend(7) - s7
+}
+if nmods > 8 {
+    s8 = modstart(8)
+    l8 = modend(8) - s8
 }
 
 // In the same first breath, the loader's answer to the

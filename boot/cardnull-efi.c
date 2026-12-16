@@ -23,7 +23,16 @@
 //      the same door as its sisters), and
 //      \boot\deskpic.bin (Stone 84: the desktop's
 //      picture, laid at its own home at 0x340000 and
-//      named in the module table's sixth entry)
+//      named in the module table's sixth entry), and
+//      \boot\chirpy.fea (Stone 85: the fifth feather —
+//      read and copied here since that stone, but only
+//      NAMED in the table since Stone 103; before it,
+//      this door's table stopped at six entries and
+//      Chirpy never stood at the EFI door at all), and
+//      the two berths' files when they ride —
+//      \boot\pictures.fea and \boot\tunes.fea
+//      (Stone 103), read gently, for a berth stands
+//      ready whether or not its feather has come
 //      — the copies the disc lays there for this door.
 //   2. When the system's own header asks for a picture
 //      screen (the multiboot video request, Stone 9), it
@@ -386,6 +395,48 @@ static void read_file(efi_file *root, u16 *name, u8 **out, u64 *out_len) {
     *out_len = len;
 }
 
+// Reads one whole file that may honestly not ride
+// the disc at all — the two berths' files (Stone 103):
+// a berth stands ready whether or not its feather has
+// come, so a missing (or empty) file here is no
+// refusal: the buffer stays empty and the length
+// nothing, and the berth's table entry will stand
+// empty, exactly as at the BIOS door. A file that
+// stands but cannot be read whole still stops the
+// machine, as read_file's refusals do.
+static void read_file_maybe(efi_file *root, u16 *name, u8 **out, u64 *out_len) {
+    *out = 0;
+    *out_len = 0;
+    efi_file *f = 0;
+    if (root->open(root, &f, name, 1 /* read */, 0) != EFI_OK || f == 0) {
+        return;
+    }
+    u8 info_buf[128];
+    u64 info_size = sizeof(info_buf);
+    if (f->get_info(f, &file_info_guid, &info_size, info_buf) != EFI_OK) {
+        stop(L"the disc could not be read as its own.");
+    }
+    u64 len = *(u64 *)(info_buf + 8);  // FileSize
+    if (len == 0) {
+        f->close(f);
+        return;
+    }
+    if (len > (64ull << 20)) {
+        stop(L"the disc does not carry the system whole.");
+    }
+    u8 *buf = 0;
+    if (bs->allocate_pool(2 /* loader data */, len, (void **)&buf) != EFI_OK || buf == 0) {
+        stop(L"this machine's memory would not hold the system.");
+    }
+    u64 got = len;
+    if (f->read(f, &got, buf) != EFI_OK || got != len) {
+        stop(L"the disc could not be read as its own.");
+    }
+    f->close(f);
+    *out = buf;
+    *out_len = len;
+}
+
 // Claims the pages at a given address for the system's
 // use; a claim refused stops the machine, in plain
 // words — a half-laid machine is never handed over.
@@ -425,8 +476,8 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
         stop(L"the disc could not be read as its own.");
     }
 
-    u8 *kernel = 0, *settings = 0, *feather = 0, *paint = 0, *calc = 0, *face = 0, *deskpic = 0, *chirpy = 0;
-    u64 kernel_len = 0, settings_len = 0, feather_len = 0, paint_len = 0, calc_len = 0, face_len = 0, deskpic_len = 0, chirpy_len = 0;
+    u8 *kernel = 0, *settings = 0, *feather = 0, *paint = 0, *calc = 0, *face = 0, *deskpic = 0, *chirpy = 0, *pictures = 0, *tunes = 0;
+    u64 kernel_len = 0, settings_len = 0, feather_len = 0, paint_len = 0, calc_len = 0, face_len = 0, deskpic_len = 0, chirpy_len = 0, pictures_len = 0, tunes_len = 0;
     read_file(root, L"\\boot\\cardnull.elf", &kernel, &kernel_len);
     read_file(root, L"\\boot\\settings.bin", &settings, &settings_len);
     read_file(root, L"\\boot\\feather.fea", &feather, &feather_len);
@@ -435,6 +486,11 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
     read_file(root, L"\\boot\\face.fea", &face, &face_len);
     read_file(root, L"\\boot\\deskpic.bin", &deskpic, &deskpic_len);
     read_file(root, L"\\boot\\chirpy.fea", &chirpy, &chirpy_len);
+    // The two berths (Stone 103): read gently — a disc
+    // that carries neither file yet is whole at this
+    // door, and both berths stand empty in the table.
+    read_file_maybe(root, L"\\boot\\pictures.fea", &pictures, &pictures_len);
+    read_file_maybe(root, L"\\boot\\tunes.fea", &tunes, &tunes_len);
     root->close(root);
 
     // The system's own asking, from its multiboot header
@@ -529,7 +585,7 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
     // page, and the modules' row at 0x300000.
     claim(0x4000, 6);
     claim(0x8F000, 1);
-    u64 mods_total = settings_len + feather_len + paint_len + calc_len + face_len + chirpy_len;
+    u64 mods_total = settings_len + feather_len + paint_len + calc_len + face_len + chirpy_len + pictures_len + tunes_len;
     claim(0x300000, (mods_total + 4095) / 4096);
     // The desktop picture's home (Stone 84), as at the
     // BIOS door: 0x340000, clear of the modules' row.
@@ -579,7 +635,8 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
 
     // The modules, in a row at 0x300000 — settings,
     // feather, paint feather, calculator feather, face
-    // feather, Chirpy feather, as at the BIOS door.
+    // feather, Chirpy feather, and then the two berths'
+    // files (Stone 103), as at the BIOS door.
     // (Each feather carries its card at its own head —
     // Nifla Stone 20 — so no card module rides anymore.)
     bytecopy((void *)0x300000, settings, settings_len);
@@ -588,6 +645,8 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
     bytecopy((void *)(0x300000 + settings_len + feather_len + paint_len), calc, calc_len);
     bytecopy((void *)(0x300000 + settings_len + feather_len + paint_len + calc_len), face, face_len);
     bytecopy((void *)(0x300000 + settings_len + feather_len + paint_len + calc_len + face_len), chirpy, chirpy_len);
+    bytecopy((void *)(0x300000 + settings_len + feather_len + paint_len + calc_len + face_len + chirpy_len), pictures, pictures_len);
+    bytecopy((void *)(0x300000 + settings_len + feather_len + paint_len + calc_len + face_len + chirpy_len + pictures_len), tunes, tunes_len);
 
     // The desktop picture (Stone 84), at its own home
     // clear of the row, as at the BIOS door.
@@ -600,7 +659,14 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
     // loop below, from the map as it stands at the door.
     u32 *info = (u32 *)0x4000;
     byteset((void *)0x4000, 0, 0x6000);
-    info[5] = 6;                    // mods_count (+20) — six since Stone 84
+    info[5] = 9;                    // mods_count (+20) — nine since Stone 103,
+                                    // as at the BIOS door: this table once
+                                    // stopped at six, and Chirpy — copied
+                                    // into the row above since Stone 85 —
+                                    // was never pointed to, so no Chirpy
+                                    // ever stood at this door. Her entry
+                                    // stands now, and the two berths'
+                                    // after it.
     info[6] = 0x4400;               // mods_addr (+24)
     info[12] = 0x4800;              // mmap_addr (+48)
     u32 *mods = (u32 *)0x4400;
@@ -611,6 +677,9 @@ efi_status efi_main(efi_handle image, efi_system_table *table) {
     mods[12] = at; at += (u32)calc_len;    mods[13] = at; mods[14] = 0; mods[15] = 0;
     mods[16] = at; at += (u32)face_len;    mods[17] = at; mods[18] = 0; mods[19] = 0;
     mods[20] = 0x340000; mods[21] = 0x340000 + (u32)deskpic_len; mods[22] = 0; mods[23] = 0;
+    mods[24] = at; at += (u32)chirpy_len;   mods[25] = at; mods[26] = 0; mods[27] = 0;
+    mods[28] = at; at += (u32)pictures_len; mods[29] = at; mods[30] = 0; mods[31] = 0;
+    mods[32] = at; at += (u32)tunes_len;    mods[33] = at; mods[34] = 0; mods[35] = 0;
     if (video_ok) {
         u64 *fbq = (u64 *)(0x4000 + 88);
         *fbq = fb_addr;

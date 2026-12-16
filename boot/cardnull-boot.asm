@@ -77,7 +77,10 @@
 #   0x1000  one disc sector, read and re-read
 #   0x2000  the VESA information blocks
 #   0x4000  the multiboot information
-#   0x4400  the module table (five entries)
+#   0x4400  the module table (nine entries since
+#           Stone 103: the six of Stone 85, Chirpy's
+#           own seventh, and two berths — the eighth
+#           and ninth — for the feathers still to come)
 #   0x4800  the memory map, as the BIOS gave it
 #   0x7C00  this loader (its stack grows down from here)
 #   0x10000 the settings module, staged (up to 2 KiB)
@@ -118,7 +121,11 @@
 #           time — the system's windows and the
 #           picture's windows alike pass through it on
 #           their way up the bounce, and nothing is
-#           staged whole below the wall anymore)
+#           staged whole below the wall anymore;
+#           Stone 103: the two berths' windows pass
+#           through it too, on their way into the
+#           modules' row — the low stages below are
+#           full, and this window is their only road)
 #           may stand inside that span; the segment it
 #           carries home ends below the firmware's
 #           reserved ground at 0xA0000, and the staged
@@ -805,6 +812,123 @@ pic_piece_set:
     jmp pic_piece
 pic_done:
 
+    # ---- the two berths (Stone 103) ----
+    # Two more feathers are coming — a pictures feather
+    # and a tunes feather — and the low stages are FULL:
+    # they run contiguously from 0x10000 to the stack's
+    # top at 0x1F000, with no free ground for two more
+    # stages. So these two ride the picture's own road
+    # (Stone 84): staged in windows of 32 KiB through
+    # the system's stage at 0x20000, each window carried
+    # up by the firmware's block move — not to a home of
+    # their own, but into the modules' row itself, in
+    # the row's next places after the Chirpy feather.
+    # The table below names them as the eighth and ninth
+    # modules. A berth may stand EMPTY: a disc that
+    # carries no pictures or tunes file yet is not
+    # refused at this door — the feather's absence is
+    # the kernel's plain telling when it is asked for,
+    # as with any feather not on the disc — so a failed
+    # finding here lays a berth of no length and walks
+    # on, where a missing sister above stops the door.
+    mov dword ptr [picf_len], 0
+    mov si, offset name_pictures
+    call find_in_dir
+    jc picf_laid
+    mov [picf_lba], eax
+    mov eax, [found_len]
+    mov [picf_len], eax
+    # Its place in the row: just past the Chirpy
+    # feather, where the row's laying stands when the
+    # six sisters have been laid in their order.
+    mov eax, 0x300000
+    add eax, [settings_len]
+    add eax, [feather_len]
+    add eax, [paint_len]
+    add eax, [calc_len]
+    add eax, [face_len]
+    add eax, [chirpy_len]
+    mov [picf_dest], eax
+    mov dword ptr [picf_off], 0
+picf_piece:
+    mov eax, [picf_len]
+    sub eax, [picf_off]
+    jz picf_laid
+    cmp eax, 0x8000
+    jbe picf_piece_set
+    mov eax, 0x8000
+picf_piece_set:
+    mov [found_len], eax
+    mov [bounce_len], eax
+    add eax, 1
+    shr eax, 1
+    mov [bounce_words], ax
+    mov eax, [picf_off]
+    shr eax, 11
+    add eax, [picf_lba]
+    mov edi, 0x20000
+    call stage_file
+    jc fail_disc
+    mov dword ptr [bounce_src], 0x20000
+    mov eax, [picf_off]
+    add eax, [picf_dest]
+    mov [bounce_dest], eax
+    call bounce_move
+    jc fail_lay
+    mov eax, [bounce_len]
+    add [picf_off], eax
+    jmp picf_piece
+picf_laid:
+    # The tunes berth, the same road, in the row's next
+    # place after the pictures berth — empty or filled,
+    # the place is reckoned the same way.
+    mov dword ptr [tunf_len], 0
+    mov si, offset name_tunes
+    call find_in_dir
+    jc tunf_laid
+    mov [tunf_lba], eax
+    mov eax, [found_len]
+    mov [tunf_len], eax
+    mov eax, 0x300000
+    add eax, [settings_len]
+    add eax, [feather_len]
+    add eax, [paint_len]
+    add eax, [calc_len]
+    add eax, [face_len]
+    add eax, [chirpy_len]
+    add eax, [picf_len]
+    mov [tunf_dest], eax
+    mov dword ptr [tunf_off], 0
+tunf_piece:
+    mov eax, [tunf_len]
+    sub eax, [tunf_off]
+    jz tunf_laid
+    cmp eax, 0x8000
+    jbe tunf_piece_set
+    mov eax, 0x8000
+tunf_piece_set:
+    mov [found_len], eax
+    mov [bounce_len], eax
+    add eax, 1
+    shr eax, 1
+    mov [bounce_words], ax
+    mov eax, [tunf_off]
+    shr eax, 11
+    add eax, [tunf_lba]
+    mov edi, 0x20000
+    call stage_file
+    jc fail_disc
+    mov dword ptr [bounce_src], 0x20000
+    mov eax, [tunf_off]
+    add eax, [tunf_dest]
+    mov [bounce_dest], eax
+    call bounce_move
+    jc fail_lay
+    mov eax, [bounce_len]
+    add [tunf_off], eax
+    jmp tunf_piece
+tunf_laid:
+
 info_lay:
     # ---- the multiboot information, at 0x4000 ----
     xor ax, ax
@@ -825,13 +949,15 @@ info_flags_done:
     mov eax, 0
     mov ax, [mem_upper_kb]
     mov dword ptr [0x4008], eax
-    mov dword ptr [0x4014], 7          # mods_count (+20) — seven since Stone 85
+    mov dword ptr [0x4014], 9          # mods_count (+20) — nine since Stone 103:
+                                       # the eighth and ninth are the two berths,
+                                       # empty until their feathers ride
     mov dword ptr [0x4018], 0x4400     # mods_addr (+24)
     mov eax, [mmap_count]
     imul eax, 24
     mov dword ptr [0x402C], eax        # mmap_length (+44)
     mov dword ptr [0x4030], 0x4800     # mmap_addr (+48)
-    # The module table: seven entries of start, end,
+    # The module table: nine entries of start, end,
     # and two quiet words. The modules are laid at
     # 0x300000 on the far side, in a row; their
     # lengths are known now. The sixth (Stone 84) is
@@ -840,6 +966,11 @@ info_flags_done:
     # laid in the row after the face feather — its
     # start is the row's standing when the face
     # feather's entry is laid, kept in eax below.
+    # The eighth and ninth (Stone 103) are the two
+    # berths, laid in the row after Chirpy by the
+    # windowed road above — or standing empty, start
+    # and end together at the row's end, when no
+    # pictures or tunes file rode this disc.
     mov eax, 0x300000
     mov dword ptr [0x4400], eax
     add eax, [settings_len]
@@ -874,6 +1005,22 @@ info_flags_done:
     mov dword ptr [0x4464], eax
     mov dword ptr [0x4468], 0
     mov dword ptr [0x446C], 0
+    # The eighth entry (Stone 103): the pictures
+    # berth, laid in the row where eax now stands —
+    # the row's place just past the Chirpy feather,
+    # carried up window by window above, or empty.
+    mov dword ptr [0x4470], eax
+    add eax, [picf_len]
+    mov dword ptr [0x4474], eax
+    mov dword ptr [0x4478], 0
+    mov dword ptr [0x447C], 0
+    # The ninth entry (Stone 103): the tunes berth,
+    # in the row's place just past the pictures berth.
+    mov dword ptr [0x4480], eax
+    add eax, [tunf_len]
+    mov dword ptr [0x4484], eax
+    mov dword ptr [0x4488], 0
+    mov dword ptr [0x448C], 0
     # The sixth entry (Stone 84): the desktop picture,
     # already home at 0x340000 — it was carried up
     # window by window before this laying, and no copy
@@ -1449,6 +1596,10 @@ ph_done:
     mov esi, 0x1A000
     mov ecx, [chirpy_len]
     rep movsb
+    # The two berths (Stone 103) need no copy here:
+    # they were carried straight into the row, window
+    # by window, in the real-mode walk above, and stand
+    # in the row just past where this copy ends.
 
     # Hand over.
     mov eax, dword ptr [0x400000 + 24]   # the entry, at the high home
@@ -1568,6 +1719,27 @@ pic_len:
     .long 0
 pic_off:
     .long 0
+# The two berths' keeping (Stone 103): where each
+# stands on the disc, how long it is (nothing when the
+# berth stands empty), how much of it has been carried
+# up, and the place in the modules' row it is carried
+# to.
+picf_lba:
+    .long 0
+picf_len:
+    .long 0
+picf_off:
+    .long 0
+picf_dest:
+    .long 0
+tunf_lba:
+    .long 0
+tunf_len:
+    .long 0
+tunf_off:
+    .long 0
+tunf_dest:
+    .long 0
 # The bounce's keeping (Stone 84): the move's source,
 # destination, length in bytes, and count in words.
 bounce_src:
@@ -1648,6 +1820,10 @@ name_deskpic:
     .asciz "DESKPIC.BIN"
 name_chirpy:
     .asciz "CHIRPY.FEA"
+name_pictures:
+    .asciz "PICTURES.FEA"
+name_tunes:
+    .asciz "TUNES.FEA"
 
 msg_services:
     .asciz "Cardnull could not start: this machine's disc services are not the extended kind it needs."

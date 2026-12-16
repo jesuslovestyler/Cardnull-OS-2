@@ -17,6 +17,14 @@
 #   /boot/face.fea        the face feather (Stone 64),
 #                         its own module with its own card,
 #                         received through the same door
+#   /boot/pictures.fea    the pictures berth's file,
+#                         when one rides (Stone 103: the
+#                         berth stands in both doormen's
+#                         tables whether or not a file
+#                         rides yet; no pictures feather
+#                         exists until a later stone)
+#   /boot/tunes.fea       the tunes berth's file, the
+#                         same (Stone 103)
 #   /boot/boot.img        the BIOS boot image: Cardnull's
 #                         own bootloader (Stone 11 —
 #                         boot/cardnull-boot.asm)
@@ -67,6 +75,11 @@
 # Overrides (used by prove-iso.sh to lay variant discs):
 #   ISO_OUT, KERNEL_FILE, SETTINGS_FILE, FEATHER_FILE,
 #   PAINT_FILE, CALC_FILE, FACE_FILE
+#   PICTURES_FILE, TUNES_FILE (Stone 103: the two
+#   berths' files — empty by default, for no pictures
+#   or tunes feather rides yet; a variant disc may lay
+#   a file into either berth, and both doormen carry
+#   it into the modules' row and name it in the table)
 
 set -e
 cd "$(dirname "$0")"
@@ -82,6 +95,8 @@ CALC_FILE="${CALC_FILE:-build/calculator.feather}"
 FACE_FILE="${FACE_FILE:-build/face.feather}"
 DESKPIC_FILE="${DESKPIC_FILE:-deskpic.bin}"
 CHIRPY_FILE="${CHIRPY_FILE:-build/chirpy.feather}"
+PICTURES_FILE="${PICTURES_FILE:-}"
+TUNES_FILE="${TUNES_FILE:-}"
 
 # The stage check (Stone 41): the BIOS doorman stages the
 # system file at 0x20000 (Stone 43's laying; Stone 81:
@@ -239,7 +254,19 @@ fi
 # sizes, laid in a row) and its end must stand inside
 # the block move's 24-bit reach (0x1000000).
 PIC_SIZE=$(wc -c < "$DESKPIC_FILE")
-MODS_END=$(( 3145728 + $(wc -c < "$SETTINGS_FILE") + $(wc -c < "$FEATHER_FILE") + $(wc -c < "$PAINT_FILE") + $(wc -c < "$CALC_FILE") + $(wc -c < "$FACE_FILE") + $(wc -c < "$CHIRPY_FILE") ))
+# Stone 103: the row's reckoning takes the two berths'
+# files too, when a variant disc lays them — a berth
+# filled past the picture's home is refused here, on
+# the ground, exactly as a sister's growth would be.
+PICF_SIZE=0
+if [ -n "$PICTURES_FILE" ]; then
+    PICF_SIZE=$(wc -c < "$PICTURES_FILE")
+fi
+TUNF_SIZE=0
+if [ -n "$TUNES_FILE" ]; then
+    TUNF_SIZE=$(wc -c < "$TUNES_FILE")
+fi
+MODS_END=$(( 3145728 + $(wc -c < "$SETTINGS_FILE") + $(wc -c < "$FEATHER_FILE") + $(wc -c < "$PAINT_FILE") + $(wc -c < "$CALC_FILE") + $(wc -c < "$FACE_FILE") + $(wc -c < "$CHIRPY_FILE") + PICF_SIZE + TUNF_SIZE ))
 if [ "$MODS_END" -gt 3407872 ]; then
     stage_fail "the modules' row (ending $MODS_END) meets the desktop picture's home at 0x340000"
 fi
@@ -274,6 +301,12 @@ cp "$CALC_FILE" "$WORK/root/boot/calc.fea"
 cp "$FACE_FILE" "$WORK/root/boot/face.fea"
 cp "$DESKPIC_FILE" "$WORK/root/boot/deskpic.bin"
 cp "$CHIRPY_FILE" "$WORK/root/boot/chirpy.fea"
+if [ -n "$PICTURES_FILE" ]; then
+    cp "$PICTURES_FILE" "$WORK/root/boot/pictures.fea"
+fi
+if [ -n "$TUNES_FILE" ]; then
+    cp "$TUNES_FILE" "$WORK/root/boot/tunes.fea"
+fi
 
 # The BIOS door: Cardnull's own bootloader (Stone 11),
 # assembled from boot/cardnull-boot.asm and linked flat at
@@ -318,6 +351,12 @@ cp "$CALC_FILE" "$WORK/esp/boot/calc.fea"
 cp "$FACE_FILE" "$WORK/esp/boot/face.fea"
 cp "$DESKPIC_FILE" "$WORK/esp/boot/deskpic.bin"
 cp "$CHIRPY_FILE" "$WORK/esp/boot/chirpy.fea"
+if [ -n "$PICTURES_FILE" ]; then
+    cp "$PICTURES_FILE" "$WORK/esp/boot/pictures.fea"
+fi
+if [ -n "$TUNES_FILE" ]; then
+    cp "$TUNES_FILE" "$WORK/esp/boot/tunes.fea"
+fi
 dd if=/dev/zero of="$WORK/root/boot/efi.img" bs=1M count=8 2>/dev/null
 mformat -i "$WORK/root/boot/efi.img" ::
 mcopy -i "$WORK/root/boot/efi.img" -s "$WORK/esp/EFI" ::

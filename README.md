@@ -11751,3 +11751,184 @@ tree: the paint feather's own proof
 (Stone 24), the kept picture's proof
 (Stone 26), and the doorstep's proof
 (Stone 86) — all PASS.
+
+### Stone 103 — Berths for Two More Feathers
+
+Milestone 5 opens. Two more feathers are
+coming — a pictures feather and a tunes
+feather — and this stone builds no part
+of either. It makes their room, and it
+mends a table that was not telling the
+truth. Nothing a feather does changes in
+this stone; the five that ride the disc
+behave exactly as before, and the proof
+below holds them to it.
+
+The room first. The BIOS doorman stages
+each module on the low ground before
+carrying it into the modules' row at
+0x300000, and those stages are FULL:
+they run contiguously from 0x10000 to
+the protected-mode stack's top at
+0x1F000 — settings, welcome, paint,
+calculator, face, Chirpy, one against
+the next, with no free ground between
+them: what slack there is lies scattered
+inside the sisters' own spans, a few
+hundred bytes here and Chirpy's six
+thousand there, none of it a stage a
+new feather could stand in. Two more
+stages do not fit, and shrinking the
+sisters' spans to squeeze one in would
+leave the second feather blocked and
+the paint stage (198 bytes spare)
+tighter than it already stands. So the two new feathers
+will not stage low at all. They ride
+the road Stone 84 built for the desktop
+picture: staged in windows of 32 KiB
+through the system stage at 0x20000,
+each window carried up by the firmware's
+own block move — not to a home of their
+own, but straight into the modules' row,
+in the row's next places after Chirpy.
+The table at both doors now carries nine
+entries: the eighth is the pictures
+berth, the ninth the tunes berth. A
+berth may stand EMPTY, and on the
+shipped disc both do — no pictures or
+tunes file rides yet, and neither
+doorman refuses a disc for their
+absence: the entry stands with its start
+and end together at the row's end, and
+the kernel reads both places in its
+first breath (s7/l7, s8/l8) like its
+sisters', routing nothing to them, for
+no card names them yet. When a feather
+comes to fill a berth, only its file
+rides; the road and the reckoning
+already stand. The build's stage law
+grew with the row: the row's end is now
+reckoned with both berths' files in it,
+and a berth filled past the desktop
+picture's home at 0x340000 is refused on
+the ground, as a sister's growth would
+be. One likeness to Stone 84 is kept
+knowingly: the berths are staged in the
+doorman's walk after the picture-mode
+asking, on the same stretch of road as
+the desktop picture itself, so on a
+machine where no picture is asked for
+the berths stand empty in the table even
+if their files ride — the picture has
+stood under that same condition since
+Stone 84, and the feathers' bench road
+is the picture road throughout.
+
+The mend. The EFI doorman has, since
+Stone 85, read Chirpy's file and copied
+her bytes into the modules' row after
+the face feather's — and its module
+table stopped at six entries and never
+pointed at her. On an EFI boot the
+kernel's hands for module 6 came up
+empty, Chirpy's image never stood, and
+the word 'chirpy' was answered as though
+no Chirpy rode the disc. Chirpy was
+BIOS-only for nine stones and nothing
+caught it, because every Chirpy proof
+boots the BIOS door. The table at the
+EFI door is laid honest now: nine
+entries, Chirpy's own seventh among
+them, the two berths after, and the
+BIOS doorman's table — which named
+Chirpy truly all along — grown to the
+same nine, so both doors tell one truth.
+Said plainly, as the stone found it:
+until this stone, Chirpy never truly
+stood on the EFI road.
+
+What changed: `boot/cardnull-boot.asm`
+— the two berths staged window by
+window after the desktop picture, into
+the row after Chirpy; the table's count
+nine and its eighth and ninth entries
+laid; a missing berth file lays an empty
+berth and walks on, where a missing
+sister still stops the door.
+`boot/cardnull-efi.c` — Chirpy's missing
+entry laid (the seventh), the two
+berths' entries after it, the count
+nine; the berths' files read gently, by
+a reading that lets an absent file stand
+as an empty berth instead of stopping
+the machine. `src/cardnull.nifla` — the
+first breath reads the eighth and ninth
+modules' places into s7/l7 and s8/l8,
+with the telling beside them; nothing
+routes to them yet. `build-iso.sh` —
+the berths' files (PICTURES_FILE,
+TUNES_FILE, empty by default) laid on
+the disc at both doors when a variant
+disc provides them, and the stage law's
+row reckoning extended over them.
+Nothing else moves: no feather source,
+no door reckoning, no window, no word.
+
+Proven by `prove-stone103.sh`. On the
+ground first, no boot: a variant disc
+whose pictures berth is filled with a
+300,000-byte dummy — a row that would
+run into the desktop picture's home —
+is REFUSED by the stage law. Boot 1
+(`proofs/stone103-boot1.py`), the
+shipped disc at the BIOS door: all five
+feathers visit by their words, each
+painting its own witness, and the
+Shield reckons 5 let in / 0 turned away
+— the laying moved nothing. Boot 2
+(`proofs/stone103-boot2.py`), a variant
+disc carrying two inert dummies in the
+berths — 40,000 bytes in the pictures
+berth, riding two windows through the
+stage, and 9,000 in the tunes berth:
+the desktop rises whole, the row's
+first and last sisters (the welcome
+feather, Chirpy) visit as on the
+shipped disc, and the Shield reckons
+exactly those two let in — the berths
+are real, their carrying broke nothing
+before them, and the inert dummies,
+which no card stands at the head of,
+are routed nowhere. Boot 3
+(`proofs/stone103-boot3.py`), the
+shipped disc at the EFI door under the
+bench's OVMF: the word 'chirpy' brings
+Chirpy through that door for the first
+time — her own line DECODED in the
+feather window — and the Shield reckons
+her let in there.
+
+Fail-before, executed, not supposed. A
+scratch `git worktree` of this repo at
+Stone 102 (`641651b`), with this stone's
+proof laid over it, was built and run.
+It fails before any boot: with no berth
+law on that tree, the 300,000-byte
+berth builds without a word, and the
+proof stops there. Boot 3's scenario
+was also run alone against that tree's
+disc at the EFI door, and fails as the
+bug says it must: the desktop rises,
+the feather window stands — and Chirpy
+does not visit; the Shield there reads
+"Feathers let in since this rising: 0".
+The scratch worktree was removed when
+the runs were done; the tree here stands
+as it was found.
+
+Spot checks, run sequentially on this
+tree: Paint's erasing (Stone 102), the
+Help words (Stone 100), Chirpy's first
+fetch (Stone 85), the EFI door's own
+proof (prove-efi.sh), and the disc's
+proof (prove-iso.sh) — all PASS.
